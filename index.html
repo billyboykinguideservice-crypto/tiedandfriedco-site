@@ -492,6 +492,16 @@ label.f .optl{font-weight:400;color:var(--quiet)}
 @media (max-width:560px){ .acc-h .acc-t{font-size:20px} .acc-h .acc-v{font-size:14px} .acc-h .acc-c{padding:6px 10px;font-size:14px} }
 .acc-h .acc-v{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
 @media (max-width:560px){ .buyrow .howmany small{display:block;font-size:13px} .acc-h{gap:8px} .acc-h .acc-v{font-size:13px} }
+.acc-h .acc-tw{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.acc-h .acc-o{display:inline-block;font-size:13px;font-weight:700;line-height:1.2;padding:3px 9px;background:#FFE58A;border:1.5px solid #1A1A1A;border-radius:999px;white-space:nowrap}
+.acc.ord .acc-h .acc-sw{box-shadow:0 0 0 3px #FFE58A}
+.rgrid2 .rc2{display:flex;flex-direction:column}
+.rgrid2 .rc2 .rfirst{margin-top:auto;padding-top:12px}
+.acc-h .acc-v{padding:4px 2px 4px 6px}
+.rgrid2 .rc2 .bigbtn.xl{margin-top:0}
+.acc-h .acc-v{overflow:visible}
+.acc-h .acc-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.acc-b .nextbtn{margin-top:18px}
 
 /* ===== THEME: tied & fried co. website design (owner approved 2026-11-20). Keep this block LAST in the stylesheet: it sets the site look over the rules above. ===== */
 :root:root:root{
@@ -882,6 +892,15 @@ var TOORDER = {};
 var DELAY_MSG = "Please note: some of these colors need material we have to order, so these jigs may take longer than our usual " + SHOP.shipPromise + ". We'll make your jigs a priority as soon as the materials arrive.";
 function needsOrder(r){ if (!r) return false; var t = TOORDER;
   return !!((t.weights && t.weights[r.weight]) || (t.heads && t.heads[r.head]) || (t.eyes && t.eyes[r.eye]) || (t.bodies && t.bodies[r.body]) || (t.marabou && (t.marabou[r.tailTop] || t.marabou[r.tailBottom]))); }
+function orderList(r){ var T = TOORDER, out = [], d = function(k, id){ var o = find(CATALOG[k], id); return o ? (o.brand || o.label || o.name) : id; }, TM = T.marabou || {};
+  if (T.weights && T.weights[r.weight]) out.push(r.weight + " oz jig heads");
+  if (T.heads && T.heads[r.head]) out.push(d("heads", r.head) + " head paint");
+  if (T.eyes && T.eyes[r.eye]) out.push(d("eyes", r.eye) + " eyes");
+  if (T.bodies && T.bodies[r.body]) out.push(d("bodies", r.body) + " body");
+  if (r.tailTop !== r.tailBottom){ if (TM[r.tailTop]) out.push(d("marabou", r.tailTop) + " tail (top)"); if (TM[r.tailBottom]) out.push(d("marabou", r.tailBottom) + " tail (bottom)"); }
+  else if (TM[r.tailBottom]) out.push(d("marabou", r.tailBottom) + " tail");
+  return out.join(", ");
+}
 function delayAsk(onOk, noLabel){
   var old = document.getElementById("delay-dlg"); if (old) old.remove();
   var d = document.createElement("div"); d.id = "delay-dlg"; d.className = "dlg-wrap";
@@ -938,7 +957,7 @@ function flashFor(bottom){
 /* Momma's secret recipes: the owner's own saved recipes (Dec 4 2026, 5:17 pm). Notes are filled in from the color names at start-up. */
 var PRESETS = [
   { name:"Pink Lemonade", note:"", r:{ weight:"1/16", hook:"bronze", head:"hot-pink", eye:"chartreuse", body:"pc-fl-pink", tailTop:"fl-pink", tailBottom:"fl-chartreuse" } },
-  { name:"Blue Plate Special", note:"", r:{ weight:"1/16", hook:"bronze", head:"blue", eye:"white", body:"silver", tailTop:"white", tailBottom:"blue" } },
+  { name:"Blue Bell", note:"", r:{ weight:"1/16", hook:"bronze", head:"blue", eye:"white", body:"silver", tailTop:"white", tailBottom:"blue" } },
   { name:"Deviled Egg", note:"", r:{ weight:"1/16", hook:"bronze", head:"hot-pink", eye:"white", body:"pearl", tailTop:"fl-chartreuse", tailBottom:"fl-chartreuse" } },
   { name:"GreyGhost", note:"", r:{ weight:"1/16", hook:"bronze", head:"black", eye:"white", body:"pc-pearl-gray", tailTop:"shad-gray", tailBottom:"pearl-gray" } },
   { name:"Orange/Chart", note:"", r:{ weight:"1/16", hook:"bronze", head:"blaze-orange", eye:"white", body:"fz-light-orange", tailTop:"fl-chartreuse", tailBottom:"fl-chartreuse" } },
@@ -1293,7 +1312,7 @@ function orderPaneHTML(){
     '<div class="pane-title">' + esc(t.head) + ' head, ' + esc(t.body) + ' body, ' + esc(t.tail) + ' tail</div>' +
     '<div class="pane-sub">' + esc(t.size) + ', ' + esc(t.eye) + '.</div>' +
     '<div class="buyrow"><span class="howmany">How many? <small>(' + SHOP.minPerDesign + ' Minimum)</small></span><span class="stepper"><button type="button" data-act="qty:-1" aria-label="One fewer"' + (state.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output id="qty-out" aria-label="Quantity">' + state.qty + '</output><button type="button" data-act="qty:1" aria-label="One more">+</button></span></div>' +
-    (needsOrder(r) ? '<p class="delay-note">' + esc(DELAY_MSG) + '</p>' : '') +
+    (needsOrder(r) ? '<p class="delay-note"><b>Needs ordering:</b> ' + esc(orderList(r)) + '.<br>' + esc(DELAY_MSG) + '</p>' : '') +
     '<button type="button" class="primary buynow" data-act="buy">Add to cart <span>' + state.qty + ' jigs &middot; ' + money(state.qty * each) + '</span></button>' +
     '<p class="pane-hint">' + money(each) + ' each. At least ' + SHOP.minPerDesign + ' of a recipe. ' + paneShipText(each) + '</p>' +
     '<div class="saverow"><label for="mine-name" class="sr">Recipe name</label><input id="mine-name" maxlength="40" autocomplete="off" placeholder="Name this recipe to save it" value="' + esc(state.mineName) + '"><button type="button" class="savebtn" data-act="mine-save">' + (state.gwOn ? "Save &amp; enter" : "Save") + '</button></div>' +
@@ -1371,25 +1390,27 @@ function pileGroup(key, label, items, selId){
 }
 /* Builder steps fold open one at a time (owner, Dec 4 2026): pick a color and the next step opens. */
 function stepSum(o, k){ if (!o) return ""; var st = o.hex && !o.rainbow ? 'background-color:' + o.hex : (o.rainbow ? 'background:conic-gradient(#f66,#fd5,#6d6,#5cf,#a6f,#f66)' : '');
-  return (k !== "weight" && o.id !== "none" ? '<i class="acc-sw" style="' + st + '"></i>' : '') + esc(o.id === "none" ? "No eye" : (o.brand || o.label || o.name)); }
-function accStep(n, title, sum, body){
+  return (k !== "weight" && o.id !== "none" ? '<i class="acc-sw" style="' + st + '"></i>' : '') + '<span class="acc-n">' + esc(o.id === "none" ? "No eye" : (o.brand || o.label || o.name)) + '</span>'; }
+var STEP_T = { 1: "Size", 2: "Head color", 3: "Eye", 4: "Body color", 5: "Tail color" };
+function accStep(n, title, sum, body, ord){
   var open = (state.openStep === undefined ? 1 : state.openStep) === n;
-  return '<div class="blk acc' + (open ? ' open' : '') + '"><h2><button type="button" class="acc-h" data-act="step:' + n + '" aria-expanded="' + open + '">' +
-    '<span class="stepn">' + n + '</span><span class="acc-t">' + title + '</span><span class="acc-v">' + sum + '</span><span class="acc-c">' + (open ? 'Close' : 'Change') + '</span></button></h2>' +
-    (open ? '<div class="acc-b">' + body() + '</div>' : '') + '</div>';
+  return '<div class="blk acc' + (open ? ' open' : '') + (ord ? ' ord' : '') + '"><h2><button type="button" class="acc-h" data-act="step:' + n + '" aria-expanded="' + open + '">' +
+    '<span class="stepn">' + n + '</span><span class="acc-tw"><span class="acc-t">' + title + '</span>' + (ord ? '<span class="acc-o">' + esc(ord) + '</span>' : '') + '</span><span class="acc-v">' + sum + '</span><span class="acc-c">' + (open ? 'Close' : 'Change') + '</span></button></h2>' +
+    (open ? '<div class="acc-b">' + body() + '<button type="button" class="bigbtn xl full nextbtn" data-act="step-next:' + n + '">' + (n < 5 ? 'Next: ' + STEP_T[n + 1] + ' &rarr;' : 'Done &rarr;') + '</button></div>' : '') + '</div>';
 }
 function renderBuilder(){
   var r = state.recipe, two = state.twoTone || r.tailTop !== r.tailBottom;
   var eyes = CATALOG.eyes.slice().sort(function(a, b){ return (a.id === "none") - (b.id === "none"); });
   var fw = find(CATALOG.weights, r.weight), tt = find(CATALOG.marabou, r.tailTop), tb = find(CATALOG.marabou, r.tailBottom);
-  var h = accStep(1, "Size", fw ? esc(fw.label) : "", function(){ return chipGroup("weight", "Head weight", CATALOG.weights, r.weight, function(i){ return i.hook + " hook"; }); });
-  h += accStep(2, "Head color", stepSum(find(CATALOG.heads, r.head), "head"), function(){ return pileGroup("head", "Paint", CATALOG.heads, r.head); });
-  h += accStep(3, "Eye", stepSum(find(CATALOG.eyes, r.eye), "eye"), function(){ return pileGroup("eye", "Eye color", eyes, r.eye); });
-  h += accStep(4, "Body color", stepSum(find(CATALOG.bodies, r.body), "body"), function(){ return pileGroup("body", "Chenille", CATALOG.bodies, r.body); });
+  var T = TOORDER, NO = "Needs ordering", TM = T.marabou || {}, tOrd = two ? (TM[r.tailTop] && TM[r.tailBottom] ? NO : TM[r.tailTop] ? "Top color needs ordering" : TM[r.tailBottom] ? "Bottom color needs ordering" : "") : (TM[r.tailBottom] ? NO : "");
+  var h = accStep(1, "Size", fw ? esc(fw.label) : "", function(){ return chipGroup("weight", "Head weight", CATALOG.weights, r.weight, function(i){ return i.hook + " hook"; }); }, (T.weights && T.weights[r.weight]) ? NO : "");
+  h += accStep(2, "Head color", stepSum(find(CATALOG.heads, r.head), "head"), function(){ return pileGroup("head", "Paint", CATALOG.heads, r.head); }, (T.heads && T.heads[r.head]) ? NO : "");
+  h += accStep(3, "Eye", stepSum(find(CATALOG.eyes, r.eye), "eye"), function(){ return pileGroup("eye", "Eye color", eyes, r.eye); }, (T.eyes && T.eyes[r.eye]) ? NO : "");
+  h += accStep(4, "Body color", stepSum(find(CATALOG.bodies, r.body), "body"), function(){ return pileGroup("body", "Chenille", CATALOG.bodies, r.body); }, (T.bodies && T.bodies[r.body]) ? NO : "");
   h += accStep(5, "Tail color", two ? stepSum(tt, "tail") + ' <span class="acc-over">over</span> ' + stepSum(tb, "tail") : stepSum(tb, "tail"), function(){
     return '<label class="chk big2"><input type="checkbox" id="twotone"' + (two ? " checked" : "") + '> Two colors in the tail</label>' +
       (two ? pileGroup("tailTop", "Top color", CATALOG.marabou, r.tailTop) + pileGroup("tailBottom", "Bottom color", CATALOG.marabou, r.tailBottom)
-           : pileGroup("tail", "Tail color", CATALOG.marabou, r.tailBottom)); });
+           : pileGroup("tail", "Tail color", CATALOG.marabou, r.tailBottom)); }, tOrd);
   if (state.openStep === 0) h += '<p class="acc-done">Your jig is ready. Pick how many and tap <b>Add to cart</b>, or tap any step above to change it.</p>';
   h += cartHTML();
   h += mineHTML(r);
@@ -1544,8 +1565,8 @@ function recipeWith(i){ var r = Object.assign({}, PRESETS[i].r); r.weight = rsel
 function homeRecipeCard(ps, i){
   var sel = rsel(i), r = recipeWith(i), t = describe(r), cost = sel.q * eachCents(sel.q);
   return '<div class="rc2"><button type="button" class="pic" data-act="start:' + i + '" aria-label="Change the colors of ' + esc(ps.name) + '">' + jigIMG(r) + '</button>' +
-    '<div class="nm">' + esc(ps.name) + '</div><div class="ds">' + esc(ps.note) + '</div>' +
-    '<div class="rlab">Size <small>(ounces)</small></div><div class="rsize" role="group" aria-label="Size for ' + esc(ps.name) + '">' +
+    '<div class="nm">' + esc(ps.name) + '</div>' +
+    '<div class="rlab rfirst">Size <small>(ounces)</small></div><div class="rsize" role="group" aria-label="Size for ' + esc(ps.name) + '">' +
       CATALOG.weights.map(function(w){ return '<button type="button" data-act="rw:' + i + ':' + w.id + '" aria-pressed="' + (w.id === sel.w) + '">' + esc(w.id) + '</button>'; }).join("") + '</div>' +
     '<div class="rlab">How many? <small>(' + SHOP.minPerDesign + ' Minimum)</small></div><div class="rqty"><span class="stepper"><button type="button" data-act="rq:' + i + ':-1" aria-label="One fewer"' + (sel.q <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output aria-label="How many">' + sel.q + '</output><button type="button" data-act="rq:' + i + ':1" aria-label="One more">+</button></span></div>' +
     '<button type="button" class="bigbtn xl full" data-act="quick:' + i + '">Add ' + sel.q + ' to cart &middot; ' + money(cost) + '</button>' +
@@ -1860,12 +1881,11 @@ document.addEventListener("click", function(ev){
       var other = k === "tailTop" ? "tailBottom" : "tailTop", m = find(CATALOG.marabou, v).mat, oo = find(CATALOG.marabou, state.recipe[other]);
       if (oo.mat !== m) state.recipe[other] = nearestIn("marabou", m, oo).id;
     }
-    var NEXT = { weight: 2, head: 3, eye: 4, body: 5, tail: 0, tailBottom: 0 };
-    if (state.view === "build" && NEXT.hasOwnProperty(k)){ refresh(null); stepGo(NEXT[k]); say("Next step."); return; }
     refresh(null, '[data-k="' + k + '"][data-v="' + v + '"]');
     return;
   }
   var a = b.getAttribute("data-act").split(":"), it;
+  if (a[0] === "step-next"){ var nn = +a[1]; stepGo(nn < 5 ? nn + 1 : 0); return; }
   if (a[0] === "step"){ var sn = +a[1], cur = state.openStep === undefined ? 1 : state.openStep; stepGo(cur === sn ? 0 : sn); return; }
   if (a[0] === "cls"){
     var KK = { head: "heads", eye: "eyes", body: "bodies", tail: "marabou" }[a[1]], rr0 = state.recipe;
