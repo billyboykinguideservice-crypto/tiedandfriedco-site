@@ -293,7 +293,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
   <section id="view-build">
     <div class="intro">
       <h1>Build your crappie jig</h1>
-      <p>we tie 'em. you fry 'em. Start from one of Dennis's favorites or pick your own head, body and tail. We hand-tie your recipe and ship it in about a week.</p>
+      <p>we tie 'em. you fry 'em. Start from one of Dennis's favorites or pick your own head, body and tail. We hand-tie your recipe and ship it in 3-7 days.</p>
     </div>
     <div class="layout">
       <div class="stage">
@@ -339,6 +339,7 @@ var SHOP = {
   brandTail: "co.",
   orderPrefix: "TF",
   leadTimeDays: 7,
+  shipPromise: "3-7 days",   // what customers are told (owner 2026-12-04)
   minPerDesign: 3,          // fewest jigs of one recipe
   minOrder: 6,              // fewest jigs in an order
   shippingCents: 695,       // flat tracked shipping
@@ -1023,7 +1024,7 @@ function field(id, label, opts){
 function renderCheckout(){
   var el = $("#view-checkout");
   if (state.paid){
-    el.innerHTML = '<div class="narrow"><h1>Thanks! Your order is in.</h1><p class="lede">You\'ll get an order confirmation email in a minute or two. Your jigs are tied to order and ship in about ' + SHOP.leadTimeDays + ' days; we email tracking as soon as USPS scans the pack.</p>' +
+    el.innerHTML = '<div class="narrow"><h1>Thanks! Your order is in.</h1><p class="lede">You\'ll get an order confirmation email in a minute or two. Your jigs are tied to order and usually ship in ' + SHOP.shipPromise + '; we email tracking as soon as USPS scans the pack.</p>' +
       '<p class="lede">Questions? Email <a href="mailto:' + SHOP.contactEmail + '">' + SHOP.contactEmail + '</a>.</p><div class="btnrow"><button type="button" class="primary" data-act="again">Build another jig</button></div></div>';
     return;
   }
@@ -1039,7 +1040,7 @@ function renderCheckout(){
     '<form id="co-form" novalidate><div class="row">' + field("state", "Ship-to state", { type: "select" }) + '</div>' +
     (q && q.state === state.form.state ? '<dl class="totals" style="margin:0 0 14px"><dt>Jigs</dt><dd>' + money(Math.round(q.sub * 100)) + '</dd><dt>Tracked shipping</dt><dd>' + (q.ship ? money(Math.round(q.ship * 100)) : "Free") + '</dd>' + (q.tax ? '<dt>Mississippi sales tax</dt><dd>' + money(Math.round(q.tax * 100)) + '</dd>' : '') + '<dt class="grand">Total</dt><dd class="grand">' + money(Math.round(q.total * 100)) + '</dd></dl>' : '') +
     '<button type="submit" class="primary"' + (state.busy || gone.length ? " disabled" : "") + '>' + (state.busy ? "Opening secure checkout&hellip;" : "Pay with card, Apple Pay or Google Pay") + '</button>' +
-    '<p class="hint">You enter your shipping address and payment on Stripe\'s secure checkout page. ' + (tt.n < SHOP.minOrder ? "<b>Orders start at " + SHOP.minOrder + " jigs.</b> " : "") + 'Tied to order; ships in about ' + SHOP.leadTimeDays + ' days. US addresses only, and we can\'t ship lead jigs to Maine, Massachusetts or New Hampshire.</p>' +
+    '<p class="hint">You enter your shipping address and payment on Stripe\'s secure checkout page. ' + (tt.n < SHOP.minOrder ? "<b>Orders start at " + SHOP.minOrder + " jigs.</b> " : "") + 'Tied to order; usually ships in ' + SHOP.shipPromise + '. US addresses only, and we can\'t ship lead jigs to Maine, Massachusetts or New Hampshire.</p>' +
     '<p class="hint">By ordering you agree to our <a href="#terms">terms</a> and <a href="#shipping">shipping &amp; returns</a>. Lead warning: jig heads contain lead. Wash your hands after handling and keep away from children.</p></form></div>';
 }
 
@@ -1095,7 +1096,7 @@ function placeOrder(){
 /* ============================ policy pages (v4 draft, Dec 4 2026: owner to review before launch) ============================ */
 var POLICY = {
   shipping: { title: "Shipping & returns", body: [
-    ["Tied to order", "Every jig is hand-tied after you order it. Most orders ship within 7 days of the order date. If we're going to be later than that, we'll email you."],
+    ["Tied to order", "Every jig is hand-tied after you order it. Most orders ship in 3-7 days. If yours will take longer than 7 days, we'll email you."],
     ["Shipping", "We ship with USPS, tracked, to US addresses only. Shipping is a flat $6.95, and orders with $100 or more of jigs ship free. We email your tracking number when the label is made, and again when USPS scans the pack."],
     ["Where we can't ship", "Maine, Massachusetts and New Hampshire restrict small lead jigs, so we can't ship there."],
     ["Returns", "Because each order is tied to your recipe, we don't take returns for change of mind. If a jig arrives damaged or isn't what you ordered, email us within 14 days with a photo and we'll re-tie it or refund those jigs, your pick."],
