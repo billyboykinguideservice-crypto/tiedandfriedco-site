@@ -438,6 +438,25 @@ label.f .optl{font-weight:400;color:var(--quiet)}
 #builder .chips .chip{min-height:52px;font-size:18px}
 /* ===== end SITE ===== */
 
+/* home v3: two choices */
+.h3hero{padding:40px 24px 36px;display:flex;flex-direction:column;gap:18px}
+.h3hero h1{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-1px}
+.h3hero .lede{margin:0;font-size:24px;line-height:1.4;color:#2A2925}
+.choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.choice{display:flex;flex-direction:column;background:#fff;border:2px solid #1A1A1A;border-radius:22px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:5px 5px 0 #1A1A1A;transition:transform .12s,box-shadow .12s}
+.choice:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #1A1A1A}
+.choice:focus-visible{outline:4px solid #B8E02A;outline-offset:3px}
+.choice .win{background:#EEF2F0;border-bottom:2px solid #1A1A1A}
+.choice .win img{display:block;width:100%;height:auto}
+.choice .tx{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.choice h2{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:32px;line-height:1.1}
+.choice p{margin:0;font-size:20px;line-height:1.4;color:#2A2925;flex:1}
+.choice .bigbtn{pointer-events:none;text-align:center}
+.rpage h1{margin:0 0 6px}
+.rown{margin-top:34px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:#F3F7E1;border:2px solid #1A1A1A;border-radius:18px;padding:22px 24px}
+.rown p{margin:0;font-weight:600;flex:1 1 260px}
+.band .steps p{color:#E4E2DA}
+
 /* ===== THEME: tied & fried co. website design (owner approved 2026-11-20). Keep this block LAST in the stylesheet: it sets the site look over the rules above. ===== */
 :root:root:root{
   --paper:#FCFBF8; --card:#FFFFFF; --ink:#1A1A1A; --quiet:#55534D; --line:#DEDAD0;
@@ -513,7 +532,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
 </svg>
 <span class="bt">tied &amp; fried co.</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#recipes" class="nv-hide">Our recipes</a>
+      <a href="#recipes" data-nav="recipes" class="nv-hide">Our recipes</a>
       <a href="#build" data-nav="build">Build your own</a>
       <a href="#status" data-nav="status" class="nv-hide">Check an order</a>
       <a href="#account" data-nav="account" id="acct-link">Sign in</a>
@@ -524,6 +543,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
 
 <main class="wrap">
   <section id="view-home" hidden></section>
+  <section id="view-recipes" hidden></section>
   <section id="view-build" hidden>
     <div class="intro">
       <h1>Build your crappie jig</h1>
@@ -1422,7 +1442,7 @@ function renderPolicy(v){
 }
 
 /* ============================ home (v5) ============================ */
-var HOME_ANCHORS = ["how", "lines", "recipes", "packs", "about", "faq"];
+var HOME_ANCHORS = ["how", "lines", "packs", "about", "faq"];
 var FAQ = [
   ["How long until my jigs ship?", "Every jig is tied by hand after you order. Most orders ship in 3-7 days, and we email you a tracking number."],
   ["What sizes do you tie?", "1/32 oz (#6 hook), 1/16 oz (#4 hook) and 1/8 oz (#2 hook). Our recipes come in 1/16 oz; tap \"Change the size or colors\" to pick another size."],
@@ -1438,25 +1458,21 @@ function homeRecipeCard(ps, i){
     '<button type="button" class="linkbtn big" data-act="start:' + i + '">Change the size or colors</button></div>';
 }
 function renderHome(){
-  var el = $("#view-home"), p0 = PRESETS[0];
+  var el = $("#view-home"), pa = PRESETS[0], pb = PRESETS[Math.min(5, PRESETS.length - 1)];
   el.innerHTML =
-    '<section class="h2hero hm" id="top"><div class="tx">' +
+    '<section class="h3hero hm" id="top">' +
       '<h1>Hand-tied crappie jigs, made to order.</h1>' +
-      '<p class="lede">Pick one of our favorite recipes, or build your own. We tie every jig by hand and mail it to you in ' + esc(SHOP.shipPromise) + '.</p>' +
-      '<div class="paths"><a class="bigbtn xl" href="#recipes">Shop our recipes</a><a class="bigbtn xl alt" href="#build">Build your own jig</a></div>' +
-      '<p class="fine big">' + money(eachCents(6)) + ' a jig · ' + SHOP.minOrder + ' jigs minimum · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more</p>' +
-    '</div><div class="h-card"><div class="hang"><div class="hole" aria-hidden="true"></div>' +
-      '<div class="row"><span>tied &amp; fried co.</span><span>' + esc(p0.name) + '</span></div>' +
-      '<div class="win">' + jigIMG(p0.r) + '</div></div></div></section>' +
-
-    '<section class="hm sec" id="recipes"><h2 class="h2 xl">Our favorite recipes</h2>' +
-      '<p class="sub big">Tap <b>Buy 6 jigs</b> and you\'re on your way to checkout. Want a different size or color? Tap <b>Change the size or colors</b>.</p>' +
-      '<div class="rgrid2">' + PRESETS.map(homeRecipeCard).join("") + '</div></section>' +
-
-    '<section class="hm sec"><div class="own"><div class="tx"><h2 class="h2 xl">Rather build your own?</h2>' +
-      '<p class="big">Pick the head color, eye, body and tail. You see your jig change as you go.</p>' +
-      '<a class="bigbtn xl" href="#build">Build your own jig</a></div>' +
-      '<div class="pic"><div class="win">' + jigIMG(PRESETS[Math.min(3, PRESETS.length - 1)].r) + '</div></div></div></section>' +
+      '<p class="lede">Two ways to order. Pick one.</p>' +
+      '<div class="choose">' +
+        '<a class="choice" href="#recipes"><div class="win">' + jigIMG(pa.r) + '</div>' +
+          '<div class="tx"><h2>Shop our recipes</h2><p>Pick one of our ' + PRESETS.length + ' favorite jigs. Ready to buy in two taps.</p>' +
+          '<span class="bigbtn xl full">See our recipes &rarr;</span></div></a>' +
+        '<a class="choice" href="#build"><div class="win">' + jigIMG(pb.r) + '</div>' +
+          '<div class="tx"><h2>Build your own jig</h2><p>Pick your own head, eye, body and tail colors. Watch your jig change as you go.</p>' +
+          '<span class="bigbtn xl full alt">Start building &rarr;</span></div></a>' +
+      '</div>' +
+      '<p class="fine big">' + money(eachCents(6)) + ' a jig · ' + SHOP.minOrder + ' jigs minimum · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more · ships in ' + esc(SHOP.shipPromise) + '</p>' +
+    '</section>' +
 
     '<section class="band" id="how"><div class="hm"><h2 class="h2 xl">How it works</h2><div class="steps big">' +
       '<div><b>1. Pick</b><p>Choose a recipe or build your own.</p></div>' +
@@ -1473,6 +1489,15 @@ function renderHome(){
     '<section class="hm sec faq" id="faq"><h2 class="h2 xl" style="margin-bottom:18px">Questions</h2>' +
       FAQ.map(function(q){ return '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join("") +
       '<p class="sub big" style="margin-top:18px">Still have a question? Email <a href="mailto:' + SHOP.contactEmail + '">' + SHOP.contactEmail + '</a>.</p>' +
+    '</section>';
+}
+function renderRecipes(){
+  var el = $("#view-recipes");
+  el.innerHTML =
+    '<section class="hm sec rpage"><h1 class="h2 xl">Our favorite recipes</h1>' +
+      '<p class="sub big">Tap <b>Buy 6 jigs</b> and you\'re on your way to checkout. Want a different size or color? Tap <b>Change the size or colors</b>.</p>' +
+      '<div class="rgrid2">' + PRESETS.map(homeRecipeCard).join("") + '</div>' +
+      '<div class="rown"><p class="big">Rather pick every color yourself?</p><a class="bigbtn xl alt" href="#build">Build your own jig</a></div>' +
     '</section>';
 }
 
@@ -1561,6 +1586,7 @@ function lookupOrder(req, fromPay, tries){
 function repaint(){
   if (state.view === "build"){ renderStage(); renderBuilder(); }
   if (state.view === "home") renderHome();
+  if (state.view === "recipes") renderRecipes();
   if (state.view === "checkout") renderCheckout();
   if (state.view === "account" && typeof renderAccount === "function") renderAccount();
 }
@@ -1705,13 +1731,14 @@ function initStore(){
 
 function updateCount(){ $("#orderbtn-n").textContent = totalJigs(); }
 function setView(v, fromHash){
-  if (["home", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) < 0) v = "home";
+  if (["home", "recipes", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) < 0) v = "home";
   state.view = v;
-  ["home", "build", "checkout", "status", "account", "bench", "shipping", "privacy", "terms"].forEach(function(id){ $("#view-" + id).hidden = id !== v; });
+  ["home", "recipes", "build", "checkout", "status", "account", "bench", "shipping", "privacy", "terms"].forEach(function(id){ $("#view-" + id).hidden = id !== v; });
   if (!fromHash){ try { if (v === "home"){ if (location.hash) history.replaceState(null, "", location.pathname + location.search); } else if (location.hash !== "#" + v) location.hash = v; } catch (e){} }
   [].forEach.call(document.querySelectorAll("[data-nav]"), function(a){ if (a.getAttribute("data-nav") === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  document.title = { home: "tied & fried co. | Custom crappie jigs, hand-tied to your recipe", build: "Build your jig | tied & fried co.", checkout: "Your order | tied & fried co.", status: "Order status | tied & fried co.", account: "Your account | tied & fried co.", shipping: "Shipping & returns | tied & fried co.", privacy: "Privacy | tied & fried co.", terms: "Terms | tied & fried co." }[v] || document.title;
+  document.title = { home: "tied & fried co. | Custom crappie jigs, hand-tied to your recipe", recipes: "Our recipes | tied & fried co.", build: "Build your jig | tied & fried co.", checkout: "Your order | tied & fried co.", status: "Order status | tied & fried co.", account: "Your account | tied & fried co.", shipping: "Shipping & returns | tied & fried co.", privacy: "Privacy | tied & fried co.", terms: "Terms | tied & fried co." }[v] || document.title;
   if (v === "home") renderHome();
+  if (v === "recipes") renderRecipes();
   if (v === "status") renderStatus();
   if (v === "account"){ acct.err = acct.err || ""; renderAccount(); if (acct.session && !acct.data) acctLoad(); }
   if (v === "build"){ renderStage(); renderBuilder(); }
@@ -1874,7 +1901,7 @@ function goAnchor(id){ if (state.view !== "home") setView("home", true); var t =
 window.addEventListener("hashchange", function(){ var v = location.hash.replace("#", "");
   if (!v){ if (state.view !== "home") setView("home", true); return; }
   if (HOME_ANCHORS.indexOf(v) > -1){ goAnchor(v); return; }
-  if (["home", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) > -1 && v !== state.view) setView(v, true); });
+  if (["home", "recipes", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) > -1 && v !== state.view) setView(v, true); });
 
 function start(data){
   PRESETS.forEach(function(p){ var t = describe(p.r).title, k = t.indexOf(": "); p.note = k > -1 ? t.slice(k + 2) : t; });
@@ -1901,7 +1928,7 @@ function start(data){
   if (qs.login && qs.x && qs.k){ v = "account"; acctStartFromLink(qs); }
   else if (acct.session) acctLoad();
   if (qs.session || qs.order || qs.o || qs.login){ try { history.replaceState(null, "", location.pathname + (qs.login ? "#account" : "#status")); } catch (e){} }
-  setView(anchor ? "home" : ["home", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) > -1 ? v : "home", true);
+  setView(anchor ? "home" : ["home", "recipes", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) > -1 ? v : "home", true);
   if (anchor) setTimeout(function(){ goAnchor(anchor); }, 60);
   loadStock();
 }
