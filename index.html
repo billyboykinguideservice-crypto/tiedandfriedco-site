@@ -464,6 +464,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
       <a href="#how" class="nv-hide">How it works</a>
       <a href="#faq" class="nv-hide">FAQ</a>
       <a href="#status" data-nav="status" class="nv-hide">Check an order</a>
+      <a href="#account" data-nav="account" id="acct-link">Sign in</a>
       <a class="orderbtn" href="#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a>
     </nav>
   </div>
@@ -493,6 +494,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
   <section id="view-checkout" hidden></section>
   <section id="view-bench" hidden></section>
   <section id="view-status" hidden></section>
+  <section id="view-account" hidden></section>
   <section id="view-shipping" hidden></section>
   <section id="view-privacy" hidden></section>
   <section id="view-terms" hidden></section>
@@ -543,7 +545,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
 </svg>
 <div><span class="bt">tied &amp; fried co.</span><small>A brand of Billy Boykin Guide Service, LLC · Mississippi · &copy; 2026</small></div></div>
     <nav class="fnav" aria-label="Footer">
-      <a href="#build">Build a jig</a><a href="#status">Check an order</a><a href="#shipping">Shipping &amp; returns</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="mailto:billyboykinguideservice@gmail.com">billyboykinguideservice@gmail.com</a>
+      <a href="#build">Build a jig</a><a href="#status">Check an order</a><a href="#account">My account</a><a href="#shipping">Shipping &amp; returns</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="mailto:billyboykinguideservice@gmail.com">billyboykinguideservice@gmail.com</a>
     </nav>
   </div>
 </footer>
@@ -1072,7 +1074,7 @@ function ls(key, val){
     localStorage.setItem("tfjc5." + key, JSON.stringify(val));
   } catch (e){ return null; }
 }
-function save(){ ls("recipe", state.recipe); ls("cart", state.cart); ls("orders", state.orders.slice(0, 40)); ls("mine", state.mine.slice(0, 60)); ls("entries", state.entries.slice(0, 60)); ls("contact", state.contact); }
+function save(){ ls("recipe", state.recipe); ls("cart", state.cart); ls("orders", state.orders.slice(0, 40)); ls("mine", state.mine.slice(0, 60)); ls("entries", state.entries.slice(0, 60)); ls("contact", state.contact); if (typeof syncMine === "function") syncMine(); }
 /* undo: every change to the jig this visit is kept so people can step back while experimenting */
 function remember(){ state.mineMsg = ""; var last = state.hist[state.hist.length - 1], cur = JSON.stringify({ r: state.recipe, t: state.twoTone }); if (last !== cur){ state.hist.push(cur); if (state.hist.length > 80) state.hist.shift(); } state.fut = []; }
 function totalJigs(){ return state.cart.reduce(function(n, i){ return n + i.qty; }, 0); }
@@ -1192,7 +1194,7 @@ function enterGiveaway(m){
   m.entered = true;
 }
 function mineHTML(r){
-  if (!state.mine.length) return '<div class="blk" id="blk-mine"><h2>My recipes</h2><p class="hint" style="margin:0">Build a jig you like, name it under the picture, and it saves here. Saved recipes stay on this device.</p></div>';
+  if (!state.mine.length) return '<div class="blk" id="blk-mine"><h2>My recipes</h2><p class="hint" style="margin:0">Build a jig you like, name it under the picture, and it saves here. Saved recipes stay on this device' + (acctSignedIn() ? ' and in your account.' : '. <a href="#account">Sign in</a> to keep them on every device.') + '</p></div>';
   return '<div class="blk" id="blk-mine"><h2>My recipes</h2><p class="hint" style="margin:-4px 0 10px">Your saved jigs. Tap one to load it.</p><div class="presets">' + state.mine.map(function(m){
     return '<div class="mine-card" data-on="' + sameRecipe(Object.assign({}, DEFAULT, m.recipe), r) + '"><button type="button" class="linkbtn" style="padding:0;text-decoration:none;display:block;width:100%;text-align:left" data-act="mine-load:' + m.id + '" aria-label="Load ' + esc(m.name) + '"><div class="mini">' + jigIMG(Object.assign({}, DEFAULT, m.recipe)) + '</div><b>' + esc(m.name) + '</b></button>' +
       (m.entered ? '<span class="tag">Entered</span>' : '') +
@@ -1311,7 +1313,7 @@ function placeOrder(){
   state.errors = validate();
   if (state.errors.length){ renderCheckout(); var eb = $("#errs"); if (eb) eb.focus(); return; }
   state.busy = true; renderCheckout();
-  api({ action: "createStripeSession", cart: apiCart() }).then(function(res){
+  api({ action: "createStripeSession", cart: apiCart(), session: acct.session || undefined }).then(function(res){
     if (res && res.url){ ls("pending", { at: Date.now(), id: res.id }); location.href = res.url; return; }
     state.busy = false; state.errors = [(res && res.error) || "Checkout didn't open. Please try again."]; renderCheckout();
     if (res && /available|left for/.test(res.error || "")) loadStock();
@@ -1331,6 +1333,7 @@ var POLICY = {
   privacy: { title: "Privacy policy", body: [
     ["Who we are", "tied & fried co. is a trade name of Billy Boykin Guide Service, LLC, a Mississippi company. This policy covers tiedandfriedco.com."],
     ["What we collect", "When you order, we collect your name, email, phone number and shipping address, plus the recipes and quantities you order. If you enter a giveaway, we collect your first name, email and the recipe you entered."],
+    ["Accounts", "Accounts are optional. If you sign in, we keep your email, the name you give us, your saved recipes and whether you want offers by email. Sign-in works by a one-time link we email you; there's no password. You can delete your account any time from the account page; that removes your saved recipes and profile, while order records stay on file as tax law requires."],
     ["Payments", "Card, Apple Pay and Google Pay payments are handled by Stripe, and PayPal and Venmo payments by PayPal. We never see or store your card or bank numbers."],
     ["How we use it", "We use your information to make and ship your order, send order and tracking emails, answer your questions, and keep the records the law requires. We don't sell or rent your information, and we don't send marketing email unless you ask for it."],
     ["Who we share it with", "Only the services that help us fill your order: Stripe or PayPal (payment), Shippo and USPS (shipping labels and tracking), Google (our order records and email), and the person who ties your jigs (your first name, recipe and ship-by date)."],
@@ -1392,11 +1395,6 @@ function renderHome(){
       '<div><b>2. we tie it</b><p>Every jig is hand-tied to your recipe. At least ' + SHOP.minPerDesign + ' of each recipe, ' + SHOP.minOrder + ' jigs per order.</p></div>' +
       '<div><b>3. you fry \'em</b><p>USPS tracked shipping to your door, usually in ' + esc(SHOP.shipPromise) + '. Send us the fish fry photo.</p></div>' +
     '</div></div></section>' +
-
-    '<section class="hm sec" id="lines"><h2 class="h2">Our lines</h2><p class="sub">Every jig is a tied &amp; fried co. jig, tied by hand by anglers who fish them.</p><div class="lines">' +
-      '<a class="lc" href="#build"><div class="pic">' + jigIMG(PRESETS[1].r) + '</div><span class="kick">The house line</span><span class="nm">Classic hair jigs</span><span>Build your own recipe: head, eye, chenille and marabou, in our southern-kitchen colors.</span></a>' +
-      '<div class="soon"><span class="kick">Signature series</span><span class="nm">Coming soon</span><span>Signature jigs from anglers we fish with. Follow along for the first one.</span></div>' +
-    '</div></section>' +
 
     '<section class="hm sec" id="recipes"><div class="rhead"><div><h2 class="h2">Momma\'s secret recipes</h2><p class="sub" style="margin:0">Tried-and-true recipes from our kitchen. Start from one, then change any color.</p></div><a href="#build" style="font-weight:700;color:#1A1A1A">Build from scratch</a></div>' +
       '<div class="rgrid">' + PRESETS.map(homeRecipeCard).join("") + '</div></section>' +
@@ -1507,6 +1505,89 @@ function repaint(){
   if (state.view === "checkout") renderCheckout();
 }
 
+/* ============================ accounts (v6): email sign-in links ============================ */
+var acct = { session: null, data: null, sent: "", err: "", busy: false, confirmDel: false, saved: "", lastSync: "" };
+function acctSignedIn(){ return !!(acct.session && acct.data); }
+function acctLabel(){ var a = $("#acct-link"); if (a) a.textContent = acctSignedIn() ? "Account" : "Sign in"; }
+function mergeMine(serverList){
+  var have = {}; (serverList || []).forEach(function(m){ have[m.id] = true; });
+  var mine = (serverList || []).concat(state.mine.filter(function(m){ return !have[m.id]; }));
+  state.mine = mine.slice(0, 60); save();
+}
+function acctLoad(then){
+  if (!acct.session) return;
+  api({ action: "account", session: acct.session }).then(function(r){
+    if (r && r.ok){ acct.data = r; mergeMine(r.recipes); acct.lastSync = JSON.stringify(r.recipes || []); syncMine(); }
+    else { acct.session = null; acct.data = null; ls("session", null); }
+    acctLabel(); if (state.view === "account") renderAccount(); if (state.view === "build") renderBuilder();
+    if (then) then();
+  }).catch(function(){});
+}
+var syncTimer = null;
+function syncMine(){
+  if (!acctSignedIn()) return;
+  var list = state.mine.map(function(m){ return { id: m.id, name: m.name, recipe: m.recipe, entered: !!m.entered }; }), j = JSON.stringify(list);
+  if (j === acct.lastSync) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(function(){ api({ action: "saveRecipes", session: acct.session, recipes: list }).then(function(r){ if (r && r.ok) acct.lastSync = j; }).catch(function(){}); }, 800);
+}
+function fmtLong(iso){ try { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); } catch (e){ return ""; } }
+function renderAccount(){
+  var el = $("#view-account"), d = acct.data, h = '<div class="stw">';
+  if (!acctSignedIn()){
+    h += '<h1>' + (acct.sent ? "Check your email" : "Sign in") + '</h1>';
+    if (acct.sent){
+      h += '<p class="lede">We sent a sign-in link to <b>' + esc(acct.sent) + '</b>. Tap it on this device within 15 minutes. No email? Check spam, or send another below.</p>';
+    } else {
+      h += '<p class="lede">No password needed. Enter your email and we\'ll send you a one-time sign-in link. Your account keeps your saved recipes on every device and shows your orders.</p>';
+    }
+    h += (acct.err ? '<div class="errs" role="alert" style="margin-top:16px">' + esc(acct.err) + '</div>' : '') +
+      '<section class="cbox" style="margin-top:18px"><form id="li-form" class="lookup" style="grid-template-columns:minmax(0,1fr) auto" novalidate>' +
+      '<label class="f" for="li-em"><span>Email</span><input id="li-em" type="email" autocomplete="email" inputmode="email" value="' + esc(acct.sent || "") + '"></label>' +
+      '<button type="submit" class="primary"' + (acct.busy ? " disabled" : "") + '>' + (acct.busy ? "Sending&hellip;" : acct.sent ? "Send another link" : "Email me a link") + '</button></form>' +
+      '<p class="hint">Don\'t want an account? You can still <a href="#build">build</a> and check out as a guest; your recipes save on this device.</p></section>';
+  } else {
+    var mine = state.mine, orders = d.orders || [];
+    h += '<p class="hmtag">' + (d.name ? "hey, " + esc(d.name.split(" ")[0].toLowerCase()) + "." : "welcome back.") + '</p><h1>Your account</h1><p class="lede">Signed in as <b>' + esc(d.email) + '</b>.</p>' +
+      (acct.err ? '<div class="errs" role="alert" style="margin-top:16px">' + esc(acct.err) + '</div>' : '') +
+
+      '<section class="cbox" style="margin-top:20px" id="acct-recipes"><h2 class="h2" style="font-size:26px">My recipes</h2>' +
+      (mine.length ? '<div class="rgrid" style="margin-top:12px">' + mine.map(function(m){
+        return '<div class="rc" style="cursor:default"><div class="pic">' + jigIMG(Object.assign({}, DEFAULT, m.recipe)) + '</div><span class="nm">' + esc(m.name) + '</span>' +
+          '<span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ghost" data-act="acct-load:' + m.id + '">Load</button><button type="button" class="linkbtn" data-act="mine-del:' + m.id + '">Remove</button></span></div>';
+      }).join("") + '</div>' : '<p class="muted" style="margin:6px 0 0">No saved recipes yet. Build a jig, name it under the picture and tap Save: it shows up here on every device.</p>') + '</section>' +
+
+      '<section class="cbox" style="margin-top:18px" id="acct-orders"><h2 class="h2" style="font-size:26px">My orders</h2>' +
+      (orders.length ? orders.map(function(o){
+        return '<div class="cline" style="grid-template-columns:minmax(0,1fr) auto"><div><div class="t">' + esc(o.id) + ' · ' + esc(o.status === "Label bought" ? "Label made" : o.status) + '</div>' +
+          '<div class="s">' + esc(fmtLong(o.created) + " · " + o.jigs + " jigs · " + money(Math.round(Number(o.total) * 100))) + (o.tracking ? ' · USPS <a href="https://tools.usps.com/go/TrackConfirmAction?tLabels=' + encodeURIComponent(o.tracking) + '">' + esc(o.tracking) + '</a>' : '') + '</div>' +
+          '<ul class="what" style="margin:6px 0 0;font-size:14.5px">' + o.items.map(function(it){ return '<li>' + esc(it.qty + " × " + it.text) + '</li>'; }).join("") + '</ul></div>' +
+          '<div class="r"><button type="button" class="ghost" data-act="reorder:' + esc(o.id) + '">Reorder</button></div></div>';
+      }).join("") : '<p class="muted" style="margin:6px 0 0">No orders on this email yet.</p>') + '</section>' +
+
+      '<section class="cbox" style="margin-top:18px"><h2 class="h2" style="font-size:26px">Profile</h2><form id="pf-form" novalidate>' +
+      '<label class="f" for="pf-name"><span>Name <span class="optl">optional</span></span><input id="pf-name" autocomplete="name" maxlength="60" value="' + esc(d.name || "") + '"></label>' +
+      '<label class="chk" style="margin-top:12px"><input type="checkbox" id="pf-offers"' + (d.offers ? " checked" : "") + '> Email me new recipes and offers. Unsubscribe anytime.</label>' +
+      '<div class="btns" style="margin-top:14px;align-items:center"><button type="submit" class="ghost">Save profile</button>' + (acct.saved ? '<span class="muted" role="status">' + esc(acct.saved) + '</span>' : '') + '</div></form></section>' +
+
+      '<section class="cbox" style="margin-top:18px"><h2 class="h2" style="font-size:26px">Sign out or delete</h2>' +
+      '<div class="btns" style="align-items:center"><button type="button" class="ghost" data-act="acct-out">Sign out</button>' +
+      (acct.confirmDel ? '<span>Delete your account and saved recipes? Orders stay on file for tax records.</span><button type="button" class="ghost" style="border-color:#C4331E;color:#C4331E" data-act="acct-del-yes">Yes, delete my account</button><button type="button" class="linkbtn" data-act="acct-del-no">Keep it</button>'
+        : '<button type="button" class="linkbtn" data-act="acct-del">Delete my account</button>') + '</div></section>';
+  }
+  h += '</div>';
+  el.innerHTML = h;
+}
+function acctStartFromLink(qs){
+  acct.busy = true;
+  api({ action: "verifyLogin", e: qs.login, x: qs.x, k: qs.k }).then(function(r){
+    acct.busy = false;
+    if (r && r.ok && r.session){ acct.session = r.session; ls("session", r.session); acct.data = r; acct.err = ""; acct.sent = ""; mergeMine(r.recipes); acct.lastSync = JSON.stringify(r.recipes || []); syncMine(); }
+    else acct.err = (r && r.error) || "That sign-in link didn't work. Ask for a new one.";
+    acctLabel(); if (state.view === "account") renderAccount();
+  }).catch(function(){ acct.busy = false; acct.err = "We couldn't reach the sign-in service. Try the link again in a minute."; if (state.view === "account") renderAccount(); });
+}
+
 /* ============================ bench view ============================ */
 function renderBench(){
   var note = state.store === "shared" ? "Orders sync to this page's shared order book, so they show up on any device you open it on."
@@ -1564,14 +1645,15 @@ function initStore(){
 
 function updateCount(){ $("#orderbtn-n").textContent = totalJigs(); }
 function setView(v, fromHash){
-  if (["home", "build", "checkout", "status", "shipping", "privacy", "terms"].indexOf(v) < 0) v = "home";
+  if (["home", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) < 0) v = "home";
   state.view = v;
-  ["home", "build", "checkout", "status", "bench", "shipping", "privacy", "terms"].forEach(function(id){ $("#view-" + id).hidden = id !== v; });
+  ["home", "build", "checkout", "status", "account", "bench", "shipping", "privacy", "terms"].forEach(function(id){ $("#view-" + id).hidden = id !== v; });
   if (!fromHash){ try { if (v === "home"){ if (location.hash) history.replaceState(null, "", location.pathname + location.search); } else if (location.hash !== "#" + v) location.hash = v; } catch (e){} }
   [].forEach.call(document.querySelectorAll("[data-nav]"), function(a){ if (a.getAttribute("data-nav") === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  document.title = { home: "tied & fried co. | Custom crappie jigs, hand-tied to your recipe", build: "Build your jig | tied & fried co.", checkout: "Your order | tied & fried co.", status: "Order status | tied & fried co.", shipping: "Shipping & returns | tied & fried co.", privacy: "Privacy | tied & fried co.", terms: "Terms | tied & fried co." }[v] || document.title;
+  document.title = { home: "tied & fried co. | Custom crappie jigs, hand-tied to your recipe", build: "Build your jig | tied & fried co.", checkout: "Your order | tied & fried co.", status: "Order status | tied & fried co.", account: "Your account | tied & fried co.", shipping: "Shipping & returns | tied & fried co.", privacy: "Privacy | tied & fried co.", terms: "Terms | tied & fried co." }[v] || document.title;
   if (v === "home") renderHome();
   if (v === "status") renderStatus();
+  if (v === "account"){ acct.err = acct.err || ""; renderAccount(); if (acct.session && !acct.data) acctLoad(); }
   if (v === "build"){ renderStage(); renderBuilder(); }
   if (v === "checkout") renderCheckout();
   if (v === "shipping" || v === "privacy" || v === "terms") renderPolicy(v);
@@ -1581,6 +1663,7 @@ function setView(v, fromHash){
 function refresh(changed, focusSel){
   if (changed === "") state.browse = {};   // presets, undo/redo, randomize, loads: show each pick's own class
   if (state.view === "checkout"){ state.quote = null; renderCheckout(); getQuote(); updateCount(); save(); }
+  else if (state.view === "account"){ save(); renderAccount(); }
   else { renderStage(changed); renderBuilder(); updateCount(); save(); }
   if (focusSel){ var el = document.querySelector(focusSel); if (el) el.focus({ preventScroll: true }); }
 }
@@ -1669,6 +1752,15 @@ document.addEventListener("click", function(ev){
   else if (a[0] === "cq"){ it = state.cart.filter(function(c){ return c.id === a[1]; })[0]; if (it){ it.qty = Math.max(SHOP.minPerDesign, it.qty + (+a[2])); refresh(null, '[data-act="cq:' + a[1] + ':' + a[2] + '"]'); } }
   else if (a[0] === "rm"){ state.cart = state.cart.filter(function(c){ return c.id !== a[1]; }); refresh(null, "#blk-cart"); say("Removed."); }
   else if (a[0] === "go"){ if (a[1] === "checkout") state.lastOrder = null; setView(a[1]); }
+  else if (a[0] === "acct-load"){ it = state.mine.filter(function(m){ return m.id === a[1]; })[0]; if (it){ remember(); state.recipe = Object.assign({}, DEFAULT, it.recipe); state.twoTone = it.recipe.tailTop !== it.recipe.tailBottom; state.browse = {}; save(); setView("build"); say(it.name + " loaded."); } }
+  else if (a[0] === "reorder"){ var od = acct.data && (acct.data.orders || []).filter(function(o){ return o.id === a[1]; })[0];
+    if (od){ od.items.forEach(function(x){ if (!x.recipe) return; var r0 = Object.assign({}, DEFAULT, x.recipe), ex2 = state.cart.filter(function(c){ return sameRecipe(c.recipe, r0); })[0];
+      if (ex2) ex2.qty += x.qty; else state.cart.push({ id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), recipe: r0, qty: x.qty }); });
+      state.quote = null; save(); setView("checkout"); say("Added " + a[1] + " to your order."); } }
+  else if (a[0] === "acct-out"){ acct.session = null; acct.data = null; acct.confirmDel = false; ls("session", null); acctLabel(); renderAccount(); say("Signed out."); }
+  else if (a[0] === "acct-del"){ acct.confirmDel = true; renderAccount(); }
+  else if (a[0] === "acct-del-no"){ acct.confirmDel = false; renderAccount(); }
+  else if (a[0] === "acct-del-yes"){ api({ action: "deleteAccount", session: acct.session }).then(function(){ acct.session = null; acct.data = null; acct.confirmDel = false; ls("session", null); clearTimeout(syncTimer); state.mine = []; save(); acct.err = ""; acctLabel(); renderAccount(); say("Account deleted."); }).catch(function(){ acct.err = "Couldn't delete right now. Try again in a minute."; renderAccount(); }); }
   else if (a[0] === "start"){ remember(); state.recipe = Object.assign({}, PRESETS[+a[1]].r); state.twoTone = state.recipe.tailTop !== state.recipe.tailBottom; state.browse = {}; save(); setView("build"); say(PRESETS[+a[1]].name + " loaded."); }
   else if (a[0] === "again"){ state.lastOrder = null; state.paid = false; setView("build"); }
   else if (a[0] === "see-order"){ if (state.view !== "build") setView("build"); var c = $("#blk-cart"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -1700,6 +1792,13 @@ document.addEventListener("change", function(ev){
 });
 document.addEventListener("keydown", function(ev){ if (ev.key === "Enter" && ev.target && ev.target.id === "mine-name"){ ev.preventDefault(); var b = document.querySelector('[data-act="mine-save"]'); if (b) b.click(); } });
 document.addEventListener("submit", function(ev){ if (ev.target && ev.target.id === "co-form"){ ev.preventDefault(); placeOrder(); }
+  if (ev.target && ev.target.id === "li-form"){ ev.preventDefault(); var em = ($("#li-em").value || "").trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ acct.err = "Enter an email address like name@example.com."; renderAccount(); return; }
+    acct.busy = true; acct.err = ""; renderAccount();
+    api({ action: "requestLogin", email: em }).then(function(r){ acct.busy = false; if (r && r.ok){ acct.sent = em; acct.err = ""; } else acct.err = (r && r.error) || "Couldn't send the link. Try again."; renderAccount(); })
+      .catch(function(){ acct.busy = false; acct.err = "We couldn't reach the sign-in service. Try again in a minute."; renderAccount(); }); return; }
+  if (ev.target && ev.target.id === "pf-form"){ ev.preventDefault(); var nm2 = ($("#pf-name").value || "").trim(), of2 = $("#pf-offers").checked;
+    api({ action: "updateProfile", session: acct.session, name: nm2, offers: of2 }).then(function(r){ if (r && r.ok){ acct.data.name = nm2; acct.data.offers = of2; acct.saved = "Saved."; } else acct.err = (r && r.error) || "Couldn't save."; renderAccount(); setTimeout(function(){ acct.saved = ""; }, 3000); }).catch(function(){}); return; }
   if (ev.target && ev.target.id === "st-form"){ ev.preventDefault(); var sid = ($("#st-id").value || "").trim().toUpperCase(), sem = ($("#st-em").value || "").trim();
     if (!/^TF-\d+$/.test(sid) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(sem)){ state.status = { error: "Enter your order number (like TF-1001) and the email you ordered with.", id: sid }; renderStatus(); return; }
     lookupOrder({ id: sid, email: sem }, false); } });
@@ -1707,7 +1806,7 @@ function goAnchor(id){ if (state.view !== "home") setView("home", true); var t =
 window.addEventListener("hashchange", function(){ var v = location.hash.replace("#", "");
   if (!v){ if (state.view !== "home") setView("home", true); return; }
   if (HOME_ANCHORS.indexOf(v) > -1){ goAnchor(v); return; }
-  if (["home", "build", "checkout", "status", "shipping", "privacy", "terms"].indexOf(v) > -1 && v !== state.view) setView(v, true); });
+  if (["home", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) > -1 && v !== state.view) setView(v, true); });
 
 function start(data){
   var r = (data && data.recipe) || ls("recipe"), c = (data && data.cart) || ls("cart"), o = ls("orders"), mn = ls("mine"), en = ls("entries");
@@ -1729,8 +1828,11 @@ function start(data){
   if (qs.session || qs.order === "done"){ state.paid = true; state.cart = []; save(); v = "status"; state.status = { fromPay: true };
     if (qs.session) lookupOrder({ session: qs.session }, true); }
   else if (qs.o && qs.k){ v = "status"; lookupOrder({ id: qs.o, k: qs.k }, false); }
-  if (qs.session || qs.order || qs.o){ try { history.replaceState(null, "", location.pathname + "#status"); } catch (e){} }
-  setView(anchor ? "home" : ["home", "build", "checkout", "status", "shipping", "privacy", "terms"].indexOf(v) > -1 ? v : "home", true);
+  acct.session = ls("session") || null;
+  if (qs.login && qs.x && qs.k){ v = "account"; acctStartFromLink(qs); }
+  else if (acct.session) acctLoad();
+  if (qs.session || qs.order || qs.o || qs.login){ try { history.replaceState(null, "", location.pathname + (qs.login ? "#account" : "#status")); } catch (e){} }
+  setView(anchor ? "home" : ["home", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) > -1 ? v : "home", true);
   if (anchor) setTimeout(function(){ goAnchor(anchor); }, 60);
   loadStock();
 }
