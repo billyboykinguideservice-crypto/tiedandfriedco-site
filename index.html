@@ -457,6 +457,8 @@ label.f .optl{font-weight:400;color:var(--quiet)}
 .rown p{margin:0;font-weight:600;flex:1 1 260px}
 .band .steps p{color:#E4E2DA}
 
+.buyrow .howmany{font-weight:700;font-size:19px;flex:1;align-self:center}
+
 /* ===== THEME: tied & fried co. website design (owner approved 2026-11-20). Keep this block LAST in the stylesheet: it sets the site look over the rules above. ===== */
 :root:root:root{
   --paper:#FCFBF8; --card:#FFFFFF; --ink:#1A1A1A; --quiet:#55534D; --line:#DEDAD0;
@@ -1235,9 +1237,8 @@ function orderPaneHTML(){
   return (nm ? '<div class="pane-name">' + esc(nm) + '</div>' : '') +
     '<div class="pane-title">' + esc(t.head) + ' head, ' + esc(t.body) + ' body, ' + esc(t.tail) + ' tail</div>' +
     '<div class="pane-sub">' + esc(t.size) + ', ' + esc(t.eye) + '.</div>' +
-    '<div class="buyrow"><span class="stepper"><button type="button" data-act="qty:-1" aria-label="One fewer"' + (state.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output id="qty-out" aria-label="Quantity">' + state.qty + '</output><button type="button" data-act="qty:1" aria-label="One more">+</button></span>' +
-    '<button type="button" class="addbtn" data-act="add">Add to order</button></div>' +
-    '<button type="button" class="primary buynow" data-act="buy">Buy now <span>' + state.qty + ' jigs &middot; ' + money(state.qty * each) + '</span></button>' +
+    '<div class="buyrow"><span class="howmany">How many?</span><span class="stepper"><button type="button" data-act="qty:-1" aria-label="One fewer"' + (state.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output id="qty-out" aria-label="Quantity">' + state.qty + '</output><button type="button" data-act="qty:1" aria-label="One more">+</button></span></div>' +
+    '<button type="button" class="primary buynow" data-act="buy">Add to cart <span>' + state.qty + ' jigs &middot; ' + money(state.qty * each) + '</span></button>' +
     '<p class="pane-hint">' + money(each) + ' each. At least ' + SHOP.minPerDesign + ' of a recipe. ' + paneShipText(each) + '</p>' +
     '<div class="saverow"><label for="mine-name" class="sr">Recipe name</label><input id="mine-name" maxlength="40" autocomplete="off" placeholder="Name this recipe to save it" value="' + esc(state.mineName) + '"><button type="button" class="savebtn" data-act="mine-save">' + (state.gwOn ? "Save &amp; enter" : "Save") + '</button></div>' +
     (SHOP.giveawayOpen ? '<label class="chk gwchk"><input type="checkbox" id="gw-on"' + (state.gwOn ? " checked" : "") + '> Enter it in the ' + esc(SHOP.giveaway) + '</label>' : '') +
@@ -1521,11 +1522,11 @@ function renderCheckout(){
   var el = $("#view-checkout");
   if (state.paid){ setView("status"); return; }
   if (!state.cart.length){
-    el.innerHTML = '<div class="cartw"><h1>Your order</h1><div class="cbox"><p style="margin:0 0 14px">Nothing here yet. Build a jig and it shows up here.</p><a class="bigbtn" href="#build">Build your jig</a></div></div>';
+    el.innerHTML = '<div class="cartw"><h1>Your cart</h1><div class="cbox"><p style="margin:0 0 14px">Your cart is empty.</p><div class="btns"><a class="bigbtn" href="#recipes">See our recipes</a> <a class="bigbtn alt" href="#build">Build your own jig</a></div></div></div>';
     return;
   }
   var gone = state.cart.filter(function(it){ return !recipeOK(it.recipe); }), q = state.quote, tt = totals(state.cart), fresh = q && q.state === state.form.state;
-  el.innerHTML = '<div class="cartw"><a class="back" href="#build">Keep building</a><h1>Your order</h1><div class="cgrid">' +
+  el.innerHTML = '<div class="cartw"><a class="back" href="#build">Keep building</a><h1>Your cart</h1><div class="cgrid">' +
     '<section class="cbox" aria-label="Jigs in your order">' + cartLines() + '<p class="nudge">' + esc(tierNudge(tt.n)) + ' ' + esc(freeShipNudge(tt.sub)) + '</p></section>' +
     '<aside class="cbox csum"><h2>Summary</h2>' +
     (state.errors.length ? '<div class="errs" role="alert" id="errs" tabindex="-1"><b>Fix this to check out</b><ul>' + state.errors.map(function(e){ return '<li>' + esc(e) + '</li>'; }).join("") + '</ul></div>' : '') +
@@ -1839,7 +1840,7 @@ document.addEventListener("click", function(ev){
   else if (a[0] === "buy"){
     it = state.cart.filter(function(c){ return sameRecipe(c.recipe, state.recipe); })[0];
     if (it) it.qty += state.qty; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: Object.assign({}, state.recipe), qty: state.qty });
-    state.lastOrder = null; state.quote = null; save(); setView("checkout"); say(state.qty + " jigs added. Checking out.");
+    state.lastOrder = null; state.quote = null; save(); setView("checkout"); say(state.qty + " jigs added to your cart.");
   }
   else if (a[0] === "cq"){ it = state.cart.filter(function(c){ return c.id === a[1]; })[0]; if (it){ it.qty = Math.max(SHOP.minPerDesign, it.qty + (+a[2])); refresh(null, '[data-act="cq:' + a[1] + ':' + a[2] + '"]'); } }
   else if (a[0] === "rm"){ state.cart = state.cart.filter(function(c){ return c.id !== a[1]; }); refresh(null, "#blk-cart"); say("Removed."); }
