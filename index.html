@@ -459,6 +459,23 @@ label.f .optl{font-weight:400;color:var(--quiet)}
 .buyrow .howmany{font-weight:700;font-size:19px;flex:1;align-self:center}
 .pile-sub{font-weight:700;font-size:16px;color:#3A3934;margin:16px 0 8px}
 .pile-sub:first-of-type{margin-top:4px}
+.delay-note{margin:12px 0 0;padding:12px 14px;background:#FFF6D6;border:2px solid #1A1A1A;border-radius:12px;font-size:16px;line-height:1.4;font-weight:600;color:#1A1A1A}
+.delay-note.sm{margin-top:8px;padding:8px 10px;font-size:14px;border-width:1.5px}
+.dlg-wrap{position:fixed;inset:0;z-index:1000;background:rgba(20,20,18,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.dlg{background:#FCFBF8;border:2px solid #1A1A1A;border-radius:20px;box-shadow:6px 6px 0 #1A1A1A;max-width:480px;width:100%;padding:26px 24px}
+.dlg h2{margin:0 0 10px;font-family:"Bricolage Grotesque",sans-serif;font-size:26px;line-height:1.15}
+.dlg p{margin:0 0 20px;font-size:18px;line-height:1.5}
+.dlg-btns{display:flex;flex-direction:column;gap:10px}
+.dlg-btns .primary{min-height:60px;font-size:20px;font-weight:800}
+.dlg-no{min-height:52px;border:2px solid #1A1A1A;border-radius:14px;background:#FFF;font-weight:700;font-size:17px;color:#1A1A1A}
+.rc2 .rlab{font-weight:700;font-size:16px;margin:12px 0 6px}
+.rsize{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rsize button{min-height:48px;border:2px solid #1A1A1A;border-radius:12px;background:#FFF;font-weight:700;font-size:15px;color:#1A1A1A;padding:0 4px}
+.rsize button[aria-pressed="true"]{background:#1A1A1A;color:#FFF}
+.rqty{margin-bottom:12px}
+.rqty .stepper{width:100%;justify-content:space-between}
+.rc2 .rlab small,.buyrow .howmany small{font-weight:600;font-size:14px;color:#55534D}
+.rsize button{font-size:16px}
 
 /* ===== THEME: tied & fried co. website design (owner approved 2026-11-20). Keep this block LAST in the stylesheet: it sets the site look over the rules above. ===== */
 :root:root:root{
@@ -840,11 +857,28 @@ function fixRecipe(r){
   r.tailTop = pick("marabou", r.tailTop); r.tailBottom = pick("marabou", r.tailBottom);
   return r;
 }
-/* Dec 4 2026 (owner): show every Barlow's option. Anything not on the bench gets ordered from Barlow's after a customer pays.
-   Hareline squirrel tails stay out (not a Barlow's item). Live stock no longer hides colors. */
-var ALL_BARLOWS = { weights: FULLCAT.weights.map(function(o){ return o.id; }) };
-["heads","eyes","bodies","marabou"].forEach(function(k){ FULLCAT[k] = FULLCAT[k].filter(function(o){ return !o.supplier || o.supplier === "Barlow's"; }); ALL_BARLOWS[k] = FULLCAT[k].map(function(o){ return o.id; }); });
-applyStock(ALL_BARLOWS);
+/* Dec 4 2026 (owner): a color is for sale if Dennis has it OR Barlow's lists it today (backend refreshBarlows).
+   The backend's availability answer says which; TOORDER marks colors we buy from Barlow's after the order (slower to ship).
+   Until it answers, only START_STOCK (on the bench) shows. Hareline squirrel tails stay out. */
+["heads","eyes","bodies","marabou"].forEach(function(k){ FULLCAT[k] = FULLCAT[k].filter(function(o){ return !o.supplier || o.supplier === "Barlow's"; }); });
+applyStock(START_STOCK);
+var TOORDER = {};
+var DELAY_MSG = "Please note: some of these colors need material we have to order, so these jigs may take longer than our usual " + SHOP.shipPromise + ". We'll make your jigs a priority as soon as the materials arrive.";
+function needsOrder(r){ if (!r) return false; var t = TOORDER;
+  return !!((t.weights && t.weights[r.weight]) || (t.heads && t.heads[r.head]) || (t.eyes && t.eyes[r.eye]) || (t.bodies && t.bodies[r.body]) || (t.marabou && (t.marabou[r.tailTop] || t.marabou[r.tailBottom]))); }
+function delayAsk(onOk, noLabel){
+  var old = document.getElementById("delay-dlg"); if (old) old.remove();
+  var d = document.createElement("div"); d.id = "delay-dlg"; d.className = "dlg-wrap";
+  d.innerHTML = '<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-h"><h2 id="dlg-h">Heads up: these may take a little longer</h2><p>' + esc(DELAY_MSG) + '</p>' +
+    '<div class="dlg-btns"><button type="button" class="primary" id="dlg-ok">OK, add to cart</button><button type="button" class="dlg-no" id="dlg-no">' + esc(noLabel || "Pick other colors") + '</button></div></div>';
+  document.body.appendChild(d);
+  var close = function(){ d.remove(); };
+  d.querySelector("#dlg-ok").onclick = function(){ close(); onOk(); };
+  d.querySelector("#dlg-no").onclick = close;
+  d.addEventListener("click", function(e){ if (e.target === d) close(); });
+  d.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+  d.querySelector("#dlg-ok").focus();
+}
 
 function classOf(k, o){ return o[CLASSF[k]]; }
 function classDef(k, id){ return FINISH[k].filter(function(f){ return f.id === id; })[0] || FINISH[k][0]; }
@@ -1242,7 +1276,8 @@ function orderPaneHTML(){
   return (nm ? '<div class="pane-name">' + esc(nm) + '</div>' : '') +
     '<div class="pane-title">' + esc(t.head) + ' head, ' + esc(t.body) + ' body, ' + esc(t.tail) + ' tail</div>' +
     '<div class="pane-sub">' + esc(t.size) + ', ' + esc(t.eye) + '.</div>' +
-    '<div class="buyrow"><span class="howmany">How many?</span><span class="stepper"><button type="button" data-act="qty:-1" aria-label="One fewer"' + (state.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output id="qty-out" aria-label="Quantity">' + state.qty + '</output><button type="button" data-act="qty:1" aria-label="One more">+</button></span></div>' +
+    '<div class="buyrow"><span class="howmany">How many? <small>(' + SHOP.minPerDesign + ' Minimum)</small></span><span class="stepper"><button type="button" data-act="qty:-1" aria-label="One fewer"' + (state.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output id="qty-out" aria-label="Quantity">' + state.qty + '</output><button type="button" data-act="qty:1" aria-label="One more">+</button></span></div>' +
+    (needsOrder(r) ? '<p class="delay-note">' + esc(DELAY_MSG) + '</p>' : '') +
     '<button type="button" class="primary buynow" data-act="buy">Add to cart <span>' + state.qty + ' jigs &middot; ' + money(state.qty * each) + '</span></button>' +
     '<p class="pane-hint">' + money(each) + ' each. At least ' + SHOP.minPerDesign + ' of a recipe. ' + paneShipText(each) + '</p>' +
     '<div class="saverow"><label for="mine-name" class="sr">Recipe name</label><input id="mine-name" maxlength="40" autocomplete="off" placeholder="Name this recipe to save it" value="' + esc(state.mineName) + '"><button type="button" class="savebtn" data-act="mine-save">' + (state.gwOn ? "Save &amp; enter" : "Save") + '</button></div>' +
@@ -1388,11 +1423,12 @@ function getQuote(){
     if (state.view === "checkout") renderCheckout();
   }).catch(function(){});
 }
-function loadStock(){ return Promise.resolve(); }
-function loadStockOld(){
+function loadStock(){
   return fetch(API + "?a=availability").then(function(r){ return r.json(); }).then(function(av){
     if (!av || !av.ok) return;
     applyStock(av); STOCK_LIVE = true;
+    TOORDER = {}; var to = av.toOrder || {}; Object.keys(to).forEach(function(k){ TOORDER[k] = {}; (to[k] || []).forEach(function(id){ TOORDER[k][id] = true; }); });
+    if (state.view === "recipes" && typeof renderRecipes === "function") renderRecipes();
     fixRecipe(state.recipe);
     if (state.view === "build"){ renderStage(); renderBuilder(); }
     if (state.view === "checkout") renderCheckout();
@@ -1464,17 +1500,23 @@ function renderPolicy(v){
 var HOME_ANCHORS = ["how", "lines", "packs", "about", "faq"];
 var FAQ = [
   ["How long until my jigs ship?", "Every jig is tied by hand after you order. Most orders ship in 3-7 days, and we email you a tracking number."],
-  ["What sizes do you tie?", "1/32 oz (#6 hook), 1/16 oz (#4 hook) and 1/8 oz (#2 hook). Our recipes come in 1/16 oz; tap \"Change the size or colors\" to pick another size."],
+  ["What sizes do you tie?", "1/32 oz (#6 hook), 1/16 oz (#4 hook) and 1/8 oz (#2 hook). Every recipe and every custom jig comes in any of the three sizes; just pick one."],
   ["How do I pay?", "On a secure checkout page: card, Apple Pay, Google Pay or Cash App. We never see your card number."],
   ["Where do you ship?", "Anywhere in the US except Maine, Massachusetts and New Hampshire, which don't allow small lead jigs."],
   ["What if something's wrong with my order?", "Email us within 14 days with a photo and we'll re-tie them or refund you, your pick."]
 ];
+var RSEL = {};   // recipes page: chosen size and count per recipe card
+function rsel(i){ var ps = PRESETS[i]; if (!RSEL[i]) RSEL[i] = { w: ps.r.weight, q: SHOP.minPerDesign }; if (!inStock("weights", RSEL[i].w)) RSEL[i].w = CATALOG.weights[0].id; return RSEL[i]; }
+function recipeWith(i){ var r = Object.assign({}, PRESETS[i].r); r.weight = rsel(i).w; return r; }
 function homeRecipeCard(ps, i){
-  var three = 3 * eachCents(3), t = describe(ps.r);
-  return '<div class="rc2"><button type="button" class="pic" data-act="start:' + i + '" aria-label="Change the colors of ' + esc(ps.name) + '">' + jigIMG(ps.r) + '</button>' +
-    '<div class="nm">' + esc(ps.name) + '</div><div class="ds">' + esc(ps.note) + '</div><div class="sz">' + esc(t.size + ", " + t.hook) + '</div>' +
-    '<button type="button" class="bigbtn xl full" data-act="quick:' + i + '">Add 3 to cart &middot; ' + money(three) + '</button>' +
-    '<button type="button" class="linkbtn big" data-act="start:' + i + '">Change the size or colors</button></div>';
+  var sel = rsel(i), r = recipeWith(i), t = describe(r), cost = sel.q * eachCents(sel.q);
+  return '<div class="rc2"><button type="button" class="pic" data-act="start:' + i + '" aria-label="Change the colors of ' + esc(ps.name) + '">' + jigIMG(r) + '</button>' +
+    '<div class="nm">' + esc(ps.name) + '</div><div class="ds">' + esc(ps.note) + '</div>' +
+    '<div class="rlab">Size <small>(ounces)</small></div><div class="rsize" role="group" aria-label="Size for ' + esc(ps.name) + '">' +
+      CATALOG.weights.map(function(w){ return '<button type="button" data-act="rw:' + i + ':' + w.id + '" aria-pressed="' + (w.id === sel.w) + '">' + esc(w.id) + '</button>'; }).join("") + '</div>' +
+    '<div class="rlab">How many? <small>(' + SHOP.minPerDesign + ' Minimum)</small></div><div class="rqty"><span class="stepper"><button type="button" data-act="rq:' + i + ':-1" aria-label="One fewer"' + (sel.q <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output aria-label="How many">' + sel.q + '</output><button type="button" data-act="rq:' + i + ':1" aria-label="One more">+</button></span></div>' +
+    '<button type="button" class="bigbtn xl full" data-act="quick:' + i + '">Add ' + sel.q + ' to cart &middot; ' + money(cost) + '</button>' +
+    '<button type="button" class="linkbtn big" data-act="start:' + i + '">Change the colors</button></div>';
 }
 function renderHome(){
   var el = $("#view-home"), pa = PRESETS[0], pb = PRESETS[Math.min(5, PRESETS.length - 1)];
@@ -1514,8 +1556,8 @@ function renderRecipes(){
   var el = $("#view-recipes");
   el.innerHTML =
     '<section class="hm sec rpage"><h1 class="h2 xl">Our favorite recipes</h1>' +
-      '<p class="sub big">Tap <b>Add 3 to cart</b> to get 3 of that jig. Orders start at ' + SHOP.minOrder + ' jigs, so mix and match. Want a different size or color? Tap <b>Change the size or colors</b>.</p>' +
-      '<div class="rgrid2">' + PRESETS.map(homeRecipeCard).join("") + '</div>' +
+      '<p class="sub big">Pick a size and how many, then tap <b>Add to cart</b>. At least ' + SHOP.minPerDesign + ' of a recipe; orders start at ' + SHOP.minOrder + ' jigs, so mix and match.</p>' +
+      '<div class="rgrid2">' + PRESETS.map(function(ps, i){ return recipeOK(recipeWith(i)) ? homeRecipeCard(ps, i) : ""; }).join("") + '</div>' +
       '<div class="rown"><p class="big">Rather pick every color yourself?</p><a class="bigbtn xl alt" href="#build">Build your own jig</a></div>' +
     '</section>';
 }
@@ -1526,7 +1568,8 @@ function cartLines(){
   return state.cart.map(function(it){
     var t = describe(it.recipe), bad = !recipeOK(it.recipe);
     return '<div class="cline"><div class="pic">' + jigIMG(it.recipe) + '</div><div><div class="t">' + esc(t.title) + '</div><div class="s">' + esc(t.size + ", " + t.hook + ". " + t.eye + ".") + '</div>' +
-      (bad ? '<div class="s" style="color:#C4331E;font-weight:700">Sold out since you added it: remove it or change the recipe.</div>' : '') + '</div>' +
+      (bad ? '<div class="s" style="color:#C4331E;font-weight:700">Sold out since you added it: remove it or change the recipe.</div>' : '') +
+      (!bad && needsOrder(it.recipe) ? '<div class="delay-note sm">May take longer than ' + esc(SHOP.shipPromise) + ': we need to order material for this one. We\'ll make it a priority as soon as it arrives.</div>' : '') + '</div>' +
       '<div class="r"><span class="stepper"><button type="button" data-act="cq:' + it.id + ':-1" aria-label="One fewer"' + (it.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output>' + it.qty + '</output><button type="button" data-act="cq:' + it.id + ':1" aria-label="One more">+</button></span>' +
       '<span class="amt">' + money(it.qty * tt.each) + '</span><button type="button" class="linkbtn" data-act="rm:' + it.id + '">Remove</button></div></div>';
   }).join("");
@@ -1856,16 +1899,24 @@ document.addEventListener("click", function(ev){
     state.lastOrder = null; refresh(null, '[data-act="add"]'); say(state.qty + " jigs added. " + totalJigs() + " jigs in your order.");
   }
   else if (a[0] === "buy"){
-    it = state.cart.filter(function(c){ return sameRecipe(c.recipe, state.recipe); })[0];
-    if (it) it.qty += state.qty; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: Object.assign({}, state.recipe), qty: state.qty });
-    state.lastOrder = null; state.quote = null; save(); setView("checkout"); say(state.qty + " jigs added to your cart.");
+    var doBuy = function(){
+      var it2 = state.cart.filter(function(c){ return sameRecipe(c.recipe, state.recipe); })[0];
+      if (it2) it2.qty += state.qty; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: Object.assign({}, state.recipe), qty: state.qty });
+      state.lastOrder = null; state.quote = null; save(); setView("checkout"); say(state.qty + " jigs added to your cart.");
+    };
+    if (needsOrder(state.recipe)) delayAsk(doBuy); else doBuy();
   }
   else if (a[0] === "cq"){ it = state.cart.filter(function(c){ return c.id === a[1]; })[0]; if (it){ it.qty = Math.max(SHOP.minPerDesign, it.qty + (+a[2])); refresh(null, '[data-act="cq:' + a[1] + ':' + a[2] + '"]'); } }
   else if (a[0] === "rm"){ state.cart = state.cart.filter(function(c){ return c.id !== a[1]; }); refresh(null, "#blk-cart"); say("Removed."); }
   else if (a[0] === "go"){ if (a[1] === "checkout") state.lastOrder = null; setView(a[1]); }
-  else if (a[0] === "quick"){ var pr = PRESETS[+a[1]], r1 = Object.assign({}, pr.r), ex3 = state.cart.filter(function(c){ return sameRecipe(c.recipe, r1); })[0];
-    if (ex3) ex3.qty += 3; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: r1, qty: 3 });
-    state.lastOrder = null; state.quote = null; save(); setView("checkout"); say("3 " + pr.name + " jigs added to your cart."); }
+  else if (a[0] === "rw"){ rsel(+a[1]).w = a[2]; renderRecipes(); var fb = document.querySelector('[data-act="rw:' + a[1] + ':' + a[2] + '"]'); if (fb) fb.focus({ preventScroll: true }); }
+  else if (a[0] === "rq"){ var sq = rsel(+a[1]); sq.q = Math.max(SHOP.minPerDesign, Math.min(144, sq.q + (+a[2]))); renderRecipes(); var fq = document.querySelector('[data-act="rq:' + a[1] + ':' + a[2] + '"]'); if (fq && !fq.disabled) fq.focus({ preventScroll: true }); }
+  else if (a[0] === "quick"){ var pr = PRESETS[+a[1]], r1 = recipeWith(+a[1]), nq = rsel(+a[1]).q;
+    var doQuick = function(){ var ex3 = state.cart.filter(function(c){ return sameRecipe(c.recipe, r1); })[0];
+      if (ex3) ex3.qty += nq; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: r1, qty: nq });
+      state.lastOrder = null; state.quote = null; save(); setView("checkout"); say(nq + " " + pr.name + " jigs added to your cart."); };
+    if (!recipeOK(r1)){ say(pr.name + " is out of stock right now."); return; }
+    if (needsOrder(r1)) delayAsk(doQuick, "Cancel"); else doQuick(); }
   else if (a[0] === "acct-load"){ it = state.mine.filter(function(m){ return m.id === a[1]; })[0]; if (it){ remember(); state.recipe = Object.assign({}, DEFAULT, it.recipe); state.twoTone = it.recipe.tailTop !== it.recipe.tailBottom; state.browse = {}; save(); setView("build"); say(it.name + " loaded."); } }
   else if (a[0] === "reorder"){ var od = acct.data && (acct.data.orders || []).filter(function(o){ return o.id === a[1]; })[0];
     if (od){ od.items.forEach(function(x){ if (!x.recipe) return; var r0 = Object.assign({}, DEFAULT, x.recipe), ex2 = state.cart.filter(function(c){ return sameRecipe(c.recipe, r0); })[0];
@@ -1875,7 +1926,7 @@ document.addEventListener("click", function(ev){
   else if (a[0] === "acct-del"){ acct.confirmDel = true; renderAccount(); }
   else if (a[0] === "acct-del-no"){ acct.confirmDel = false; renderAccount(); }
   else if (a[0] === "acct-del-yes"){ api({ action: "deleteAccount", session: acct.session }).then(function(){ acct.session = null; acct.data = null; acct.confirmDel = false; ls("session", null); clearTimeout(syncTimer); state.mine = []; save(); acct.err = ""; acctLabel(); renderAccount(); say("Account deleted."); }).catch(function(){ acct.err = "Couldn't delete right now. Try again in a minute."; renderAccount(); }); }
-  else if (a[0] === "start"){ remember(); state.recipe = Object.assign({}, PRESETS[+a[1]].r); state.twoTone = state.recipe.tailTop !== state.recipe.tailBottom; state.browse = {}; save(); setView("build"); say(PRESETS[+a[1]].name + " loaded."); }
+  else if (a[0] === "start"){ remember(); state.recipe = recipeWith(+a[1]); state.twoTone = state.recipe.tailTop !== state.recipe.tailBottom; state.browse = {}; save(); setView("build"); say(PRESETS[+a[1]].name + " loaded."); }
   else if (a[0] === "again"){ state.lastOrder = null; state.paid = false; setView("build"); }
   else if (a[0] === "see-order"){ if (state.view !== "build") setView("build"); var c = $("#blk-cart"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }
   else if (a[0] === "copy"){
