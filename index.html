@@ -1048,7 +1048,7 @@ function logoImage(r){
   if (e) return e.ok ? e.img : null;
   var svg = LOGO_SVG.split("{HEAD}").join(p.head.hex).split("{BODY}").join(p.body.hex).split("{TOP}").join(p.top.hex).split("{BOT}").join(p.bottom.hex);
   var im = new Image(); e = LOGOIMG[k] = { img: im, ok: false };
-  im.onload = function(){ e.ok = true; if (ASSET && state.view === "build") renderStage(); };
+  im.onload = function(){ e.ok = true; IMGCACHE = {}; if (ASSET){ if (typeof repaint === "function") repaint(); else if (state.view === "build") renderStage(); } };
   im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   return null;
 }
@@ -1056,9 +1056,13 @@ function jigIMG(r){
   if (!ASSET) return '<div class="ph"></div>';
   var key = JSON.stringify(r);
   if (!IMGCACHE[key]){
-    var big = jigCanvas(r, true), s = document.createElement("canvas"); s.width = 342; s.height = Math.round(342 * ASSET.h / ASSET.w);
+    /* every jig picture wears the tied & fried logo in the jig's own colors, like the builder preview */
+    var ready = !!(BGIMG && logoImage(r));
+    var big = jigCanvas(r, false), s = document.createElement("canvas"); s.width = 420; s.height = Math.round(420 * ASSET.h / ASSET.w);
     var x = s.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(big, 0, 0, s.width, s.height);
-    IMGCACHE[key] = s.toDataURL("image/png");
+    var url = s.toDataURL("image/png");
+    if (!ready) return '<img src="' + url + '" alt="' + esc(describe(r).title) + '">';
+    IMGCACHE[key] = url;
   }
   var t = describe(r);
   return '<img src="' + IMGCACHE[key] + '" alt="' + esc(t.title) + '">';
@@ -1503,6 +1507,7 @@ function repaint(){
   if (state.view === "build"){ renderStage(); renderBuilder(); }
   if (state.view === "home") renderHome();
   if (state.view === "checkout") renderCheckout();
+  if (state.view === "account" && typeof renderAccount === "function") renderAccount();
 }
 
 /* ============================ accounts (v6): email sign-in links ============================ */
