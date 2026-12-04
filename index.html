@@ -382,6 +382,11 @@ label.f .optl{font-weight:400;color:var(--quiet)}
 .lookup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end}
 @media (max-width:620px){.lookup{grid-template-columns:minmax(0,1fr)}}
 .lookup button{min-height:48px;padding:0 22px;width:auto}
+.buyrow .addbtn{flex:1;min-height:48px;border:2px solid #1A1A1A;border-radius:14px;background:#FFF;font-weight:700;font-size:16px;color:#1A1A1A}
+.buyrow .addbtn:hover{background:#F3F7E1}
+.primary.buynow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:12px 0 0;min-height:66px;font-size:22px;font-weight:800;letter-spacing:.2px;font-family:"Bricolage Grotesque","Barlow",sans-serif;box-shadow:5px 5px 0 #1A1A1A}
+.primary.buynow span{font-family:"Barlow",sans-serif;font-size:15px;font-weight:600}
+.primary.buynow:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 #1A1A1A}
 /* ===== end SITE ===== */
 
 /* ===== THEME: tied & fried co. website design (owner approved 2026-11-20). Keep this block LAST in the stylesheet: it sets the site look over the rules above. ===== */
@@ -460,7 +465,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
 <span class="bt">tied &amp; fried co.</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#build" data-nav="build">Build a jig</a>
-      <a href="#recipes" class="nv-hide">Recipes</a>
+      <a href="#recipes" class="nv-hide">Our favorite recipes</a>
       <a href="#how" class="nv-hide">How it works</a>
       <a href="#faq" class="nv-hide">FAQ</a>
       <a href="#status" data-nav="status" class="nv-hide">Check an order</a>
@@ -1164,7 +1169,8 @@ function orderPaneHTML(){
     '<div class="pane-title">' + esc(t.head) + ' head, ' + esc(t.body) + ' body, ' + esc(t.tail) + ' tail</div>' +
     '<div class="pane-sub">' + esc(t.size) + ', ' + esc(t.eye) + '.</div>' +
     '<div class="buyrow"><span class="stepper"><button type="button" data-act="qty:-1" aria-label="One fewer"' + (state.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output id="qty-out" aria-label="Quantity">' + state.qty + '</output><button type="button" data-act="qty:1" aria-label="One more">+</button></span>' +
-    '<button type="button" class="primary" data-act="add">Add ' + state.qty + ' jigs &middot; ' + money(state.qty * each) + '</button></div>' +
+    '<button type="button" class="addbtn" data-act="add">Add to order</button></div>' +
+    '<button type="button" class="primary buynow" data-act="buy">Buy now <span>' + state.qty + ' jigs &middot; ' + money(state.qty * each) + '</span></button>' +
     '<p class="pane-hint">' + money(each) + ' each. At least ' + SHOP.minPerDesign + ' of a recipe. ' + paneShipText(each) + '</p>' +
     '<div class="saverow"><label for="mine-name" class="sr">Recipe name</label><input id="mine-name" maxlength="40" autocomplete="off" placeholder="Name this recipe to save it" value="' + esc(state.mineName) + '"><button type="button" class="savebtn" data-act="mine-save">' + (state.gwOn ? "Save &amp; enter" : "Save") + '</button></div>' +
     (SHOP.giveawayOpen ? '<label class="chk gwchk"><input type="checkbox" id="gw-on"' + (state.gwOn ? " checked" : "") + '> Enter it in the ' + esc(SHOP.giveaway) + '</label>' : '') +
@@ -1755,6 +1761,11 @@ document.addEventListener("click", function(ev){
     it = state.cart.filter(function(c){ return sameRecipe(c.recipe, state.recipe); })[0];
     if (it) it.qty += state.qty; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: Object.assign({}, state.recipe), qty: state.qty });
     state.lastOrder = null; refresh(null, '[data-act="add"]'); say(state.qty + " jigs added. " + totalJigs() + " jigs in your order.");
+  }
+  else if (a[0] === "buy"){
+    it = state.cart.filter(function(c){ return sameRecipe(c.recipe, state.recipe); })[0];
+    if (it) it.qty += state.qty; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: Object.assign({}, state.recipe), qty: state.qty });
+    state.lastOrder = null; state.quote = null; save(); setView("checkout"); say(state.qty + " jigs added. Checking out.");
   }
   else if (a[0] === "cq"){ it = state.cart.filter(function(c){ return c.id === a[1]; })[0]; if (it){ it.qty = Math.max(SHOP.minPerDesign, it.qty + (+a[2])); refresh(null, '[data-act="cq:' + a[1] + ':' + a[2] + '"]'); } }
   else if (a[0] === "rm"){ state.cart = state.cart.filter(function(c){ return c.id !== a[1]; }); refresh(null, "#blk-cart"); say("Removed."); }
