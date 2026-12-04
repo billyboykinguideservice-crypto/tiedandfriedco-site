@@ -476,6 +476,22 @@ label.f .optl{font-weight:400;color:var(--quiet)}
 .rqty .stepper{width:100%;justify-content:space-between}
 .rc2 .rlab small,.buyrow .howmany small{font-weight:600;font-size:14px;color:#55534D}
 .rsize button{font-size:16px}
+/* builder fold-out steps */
+#builder .blk.acc{padding:0;border-top:2px solid #1A1A1A}
+#builder .blk.acc h2{margin:0;font-size:inherit}
+.acc-h{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:12px 4px;background:none;border:0;text-align:left;color:#1A1A1A;cursor:pointer;scroll-margin-top:84px;font:inherit}
+.acc-h .acc-t{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:24px;letter-spacing:-.3px;white-space:nowrap}
+.acc-h .acc-v{flex:1;min-width:0;display:flex;align-items:center;gap:6px;justify-content:flex-end;font-weight:600;font-size:16px;color:#3A3934;text-align:right;flex-wrap:wrap}
+.acc-h .acc-over{font-weight:500;color:#77746C}
+.acc-h .acc-c{flex:0 0 auto;font-weight:700;font-size:15px;padding:8px 14px;border:2px solid #1A1A1A;border-radius:999px;background:#FFF}
+.acc.open .acc-h .acc-c{background:#1A1A1A;color:#FFF}
+.acc:not(.open) .acc-h:hover{background:#F3F7E1}
+.acc-sw{display:inline-block;width:22px;height:22px;border-radius:50%;border:1.5px solid #1A1A1A;flex:0 0 auto}
+.acc-b{padding:0 0 20px}
+.acc-done{margin:16px 0 4px;padding:14px 16px;background:#F3F7E1;border:2px solid #1A1A1A;border-radius:14px;font-size:17px;line-height:1.45}
+@media (max-width:560px){ .acc-h .acc-t{font-size:20px} .acc-h .acc-v{font-size:14px} .acc-h .acc-c{padding:6px 10px;font-size:14px} }
+.acc-h .acc-v{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+@media (max-width:560px){ .buyrow .howmany small{display:block;font-size:13px} .acc-h{gap:8px} .acc-h .acc-v{font-size:13px} }
 
 /* ===== THEME: tied & fried co. website design (owner approved 2026-11-20). Keep this block LAST in the stylesheet: it sets the site look over the rules above. ===== */
 :root:root:root{
@@ -1353,20 +1369,37 @@ function pileGroup(key, label, items, selId){
     : order.map(function(c){ var nm = L[c] || ""; return (nm ? '<div class="pile-sub">' + esc(nm) + '</div>' : '') + '<div class="pile" role="group" aria-label="' + esc(label + (nm ? ", " + nm : "")) + '">' + by[c].map(function(i){ return tileHTML(key, i, selId); }).join("") + '</div>'; }).join("");
   return '<div class="opt pileopt"><div class="opt-h"><span>' + label + '</span><span class="val">' + esc(here ? (here.id === "none" ? "No eye" : (here.brand || here.name)) : "") + '</span></div>' + body + '</div>';
 }
+/* Builder steps fold open one at a time (owner, Dec 4 2026): pick a color and the next step opens. */
+function stepSum(o, k){ if (!o) return ""; var st = o.hex && !o.rainbow ? 'background-color:' + o.hex : (o.rainbow ? 'background:conic-gradient(#f66,#fd5,#6d6,#5cf,#a6f,#f66)' : '');
+  return (k !== "weight" && o.id !== "none" ? '<i class="acc-sw" style="' + st + '"></i>' : '') + esc(o.id === "none" ? "No eye" : (o.brand || o.label || o.name)); }
+function accStep(n, title, sum, body){
+  var open = (state.openStep === undefined ? 1 : state.openStep) === n;
+  return '<div class="blk acc' + (open ? ' open' : '') + '"><h2><button type="button" class="acc-h" data-act="step:' + n + '" aria-expanded="' + open + '">' +
+    '<span class="stepn">' + n + '</span><span class="acc-t">' + title + '</span><span class="acc-v">' + sum + '</span><span class="acc-c">' + (open ? 'Close' : 'Change') + '</span></button></h2>' +
+    (open ? '<div class="acc-b">' + body() + '</div>' : '') + '</div>';
+}
 function renderBuilder(){
   var r = state.recipe, two = state.twoTone || r.tailTop !== r.tailBottom;
   var eyes = CATALOG.eyes.slice().sort(function(a, b){ return (a.id === "none") - (b.id === "none"); });
-  var h = '<div class="blk"><h2><span class="stepn">1</span> Size</h2>' + chipGroup("weight", "Head weight", CATALOG.weights, r.weight, function(i){ return i.hook + " hook"; }) + '</div>';
-  h += '<div class="blk"><h2><span class="stepn">2</span> Head color</h2>' + pileGroup("head", "Paint", CATALOG.heads, r.head) + '</div>';
-  h += '<div class="blk"><h2><span class="stepn">3</span> Eye</h2>' + pileGroup("eye", "Eye color", eyes, r.eye) + '</div>';
-  h += '<div class="blk"><h2><span class="stepn">4</span> Body color</h2>' + pileGroup("body", "Chenille", CATALOG.bodies, r.body) + '</div>';
-  h += '<div class="blk"><h2><span class="stepn">5</span> Tail color</h2>' +
-       '<label class="chk big2"><input type="checkbox" id="twotone"' + (two ? " checked" : "") + '> Two colors in the tail</label>' +
-       (two ? pileGroup("tailTop", "Top color", CATALOG.marabou, r.tailTop) + pileGroup("tailBottom", "Bottom color", CATALOG.marabou, r.tailBottom)
-            : pileGroup("tail", "Tail color", CATALOG.marabou, r.tailBottom)) + '</div>';
+  var fw = find(CATALOG.weights, r.weight), tt = find(CATALOG.marabou, r.tailTop), tb = find(CATALOG.marabou, r.tailBottom);
+  var h = accStep(1, "Size", fw ? esc(fw.label) : "", function(){ return chipGroup("weight", "Head weight", CATALOG.weights, r.weight, function(i){ return i.hook + " hook"; }); });
+  h += accStep(2, "Head color", stepSum(find(CATALOG.heads, r.head), "head"), function(){ return pileGroup("head", "Paint", CATALOG.heads, r.head); });
+  h += accStep(3, "Eye", stepSum(find(CATALOG.eyes, r.eye), "eye"), function(){ return pileGroup("eye", "Eye color", eyes, r.eye); });
+  h += accStep(4, "Body color", stepSum(find(CATALOG.bodies, r.body), "body"), function(){ return pileGroup("body", "Chenille", CATALOG.bodies, r.body); });
+  h += accStep(5, "Tail color", two ? stepSum(tt, "tail") + ' <span class="acc-over">over</span> ' + stepSum(tb, "tail") : stepSum(tb, "tail"), function(){
+    return '<label class="chk big2"><input type="checkbox" id="twotone"' + (two ? " checked" : "") + '> Two colors in the tail</label>' +
+      (two ? pileGroup("tailTop", "Top color", CATALOG.marabou, r.tailTop) + pileGroup("tailBottom", "Bottom color", CATALOG.marabou, r.tailBottom)
+           : pileGroup("tail", "Tail color", CATALOG.marabou, r.tailBottom)); });
+  if (state.openStep === 0) h += '<p class="acc-done">Your jig is ready. Pick how many and tap <b>Add to cart</b>, or tap any step above to change it.</p>';
   h += cartHTML();
   h += mineHTML(r);
   $("#builder").innerHTML = h;
+}
+function stepGo(n){
+  state.openStep = n;
+  renderBuilder();
+  var el = n ? document.querySelector('[data-act="step:' + n + '"]') : document.querySelector('[data-act="buy"]');
+  if (el){ el.focus({ preventScroll: true }); try { el.scrollIntoView({ behavior: "smooth", block: n ? "start" : "center" }); } catch (e){ el.scrollIntoView(); } }
 }
 
 /* ============================ checkout view ============================ */
@@ -1827,10 +1860,13 @@ document.addEventListener("click", function(ev){
       var other = k === "tailTop" ? "tailBottom" : "tailTop", m = find(CATALOG.marabou, v).mat, oo = find(CATALOG.marabou, state.recipe[other]);
       if (oo.mat !== m) state.recipe[other] = nearestIn("marabou", m, oo).id;
     }
+    var NEXT = { weight: 2, head: 3, eye: 4, body: 5, tail: 0, tailBottom: 0 };
+    if (state.view === "build" && NEXT.hasOwnProperty(k)){ refresh(null); stepGo(NEXT[k]); say("Next step."); return; }
     refresh(null, '[data-k="' + k + '"][data-v="' + v + '"]');
     return;
   }
   var a = b.getAttribute("data-act").split(":"), it;
+  if (a[0] === "step"){ var sn = +a[1], cur = state.openStep === undefined ? 1 : state.openStep; stepGo(cur === sn ? 0 : sn); return; }
   if (a[0] === "cls"){
     var KK = { head: "heads", eye: "eyes", body: "bodies", tail: "marabou" }[a[1]], rr0 = state.recipe;
     state.browse[a[1]] = a[2];
@@ -1926,7 +1962,7 @@ document.addEventListener("click", function(ev){
   else if (a[0] === "acct-del"){ acct.confirmDel = true; renderAccount(); }
   else if (a[0] === "acct-del-no"){ acct.confirmDel = false; renderAccount(); }
   else if (a[0] === "acct-del-yes"){ api({ action: "deleteAccount", session: acct.session }).then(function(){ acct.session = null; acct.data = null; acct.confirmDel = false; ls("session", null); clearTimeout(syncTimer); state.mine = []; save(); acct.err = ""; acctLabel(); renderAccount(); say("Account deleted."); }).catch(function(){ acct.err = "Couldn't delete right now. Try again in a minute."; renderAccount(); }); }
-  else if (a[0] === "start"){ remember(); state.recipe = recipeWith(+a[1]); state.twoTone = state.recipe.tailTop !== state.recipe.tailBottom; state.browse = {}; save(); setView("build"); say(PRESETS[+a[1]].name + " loaded."); }
+  else if (a[0] === "start"){ remember(); state.recipe = recipeWith(+a[1]); state.openStep = 2; state.twoTone = state.recipe.tailTop !== state.recipe.tailBottom; state.browse = {}; save(); setView("build"); say(PRESETS[+a[1]].name + " loaded."); }
   else if (a[0] === "again"){ state.lastOrder = null; state.paid = false; setView("build"); }
   else if (a[0] === "see-order"){ if (state.view !== "build") setView("build"); var c = $("#blk-cart"); if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }
   else if (a[0] === "copy"){
