@@ -387,6 +387,55 @@ label.f .optl{font-weight:400;color:var(--quiet)}
 .primary.buynow{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:12px 0 0;min-height:66px;font-size:22px;font-weight:800;letter-spacing:.2px;font-family:"Bricolage Grotesque","Barlow",sans-serif;box-shadow:5px 5px 0 #1A1A1A}
 .primary.buynow span{font-family:"Barlow",sans-serif;font-size:15px;font-weight:600}
 .primary.buynow:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 #1A1A1A}
+.h2hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;padding:44px 24px 40px}
+.h2hero .tx{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.h2hero h1{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(38px,5.2vw,62px);line-height:1.02;letter-spacing:-1px}
+.h2hero .lede{margin:0;font-size:22px;line-height:1.45;color:#2A2925;max-width:32ch}
+.paths{display:flex;gap:14px;flex-wrap:wrap}
+.bigbtn.xl{min-height:68px;padding:0 30px;font-size:22px;border-radius:16px;justify-content:center}
+.bigbtn.xl.alt{background:#FFF;box-shadow:4px 4px 0 #1A1A1A}
+.bigbtn.full{width:100%;font-family:inherit;cursor:pointer}
+.fine.big{font-size:17px;color:#3A3934}
+.h2.xl{font-size:clamp(32px,4.4vw,46px)}
+.sub.big,.big{font-size:19px;line-height:1.5;color:#2A2925}
+.rgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:18px}
+.rc2{display:flex;flex-direction:column;gap:8px;background:#FFF;border:2px solid #1A1A1A;border-radius:18px;padding:14px 14px 10px}
+.rc2 .pic{display:block;width:100%;padding:0;border:0;background:#EEF2F0;border-radius:12px;overflow:hidden;cursor:pointer}
+.rc2 .pic img{display:block;width:100%;height:auto}
+.rc2 .nm{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:26px;line-height:1.1;margin-top:4px}
+.rc2 .ds{font-size:16px;color:#3A3934}
+.rc2 .sz{font-size:15px;color:#55534D;margin-bottom:6px}
+.rc2 .bigbtn.xl{font-size:20px;min-height:62px;padding:0 12px;margin-top:auto}
+.linkbtn.big{font-size:17px;color:#34505F;font-weight:600;padding:12px 4px;min-height:44px}
+.own{display:flex;flex-wrap:wrap;gap:36px;align-items:center;background:#F3F7E1;border:2px solid #1A1A1A;border-radius:22px;padding:30px}
+.own .tx{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.own .tx p{margin:0}
+.own .pic{flex:1 1 320px;min-width:0}
+.own .win{background:#EEF2F0;border:1.5px solid #1A1A1A;border-radius:14px;overflow:hidden}
+.own .win img{display:block;width:100%;height:auto}
+.steps.big b{font-size:44px}
+.steps.big p{font-size:20px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.prices div{background:#FFF;border:2px solid #1A1A1A;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:4px}
+.prices b{font-size:20px}
+.prices span{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:34px}
+.faq summary{font-size:21px}
+.faq details p{font-size:18px}
+@media (max-width:600px){.bigbtn.xl{width:100%}.paths{flex-direction:column}.own{padding:20px}}
+.stepn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#B6E51E;border:2px solid #1A1A1A;font-size:18px;font-weight:800;margin-right:6px;vertical-align:2px}
+#builder .blk h2{font-size:26px}
+.pile{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:#FFF;border:2px solid #DEDAD0;border-radius:14px;padding:10px 4px 8px;min-height:96px;cursor:pointer;font:inherit;color:#1A1A1A}
+.tile:hover{border-color:#8A877E}
+.tile[aria-pressed="true"]{border-color:#1A1A1A;box-shadow:3px 3px 0 #1A1A1A;background:#F3F7E1}
+.tile .sw{width:48px;height:48px;padding:0;border:0;pointer-events:none}
+.tile .tn{font-size:13.5px;font-weight:600;line-height:1.15;text-align:center}
+.tile .tn small{display:block;font-size:11.5px;font-weight:500;color:#55534D;margin-top:2px}
+.pileopt .opt-h{font-size:17px}
+.pileopt .opt-h .val{font-size:17px;font-weight:700}
+.chk.big2{font-size:18px;font-weight:600;margin:2px 0 14px;gap:10px}
+.chk.big2 input{width:22px;height:22px}
+#builder .chips .chip{min-height:52px;font-size:18px}
 /* ===== end SITE ===== */
 
 /* ===== THEME: tied & fried co. website design (owner approved 2026-11-20). Keep this block LAST in the stylesheet: it sets the site look over the rules above. ===== */
@@ -464,10 +513,8 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
 </svg>
 <span class="bt">tied &amp; fried co.</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#build" data-nav="build">Build a jig</a>
-      <a href="#recipes" class="nv-hide">Our favorite recipes</a>
-      <a href="#how" class="nv-hide">How it works</a>
-      <a href="#faq" class="nv-hide">FAQ</a>
+      <a href="#recipes" class="nv-hide">Our recipes</a>
+      <a href="#build" data-nav="build">Build your own</a>
       <a href="#status" data-nav="status" class="nv-hide">Check an order</a>
       <a href="#account" data-nav="account" id="acct-link">Sign in</a>
       <a class="orderbtn" href="#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a>
@@ -480,7 +527,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
   <section id="view-build" hidden>
     <div class="intro">
       <h1>Build your crappie jig</h1>
-      <p>we tie 'em. you fry 'em. Start from one of Momma's secret recipes or pick your own head, body and tail. We hand-tie your recipe and ship it in 3-7 days.</p>
+      <p>we tie 'em. you fry 'em. Pick your size and colors in 5 easy steps. Your jig changes as you go. We hand-tie your recipe and ship it in 3-7 days.</p>
     </div>
     <div class="layout">
       <div class="stage">
@@ -1226,23 +1273,26 @@ function gwHTML(){
       : '<p class="muted" style="margin:0">Save a recipe first, then you can enter it here.</p>') +
     (state.gwMsg ? '<p class="msg" role="status">' + esc(state.gwMsg) + '</p>' : '') + '</div>';
 }
+/* Simple builder (owner, Dec 4 2026): numbered steps, one big pile of colors per part, no finish/material tabs. */
+function pileGroup(key, label, items, selId){
+  var here = items.filter(function(i){ return i.id === selId; })[0];
+  return '<div class="opt pileopt"><div class="opt-h"><span>' + label + '</span><span class="val">' + esc(here ? (here.id === "none" ? "No eye" : (here.brand || here.name)) : "") + '</span></div><div class="pile" role="group" aria-label="' + label + '">' +
+    items.map(function(i){ var f = i.name === "Chrome" ? "metal" : (i.fin || i.mat || ""), st = i.hex && !i.rainbow ? "background-color:" + i.hex + (i.fx ? ";--fx:" + i.fx : "") + (f === "glow" ? ";--glow:" + i.hex : "") : "", nm = i.id === "none" ? "No eye" : (i.brand || i.name);
+      return '<button type="button" class="tile" data-k="' + key + '" data-v="' + i.id + '" aria-pressed="' + (i.id === selId) + '" aria-label="' + esc(nm) + '"><span class="sw' + (f ? " f-" + f : "") + (i.id === "none" ? " sw-none" : "") + (i.rainbow ? " sw-rainbow" : "") + '"><i' + (st ? ' style="' + st + '"' : '') + '></i></span><span class="tn">' + esc(nm) + (key === "body" && i.mat ? '<small>' + ({ tinsel: "sparkle", fuzzy: "fuzzy", pearl: "pearl" }[i.mat] || i.mat) + '</small>' : '') + '</span></button>'; }).join("") + '</div></div>';
+}
 function renderBuilder(){
-  var r = state.recipe, p = parts(r), t = describe(r), n = totalJigs() + state.qty, each = eachCents(n);
-  var h = '<div class="blk"><h2>Momma\'s secret recipes</h2><p class="hint" style="margin:-4px 0 10px">Tried-and-true recipes from our kitchen. Tap one, then change any color.</p><div class="presets">' + PRESETS.map(function(ps, i){
-    return '<button type="button" class="preset" data-act="preset:' + i + '" aria-pressed="' + sameRecipe(ps.r, r) + '"><div class="mini">' + jigIMG(ps.r) + '</div><span>' + esc(ps.name) + '</span><small>' + esc(ps.note) + '</small></button>';
-  }).join("") + '</div></div>';
-  h += mineHTML(r);
-  h += '<div class="blk"><h2>Head</h2><p class="hint" style="margin:-4px 0 10px">Round head with a barb collar on a fine-wire bronze hook.</p>' + chipGroup("weight", "Weight", CATALOG.weights, r.weight, function(i){ return i.hook + " hook"; }) + classPicker("heads", "head", "Paint finish", p.head) + swatchGroup("head", "Paint color", inClass("heads", browseOf("heads", "head", p.head)), r.head, selText("heads", p.head)) +
-       classPicker("eyes", "eye", "3-D eye", p.eye) + (browseOf("eyes", "eye", p.eye) === "noeye" ? "" : swatchGroup("eye", "Eye color", inClass("eyes", browseOf("eyes", "eye", p.eye)), r.eye, selText("eyes", p.eye))) + '</div>';
-  h += '<div class="blk"><h2>Body</h2>' + classPicker("bodies", "body", "Chenille", p.body) + swatchGroup("body", "Chenille color", inClass("bodies", browseOf("bodies", "body", p.body)), r.body, selText("bodies", p.body)) + '</div>';
-  var two = state.twoTone || r.tailTop !== r.tailBottom;
-  var tmat = browseOf("marabou", "tail", p.bottom), tl = inClass("marabou", tmat);
-  h += '<div class="blk"><h2>Tail</h2>' + classPicker("marabou", "tail", "Tail material", p.bottom) +
-       '<label class="chk"><input type="checkbox" id="twotone"' + (two ? " checked" : "") + '> Two-tone tail <small>(different top and bottom colors)</small></label>' +
-       (two ? swatchGroup("tailTop", "Top color", tl, r.tailTop, selText("marabou", p.top)) + swatchGroup("tailBottom", "Bottom color", tl, r.tailBottom, selText("marabou", p.bottom))
-            : swatchGroup("tail", "Tail color", tl, r.tailBottom, selText("marabou", p.bottom))) +
-       '<p class="hint" style="margin-top:12px">Every jig gets Krystal Flash. Dennis color-matches it to your tail.' + (p.bottom.mat !== "marabou" ? ' The preview uses the shape of Dennis\'s marabou tail; a ' + TAILWORD[p.bottom.mat] + ' tail ties a little slimmer.' : '') + '</p></div>';
+  var r = state.recipe, two = state.twoTone || r.tailTop !== r.tailBottom;
+  var eyes = CATALOG.eyes.slice().sort(function(a, b){ return (a.id === "none") - (b.id === "none"); });
+  var h = '<div class="blk"><h2><span class="stepn">1</span> Size</h2>' + chipGroup("weight", "Head weight", CATALOG.weights, r.weight, function(i){ return i.hook + " hook"; }) + '</div>';
+  h += '<div class="blk"><h2><span class="stepn">2</span> Head color</h2>' + pileGroup("head", "Paint", CATALOG.heads, r.head) + '</div>';
+  h += '<div class="blk"><h2><span class="stepn">3</span> Eye</h2>' + pileGroup("eye", "Eye color", eyes, r.eye) + '</div>';
+  h += '<div class="blk"><h2><span class="stepn">4</span> Body color</h2>' + pileGroup("body", "Chenille", CATALOG.bodies, r.body) + '</div>';
+  h += '<div class="blk"><h2><span class="stepn">5</span> Tail color</h2>' +
+       '<label class="chk big2"><input type="checkbox" id="twotone"' + (two ? " checked" : "") + '> Two colors in the tail</label>' +
+       (two ? pileGroup("tailTop", "Top color", CATALOG.marabou, r.tailTop) + pileGroup("tailBottom", "Bottom color", CATALOG.marabou, r.tailBottom)
+            : pileGroup("tail", "Tail color", CATALOG.marabou, r.tailBottom)) + '</div>';
   h += cartHTML();
+  h += mineHTML(r);
   $("#builder").innerHTML = h;
 }
 
@@ -1374,58 +1424,55 @@ function renderPolicy(v){
 /* ============================ home (v5) ============================ */
 var HOME_ANCHORS = ["how", "lines", "recipes", "packs", "about", "faq"];
 var FAQ = [
-  ["How long until my jigs ship?", "Every jig is tied to order. Most orders ship in 3-7 days, and we email your tracking number when the label is made."],
-  ["Why is there a 3-per-recipe minimum?", "Tying three of the same keeps the price down and gives you a backup when one ends up in a brush pile. Orders start at 6 jigs, so you can mix two recipes."],
-  ["What sizes do you tie?", "Round heads in 1/32 oz (#6 hook), 1/16 oz (#4 hook) and 1/8 oz (#2 hook), all on fine-wire bronze hooks."],
-  ["Do you ship everywhere?", "Anywhere in the US except Maine, Massachusetts and New Hampshire, which restrict small lead jigs."],
-  ["How much is shipping?", "A flat $6.95 for USPS tracked shipping. Orders with $100 or more of jigs ship free."],
-  ["How do I pay?", "By card, Apple Pay, Google Pay or Cash App Pay on Stripe's secure checkout page. We never see your card number."],
-  ["What if something's wrong with my order?", "Email us within 14 days with a photo and we'll re-tie those jigs or refund them, your pick. Because every order is custom, we can't take returns for change of mind."],
-  ["Can I change my order after I place it?", "Reply to your confirmation email within 24 hours, before it hits the bench, and we'll swap colors or cancel for a full refund."]
+  ["How long until my jigs ship?", "Every jig is tied by hand after you order. Most orders ship in 3-7 days, and we email you a tracking number."],
+  ["What sizes do you tie?", "1/32 oz (#6 hook), 1/16 oz (#4 hook) and 1/8 oz (#2 hook). Our recipes come in 1/16 oz; tap \"Change the size or colors\" to pick another size."],
+  ["How do I pay?", "On a secure checkout page: card, Apple Pay, Google Pay or Cash App. We never see your card number."],
+  ["Where do you ship?", "Anywhere in the US except Maine, Massachusetts and New Hampshire, which don't allow small lead jigs."],
+  ["What if something's wrong with my order?", "Email us within 14 days with a photo and we'll re-tie them or refund you, your pick."]
 ];
 function homeRecipeCard(ps, i){
-  return '<button type="button" class="rc" data-act="start:' + i + '"><div class="pic">' + jigIMG(ps.r) + '</div><span class="nm">' + esc(ps.name) + '</span><span class="ds">' + esc(ps.note) + '</span></button>';
+  var six = 6 * eachCents(6), t = describe(ps.r);
+  return '<div class="rc2"><button type="button" class="pic" data-act="start:' + i + '" aria-label="Change the colors of ' + esc(ps.name) + '">' + jigIMG(ps.r) + '</button>' +
+    '<div class="nm">' + esc(ps.name) + '</div><div class="ds">' + esc(ps.note) + '</div><div class="sz">' + esc(t.size + ", " + t.hook) + '</div>' +
+    '<button type="button" class="bigbtn xl full" data-act="quick:' + i + '">Buy 6 jigs &middot; ' + money(six) + '</button>' +
+    '<button type="button" class="linkbtn big" data-act="start:' + i + '">Change the size or colors</button></div>';
 }
 function renderHome(){
-  var el = $("#view-home"), p0 = PRESETS[0], t0 = describe(p0.r), six = money(6 * SHOP.priceTiers[SHOP.priceTiers.length - 1].cents);
-  var tiers = SHOP.priceTiers.slice().sort(function(a, b){ return a.min - b.min; });
-  function packPrice(n){ var c = eachCents(n); return money(c) + " a jig · " + money(c * n); }
+  var el = $("#view-home"), p0 = PRESETS[0];
   el.innerHTML =
-    '<section class="h-hero hm" id="top"><div class="tx">' +
-      '<p class="hmtag">we tie \'em. you fry \'em.</p>' +
-      '<h1>Crappie jigs tied by hand, to your recipe.</h1>' +
-      '<p class="lede">Pick the head, body, tail and colors. We hand-tie every jig and mail it to you, usually in ' + esc(SHOP.shipPromise) + '.</p>' +
-      '<div class="btns"><a class="bigbtn" href="#build">Build your jig</a><a class="bigbtn alt" href="#recipes">Start from a recipe</a></div>' +
-      '<p class="fine">' + SHOP.minOrder + '-jig minimum · ' + money(SHOP.shippingCents) + ' tracked shipping, free on orders of ' + dollars(SHOP.freeShipCents) + ' or more · hand-tied in Vicksburg, Mississippi</p>' +
+    '<section class="h2hero hm" id="top"><div class="tx">' +
+      '<h1>Hand-tied crappie jigs, made to order.</h1>' +
+      '<p class="lede">Pick one of our favorite recipes, or build your own. We tie every jig by hand and mail it to you in ' + esc(SHOP.shipPromise) + '.</p>' +
+      '<div class="paths"><a class="bigbtn xl" href="#recipes">Shop our recipes</a><a class="bigbtn xl alt" href="#build">Build your own jig</a></div>' +
+      '<p class="fine big">' + money(eachCents(6)) + ' a jig · ' + SHOP.minOrder + ' jigs minimum · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more</p>' +
     '</div><div class="h-card"><div class="hang"><div class="hole" aria-hidden="true"></div>' +
-      '<div class="row"><span>tied &amp; fried co.</span><span>6-pack · ' + money(6 * eachCents(6)) + '</span></div>' +
-      '<div class="win">' + jigIMG(p0.r) + '</div>' +
-      '<p>' + esc(p0.name) + ' · ' + esc(t0.size + ", " + t0.hook) + '</p></div></div></section>' +
+      '<div class="row"><span>tied &amp; fried co.</span><span>' + esc(p0.name) + '</span></div>' +
+      '<div class="win">' + jigIMG(p0.r) + '</div></div></div></section>' +
 
-    '<section class="band" id="how"><div class="hm"><h2 class="h2">How it works</h2><div class="steps">' +
-      '<div><b>1. build it</b><p>Pick the head weight and paint, the eye, the chenille body and the marabou tail, then the colors. Watch the jig change as you go.</p></div>' +
-      '<div><b>2. we tie it</b><p>Every jig is hand-tied to your recipe. At least ' + SHOP.minPerDesign + ' of each recipe, ' + SHOP.minOrder + ' jigs per order.</p></div>' +
-      '<div><b>3. you fry \'em</b><p>USPS tracked shipping to your door, usually in ' + esc(SHOP.shipPromise) + '. Send us the fish fry photo.</p></div>' +
+    '<section class="hm sec" id="recipes"><h2 class="h2 xl">Our favorite recipes</h2>' +
+      '<p class="sub big">Tap <b>Buy 6 jigs</b> and you\'re on your way to checkout. Want a different size or color? Tap <b>Change the size or colors</b>.</p>' +
+      '<div class="rgrid2">' + PRESETS.map(homeRecipeCard).join("") + '</div></section>' +
+
+    '<section class="hm sec"><div class="own"><div class="tx"><h2 class="h2 xl">Rather build your own?</h2>' +
+      '<p class="big">Pick the head color, eye, body and tail. You see your jig change as you go.</p>' +
+      '<a class="bigbtn xl" href="#build">Build your own jig</a></div>' +
+      '<div class="pic"><div class="win">' + jigIMG(PRESETS[Math.min(3, PRESETS.length - 1)].r) + '</div></div></div></section>' +
+
+    '<section class="band" id="how"><div class="hm"><h2 class="h2 xl">How it works</h2><div class="steps big">' +
+      '<div><b>1. Pick</b><p>Choose a recipe or build your own.</p></div>' +
+      '<div><b>2. Pay</b><p>Card, Apple Pay, Google Pay or Cash App.</p></div>' +
+      '<div><b>3. Fish</b><p>We tie them by hand and mail them in ' + esc(SHOP.shipPromise) + ' with tracking.</p></div>' +
     '</div></div></section>' +
 
-    '<section class="hm sec" id="recipes"><div class="rhead"><div><h2 class="h2">Momma\'s secret recipes</h2><p class="sub" style="margin:0">Tried-and-true recipes from our kitchen. Start from one, then change any color.</p></div><a href="#build" style="font-weight:700;color:#1A1A1A">Build from scratch</a></div>' +
-      '<div class="rgrid">' + PRESETS.map(homeRecipeCard).join("") + '</div></section>' +
+    '<section class="hm sec" id="packs"><h2 class="h2 xl">Prices</h2><div class="prices">' +
+      '<div><b>6 to 11 jigs</b><span>' + money(eachCents(6)) + ' each</span></div>' +
+      '<div><b>12 to 23 jigs</b><span>' + money(eachCents(12)) + ' each</span></div>' +
+      '<div><b>24 or more</b><span>' + money(eachCents(24)) + ' each</span></div>' +
+    '</div><p class="sub big" style="margin-top:14px">Shipping is ' + money(SHOP.shippingCents) + ', or free on ' + dollars(SHOP.freeShipCents) + ' or more. At least ' + SHOP.minPerDesign + ' of each recipe.</p></section>' +
 
-    '<section class="hm sec" id="packs"><h2 class="h2">Packs</h2><p class="sub">Mix recipes in any pack, ' + SHOP.minPerDesign + ' jigs per recipe minimum. The more you get, the less each jig costs.</p><div class="packs">' +
-      '<div class="pk"><span class="kick">Taste test</span><span class="nm">6 jigs</span><span class="pr">' + packPrice(6) + '</span><a href="#build">Build a 6-pack</a></div>' +
-      '<div class="pk"><span class="kick">Weekend trip</span><span class="nm">12 jigs</span><span class="pr">' + packPrice(12) + '</span><a href="#build">Build a 12-pack</a></div>' +
-      '<div class="pk best"><span class="kick">Best price</span><span class="nm">Fryer Filler · 24</span><span class="pr">' + packPrice(24) + '</span><a href="#build">Build a 24-pack</a></div>' +
-    '</div><p class="fine" style="margin-top:14px">' + esc(tierText()) + '</p></section>' +
-
-    '<section class="about" id="about"><div class="hm"><div class="pic"><div class="win">' + jigIMG(PRESETS[3].r) + '</div></div><div class="tx">' +
-      '<h2 class="h2">Made by people who fish them</h2>' +
-      '<p>We\'re a small Mississippi shop. Every jig is hand-tied in Vicksburg to the recipe you build, then mailed with tracking. No warehouse and no shelf stock: just your colors, tied to order.</p>' +
-      '<p>Every color has a southern-kitchen name, from Pickle Juice to Sweet Potato, so you can tell your buddy exactly what they bit.</p>' +
-    '</div></div></section>' +
-
-    '<section class="hm sec faq" id="faq"><h2 class="h2" style="margin-bottom:18px">Questions</h2>' +
+    '<section class="hm sec faq" id="faq"><h2 class="h2 xl" style="margin-bottom:18px">Questions</h2>' +
       FAQ.map(function(q){ return '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join("") +
-      '<p class="fine" style="margin-top:16px">More in <a href="#shipping">shipping &amp; returns</a>. Something else? Email <a href="mailto:' + SHOP.contactEmail + '">' + SHOP.contactEmail + '</a>.</p>' +
+      '<p class="sub big" style="margin-top:18px">Still have a question? Email <a href="mailto:' + SHOP.contactEmail + '">' + SHOP.contactEmail + '</a>.</p>' +
     '</section>';
 }
 
@@ -1770,6 +1817,9 @@ document.addEventListener("click", function(ev){
   else if (a[0] === "cq"){ it = state.cart.filter(function(c){ return c.id === a[1]; })[0]; if (it){ it.qty = Math.max(SHOP.minPerDesign, it.qty + (+a[2])); refresh(null, '[data-act="cq:' + a[1] + ':' + a[2] + '"]'); } }
   else if (a[0] === "rm"){ state.cart = state.cart.filter(function(c){ return c.id !== a[1]; }); refresh(null, "#blk-cart"); say("Removed."); }
   else if (a[0] === "go"){ if (a[1] === "checkout") state.lastOrder = null; setView(a[1]); }
+  else if (a[0] === "quick"){ var pr = PRESETS[+a[1]], r1 = Object.assign({}, pr.r), ex3 = state.cart.filter(function(c){ return sameRecipe(c.recipe, r1); })[0];
+    if (ex3) ex3.qty += 6; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: r1, qty: 6 });
+    state.lastOrder = null; state.quote = null; save(); setView("checkout"); say("6 " + pr.name + " jigs added. Checking out."); }
   else if (a[0] === "acct-load"){ it = state.mine.filter(function(m){ return m.id === a[1]; })[0]; if (it){ remember(); state.recipe = Object.assign({}, DEFAULT, it.recipe); state.twoTone = it.recipe.tailTop !== it.recipe.tailBottom; state.browse = {}; save(); setView("build"); say(it.name + " loaded."); } }
   else if (a[0] === "reorder"){ var od = acct.data && (acct.data.orders || []).filter(function(o){ return o.id === a[1]; })[0];
     if (od){ od.items.forEach(function(x){ if (!x.recipe) return; var r0 = Object.assign({}, DEFAULT, x.recipe), ex2 = state.cart.filter(function(c){ return sameRecipe(c.recipe, r0); })[0];
