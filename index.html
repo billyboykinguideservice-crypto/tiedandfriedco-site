@@ -1501,7 +1501,16 @@ function validate(){
   if (state.cart.some(function(it){ return !recipeOK(it.recipe); })) e.push("Remove the sold-out recipe first.");
   return e;
 }
-function apiCart(){ return { shipState: state.form.state, items: state.cart.map(function(it){ return { qty: it.qty, name: recipeName(it.recipe), recipe: Object.assign({}, it.recipe) }; }) }; }
+function apiCart(withPics){ return { shipState: state.form.state, items: state.cart.map(function(it){ var o = { qty: it.qty, name: recipeName(it.recipe), recipe: Object.assign({}, it.recipe) }; if (withPics){ var pc = jigPic(it.recipe); if (pc) o.pic = pc; } return o; }) }; }
+/* Dec 4 2026 (owner): a small JPEG of each jig (in the vise, plain backdrop) rides along to checkout so Dennis's build sheet shows it.
+   The parts list stays the source of truth; the picture is a guide. */
+function jigPic(r){
+  try { if (!ASSET) return "";
+    var big = jigCanvas(r, true), W = 520, s = document.createElement("canvas"); s.width = W; s.height = Math.round(W * ASSET.h / ASSET.w);
+    var x = s.getContext("2d"); x.imageSmoothingQuality = "high"; x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, s.width, s.height); x.drawImage(big, 0, 0, s.width, s.height);
+    var u = s.toDataURL("image/jpeg", 0.8); return u.length < 150000 ? u : s.toDataURL("image/jpeg", 0.6);
+  } catch (e){ return ""; }
+}
 function api(body){ return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) }).then(function(r){ return r.json(); }); }
 function getQuote(){
   var st = state.form.state; if (!st || !state.cart.length || SHOP.restrictedStates.indexOf(st) > -1 || totalJigs() < SHOP.minOrder) return;
@@ -1538,7 +1547,7 @@ function placeOrder(){
   state.errors = validate();
   if (state.errors.length){ renderCheckout(); var eb = $("#errs"); if (eb) eb.focus(); return; }
   state.busy = true; renderCheckout();
-  api({ action: "createStripeSession", cart: apiCart(), session: acct.session || undefined }).then(function(res){
+  api({ action: "createStripeSession", cart: apiCart(true), session: acct.session || undefined }).then(function(res){
     if (res && res.url){ ls("pending", { at: Date.now(), id: res.id }); location.href = res.url; return; }
     state.busy = false; state.errors = [(res && res.error) || "Checkout didn't open. Please try again."]; renderCheckout();
     if (res && /available|left for/.test(res.error || "")) loadStock();
@@ -1636,12 +1645,13 @@ function renderHome(){
       '<h1>Hand-tied crappie jigs, made to order.</h1>' +
       '<p class="lede">Two ways to order. Pick one.</p>' +
       '<div class="choose">' +
-        '<a class="choice" href="#recipes"><div class="win">' + jigIMG(pa.r) + '</div>' +
-          '<div class="tx"><h2>Shop our recipes</h2><p>Pick one of our ' + PRESETS.length + ' favorite jigs. Ready to buy in two taps.</p>' +
-          '<span class="bigbtn xl full">See our recipes &rarr;</span></div></a>' +
+        /* owner, Dec 4 2026 11:13 pm: the custom builder comes first, above the recipes */
         '<a class="choice" href="#build"><div class="win">' + jigIMG(state.recipe) + '</div>' +
           '<div class="tx"><h2>Build your own jig</h2><p>Pick your own head, eye, body and tail colors. Watch your jig change as you go.</p>' +
-          '<span class="bigbtn xl full alt">Start building &rarr;</span></div></a>' +
+          '<span class="bigbtn xl full">Start building &rarr;</span></div></a>' +
+        '<a class="choice" href="#recipes"><div class="win">' + jigIMG(pa.r) + '</div>' +
+          '<div class="tx"><h2>Shop our recipes</h2><p>Pick one of our ' + PRESETS.length + ' favorite jigs. Ready to buy in two taps.</p>' +
+          '<span class="bigbtn xl full alt">See our recipes &rarr;</span></div></a>' +
       '</div>' +
       '<p class="fine big">' + money(eachCents(6)) + ' a jig · ' + SHOP.minOrder + ' jigs minimum · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more · ships in ' + esc(SHOP.shipPromise) + '</p>' +
     '</section>' +
@@ -1911,7 +1921,9 @@ function setView(v, fromHash){
   [].forEach.call(document.querySelectorAll("[data-nav]"), function(a){ if (a.getAttribute("data-nav") === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.title = { home: "tied & fried co. | Custom crappie jigs, hand-tied to your recipe", recipes: "Our recipes | tied & fried co.", build: "Build your jig | tied & fried co.", checkout: "Your order | tied & fried co.", status: "Order status | tied & fried co.", account: "Your account | tied & fried co.", shipping: "Shipping & returns | tied & fried co.", privacy: "Privacy | tied & fried co.", terms: "Terms | tied & fried co." }[v] || document.title;
   if (v === "home"){ state.homePick = randomRecipeIndex(); renderHome(); }
-  if (v === "recipes"){ state.rOrder = shuffled(PRESETS.length); renderRecipes(); }
+  if (v === "recipes"){ state.rOrder = shuffled(PRESETS.length);   // the recipe shown on the home page leads the list (owner, Dec 4 2026)
+    if (state.homePick != null && PRESETS[state.homePick]) state.rOrder = [state.homePick].concat(state.rOrder.filter(function(i){ return i !== state.homePick; }));
+    renderRecipes(); }
   if (v === "status") renderStatus();
   if (v === "account"){ acct.err = acct.err || ""; renderAccount(); if (acct.session && !acct.data) acctLoad(); }
   if (v === "build"){ renderStage(); renderBuilder(); }
