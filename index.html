@@ -148,6 +148,11 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(27px,6.4vw,40px);l
 .swatches.oneline{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.swatches.oneline::-webkit-scrollbar{display:none}.swatches.oneline .sw{flex:0 0 auto}
 .toolrow{display:flex;gap:10px;justify-content:center;margin-top:12px}
 .toolrow .randbtn{margin:0;white-space:nowrap}
+/* owner, Dec 5 2026: "Don't know what you want?" then Randomize, left of Undo / Redo; the question sits above the buttons on small phones */
+.toolrow{flex-wrap:wrap;align-items:center;justify-content:center;column-gap:10px;row-gap:6px}
+.toolrow .tr-btns{display:flex;align-items:center;gap:8px}
+.toolrow .tr-ask{font-weight:600;font-size:14px;white-space:nowrap}
+@media (max-width:420px){.toolrow .tr-btns{gap:6px}}
 @media (max-width:420px){.toolrow{gap:6px}.toolrow .randbtn{padding:7px 11px}}
 .randbtn:disabled{opacity:.45;box-shadow:none;cursor:default}
 .randbtn{display:block;margin:12px auto 0;padding:10px 18px;border-radius:14px;border:2px solid #1A1A1A;background:#FCFBF8;color:#1A1A1A;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 #1A1A1A}
@@ -614,7 +619,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
           <div class="jigcard-top"><span class="jigcard-brand" data-brand-short></span><span class="jigcard-price" id="stage-price"></span></div>
           <div class="window vise" id="jig"></div>
           <p class="jigcard-line" id="stage-line" hidden></p>
-          <div class="toolrow"><button type="button" class="randbtn" data-act="undo" id="undo-btn" disabled>&#8630; Undo</button><button type="button" class="randbtn" data-act="redo" id="redo-btn" disabled>Redo &#8631;</button><button type="button" class="randbtn" data-act="rand">Randomize colors</button></div>
+          <div class="toolrow"><span class="tr-ask">Don't know what you want?</span><span class="tr-btns"><button type="button" class="randbtn" data-act="rand" aria-label="Randomize colors">Randomize</button><button type="button" class="randbtn" data-act="undo" id="undo-btn" disabled>&#8630; Undo</button><button type="button" class="randbtn" data-act="redo" id="redo-btn" disabled>Redo &#8631;</button></span></div>
           <div class="pane" id="stage-order"></div>
         </div>
       </div>
@@ -1397,6 +1402,16 @@ function mineHTML(r){
       '<div class="row"><button type="button" data-act="mine-load:' + m.id + '">Load</button><button type="button" class="rm" data-act="mine-del:' + m.id + '" aria-label="Remove ' + esc(m.name) + '">Remove</button></div></div>';
   }).join("") + '</div></div>';
 }
+/* owner, Dec 5 2026: under My recipes, a small strip of our recipes (tap one to load it here) and a link to the recipes page */
+function oursHTML(r){
+  var cards = PRESETS.map(function(ps, i){
+    var rr = recipeWith(i); if (!recipeOK(rr)) return "";
+    return '<button type="button" class="preset" data-act="start:' + i + '" aria-pressed="' + sameRecipe(rr, r) + '" aria-label="Load ' + esc(ps.name) + '"><div class="mini">' + jigIMG(rr) + '</div><span>' + esc(ps.name) + '</span></button>';
+  }).join("");
+  if (!cards) return "";
+  return '<div class="blk" id="blk-ours"><h2>Our recipes</h2><p class="hint" style="margin:-4px 0 10px">Tap one to load it here and change any color.</p><div class="presets">' + cards + '</div>' +
+    '<p style="margin:8px 0 0"><a href="#recipes" style="font-weight:700;color:#1A1A1A">See all our recipes &rarr;</a></p></div>';
+}
 function gwHTML(){
   var g = state.gw, sel = g.recipe || (state.mine[0] && state.mine[0].id) || "";
   return '<div class="blk" id="blk-gw"><h2>Recipe giveaway</h2><p class="hint" style="margin:-4px 0 10px">Enter one of your saved recipes. We pick favorites to give away and may add them to the store as a tied &amp; fried recipe, with credit to you. Official rules will be posted before the giveaway opens.</p>' +
@@ -1453,6 +1468,7 @@ function renderBuilder(){
   if (state.openStep === 0) h += '<p class="acc-done">Your jig is ready. Pick how many and tap <b>Add to cart</b>, or tap any step above to change it.</p>';
   h += cartHTML();
   h += mineHTML(r);
+  h += oursHTML(r);
   $("#builder").innerHTML = h;
 }
 function stepGo(n){
