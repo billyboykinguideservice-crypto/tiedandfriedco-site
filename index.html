@@ -1319,6 +1319,7 @@ function paneShipText(each){
 function dollars(c){ return c % 100 ? money(c) : "$" + (c / 100); }
 function shipText(tt){ return tt.n && !tt.ship ? "Free" : money(tt.ship); }
 function freeShipNudge(sub){ var left = SHOP.freeShipCents - sub; return left > 0 ? "Add " + money(left) + " more for free shipping." : "Your order ships free."; }
+function packPrice(n){ var c = eachCents(n); return money(c) + " a jig · " + money(c * n); }
 function packFor(n){ for (var i = 0; i < SHOP.priceTiers.length; i++){ if (n >= SHOP.priceTiers[i].min) return SHOP.priceTiers[i]; } return SHOP.priceTiers[SHOP.priceTiers.length - 1]; }
 function tierText(){
   var t = SHOP.priceTiers.slice().sort(function(a, b){ return a.min - b.min; });
@@ -1658,7 +1659,7 @@ function renderHome(){
           '<div class="tx"><h2>Shop our recipes</h2><p>Pick one of our ' + PRESETS.length + ' favorite jigs. Ready to buy in two taps.</p>' +
           '<span class="bigbtn xl full alt">See our recipes &rarr;</span></div></a>' +
       '</div>' +
-      '<p class="fine big">' + SHOP.priceTiers.slice().sort(function(a, b){ return a.min - b.min; }).map(function(x){ var n = Math.max(x.min, SHOP.minOrder); return '<b>' + esc(x.pack) + '</b> ' + n + ' jigs ' + money(eachCents(n) * n); }).join(' · ') + ' · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more · ships in ' + esc(SHOP.shipPromise) + '</p>' +
+      '<p class="fine big">' + money(eachCents(6)) + ' a jig · ' + SHOP.minOrder + ' jigs minimum · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more · ships in ' + esc(SHOP.shipPromise) + '</p>' +
     '</section>' +
 
     '<section class="band" id="how"><div class="hm"><h2 class="h2 xl">How it works</h2><div class="steps big">' +
@@ -1667,10 +1668,11 @@ function renderHome(){
       '<div><b>3. Fish</b><p>We tie them by hand and mail them in ' + esc(SHOP.shipPromise) + ' with tracking.</p></div>' +
     '</div></div></section>' +
 
-    '<section class="hm sec" id="packs"><h2 class="h2 xl">Prices</h2><div class="prices">' +
-      '<div><b>6 to 11 jigs</b><span>' + money(eachCents(6)) + ' each</span></div>' +
-      '<div><b>12 to 23 jigs</b><span>' + money(eachCents(12)) + ' each</span></div>' +
-      '<div><b>24 or more</b><span>' + money(eachCents(24)) + ' each</span></div>' +
+    /* owner, Dec 5 2026: v1 pack cards with the pack names, no ranges */
+    '<section class="hm sec" id="packs"><h2 class="h2 xl">Prices</h2><div class="packs">' +
+      '<div class="pk"><span class="kick">Taste Test</span><span class="nm">6 jigs</span><span class="pr">' + packPrice(6) + '</span><a href="#build">Build a 6-pack</a></div>' +
+      '<div class="pk"><span class="kick">Weekend Trip</span><span class="nm">12 jigs</span><span class="pr">' + packPrice(12) + '</span><a href="#build">Build a 12-pack</a></div>' +
+      '<div class="pk best"><span class="kick">Best price</span><span class="nm">Fryer Filler · 24</span><span class="pr">' + packPrice(24) + '</span><a href="#build">Build a 24-pack</a></div>' +
     '</div><p class="sub big" style="margin-top:14px">Shipping is ' + money(SHOP.shippingCents) + ', or free on ' + dollars(SHOP.freeShipCents) + ' or more. At least ' + SHOP.minPerDesign + ' of each recipe.</p></section>' +
 
     '<section class="hm sec faq" id="faq"><h2 class="h2 xl" style="margin-bottom:18px">Questions</h2>' +
