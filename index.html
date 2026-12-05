@@ -72,6 +72,17 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(27px,6.4vw,40px);l
 #builder{min-width:0}
 .stage{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0 10px}
 @media (max-height:540px),(max-width:899px){.stage{position:static}}
+/* Phones (owner, Dec 4 2026): once the big jig picture scrolls away, a small copy pins to the top so you can
+   watch the jig change while you pick options below. Tap it to jump back up to the full card. */
+.minijig{position:fixed;left:0;right:0;top:0;z-index:40;background:#FCFBF8;border-bottom:2px solid #1A1A1A;box-shadow:0 4px 0 rgba(26,26,26,.10);padding:8px 12px 7px;cursor:pointer;transform:translateY(-115%);visibility:hidden}
+.minijig.on{transform:none;visibility:visible}
+@media (prefers-reduced-motion:no-preference){.minijig{transition:transform .18s ease,visibility .18s}}
+.minijig .mj-pic{max-width:460px;margin:0 auto;height:min(132px,19vh);border:1.5px solid #1A1A1A;border-radius:12px;overflow:hidden;background:#EEF2F0}
+.minijig .mj-pic img,.minijig .mj-pic .ph{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 9%}
+.minijig .mj-t{max-width:460px;margin:5px auto 0;font-weight:700;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.minijig .mj-t span{font-weight:600;color:var(--quiet)}
+@media (max-width:899px){#view-build .acc,#view-build .blk,#view-build .acc-h{scroll-margin-top:calc(min(132px,19vh) + 56px)}}
+@media (min-width:900px){.minijig{display:none}}
 @media (min-width:900px){
   .layout{display:grid;grid-template-columns:minmax(380px,470px) minmax(0,1fr);gap:32px;align-items:start}
   .stage{top:12px;padding-top:14px}
@@ -591,6 +602,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
   <section id="view-home" hidden></section>
   <section id="view-recipes" hidden></section>
   <section id="view-build" hidden>
+    <div class="minijig" id="minijig" aria-hidden="true"></div>
     <div class="intro">
       <h1>Build your crappie jig</h1>
       <p>we tie 'em. you fry 'em. Pick your size and colors in 5 easy steps. Your jig changes as you go. We hand-tie your recipe and ship it in 3-7 days.</p>
@@ -678,7 +690,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
    ============================================================ */
 var SHOP = {
   giveaway: "Fish Fry Recipe Giveaway",
-  giveawayOpen: false,     // off until the official rules + attorney check (control center i24)
+  giveawayOpen: true,      // back on (owner, Dec 4 2026 10:58 pm); backend Settings GIVEAWAY_OPEN must be TRUE too
   contactEmail: "billyboykinguideservice@gmail.com",   /* current giveaway name, shown to customers; rename here */
   brandShort: "tied & fried",
   brandTail: "co.",
@@ -1251,7 +1263,21 @@ function renderStage(){
   var ub = $("#undo-btn"); if (ub){ ub.disabled = !state.hist.length; ub.setAttribute("aria-label", state.hist.length ? "Undo last change" : "Nothing to undo"); }
   var rb = $("#redo-btn"); if (rb){ rb.disabled = !state.fut.length; rb.setAttribute("aria-label", state.fut.length ? "Redo the change you undid" : "Nothing to redo"); }
   $("#stage-price").textContent = money(eachCents(Math.max(totalJigs() + state.qty, 1))) + " each";
+  var mj = $("#minijig"); if (mj) mj.innerHTML = '<div class="mj-pic">' + jigIMG(state.recipe) + '</div><div class="mj-t">' + esc(t.title) + ' <span>&middot; ' + esc(t.size) + '</span></div>';
+  miniJig();
 }
+/* phones: show the pinned mini preview only while the big one is scrolled out of view */
+function miniJig(){
+  var mj = document.getElementById("minijig"), big = document.getElementById("jig"); if (!mj) return;
+  var on = state.view === "build" && window.innerWidth < 900 && !!big && big.getBoundingClientRect().bottom < 10;
+  if (mj.classList.contains("on") !== on) mj.classList.toggle("on", on);
+}
+(function(){ var tick = false, go = function(){ tick = false; miniJig(); };
+  var ask = function(){ if (!tick){ tick = true; (window.requestAnimationFrame || setTimeout)(go); } };
+  window.addEventListener("scroll", ask, { passive: true }); window.addEventListener("resize", ask);
+  document.addEventListener("click", function(e){ var m = e.target && e.target.closest && e.target.closest("#minijig"); if (!m) return;
+    var big = document.getElementById("jig"); if (big) big.scrollIntoView({ behavior: "smooth", block: "start" }); });
+})();
 function chipGroup(key, label, items, selId, sub, val){
   return '<div class="opt"><div class="opt-h"><span>' + label + '</span>' + (val ? '<span class="val">' + esc(val) + '</span>' : '') + '</div><div class="chips" role="group" aria-label="' + label + '">' +
     items.map(function(i){ return '<button type="button" class="chip" data-k="' + key + '" data-v="' + i.id + '" aria-pressed="' + (i.id === selId) + '">' + esc(i.label || i.name) + (sub && sub(i) ? '<small>' + esc(sub(i)) + '</small>' : '') + '</button>'; }).join("") + '</div></div>';
@@ -1330,7 +1356,7 @@ function contactHTML(){
     '<label class="f" for="gw-reach"><span>Email or mobile number</span><input id="gw-reach" data-gw="reach" autocomplete="email" maxlength="120" value="' + esc(g.reach || (c && (c.email || fmtPhone(c.phone))) || "") + '"></label>' +
     '<label class="chk"><input type="checkbox" data-gw="agree"' + (g.agree ? " checked" : "") + '> I\'m 18 or older and agree to the giveaway rules.</label>' +
     '<label class="chk"><input type="checkbox" data-gw="offers"' + (g.offers ? " checked" : "") + '><span>Optional: send me tied &amp; fried offers and new recipes.<small>Texts: msg &amp; data rates may apply, reply STOP to quit. Unsubscribe anytime.</small></span></label>' +
-    '<p class="gw-fine">We only use this to contact you about the giveaway' + (g.offers ? ' and the offers you asked for' : '') + '. Official rules are posted before the giveaway opens.</p></div>';
+    '<p class="gw-fine">We only use this to contact you about the giveaway' + (g.offers ? ' and the offers you asked for' : '') + '.</p></div>';
 }
 function fmtPhone(p){ return p && p.length === 10 ? '(' + p.slice(0, 3) + ') ' + p.slice(3, 6) + '-' + p.slice(6) : (p || ""); }
 function gwContactOK(){
@@ -1344,17 +1370,24 @@ function gwContactOK(){
   state.gw = {};
   return true;
 }
-function enterGiveaway(m){
-  var c = state.contact;
-  state.entries.unshift({ id: "g" + Date.now().toString(36), giveaway: SHOP.giveaway, recipeName: m.name, recipe: Object.assign({}, m.recipe), name: c.name, email: c.email, phone: c.phone, offers: c.offers, createdAt: new Date().toISOString() });
-  m.entered = true;
+/* Sends the entry to the order backend (action giveawayEntry -> the sheet's Giveaway tab), then shows how it went. */
+function enterGiveaway(m, okMsg){
+  var c = state.contact, r = Object.assign({}, DEFAULT, m.recipe);
+  m.entering = true;
+  var done = function(msg, ok){ m.entering = false; if (ok){ m.entered = true;
+      state.entries.unshift({ id: "g" + Date.now().toString(36), giveaway: SHOP.giveaway, recipeName: m.name, recipe: r, name: c.name, email: c.email, phone: c.phone, offers: c.offers, createdAt: new Date().toISOString() }); }
+    state.mineMsg = msg; if (state.view === "build") refresh(null); else save(); say(msg); };
+  api({ action: "giveawayEntry", entry: { name: c.name, reach: c.email || c.phone, agree: true, offers: !!c.offers, recipeName: m.name, recipe: r } }).then(function(res){
+    if (res && res.ok) done(okMsg, true);
+    else done("We couldn't enter \"" + m.name + "\": " + ((res && res.error) || "please try again") + ".", false);
+  }).catch(function(){ done("We couldn't reach the giveaway. Check your connection and try again.", false); });
 }
 function mineHTML(r){
   if (!state.mine.length) return '<div class="blk" id="blk-mine"><h2>My recipes</h2><p class="hint" style="margin:0">Build a jig you like, name it under the picture, and it saves here. Saved recipes stay on this device' + (acctSignedIn() ? ' and in your account.' : '. <a href="#account">Sign in</a> to keep them on every device.') + '</p></div>';
   return '<div class="blk" id="blk-mine"><h2>My recipes</h2><p class="hint" style="margin:-4px 0 10px">Your saved jigs. Tap one to load it.</p><div class="presets">' + state.mine.map(function(m){
     return '<div class="mine-card" data-on="' + sameRecipe(Object.assign({}, DEFAULT, m.recipe), r) + '"><button type="button" class="linkbtn" style="padding:0;text-decoration:none;display:block;width:100%;text-align:left" data-act="mine-load:' + m.id + '" aria-label="Load ' + esc(m.name) + '"><div class="mini">' + jigIMG(Object.assign({}, DEFAULT, m.recipe)) + '</div><b>' + esc(m.name) + '</b></button>' +
       (m.entered ? '<span class="tag">Entered</span>' : '') +
-      (m.entered || !SHOP.giveawayOpen ? '' : '<div class="row"><button type="button" data-act="mine-enter:' + m.id + '">Enter giveaway</button></div>') +
+      (m.entered || m.entering || !SHOP.giveawayOpen ? '' : '<div class="row"><button type="button" data-act="mine-enter:' + m.id + '">Enter giveaway</button></div>') +
       '<div class="row"><button type="button" data-act="mine-load:' + m.id + '">Load</button><button type="button" class="rm" data-act="mine-del:' + m.id + '" aria-label="Remove ' + esc(m.name) + '">Remove</button></div></div>';
   }).join("") + '</div></div>';
 }
@@ -1885,7 +1918,7 @@ function setView(v, fromHash){
   if (v === "checkout") renderCheckout();
   if (v === "shipping" || v === "privacy" || v === "terms") renderPolicy(v);
   if (v === "checkout") getQuote();
-  updateCount(); window.scrollTo(0, 0);
+  updateCount(); window.scrollTo(0, 0); miniJig();
 }
 function refresh(changed, focusSel){
   if (changed === "") state.browse = {};   // presets, undo/redo, randomize, loads: show each pick's own class
@@ -1940,7 +1973,7 @@ document.addEventListener("click", function(ev){
     else state.mine.unshift({ id: "m" + Date.now().toString(36), name: nm, recipe: Object.assign({}, state.recipe), saved: new Date().toISOString() });
     var saved = ex || state.mine[0];
     state.mineName = ""; state.mineMsg = '"' + nm + '" saved to My recipes.';
-    if (state.gwOn){ enterGiveaway(saved); state.mineMsg = '"' + nm + '" saved and entered in the ' + SHOP.giveaway + '. This is a preview, so nothing is sent yet.'; state.gwOn = false; }
+    if (state.gwOn){ state.mineMsg = '"' + nm + '" saved. Entering it in the ' + SHOP.giveaway + '...'; enterGiveaway(saved, '"' + nm + '" saved and entered in the ' + SHOP.giveaway + '. Good luck!'); state.gwOn = false; }
     refresh(null, '[data-act="mine-save"]'); say(state.mineMsg);
   }
   else if (a[0] === "mine-load"){ it = state.mine.filter(function(m){ return m.id === a[1]; })[0]; if (it){ remember(); state.recipe = Object.assign({}, DEFAULT, it.recipe); state.twoTone = it.recipe.tailTop !== it.recipe.tailBottom; refresh("", '[data-act="mine-load:' + a[1] + '"]'); say(it.name + " loaded."); } }
@@ -1948,7 +1981,7 @@ document.addEventListener("click", function(ev){
   else if (a[0] === "gw-edit"){ state.gw = { editing: true }; refresh(null, "#gw-name"); }
   else if (a[0] === "mine-enter"){
     it = state.mine.filter(function(m){ return m.id === a[1]; })[0];
-    if (it && state.contact){ enterGiveaway(it); state.mineMsg = '"' + it.name + '" entered in the ' + SHOP.giveaway + '. This is a preview, so nothing is sent yet.'; refresh(null, '[data-act="mine-load:' + a[1] + '"]'); say(state.mineMsg); }
+    if (it && state.contact){ state.mineMsg = 'Entering "' + it.name + '"...'; enterGiveaway(it, '"' + it.name + '" entered in the ' + SHOP.giveaway + '. Good luck!'); refresh(null, '[data-act="mine-load:' + a[1] + '"]'); }
     else if (it){ remember(); state.recipe = Object.assign({}, DEFAULT, it.recipe); state.twoTone = it.recipe.tailTop !== it.recipe.tailBottom; state.mineName = it.name; state.gwOn = true; state.mineMsg = "Add how to reach you, then tap Save & enter."; refresh("", "#gw-name"); }
   }
   else if (a[0] === "gw-enter"){
@@ -2056,7 +2089,7 @@ window.addEventListener("hashchange", function(){ var v = location.hash.replace(
 function start(data){
   PRESETS.forEach(function(p){ var t = describe(p.r).title, k = t.indexOf(": "); p.note = k > -1 ? t.slice(k + 2) : t; });
   var r = (data && data.recipe) || ls("recipe"), c = (data && data.cart) || ls("cart"), o = ls("orders"), mn = ls("mine"), en = ls("entries");
-  if (Array.isArray(mn)) state.mine = mn.filter(function(m){ return m && m.name && m.recipe; });
+  if (Array.isArray(mn)) state.mine = mn.filter(function(m){ return m && m.name && m.recipe; }).map(function(m){ delete m.entering; return m; });
   var ct = ls("contact"); if (ct && (ct.email || ct.phone)) state.contact = ct;
   if (Array.isArray(en)) state.entries = en.filter(function(m){ return m && m.recipe; });
   var bgi = new Image(); bgi.onload = function(){ BGIMG = bgi; IMGCACHE = {}; if (ASSET) repaint(); }; bgi.src = BACKDROP; var bgp = new Image(); bgp.onload = function(){ BGPLAIN = bgp; IMGCACHE = {}; if (ASSET) repaint(); }; bgp.src = BACKDROP_PLAIN;
