@@ -883,7 +883,9 @@ function fixRecipe(r){
   r.tailTop = pick("marabou", r.tailTop); r.tailBottom = pick("marabou", r.tailBottom);
   return r;
 }
-/* Dec 4 2026 (owner): a color is for sale if Dennis has it OR Barlow's lists it today (backend refreshBarlows).
+/* Dec 4 2026, 10:53 pm (owner): no "needs ordering" / "may take longer" notices anywhere on the site. We order fast and
+   email the customer if shipping falls behind. TOORDER is still tracked so random jigs favor colors on the bench.
+   Dec 4 2026 (owner): a color is for sale if Dennis has it OR Barlow's lists it today (backend refreshBarlows).
    The backend's availability answer says which; TOORDER marks colors we buy from Barlow's after the order (slower to ship).
    Until it answers, only START_STOCK (on the bench) shows. Hareline squirrel tails stay out. */
 ["heads","eyes","bodies","marabou"].forEach(function(k){ FULLCAT[k] = FULLCAT[k].filter(function(o){ return !o.supplier || o.supplier === "Barlow's"; }); });
@@ -1312,7 +1314,6 @@ function orderPaneHTML(){
     '<div class="pane-title">' + esc(t.head) + ' head, ' + esc(t.body) + ' body, ' + esc(t.tail) + ' tail</div>' +
     '<div class="pane-sub">' + esc(t.size) + ', ' + esc(t.eye) + '.</div>' +
     '<div class="buyrow"><span class="howmany">How many? <small>(' + SHOP.minPerDesign + ' Minimum)</small></span><span class="stepper"><button type="button" data-act="qty:-1" aria-label="One fewer"' + (state.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output id="qty-out" aria-label="Quantity">' + state.qty + '</output><button type="button" data-act="qty:1" aria-label="One more">+</button></span></div>' +
-    (needsOrder(r) ? '<p class="delay-note"><b>Needs ordering:</b> ' + esc(orderList(r)) + '.<br>' + esc(DELAY_MSG) + '</p>' : '') +
     '<button type="button" class="primary buynow" data-act="buy">Add to cart <span>' + state.qty + ' jigs &middot; ' + money(state.qty * each) + '</span></button>' +
     '<p class="pane-hint">' + money(each) + ' each. At least ' + SHOP.minPerDesign + ' of a recipe. ' + paneShipText(each) + '</p>' +
     '<div class="saverow"><label for="mine-name" class="sr">Recipe name</label><input id="mine-name" maxlength="40" autocomplete="off" placeholder="Name this recipe to save it" value="' + esc(state.mineName) + '"><button type="button" class="savebtn" data-act="mine-save">' + (state.gwOn ? "Save &amp; enter" : "Save") + '</button></div>' +
@@ -1402,15 +1403,14 @@ function renderBuilder(){
   var r = state.recipe, two = state.twoTone || r.tailTop !== r.tailBottom;
   var eyes = CATALOG.eyes.slice().sort(function(a, b){ return (a.id === "none") - (b.id === "none"); });
   var fw = find(CATALOG.weights, r.weight), tt = find(CATALOG.marabou, r.tailTop), tb = find(CATALOG.marabou, r.tailBottom);
-  var T = TOORDER, NO = "Needs ordering", TM = T.marabou || {}, tOrd = two ? (TM[r.tailTop] && TM[r.tailBottom] ? NO : TM[r.tailTop] ? "Top color needs ordering" : TM[r.tailBottom] ? "Bottom color needs ordering" : "") : (TM[r.tailBottom] ? NO : "");
-  var h = accStep(1, "Size", fw ? esc(fw.label) : "", function(){ return chipGroup("weight", "Head weight", CATALOG.weights, r.weight, function(i){ return i.hook + " hook"; }); }, (T.weights && T.weights[r.weight]) ? NO : "");
-  h += accStep(2, "Head color", stepSum(find(CATALOG.heads, r.head), "head"), function(){ return pileGroup("head", "Paint", CATALOG.heads, r.head); }, (T.heads && T.heads[r.head]) ? NO : "");
-  h += accStep(3, "Eye", stepSum(find(CATALOG.eyes, r.eye), "eye"), function(){ return pileGroup("eye", "Eye color", eyes, r.eye); }, (T.eyes && T.eyes[r.eye]) ? NO : "");
-  h += accStep(4, "Body color", stepSum(find(CATALOG.bodies, r.body), "body"), function(){ return pileGroup("body", "Chenille", CATALOG.bodies, r.body); }, (T.bodies && T.bodies[r.body]) ? NO : "");
+  var h = accStep(1, "Size", fw ? esc(fw.label) : "", function(){ return chipGroup("weight", "Head weight", CATALOG.weights, r.weight, function(i){ return i.hook + " hook"; }); });
+  h += accStep(2, "Head color", stepSum(find(CATALOG.heads, r.head), "head"), function(){ return pileGroup("head", "Paint", CATALOG.heads, r.head); });
+  h += accStep(3, "Eye", stepSum(find(CATALOG.eyes, r.eye), "eye"), function(){ return pileGroup("eye", "Eye color", eyes, r.eye); });
+  h += accStep(4, "Body color", stepSum(find(CATALOG.bodies, r.body), "body"), function(){ return pileGroup("body", "Chenille", CATALOG.bodies, r.body); });
   h += accStep(5, "Tail color", two ? stepSum(tt, "tail") + ' <span class="acc-over">over</span> ' + stepSum(tb, "tail") : stepSum(tb, "tail"), function(){
     return '<label class="chk big2"><input type="checkbox" id="twotone"' + (two ? " checked" : "") + '> Two colors in the tail</label>' +
       (two ? pileGroup("tailTop", "Top color", CATALOG.marabou, r.tailTop) + pileGroup("tailBottom", "Bottom color", CATALOG.marabou, r.tailBottom)
-           : pileGroup("tail", "Tail color", CATALOG.marabou, r.tailBottom)); }, tOrd);
+           : pileGroup("tail", "Tail color", CATALOG.marabou, r.tailBottom)); });
   if (state.openStep === 0) h += '<p class="acc-done">Your jig is ready. Pick how many and tap <b>Add to cart</b>, or tap any step above to change it.</p>';
   h += cartHTML();
   h += mineHTML(r);
@@ -1484,6 +1484,7 @@ function loadStock(){
     TOORDER = {}; var to = av.toOrder || {}; Object.keys(to).forEach(function(k){ TOORDER[k] = {}; (to[k] || []).forEach(function(id){ TOORDER[k][id] = true; }); });
     if (state.view === "recipes" && typeof renderRecipes === "function") renderRecipes();
     fixRecipe(state.recipe);
+    if (state.view === "home") renderHome();
     if (state.view === "build"){ renderStage(); renderBuilder(); }
     if (state.view === "checkout") renderCheckout();
   }).catch(function(){});
@@ -1550,6 +1551,29 @@ function renderPolicy(v){
     '<p class="muted">Last updated December 2026. Questions: <a href="mailto:' + SHOP.contactEmail + '">' + SHOP.contactEmail + '</a></p></div>';
 }
 
+/* Dec 4 2026 (owner): every visit opens the builder on a new random jig (also shown on the home page's
+   "Build your own jig" card), the home page's recipe card shows a random recipe, and the recipes page
+   lists the recipes in a new random order each time it opens. Random jigs favor colors already on the bench
+   (fastest to tie). */
+function shuffled(n){ var a = []; for (var i = 0; i < n; i++) a.push(i);
+  for (var j = n - 1; j > 0; j--){ var k = Math.floor(Math.random() * (j + 1)), t = a[j]; a[j] = a[k]; a[k] = t; } return a; }
+function randomJig(){
+  var onHand = function(k){ var t = TOORDER[k] || {}, l = CATALOG[k].filter(function(o){ return !t[o.id] && o.id !== "none"; }); return l.length ? l : CATALOG[k]; };
+  var pick = function(l){ return l[Math.floor(Math.random() * l.length)].id; };
+  var r = Object.assign({}, DEFAULT), tails = onHand("marabou");
+  r.head = pick(onHand("heads")); r.eye = pick(onHand("eyes")); r.body = pick(onHand("bodies"));
+  var first = tails[Math.floor(Math.random() * tails.length)], same = tails.filter(function(o){ return o.mat === first.mat; });
+  r.tailBottom = r.tailTop = first.id;   // half the time a solid tail, half the time two-tone in the same material
+  if (Math.random() < 0.5 && same.length > 1){ do { r.tailTop = pick(same); } while (r.tailTop === r.tailBottom); }
+  return r;
+}
+function randomRecipeIndex(){
+  var ok = []; PRESETS.forEach(function(p, i){ if (recipeOK(recipeWith(i))) ok.push(i); });
+  if (!ok.length) return 0;
+  var others = ok.filter(function(i){ return i !== state.homePick; }); if (others.length) ok = others;   // don't repeat the last one
+  return ok[Math.floor(Math.random() * ok.length)];
+}
+
 /* ============================ home (v5) ============================ */
 var HOME_ANCHORS = ["how", "lines", "packs", "about", "faq"];
 var FAQ = [
@@ -1573,7 +1597,7 @@ function homeRecipeCard(ps, i){
     '<button type="button" class="linkbtn big" data-act="start:' + i + '">Change the colors</button></div>';
 }
 function renderHome(){
-  var el = $("#view-home"), pa = PRESETS[0], pb = PRESETS[Math.min(5, PRESETS.length - 1)];
+  var el = $("#view-home"), pa = PRESETS[state.homePick || 0] || PRESETS[0];
   el.innerHTML =
     '<section class="h3hero hm" id="top">' +
       '<h1>Hand-tied crappie jigs, made to order.</h1>' +
@@ -1582,7 +1606,7 @@ function renderHome(){
         '<a class="choice" href="#recipes"><div class="win">' + jigIMG(pa.r) + '</div>' +
           '<div class="tx"><h2>Shop our recipes</h2><p>Pick one of our ' + PRESETS.length + ' favorite jigs. Ready to buy in two taps.</p>' +
           '<span class="bigbtn xl full">See our recipes &rarr;</span></div></a>' +
-        '<a class="choice" href="#build"><div class="win">' + jigIMG(pb.r) + '</div>' +
+        '<a class="choice" href="#build"><div class="win">' + jigIMG(state.recipe) + '</div>' +
           '<div class="tx"><h2>Build your own jig</h2><p>Pick your own head, eye, body and tail colors. Watch your jig change as you go.</p>' +
           '<span class="bigbtn xl full alt">Start building &rarr;</span></div></a>' +
       '</div>' +
@@ -1611,7 +1635,7 @@ function renderRecipes(){
   el.innerHTML =
     '<section class="hm sec rpage"><h1 class="h2 xl">Our favorite recipes</h1>' +
       '<p class="sub big">Pick a size and how many, then tap <b>Add to cart</b>. At least ' + SHOP.minPerDesign + ' of a recipe; orders start at ' + SHOP.minOrder + ' jigs, so mix and match.</p>' +
-      '<div class="rgrid2">' + PRESETS.map(function(ps, i){ return recipeOK(recipeWith(i)) ? homeRecipeCard(ps, i) : ""; }).join("") + '</div>' +
+      '<div class="rgrid2">' + (state.rOrder || shuffled(PRESETS.length)).map(function(i){ var ps = PRESETS[i]; return ps && recipeOK(recipeWith(i)) ? homeRecipeCard(ps, i) : ""; }).join("") + '</div>' +
       '<div class="rown"><p class="big">Rather pick every color yourself?</p><a class="bigbtn xl alt" href="#build">Build your own jig</a></div>' +
     '</section>';
 }
@@ -1623,7 +1647,7 @@ function cartLines(){
     var t = describe(it.recipe), bad = !recipeOK(it.recipe);
     return '<div class="cline"><div class="pic">' + jigIMG(it.recipe) + '</div><div><div class="t">' + esc(t.title) + '</div><div class="s">' + esc(t.size + ", " + t.hook + ". " + t.eye + ".") + '</div>' +
       (bad ? '<div class="s" style="color:#C4331E;font-weight:700">Sold out since you added it: remove it or change the recipe.</div>' : '') +
-      (!bad && needsOrder(it.recipe) ? '<div class="delay-note sm">May take longer than ' + esc(SHOP.shipPromise) + ': we need to order material for this one. We\'ll make it a priority as soon as it arrives.</div>' : '') + '</div>' +
+      '</div>' +
       '<div class="r"><span class="stepper"><button type="button" data-act="cq:' + it.id + ':-1" aria-label="One fewer"' + (it.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output>' + it.qty + '</output><button type="button" data-act="cq:' + it.id + ':1" aria-label="One more">+</button></span>' +
       '<span class="amt">' + money(it.qty * tt.each) + '</span><button type="button" class="linkbtn" data-act="rm:' + it.id + '">Remove</button></div></div>';
   }).join("");
@@ -1853,8 +1877,8 @@ function setView(v, fromHash){
   if (!fromHash){ try { if (v === "home"){ if (location.hash) history.replaceState(null, "", location.pathname + location.search); } else if (location.hash !== "#" + v) location.hash = v; } catch (e){} }
   [].forEach.call(document.querySelectorAll("[data-nav]"), function(a){ if (a.getAttribute("data-nav") === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.title = { home: "tied & fried co. | Custom crappie jigs, hand-tied to your recipe", recipes: "Our recipes | tied & fried co.", build: "Build your jig | tied & fried co.", checkout: "Your order | tied & fried co.", status: "Order status | tied & fried co.", account: "Your account | tied & fried co.", shipping: "Shipping & returns | tied & fried co.", privacy: "Privacy | tied & fried co.", terms: "Terms | tied & fried co." }[v] || document.title;
-  if (v === "home") renderHome();
-  if (v === "recipes") renderRecipes();
+  if (v === "home"){ state.homePick = randomRecipeIndex(); renderHome(); }
+  if (v === "recipes"){ state.rOrder = shuffled(PRESETS.length); renderRecipes(); }
   if (v === "status") renderStatus();
   if (v === "account"){ acct.err = acct.err || ""; renderAccount(); if (acct.session && !acct.data) acctLoad(); }
   if (v === "build"){ renderStage(); renderBuilder(); }
@@ -1960,7 +1984,7 @@ document.addEventListener("click", function(ev){
       if (it2) it2.qty += state.qty; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: Object.assign({}, state.recipe), qty: state.qty });
       state.lastOrder = null; state.quote = null; save(); setView("checkout"); say(state.qty + " jigs added to your cart.");
     };
-    if (needsOrder(state.recipe)) delayAsk(doBuy); else doBuy();
+    doBuy();
   }
   else if (a[0] === "cq"){ it = state.cart.filter(function(c){ return c.id === a[1]; })[0]; if (it){ it.qty = Math.max(SHOP.minPerDesign, it.qty + (+a[2])); refresh(null, '[data-act="cq:' + a[1] + ':' + a[2] + '"]'); } }
   else if (a[0] === "rm"){ state.cart = state.cart.filter(function(c){ return c.id !== a[1]; }); refresh(null, "#blk-cart"); say("Removed."); }
@@ -1972,7 +1996,7 @@ document.addEventListener("click", function(ev){
       if (ex3) ex3.qty += nq; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: r1, qty: nq });
       state.lastOrder = null; state.quote = null; save(); setView("checkout"); say(nq + " " + pr.name + " jigs added to your cart."); };
     if (!recipeOK(r1)){ say(pr.name + " is out of stock right now."); return; }
-    if (needsOrder(r1)) delayAsk(doQuick, "Cancel"); else doQuick(); }
+    doQuick(); }
   else if (a[0] === "acct-load"){ it = state.mine.filter(function(m){ return m.id === a[1]; })[0]; if (it){ remember(); state.recipe = Object.assign({}, DEFAULT, it.recipe); state.twoTone = it.recipe.tailTop !== it.recipe.tailBottom; state.browse = {}; save(); setView("build"); say(it.name + " loaded."); } }
   else if (a[0] === "reorder"){ var od = acct.data && (acct.data.orders || []).filter(function(o){ return o.id === a[1]; })[0];
     if (od){ od.items.forEach(function(x){ if (!x.recipe) return; var r0 = Object.assign({}, DEFAULT, x.recipe), ex2 = state.cart.filter(function(c){ return sameRecipe(c.recipe, r0); })[0];
@@ -2037,7 +2061,9 @@ function start(data){
   if (Array.isArray(en)) state.entries = en.filter(function(m){ return m && m.recipe; });
   var bgi = new Image(); bgi.onload = function(){ BGIMG = bgi; IMGCACHE = {}; if (ASSET) repaint(); }; bgi.src = BACKDROP; var bgp = new Image(); bgp.onload = function(){ BGPLAIN = bgp; IMGCACHE = {}; if (ASSET) repaint(); }; bgp.src = BACKDROP_PLAIN;
   loadAssets(function(){ IMGCACHE = {}; repaint(); });
-  if (r && typeof r === "object") state.recipe = Object.assign({}, DEFAULT, r);
+  if (data && data.recipe && typeof data.recipe === "object") state.recipe = Object.assign({}, DEFAULT, data.recipe);   // live-edit reload keeps the jig
+  else state.recipe = randomJig();   // every visit opens on a new random jig (owner, Dec 4 2026)
+  state.twoTone = state.recipe.tailTop !== state.recipe.tailBottom;
   if (Array.isArray(c)) state.cart = c.filter(function(i){ return i && i.recipe && i.qty > 0; });
   if (Array.isArray(o)) state.orders = o.filter(function(x){ return x && x.id && x.createdAt; });
   if (data && data.form) state.form = data.form;
