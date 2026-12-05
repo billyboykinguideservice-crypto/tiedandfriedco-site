@@ -702,9 +702,9 @@ var SHOP = {
   shippingCents: 695,       // flat tracked shipping
   freeShipCents: 10000,     // orders with $100+ of jigs ship free (owner, 2026-11-20 8:30 pm)
   priceTiers: [             // price per jig by total jigs in the order (owner 2026-11-20 8:30 pm, Dennis at $1.00 a jig; see 07 Products\tied-and-fried-co_Pricing-Model.xlsx)
-    { min: 24, cents: 350 },
-    { min: 12, cents: 374 },
-    { min: 1,  cents: 400 }
+    { min: 24, cents: 350, pack: "Fryer Filler" },   // pack names by order size (owner, Dec 5 2026: back from the Nov site)
+    { min: 12, cents: 374, pack: "Weekend Trip" },
+    { min: 1,  cents: 400, pack: "Taste Test" }
   ],
   restrictedStates: ["NH", "ME", "MA"]   // small lead jigs can't be sold or used there
 };
@@ -1266,7 +1266,7 @@ function renderStage(){
   var po = $("#stage-order"); if (po) po.innerHTML = orderPaneHTML();
   var ub = $("#undo-btn"); if (ub){ ub.disabled = !state.hist.length; ub.setAttribute("aria-label", state.hist.length ? "Undo last change" : "Nothing to undo"); }
   var rb = $("#redo-btn"); if (rb){ rb.disabled = !state.fut.length; rb.setAttribute("aria-label", state.fut.length ? "Redo the change you undid" : "Nothing to redo"); }
-  $("#stage-price").textContent = money(eachCents(Math.max(totalJigs() + state.qty, 1))) + " each";
+  var pn = Math.max(totalJigs() + state.qty, 1); $("#stage-price").textContent = money(eachCents(pn)) + " each" + (pn >= SHOP.minOrder ? " · " + packFor(pn).pack : "");
   var mj = $("#minijig"); if (mj) mj.innerHTML = '<div class="mj-pic">' + jigIMG(state.recipe) + '</div><div class="mj-t">' + esc(t.title) + ' <span>&middot; ' + esc(t.size) + '</span></div>';
   miniJig();
 }
@@ -1319,9 +1319,10 @@ function paneShipText(each){
 function dollars(c){ return c % 100 ? money(c) : "$" + (c / 100); }
 function shipText(tt){ return tt.n && !tt.ship ? "Free" : money(tt.ship); }
 function freeShipNudge(sub){ var left = SHOP.freeShipCents - sub; return left > 0 ? "Add " + money(left) + " more for free shipping." : "Your order ships free."; }
+function packFor(n){ for (var i = 0; i < SHOP.priceTiers.length; i++){ if (n >= SHOP.priceTiers[i].min) return SHOP.priceTiers[i]; } return SHOP.priceTiers[SHOP.priceTiers.length - 1]; }
 function tierText(){
   var t = SHOP.priceTiers.slice().sort(function(a, b){ return a.min - b.min; });
-  return t.map(function(x, i){ var hi = t[i + 1] ? t[i + 1].min - 1 : null, lo = Math.max(x.min, SHOP.minOrder); return (hi ? lo + " to " + hi + " jigs" : lo + " or more") + " are " + money(x.cents) + " each"; }).join(". ") + ". Free shipping on " + dollars(SHOP.freeShipCents) + " or more.";
+  return t.map(function(x, i){ var hi = t[i + 1] ? t[i + 1].min - 1 : null, lo = Math.max(x.min, SHOP.minOrder); return (x.pack ? x.pack + ": " : "") + (hi ? lo + " to " + hi + " jigs" : lo + " or more") + ", " + money(x.cents) + " each"; }).join(". ") + ". Free shipping on " + dollars(SHOP.freeShipCents) + " or more.";
 }
 function cartHTML(){
   var tt = totals(state.cart);
@@ -1657,7 +1658,7 @@ function renderHome(){
           '<div class="tx"><h2>Shop our recipes</h2><p>Pick one of our ' + PRESETS.length + ' favorite jigs. Ready to buy in two taps.</p>' +
           '<span class="bigbtn xl full alt">See our recipes &rarr;</span></div></a>' +
       '</div>' +
-      '<p class="fine big">' + money(eachCents(6)) + ' a jig · ' + SHOP.minOrder + ' jigs minimum · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more · ships in ' + esc(SHOP.shipPromise) + '</p>' +
+      '<p class="fine big">' + SHOP.priceTiers.slice().sort(function(a, b){ return a.min - b.min; }).map(function(x){ var n = Math.max(x.min, SHOP.minOrder); return '<b>' + esc(x.pack) + '</b> ' + n + ' jigs ' + money(eachCents(n) * n); }).join(' · ') + ' · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more · ships in ' + esc(SHOP.shipPromise) + '</p>' +
     '</section>' +
 
     '<section class="band" id="how"><div class="hm"><h2 class="h2 xl">How it works</h2><div class="steps big">' +
@@ -1701,8 +1702,8 @@ function cartLines(){
 }
 function tierNudge(n){
   var t = SHOP.priceTiers.slice().sort(function(a, b){ return a.min - b.min; }), cur = eachCents(n), next = t.filter(function(x){ return x.min > n; })[0];
-  if (n < SHOP.minOrder) return "Orders start at " + SHOP.minOrder + " jigs. Add " + (SHOP.minOrder - n) + " more to check out.";
-  return n + " jigs: you're at the " + money(cur) + " price." + (next ? " " + (next.min - n) + " more gets you to " + money(next.cents) + " a jig." : " That's our best price.");
+  if (n < SHOP.minOrder) return "Orders start at " + SHOP.minOrder + " jigs (a " + packFor(SHOP.minOrder).pack + " pack). Add " + (SHOP.minOrder - n) + " more to check out.";
+  return n + " jigs: that's a " + packFor(n).pack + " pack at " + money(cur) + " a jig." + (next ? " " + (next.min - n) + " more makes it a " + next.pack + " at " + money(next.cents) + " a jig." : " That's our best price.");
 }
 function renderCheckout(){
   var el = $("#view-checkout");
