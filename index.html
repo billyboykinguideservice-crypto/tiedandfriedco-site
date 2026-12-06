@@ -906,10 +906,13 @@ function fixRecipe(r){
    email the customer if shipping falls behind. TOORDER is still tracked so random jigs favor colors on the bench.
    Dec 4 2026 (owner): a color is for sale if Dennis has it OR Barlow's lists it today (backend refreshBarlows).
    The backend's availability answer says which; TOORDER marks colors we buy from Barlow's after the order (slower to ship).
-   Until it answers, only START_STOCK (on the bench) shows. Hareline squirrel tails stay out. */
+   Dec 6 2026 (owner): list every Barlow's color from the first paint, even ones not on the bench; we buy material after
+   the order. Until the backend answers, the whole Barlow's catalog shows and START_STOCK only steers random jigs.
+   Hareline squirrel tails stay out. */
 ["heads","eyes","bodies","marabou"].forEach(function(k){ FULLCAT[k] = FULLCAT[k].filter(function(o){ return !o.supplier || o.supplier === "Barlow's"; }); });
-applyStock(START_STOCK);
+applyStock((function(){ var a = {}; Object.keys(FULLCAT).forEach(function(k){ a[k] = FULLCAT[k].map(function(o){ return o.id; }); }); return a; })());
 var TOORDER = {};
+["heads","eyes","bodies","marabou"].forEach(function(k){ TOORDER[k] = {}; FULLCAT[k].forEach(function(o){ if (o.id !== "none" && START_STOCK[k].indexOf(o.id) < 0) TOORDER[k][o.id] = true; }); });
 var DELAY_MSG = "Please note: some of these colors need material we have to order, so these jigs may take longer than our usual " + SHOP.shipPromise + ". We'll make your jigs a priority as soon as the materials arrive.";
 function needsOrder(r){ if (!r) return false; var t = TOORDER;
   return !!((t.weights && t.weights[r.weight]) || (t.heads && t.heads[r.head]) || (t.eyes && t.eyes[r.eye]) || (t.bodies && t.bodies[r.body]) || (t.marabou && (t.marabou[r.tailTop] || t.marabou[r.tailBottom]))); }
