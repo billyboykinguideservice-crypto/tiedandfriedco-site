@@ -1,0 +1,10 @@
+{
+  "detector": {
+    "ignoreRules": [
+      "hard-offset-shadow",
+      "shape-assembled-illustration"
+    ],
+    "ignoreFiles": [],
+    "ignoreValues": []
+  }
+}
