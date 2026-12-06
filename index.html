@@ -468,6 +468,16 @@ label.f .optl{font-weight:400;color:var(--quiet)}
 .buyrow .howmany{font-weight:700;font-size:19px;flex:1;align-self:center}
 .pile-sub{font-weight:700;font-size:16px;color:#3A3934;margin:16px 0 8px}
 .pile-sub:first-of-type{margin-top:4px}
+/* Two-tone tail (owner, Dec 6 2026): one color list, two selectors on top. */
+.tside{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.tside button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:#FFF;border:2px solid #DEDAD0;border-radius:14px;padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:72px;min-width:0}
+.tside button:hover{border-color:#8A877E}
+.tside button[aria-pressed="true"]{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);background:#F3F7E1}
+.tside .ts-l{font-size:14px;font-weight:700;color:#3A3934}
+.tside .ts-v{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;font-size:15px;font-weight:600}
+.tside .acc-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tile .ttag{font-size:11px;font-weight:800;background:var(--ink);color:#FFF;border-radius:999px;padding:1px 8px;line-height:1.4}
+.tile.other{border-style:dashed;border-color:var(--ink)}
 .delay-note{margin:12px 0 0;padding:12px 14px;background:#FFF6D6;border:2px solid var(--ink);border-radius:12px;font-size:16px;line-height:1.4;font-weight:600;color:var(--ink)}
 .delay-note.sm{margin-top:8px;padding:8px 10px;font-size:14px;border-width:1.5px}
 .dlg-wrap{position:fixed;inset:0;z-index:1000;background:rgba(20,20,18,.55);display:flex;align-items:center;justify-content:center;padding:18px}
@@ -1428,16 +1438,17 @@ var PILE_LABEL = {
   body: { tinsel:"Sparkle", fuzzy:"Fuzzy", pearl:"Pearl" },
   tail: { marabou:"Fluffy (marabou)", kip:"Straight hair (kiptail)", squirrel:"Squirrel hair" }
 };
-function tileHTML(key, i, selId){
+function tileHTML(key, i, selId, tags){
   var f = i.name === "Chrome" ? "metal" : (i.fin || i.mat || ""), st = i.hex && !i.rainbow ? "background-color:" + i.hex + (i.fx ? ";--fx:" + i.fx : "") + (f === "glow" ? ";--glow:" + i.hex : "") : "", nm = i.id === "none" ? "No eye" : (i.brand || i.name);
-  return '<button type="button" class="tile" data-k="' + key + '" data-v="' + i.id + '" aria-pressed="' + (i.id === selId) + '" aria-label="' + esc(nm) + '"><span class="sw' + (f ? " f-" + f : "") + (i.id === "none" ? " sw-none" : "") + (i.rainbow ? " sw-rainbow" : "") + '"><i' + (st ? ' style="' + st + '"' : '') + '></i></span><span class="tn">' + esc(nm) + '</span></button>';
+  var tg = tags && tags[i.id] ? tags[i.id] : "";
+  return '<button type="button" class="tile' + (tg && i.id !== selId ? ' other' : '') + '" data-k="' + key + '" data-v="' + i.id + '" aria-pressed="' + (i.id === selId) + '" aria-label="' + esc(nm + (tg ? " (" + tg + ")" : "")) + '"><span class="sw' + (f ? " f-" + f : "") + (i.id === "none" ? " sw-none" : "") + (i.rainbow ? " sw-rainbow" : "") + '"><i' + (st ? ' style="' + st + '"' : '') + '></i></span><span class="tn">' + esc(nm) + '</span>' + (tg ? '<span class="ttag">' + esc(tg) + '</span>' : '') + '</button>';
 }
-function pileGroup(key, label, items, selId){
+function pileGroup(key, label, items, selId, tags){
   var here = items.filter(function(i){ return i.id === selId; })[0], grp = key === "tailTop" || key === "tailBottom" ? "tail" : key, L = PILE_LABEL[grp] || {};
   var order = [], by = {};
   items.forEach(function(i){ var c = i.id === "none" ? "noeye" : (i.fin || i.mat || ""); if (!by[c]){ by[c] = []; order.push(c); } by[c].push(i); });
-  var body = order.length < 2 ? '<div class="pile" role="group" aria-label="' + label + '">' + items.map(function(i){ return tileHTML(key, i, selId); }).join("") + '</div>'
-    : order.map(function(c){ var nm = L[c] || ""; return (nm ? '<div class="pile-sub">' + esc(nm) + '</div>' : '') + '<div class="pile" role="group" aria-label="' + esc(label + (nm ? ", " + nm : "")) + '">' + by[c].map(function(i){ return tileHTML(key, i, selId); }).join("") + '</div>'; }).join("");
+  var body = order.length < 2 ? '<div class="pile" role="group" aria-label="' + label + '">' + items.map(function(i){ return tileHTML(key, i, selId, tags); }).join("") + '</div>'
+    : order.map(function(c){ var nm = L[c] || ""; return (nm ? '<div class="pile-sub">' + esc(nm) + '</div>' : '') + '<div class="pile" role="group" aria-label="' + esc(label + (nm ? ", " + nm : "")) + '">' + by[c].map(function(i){ return tileHTML(key, i, selId, tags); }).join("") + '</div>'; }).join("");
   return '<div class="opt pileopt"><div class="opt-h"><span>' + label + '</span><span class="val">' + esc(here ? (here.id === "none" ? "No eye" : (here.brand || here.name)) : "") + '</span></div>' + body + '</div>';
 }
 /* Builder steps fold open one at a time (owner, Dec 4 2026): pick a color and the next step opens. */
@@ -1460,13 +1471,19 @@ function renderBuilder(){
   h += accStep(4, "Body color", stepSum(find(CATALOG.bodies, r.body), "body"), function(){ return pileGroup("body", "Chenille", CATALOG.bodies, r.body); });
   h += accStep(5, "Tail color", two ? stepSum(tt, "tail") + ' <span class="acc-over">over</span> ' + stepSum(tb, "tail") : stepSum(tb, "tail"), function(){
     return '<label class="chk big2"><input type="checkbox" id="twotone"' + (two ? " checked" : "") + '> Two colors in the tail</label>' +
-      (two ? pileGroup("tailTop", "Top color", CATALOG.marabou, r.tailTop) + pileGroup("tailBottom", "Bottom color", CATALOG.marabou, r.tailBottom)
-           : pileGroup("tail", "Tail color", CATALOG.marabou, r.tailBottom)); });
+      (two ? tailTwoHTML(r, tt, tb) : pileGroup("tail", "Tail color", CATALOG.marabou, r.tailBottom)); });
   if (state.openStep === 0) h += '<p class="acc-done">Your jig is ready. Pick how many and tap <b>Add to cart</b>, or tap any step above to change it.</p>';
   h += cartHTML();
   h += mineHTML(r);
   h += oursHTML(r);
   $("#builder").innerHTML = h;
+}
+function tailTwoHTML(r, tt, tb){   // one color list; the Top/Bottom buttons pick which half a tap sets (owner, Dec 6 2026)
+  var side = state.tailSide === "bottom" ? "bottom" : "top", tags = {};
+  tags[r.tailTop] = "Top"; tags[r.tailBottom] = r.tailTop === r.tailBottom ? "Top & bottom" : "Bottom";
+  var btn = function(sd, lab, o){ return '<button type="button" data-act="tside:' + sd + '" aria-pressed="' + (side === sd) + '"><span class="ts-l">' + lab + '</span><span class="ts-v">' + (o ? stepSum(o, "tail") : "") + '</span></button>'; };
+  return '<div class="tside" role="group" aria-label="Which half of the tail to color">' + btn("top", "Top color", tt) + btn("bottom", "Bottom color", tb) + '</div>' +
+    pileGroup(side === "top" ? "tailTop" : "tailBottom", "Tap a color for the " + side, CATALOG.marabou, side === "top" ? r.tailTop : r.tailBottom, tags);
 }
 function stepGo(n){
   state.openStep = n;
@@ -1969,11 +1986,13 @@ document.addEventListener("click", function(ev){
     if (k === "tailTop" || k === "tailBottom"){            // both halves of a two-tone tail are one material
       var other = k === "tailTop" ? "tailBottom" : "tailTop", m = find(CATALOG.marabou, v).mat, oo = find(CATALOG.marabou, state.recipe[other]);
       if (oo.mat !== m) state.recipe[other] = nearestIn("marabou", m, oo).id;
+      if (k === "tailTop" && state.tailSide !== "bottom"){ state.tailSide = "bottom"; refresh(null, '[data-act="tside:bottom"]'); say("Top color set. Now tap a color for the bottom."); return; }
     }
     refresh(null, '[data-k="' + k + '"][data-v="' + v + '"]');
     return;
   }
   var a = b.getAttribute("data-act").split(":"), it;
+  if (a[0] === "tside"){ state.tailSide = a[1]; refresh(null, '[data-act="tside:' + a[1] + '"]'); say("Tap a color for the " + a[1] + " of the tail."); return; }
   if (a[0] === "step-next"){ var nn = +a[1]; stepGo(nn < 5 ? nn + 1 : 0); return; }
   if (a[0] === "step"){ var sn = +a[1], cur = state.openStep === undefined ? 1 : state.openStep; stepGo(cur === sn ? 0 : sn); return; }
   if (a[0] === "cls"){
@@ -2090,7 +2109,7 @@ document.addEventListener("change", function(ev){
   if (t && t.id === "twotone"){
     remember(); state.twoTone = t.checked;
     if (!t.checked){ state.recipe.tailTop = state.recipe.tailBottom; say("One-color tail."); }
-    else say("Two-tone tail: pick a top color.");
+    else { state.tailSide = "top"; say("Two-tone tail: pick a top color."); }
     refresh(null, "#twotone"); return;
   }
   if (t && t.hasAttribute && t.hasAttribute("data-f")) state.form[t.getAttribute("data-f")] = t.value;
