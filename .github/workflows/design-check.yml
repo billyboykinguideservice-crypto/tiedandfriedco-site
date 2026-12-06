@@ -1,0 +1,36 @@
+# Design check on every upload: runs Impeccable's detector and Hallmark's linter.
+# Reports only; it never blocks or changes the live site.
+name: Design check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  design-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Impeccable (source)
+        run: npx -y impeccable@4 detect --sarif index.html cart.html thanks.html 404.html > impeccable.sarif || test $? -eq 2
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: impeccable.sarif
+          category: impeccable
+      - name: Serve the site
+        run: npx -y http-server -p 8080 -s . &
+      - name: Impeccable (rendered, desktop + phone)
+        run: |
+          for r in home build recipes checkout; do
+            npx -y impeccable@4 detect --github "http://localhost:8080/#$r" || true
+            npx -y impeccable@4 detect --github --viewport 375x812 "http://localhost:8080/#$r" || true
+          done
+      - name: Hallmark lint (floor checks)
+        run: |
+          git clone --depth 1 https://github.com/nutlope/hallmark /tmp/hallmark
+          npm i --no-save puppeteer-core
+          node /tmp/hallmark/skills/hallmark/scripts/sloplint.mjs index.html --render --tier floor || true
