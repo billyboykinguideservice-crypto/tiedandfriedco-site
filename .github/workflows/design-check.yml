@@ -12,12 +12,12 @@ jobs:
   design-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - name: Impeccable (source)
         run: npx -y impeccable@4 detect --sarif index.html cart.html thanks.html 404.html > impeccable.sarif || test $? -eq 2
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: impeccable.sarif
           category: impeccable
