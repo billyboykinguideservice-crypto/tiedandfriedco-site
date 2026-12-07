@@ -57,7 +57,7 @@
       <div class="num"><b id="jigs">3</b><span>jigs</span></div>
       <button class="step" id="plus" aria-label="3 more jigs">+</button>
     </div>
-    <div class="price" id="price">$15<small>sales tax included</small></div>
+    <div class="price" id="price">$10<small>sales tax included</small></div>
     <div class="quick" id="quick"></div>
   </section>
 
@@ -69,15 +69,15 @@
 
   <section class="card say" style="margin-top:16px">
     <b>If they ask about the price</b>
-    <p><q>It's $10 for every 3 jigs, plus $5 more on each dozen to cover sales tax. So a dozen runs $45, tax included.</q></p>
-    <p><q>We keep it in even fives with the tax already in, so nobody's digging for change on the water. The more you buy at once, the better it evens out.</q></p>
+    <p><q>It's $10 for every 3 jigs, sales tax included. So a dozen is $40.</q></p>
+    <p><q>We keep it in even tens with the tax already in, so nobody's digging for change on the water.</q></p>
   </section>
 
   <section class="card log"><b>Today</b><div id="log"><p style="color:#777">No sales yet today.</p></div></section>
 </main>
 
 <div class="sheet" id="sCash">
-  <h2>Cash sale</h2><p>Did you get</p><div class="big" id="cashAmt">$15</div><p id="cashJigs">for 3 jigs?</p>
+  <h2>Cash sale</h2><p>Did you get</p><div class="big" id="cashAmt">$10</div><p id="cashJigs">for 3 jigs?</p>
   <button class="go" id="cashYes">Yes, got the cash</button><button id="cashNo">Cancel</button>
 </div>
 <div class="sheet" id="sQR">
@@ -90,7 +90,7 @@
   <h2>Tap a card</h2>
   <p>1. Open the <b>Stripe Terminal</b> app</p>
   <p>2. Type this amount and tap <b>Charge</b>:</p>
-  <div class="big" id="tapAmt">$15.00</div>
+  <div class="big" id="tapAmt">$10.00</div>
   <p>3. They tap their card or phone on the back of yours.</p>
   <p>4. Green check = paid. Hand over the jigs.</p>
   <p style="color:#555;font-size:15px">It shows up in the books on its own. Nothing else to do.</p>
@@ -106,7 +106,7 @@
   const q = new URLSearchParams(location.search);
   if (q.get('k')) { localStorage.setItem('lakeKey', q.get('k')); history.replaceState(null, '', '/lake/'); }
   const KEY = localStorage.getItem('lakeKey') || '';
-  let P = { per3: 10, perDozen: 5, min: 3, max: 120 };
+  let P = { per3: 10, perDozen: 0, min: 3, max: 120 };
   let jigs = 3;
   const price = n => P.per3 * n / 3 + P.perDozen * Math.ceil(n / 12);
   const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
