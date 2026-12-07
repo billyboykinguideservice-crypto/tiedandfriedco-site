@@ -857,7 +857,7 @@ var CATALOG = {
     { id:"1/16", label:"1/16 oz", hook:"#4", item:"460249" },
     { id:"1/8",  label:"1/8 oz",  hook:"#2", item:"460250" }
   ],
-  hooks: [ { id:"bronze", name:"Fine-wire bronze" } ],
+  hooks: [ { id:"bronze", name:"Gold" } ]   /* id kept so saved recipes still load; gold hook from Dec 7 2026 (owner) */,
   // Head paint: Pro-Tec (Barlow's). First 8 of each finish = the one line shown before "Full palette".
   heads: [].concat(
     cls([["001","White","#E4ECF8","Buttermilk"],["005","Black","#0A0B0C","Cast Iron"],["003","Green Chartreuse","#A7EA01","Pickle Juice"],["006","Hot Pink","#F84AA5","Pink Lemonade"],
@@ -1120,7 +1120,7 @@ function describe(r){
   return {
     title: (recipeName(r) ? recipeName(r) + ": " : "") + disp("heads", p.head) + " head, " + p.body.brand + (p.body.mat !== "tinsel" ? " " + p.body.mat : "") + " body, " + tail + (p.bottom.mat !== "marabou" ? " " + TAILWORD[p.bottom.mat] : "") + " tail",
     size: p.w.label + " round head",
-    hook: p.w.hook + " bronze hook",
+    hook: p.w.hook + " gold hook",
     head: disp("heads", p.head),
     eye: p.eye.id === "none" ? "No eye" : p.eye.brand + " 3-D eye",
     body: p.body.brand + " " + p.body.mat + " chenille",
@@ -1133,7 +1133,7 @@ function buildLines(r){
   var p = parts(r), two = p.top.id !== p.bottom.id;
   function bw(o){ return o.brand + "  =  " + (o.supplier || "Barlow's") + " " + o.src + ", " + o.name + (o.code ? " #" + o.code : " (no color code)"); }
   var L = [
-    "Head:   " + p.w.label + " Premium Round Head w/ Barb Collar #" + p.w.item + " (" + p.w.hook + " bronze hook)",
+    "Head:   " + p.w.label + " Premium Round Head w/ Barb Collar #" + p.w.item + " (" + p.w.hook + " gold hook)",
     "Paint:  " + bw(p.head) + (p.head.fin === "candy" ? " (shoot over a silver/chrome base)" : "") + " [" + classDef("heads", p.head.fin).label + " finish]",
     "Eye:    " + (p.eye.id === "none" ? "None" : bw(p.eye)),
     "Body:   " + bw(p.body)
@@ -1367,7 +1367,7 @@ function say(msg){ var el = $("#live"); if (el) el.textContent = msg; }
 function renderStage(){
   var t = describe(state.recipe), el = $("#jig");
   if (ASSET){ el.innerHTML = ""; var c = jigCanvas(state.recipe); c.setAttribute("role", "img"); c.setAttribute("aria-label", "Jig preview: " + t.size + ", " + t.title); el.appendChild(c); }
-  $("#stage-line").textContent = t.size + ", " + parts(state.recipe).w.hook + " bronze hook. Shown in the vise, the way Dennis ties it.";
+  $("#stage-line").textContent = t.size + ", " + parts(state.recipe).w.hook + " gold hook. Shown in the vise, the way Dennis ties it.";
   var po = $("#stage-order"); if (po) po.innerHTML = orderPaneHTML();
   var ub = $("#undo-btn"); if (ub){ ub.disabled = !state.hist.length; ub.setAttribute("aria-label", state.hist.length ? "Undo last change" : "Nothing to undo"); }
   var rb = $("#redo-btn"); if (rb){ rb.disabled = !state.fut.length; rb.setAttribute("aria-label", state.fut.length ? "Redo the change you undid" : "Nothing to redo"); }
