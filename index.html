@@ -546,6 +546,93 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
 .intro p{text-wrap:pretty}
 .pane-title{line-height:1.3}
 .policy h2{font-size:17px;margin:22px 0 6px}.policy p{line-height:1.6;margin:0 0 8px}.foot-in a{color:inherit}
+/* ===== jig box builder (owner approved Dec 7 2026) ===== */
+.pvbar{position:sticky;top:0;z-index:60;background:#C4331E;color:#fff;text-align:center;font:600 14px/1.3 var(--body);padding:7px 12px}
+#view-box .intro h1{margin-bottom:4px}
+.bx-sizes{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.bx-sizes button{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:9px 16px;font:600 15px var(--body);cursor:pointer}
+.bx-sizes button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.bx-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+@media (min-width:900px){.bx-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}.bx-side{position:sticky;top:70px}}
+/* the box: dark frame, clear lid, lime silicone insert with triangle slots (Leichi style) */
+.bx-box{background:linear-gradient(160deg,#3a3d40,#1f2123);border-radius:22px;padding:14px;box-shadow:6px 6px 0 var(--ink);position:relative}
+.bx-lid{display:flex;align-items:center;justify-content:space-between;color:#d9dcdf;font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:0 6px 10px}
+.bx-lid b{font-family:var(--display);font-size:17px;letter-spacing:0;text-transform:none;color:#fff}
+.bx-lid b span{color:var(--yellow)}
+.bx-insert{border-radius:12px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  background:#D3D4D2 url("/img/backdrop-plain.jpg") center/cover no-repeat;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
+.bx-brand{grid-column:1/-1;display:flex;align-items:flex-end;gap:10px;padding:4px 4px 0;min-height:84px}
+.bx-brand .lg{width:clamp(96px,30%,170px);aspect-ratio:570/330;flex:none}
+.bx-brand .lg img{display:block;width:100%;height:auto;opacity:.9;animation:bxfade .35s ease}
+@keyframes bxfade{from{opacity:0}to{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.bx-brand .lg img{animation:none}}
+.bx-brand .wm{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(24px,4vw,32px);line-height:1;color:#2b2b2b;padding-bottom:6px}
+.bx-brand .wm small{display:block;font-size:.55em;font-weight:600;color:#5a5a5a;margin:4px 0 0 10px}
+.bx-g{position:relative;border:2px dashed transparent;border-radius:10px;padding:6px 4px 4px;cursor:pointer;background:transparent;text-align:left;font:inherit;color:inherit;transition:background .15s}
+.bx-g:hover{background:rgba(255,255,255,.35)}
+.bx-g[aria-pressed="true"]{border:2px solid var(--ink);background:rgba(255,255,255,.5)}
+.bx-g .jigs{display:flex;flex-direction:column;gap:0}
+.bx-g .jigs img{display:block;width:100%;height:auto;margin:-6% 0;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.25))}
+.bx-g .jigs img:first-child{margin-top:0}
+.bx-g .lb{display:flex;justify-content:space-between;gap:6px;align-items:baseline;background:var(--paper);border:1px solid var(--ink);border-radius:6px;padding:3px 7px;margin-top:4px;font:600 13px/1.2 var(--body)}
+.bx-g .lb small{font-weight:500;color:var(--quiet);white-space:nowrap}
+.bx-g .num{position:absolute;top:6px;right:6px;background:var(--ink);color:var(--yellow);font:700 12px var(--body);border-radius:999px;width:22px;height:22px;display:grid;place-items:center}
+.bx-tip{margin:10px 2px 0;color:var(--quiet);font-size:15px}
+.bx-side .card{padding:18px}
+.bx-side h2{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 4px}
+.bx-side .sub2{color:var(--quiet);margin:0 0 12px}
+.bx-big{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px}
+.bx-big img{display:block;width:100%;height:auto}
+.bx-h3{font:700 13px var(--body);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px}
+.bx-recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.bx-rec{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:4px 4px 6px;cursor:pointer;font:600 12.5px/1.15 var(--body);text-align:center}
+.bx-rec img{display:block;width:100%;height:auto;border-radius:6px;margin-bottom:4px}
+.bx-rec[aria-pressed="true"]{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.bx-chips{display:flex;gap:8px;flex-wrap:wrap}
+.bx-chips button{border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:7px 14px;font:600 14px var(--body);cursor:pointer}
+.bx-chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.bx-btn2{display:block;width:100%;border:1.5px solid var(--ink);background:#fff;border-radius:12px;min-height:48px;font:700 16px var(--body);cursor:pointer;margin-top:16px}
+.bx-tot{display:flex;justify-content:space-between;align-items:baseline;font:600 17px var(--body);margin:0 0 10px}
+.bx-tot b{font-family:var(--display);font-size:26px}
+.bx-row{display:flex;gap:10px;margin-top:10px}
+.bx-row .bx-btn2{margin-top:0}
+.bxedit{display:none;background:var(--yellow);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin:0 0 16px;box-shadow:4px 4px 0 var(--ink)}
+body.boxediting .bxedit{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+body.boxediting #stage-order,body.boxediting #blk-cart{display:none}
+.bxedit p{margin:0;font:600 16px var(--body)}
+.bxedit .b{display:flex;gap:8px}
+.bxedit button{border:1.5px solid var(--ink);border-radius:10px;padding:9px 14px;font:700 15px var(--body);cursor:pointer;background:#fff}
+.bxedit button.go{background:var(--ink);color:var(--yellow)}
+.pk a + a{margin-top:2px;font-size:14px}
+.bx-empty{border:2px dashed rgba(0,0,0,.35)}
+.bx-empty .jigs img.gh{opacity:.12;filter:grayscale(1)}
+.bx-empty .plus{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:var(--ink);color:var(--yellow);font:700 15px var(--body);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.bx-empty .lb{background:rgba(255,255,255,.6);border-style:dashed}
+.bx-prog{height:10px;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+.bx-prog span{display:block;height:100%;background:var(--yellow);transition:width .3s}
+.bx-progt{margin:6px 0 12px;font:600 14px var(--body);color:var(--quiet)}
+.primary[disabled]{opacity:.55;cursor:not-allowed}
+.pk-more{margin-top:18px;border:1.5px dashed var(--ink);border-radius:18px;padding:16px 20px;font-size:17px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.pk-more a{font-weight:700;color:var(--ink)}
+.bx-addrow{grid-column:1/-1;border:2px dashed rgba(0,0,0,.4);border-radius:10px;background:rgba(255,255,255,.35);min-height:56px;font:700 16px var(--body);cursor:pointer}
+.bx-addrow:hover{background:rgba(255,255,255,.6)}
+.bx-del{display:block;margin:10px auto 0;background:none;border:0;color:var(--bobber);font:600 15px var(--body);text-decoration:underline;cursor:pointer}
+.pk-more .kick{flex-basis:100%;font:700 13px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--quiet)}
+.pk-more b{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px}
+.choice .win.boxwin{position:relative;overflow:hidden;background:#D3D4D2 url("/img/backdrop-plain.jpg") center/cover}
+.hb{position:absolute;left:50%;top:50%;width:78%;max-width:330px;background:linear-gradient(160deg,#3a3d40,#1f2123);border-radius:14px;padding:8px;box-shadow:4px 4px 0 var(--ink);transform:translate(-50%,-50%)}
+.hb-ins{background:#D3D4D2 url("/img/backdrop-plain.jpg") center/cover;border-radius:8px;padding:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.hb-row{display:flex;flex-direction:column}
+.hb-row img{display:block;width:100%;height:auto;margin:-7% 0}
+.hb-row img:first-child{margin-top:0}
+.pk .nm{font-size:clamp(24px,2.1vw,30px);white-space:nowrap}
+/* home: three matching cards, titles on one line, text the same height, buttons on one line across */
+.choice .tx h2{font-size:clamp(24px,2.3vw,30px);white-space:nowrap}
+.choice .tx p{margin:0;min-height:3.1em}
+.choice .tx .bigbtn{margin-top:auto}
+@media (max-width:900px){.choice .tx p{min-height:0}}
+.choice .win.boxwin::before{content:"";display:block;padding-top:84.912%}
+
 </style>
 </head>
 <body>
@@ -595,6 +682,7 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
 <span class="bt">tied &amp; fried co.</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#recipes" data-nav="recipes" class="nv-hide">Our recipes</a>
+      <a href="#box" data-nav="box" class="nv-hide">Bring home a mess</a>
       <a href="#build" data-nav="build">Build your own</a>
       <a href="#status" data-nav="status" class="nv-hide">Check an order</a>
       <a href="#account" data-nav="account" id="acct-link">Sign in</a>
@@ -606,8 +694,10 @@ h1,.blk h2,.narrow h2{font-weight:800;letter-spacing:-.5px}
 <main class="wrap">
   <section id="view-home" hidden></section>
   <section id="view-recipes" hidden></section>
+  <section id="view-box" hidden></section>
   <section id="view-build" hidden>
     <div class="minijig" id="minijig" aria-hidden="true"></div>
+    <div class="bxedit" id="bxedit"><p></p><div class="b"><button type="button" data-box="cancel">Cancel</button><button type="button" class="go" data-box="save">Save to my box</button></div></div>
     <div class="intro">
       <h1>Build your crappie jig</h1>
       <p>we tie 'em. you fry 'em. Pick your size and colors in 5 easy steps. Your jig changes as you go. We hand-tie your recipe and ship it in 3-7 days.</p>
@@ -708,7 +798,7 @@ var SHOP = {
   freeShipCents: 10000,     // orders with $100+ of jigs ship free (owner, 2026-11-20 8:30 pm)
   priceTiers: [             // price per jig by total jigs in the order (owner 2026-11-20 8:30 pm, Dennis at $1.00 a jig; see 07 Products\tied-and-fried-co_Pricing-Model.xlsx)
     { min: 24, cents: 350, pack: "Fryer Filler" },   // pack names by order size (owner, Dec 5 2026: back from the Nov site)
-    { min: 12, cents: 374, pack: "Weekend Trip" },
+    { min: 12, cents: 375, pack: "Second Helping" },
     { min: 1,  cents: 400, pack: "Taste Test" }
   ],
   restrictedStates: ["NH", "ME", "MA"]   // small lead jigs can't be sold or used there
@@ -1682,31 +1772,35 @@ function renderHome(){
   el.innerHTML =
     '<section class="h3hero hm" id="top">' +
       '<h1>Hand-tied crappie jigs, made to order.</h1>' +
-      '<p class="lede">Two ways to order. Pick one.</p>' +
+      '<p class="lede">Three ways to order. Pick one.</p>' +
       '<div class="choose">' +
         /* owner, Dec 4 2026 11:13 pm: the custom builder comes first, above the recipes */
         '<a class="choice" href="#build"><div class="win">' + jigIMG(state.recipe) + '</div>' +
-          '<div class="tx"><h2>Build your own jig</h2><p>Pick your own head, eye, body and tail colors. Watch your jig change as you go.</p>' +
+          '<div class="tx"><h2>Build your own jig</h2><p>Pick every color yourself and watch your jig come together.</p>' +
           '<span class="bigbtn xl full">Start building &rarr;</span></div></a>' +
         '<a class="choice" href="#recipes"><div class="win">' + jigIMG(pa.r) + '</div>' +
           '<div class="tx"><h2>Shop our recipes</h2><p>Pick one of our ' + PRESETS.length + ' favorite jigs. Ready to buy in two taps.</p>' +
           '<span class="bigbtn xl full alt">See our recipes &rarr;</span></div></a>' +
+        /* owner, Dec 7 2026: third way to order, a whole box of jigs */
+        '<a class="choice" href="#box" data-boxsize="12"><div class="win">' + homeBoxPic() + '</div>' +
+          '<div class="tx"><h2>Bring home a mess</h2><p>A whole box of jigs, 6 to 60. We fill it, or you build it row by row.</p>' +
+          '<span class="bigbtn xl full alt">Fill the skillet &rarr;</span></div></a>' +
       '</div>' +
-      '<p class="fine big">' + money(eachCents(6)) + ' a jig · ' + SHOP.minOrder + ' jigs minimum · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more · ships in ' + esc(SHOP.shipPromise) + '</p>' +
+      '<p class="fine big">From ' + money(eachCents(24)) + ' a jig · ' + SHOP.minOrder + ' jigs minimum · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more · ships in ' + esc(SHOP.shipPromise) + '</p>' +
     '</section>' +
 
     '<section class="band" id="how"><div class="hm"><h2 class="h2 xl">How it works</h2><div class="steps big">' +
-      '<div><b>1. Pick</b><p>Choose a recipe or build your own.</p></div>' +
+      '<div><b>1. Pick</b><p>Build a jig, pick a recipe, or fill a whole box.</p></div>' +
       '<div><b>2. Pay</b><p>Card, Apple Pay, Google Pay or Cash App.</p></div>' +
       '<div><b>3. Fish</b><p>We tie them by hand and mail them in ' + esc(SHOP.shipPromise) + ' with tracking.</p></div>' +
     '</div></div></section>' +
 
     /* owner, Dec 5 2026: v1 pack cards with the pack names, no ranges */
     '<section class="hm sec" id="packs"><h2 class="h2 xl">Prices</h2><div class="packs">' +
-      '<div class="pk"><span class="kick">Taste Test</span><span class="nm">6 jigs</span><span class="pr">' + packPrice(6) + '</span><a href="#build">Build a 6-pack</a></div>' +
-      '<div class="pk"><span class="kick">Weekend Trip</span><span class="nm">12 jigs</span><span class="pr">' + packPrice(12) + '</span><a href="#build">Build a 12-pack</a></div>' +
-      '<div class="pk best"><span class="kick">Best price</span><span class="nm">Fryer Filler · 24</span><span class="pr">' + packPrice(24) + '</span><a href="#build">Build a 24-pack</a></div>' +
-    '</div><p class="sub big" style="margin-top:14px">Shipping is ' + money(SHOP.shippingCents) + ', or free on ' + dollars(SHOP.freeShipCents) + ' or more. At least ' + SHOP.minPerDesign + ' of each recipe.</p></section>' +
+      '<div class="pk"><span class="kick">Try us out</span><span class="nm">Taste Test · 6</span><span class="pr">' + packPrice(6) + '</span><a href="#box" data-boxsize="6">Fill a 6-jig box</a><a href="#box" data-boxsize="6" data-boxempty="1">or build your own</a></div>' +
+      '<div class="pk"><span class="kick">Better price</span><span class="nm">Second Helping · 12</span><span class="pr">' + packPrice(12) + '</span><a href="#box" data-boxsize="12">Fill a 12-jig box</a><a href="#box" data-boxsize="12" data-boxempty="1">or build your own</a></div>' +
+      '<div class="pk best"><span class="kick">Best price</span><span class="nm">Fryer Filler · 24</span><span class="pr">' + packPrice(24) + '</span><a href="#box" data-boxsize="24">Fill a 24-jig box</a><a href="#box" data-boxsize="24" data-boxempty="1">or build your own</a></div>' +
+    '</div><div class="pk-more"><span class="kick">Family Reunion</span><b>Cooking for the whole family reunion?</b> Go past 24 jigs at the same ' + money(eachCents(24)) + ' a jig. <a href="#box" data-boxsize="30">Fill a big box</a> <a href="#box" data-boxsize="30" data-boxempty="1">or build your own</a></div><p class="sub big" style="margin-top:14px">Shipping is ' + money(SHOP.shippingCents) + ', or free on ' + dollars(SHOP.freeShipCents) + ' or more. At least ' + SHOP.minPerDesign + ' of each recipe.</p></section>' +
 
     '<section class="hm sec faq" id="faq"><h2 class="h2 xl" style="margin-bottom:18px">Questions</h2>' +
       FAQ.map(function(q){ return '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join("") +
@@ -1954,12 +2048,12 @@ function initStore(){
 
 function updateCount(){ $("#orderbtn-n").textContent = totalJigs(); }
 function setView(v, fromHash){
-  if (["home", "recipes", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) < 0) v = "home";
+  if (["home", "recipes", "box", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) < 0) v = "home";
   state.view = v;
-  ["home", "recipes", "build", "checkout", "status", "account", "bench", "shipping", "privacy", "terms"].forEach(function(id){ $("#view-" + id).hidden = id !== v; });
+  ["home", "recipes", "box", "build", "checkout", "status", "account", "bench", "shipping", "privacy", "terms"].forEach(function(id){ $("#view-" + id).hidden = id !== v; });
   if (!fromHash){ try { if (v === "home"){ if (location.hash) history.replaceState(null, "", location.pathname + location.search); } else if (location.hash !== "#" + v) location.hash = v; } catch (e){} }
   [].forEach.call(document.querySelectorAll("[data-nav]"), function(a){ if (a.getAttribute("data-nav") === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  document.title = { home: "tied & fried co. | Custom crappie jigs, hand-tied to your recipe", recipes: "Our recipes | tied & fried co.", build: "Build your jig | tied & fried co.", checkout: "Your order | tied & fried co.", status: "Order status | tied & fried co.", account: "Your account | tied & fried co.", shipping: "Shipping & returns | tied & fried co.", privacy: "Privacy | tied & fried co.", terms: "Terms | tied & fried co." }[v] || document.title;
+  document.title = { home: "tied & fried co. | Custom crappie jigs, hand-tied to your recipe", recipes: "Our recipes | tied & fried co.", box: "Bring home a mess | tied & fried co.", build: "Build your jig | tied & fried co.", checkout: "Your order | tied & fried co.", status: "Order status | tied & fried co.", account: "Your account | tied & fried co.", shipping: "Shipping & returns | tied & fried co.", privacy: "Privacy | tied & fried co.", terms: "Terms | tied & fried co." }[v] || document.title;
   if (v === "home"){ state.homePick = randomRecipeIndex(); renderHome(); }
   if (v === "recipes"){ state.rOrder = shuffled(PRESETS.length);   // the recipe shown on the home page leads the list (owner, Dec 4 2026)
     if (state.homePick != null && PRESETS[state.homePick]) state.rOrder = [state.homePick].concat(state.rOrder.filter(function(i){ return i !== state.homePick; }));
@@ -2139,7 +2233,7 @@ function goAnchor(id){ if (state.view !== "home") setView("home", true); var t =
 window.addEventListener("hashchange", function(){ var v = location.hash.replace("#", "");
   if (!v){ if (state.view !== "home") setView("home", true); return; }
   if (HOME_ANCHORS.indexOf(v) > -1){ goAnchor(v); return; }
-  if (["home", "recipes", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) > -1 && v !== state.view) setView(v, true); });
+  if (["home", "recipes", "box", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) > -1 && v !== state.view) setView(v, true); });
 
 function start(data){
   PRESETS.forEach(function(p){ var t = describe(p.r).title, k = t.indexOf(": "); p.note = k > -1 ? t.slice(k + 2) : t; });
@@ -2168,10 +2262,195 @@ function start(data){
   if (qs.login && qs.x && qs.k){ v = "account"; acctStartFromLink(qs); }
   else if (acct.session) acctLoad();
   if (qs.session || qs.order || qs.o || qs.login){ try { history.replaceState(null, "", location.pathname + (qs.login ? "#account" : "#status")); } catch (e){} }
-  setView(anchor ? "home" : ["home", "recipes", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) > -1 ? v : "home", true);
+  setView(anchor ? "home" : ["home", "recipes", "box", "build", "checkout", "status", "account", "shipping", "privacy", "terms"].indexOf(v) > -1 ? v : "home", true);
   if (anchor) setTimeout(function(){ goAnchor(anchor); }, 60);
   loadStock();
 }
+/* ============================ jig box builder (owner approved Dec 7 2026) ============================
+   Second Helping (12) and Fryer Filler (24) open a box already filled with our recipes, 3 of each.
+   Tap a row of 3 to swap the recipe, change the size, or open it in the builder to change colors. */
+var BOXMAX = 60;   // biggest box the builder makes; bigger orders: email us
+var BOX = { size: 12, groups: [], sel: 0, edit: null, empty: false };
+var BOXJIG = {}, BOXCROP = null;
+function boxKeep(q){ var m = ASSET.map, y = ((q >> 2) / ASSET.w) | 0;   // jig pixels only; the vise (and the hook point inside it) drops out
+  if (!m[q + 3]) return false; if (m[q] === 128 && m[q + 1] === 0 && m[q + 2] === 0 && y >= 338) return false; return true; }
+function boxCrop(){
+  if (BOXCROP || !ASSET) return BOXCROP;
+  var A = ASSET, x0 = A.w, y0 = A.h, x1 = 0, y1 = 0;
+  for (var q = 0; q < A.base.length; q += 4){ if (A.base[q + 3] < 40 || !boxKeep(q)) continue; var p = q >> 2, x = p % A.w, y = (p / A.w) | 0;
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  BOXCROP = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }; return BOXCROP;
+}
+function boxJig(r){   // the jig alone, no backdrop, cropped tight: how it sits in the foam
+  if (!ASSET) return '<div class="ph"></div>';
+  var k = JSON.stringify(r);
+  if (!BOXJIG[k]){
+    var t = document.createElement("canvas"); t.width = ASSET.w; t.height = ASSET.h; var im = recolor(r), d = im.data || im; for (var q = 0; q < d.length; q += 4){ if (!boxKeep(q)) d[q + 3] = 0; } t.getContext("2d").putImageData(im.data ? im : new ImageData(d, ASSET.w, ASSET.h), 0, 0);
+    var c = boxCrop(), s = document.createElement("canvas"); s.width = 320; s.height = Math.round(320 * c.h / c.w);
+    var x = s.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(t, c.x, c.y, c.w, c.h, 0, 0, s.width, s.height);
+    BOXJIG[k] = s.toDataURL("image/png");
+  }
+  return '<img src="' + BOXJIG[k] + '" alt="">';
+}
+function boxRecipeList(){   // in-stock recipes first; preview falls back to all of them
+  var ok = [], rest = [];
+  PRESETS.forEach(function(p, i){ (recipeOK(p.r) ? ok : rest).push(i); });
+  return ok.length ? ok : rest;   // only recipes Dennis can tie right now
+}
+function boxFill(n, keep, blank){   // keep the rows already there; new rows are our recipes, or empty in a build-your-own box
+  var out = (keep || []).slice(0, n);
+  if (blank){ while (out.length < n) out.push({ r: null }); return out; }
+  var list = boxRecipeList(), order = shuffled(list.length).map(function(j){ return list[j]; });
+  var used = {}; out.forEach(function(g){ var nm = g.r && recipeName(g.r); if (nm) used[nm] = 1; });
+  var pool = order.filter(function(i){ return !used[PRESETS[i].name]; }); if (!pool.length) pool = order;
+  var j = 0;
+  for (var i = 0; i < n; i++){ if (!out[i]) out[i] = { r: null }; if (!out[i].r && !blank){ out[i].r = Object.assign({}, PRESETS[pool[j % pool.length]].r); j++; } }
+  return out;
+}
+var BOXMEM = {};   // each box size remembers its rows (and the big box its count), per filled / build-your-own
+function boxTier(n){ return n > 24 ? "big" : String(n); }
+function boxKey(empty, n){ return (empty ? "own:" : "fill:") + boxTier(n); }
+function boxRemember(){ if (BOX.groups.length){ BOXMEM[boxKey(BOX.empty, BOX.size)] = { size: BOX.size, sel: BOX.sel, groups: BOX.groups.map(function(g){ return { r: g.r ? Object.assign({}, g.r) : null }; }) }; boxSave(); } }
+function boxRecall(empty, n){ var m = BOXMEM[boxKey(empty, n)]; if (!m) return false;
+  BOX.empty = !!empty; BOX.size = m.size; BOX.sel = Math.min(m.sel || 0, m.groups.length - 1); BOX.groups = m.groups.map(function(g){ return { r: g.r ? Object.assign({}, g.r) : null }; }); return true; }
+function boxSave(){ try { ls("boxes", BOXMEM); } catch (e){} }
+function boxLoad(){ try { var m = ls("boxes"); if (m && typeof m === "object") BOXMEM = m; } catch (e){} }
+function boxStart(size, empty, fresh){
+  if (BOX.groups.length) boxRemember();
+  if (!fresh && boxRecall(!!empty, size)) return;
+  BOX.size = size; BOX.empty = !!empty; BOX.groups = boxFill(size / 3, [], !!empty); BOX.sel = 0; boxRemember(); }
+function boxBrand(r){   // the logo on the grey backdrop wears the picked row's colors, like the builder
+  var li = logoImage(r);
+  return '<div class="bx-brand" aria-hidden="true"><div class="lg">' + (li ? '<img src="' + li.src + '" alt="">' : '') + '</div><div class="wm">tied &amp; fried co.<small>we tie \'em. you fry \'em.</small></div></div>';
+}
+function boxName(r){ return !r ? "Empty" : (recipeName(r) || "Your custom jig"); }
+function boxPackName(){ return BOX.size > 24 ? "Family Reunion" : BOX.size >= 24 ? "Fryer Filler" : BOX.size >= 12 ? "Second Helping" : "Taste Test"; }
+function boxOpen(){ return BOX.groups.filter(function(g){ return !g.r; }).length; }
+var GHOST = null;
+function ghostJigs(){ if (!GHOST && ASSET){ var x = boxJig(PRESETS[0].r); GHOST = x.replace('<img ', '<img class="gh" '); } return GHOST ? GHOST + GHOST + GHOST : ""; }
+function renderBox(){
+  if (BOX.groups.length) boxRemember();
+  var el = $("#view-box"); if (!BOX.groups.length) boxStart(BOX.size, BOX.empty);
+  var n = BOX.size, each = eachCents(n), g = BOX.groups[BOX.sel] || BOX.groups[0], gi = BOX.groups.indexOf(g);
+  var list = boxRecipeList(), cur = g.r ? recipeName(g.r) : "", open = boxOpen(), rows = BOX.groups.length;
+  var firstFilled = BOX.groups.filter(function(x){ return x.r; })[0];
+  var tiles = BOX.groups.map(function(x, i){
+    if (!x.r) return '<button type="button" class="bx-g bx-empty" data-box="sel:' + i + '" aria-pressed="' + (i === gi) + '" aria-label="Row ' + (i + 1) + ': empty. Tap to fill it with 3 jigs.">' +
+      '<span class="num">' + (i + 1) + '</span><div class="jigs">' + ghostJigs() + '</div><span class="plus">+ Add 3 jigs</span>' +
+      '<div class="lb"><span>Empty row</span><small>tap to fill</small></div></button>';
+    var w = find(CATALOG.weights, x.r.weight);
+    return '<button type="button" class="bx-g" data-box="sel:' + i + '" aria-pressed="' + (i === gi) + '" aria-label="Row ' + (i + 1) + ': ' + esc(boxName(x.r)) + ', 3 jigs. Tap to change.">' +
+      '<span class="num">' + (i + 1) + '</span><div class="jigs">' + boxJig(x.r) + boxJig(x.r) + boxJig(x.r) + '</div>' +
+      '<div class="lb"><span>' + esc(boxName(x.r)) + '</span><small>3 &middot; ' + esc(w ? w.label : x.r.weight) + '</small></div></button>';
+  }).join("");
+  var recs = function(wt){ return '<div class="bx-recs">' + list.map(function(i){ var p = PRESETS[i], r = Object.assign({}, p.r, { weight: wt || p.r.weight });
+    return '<button type="button" class="bx-rec" data-box="swap:' + i + '" aria-pressed="' + (cur === p.name) + '">' + boxJig(r) + esc(p.name) + '</button>'; }).join("") + '</div>'; };
+  var side = g.r ?
+      '<h2>Row ' + (gi + 1) + ': ' + esc(boxName(g.r)) + '</h2><p class="sub2">3 jigs &middot; ' + esc(describe(g.r).size) + '</p>' +
+      '<div class="bx-big">' + jigIMG(g.r) + '</div>' +
+      '<div class="bx-h3">Swap for another recipe</div>' + recs(g.r.weight) +
+      '<div class="bx-h3">Size</div><div class="bx-chips">' +
+        CATALOG.weights.map(function(w){ return '<button type="button" data-box="wt:' + esc(w.id) + '" aria-pressed="' + (w.id === g.r.weight) + '">' + esc(w.label) + '</button>'; }).join("") +
+      '</div>' +
+      '<button type="button" class="bx-btn2" data-box="edit:' + gi + '">Change the colors on this row</button>' +
+      (n > 24 ? '<button type="button" class="bx-del" data-box="delrow:' + gi + '">Remove this row</button>' : '')
+    :
+      '<h2>Row ' + (gi + 1) + ': empty</h2><p class="sub2">Build a jig for this row and we tie 3 of it.</p>' +
+      '<button type="button" class="primary" data-box="edit:' + gi + '">Build this row</button>' +
+      '<div class="bx-h3">Or drop in one of our recipes</div>' + recs(firstFilled ? firstFilled.r.weight : null) +
+      (n > 24 ? '<button type="button" class="bx-del" data-box="delrow:' + gi + '">Remove this row</button>' : '');
+  el.innerHTML =
+    '<div class="intro"><h1>' + (BOX.empty ? 'Build your own box' : 'Bring home a mess') + '</h1><p>' +
+      (BOX.empty ? 'Your box starts empty. Tap a row, build your jig, and we tie 3 of it. The box fills up as you go.'
+                 : 'We filled it with our recipes, 3 of each. Keep it as is, or tap any row of 3 to swap it out or change the colors.') + '</p></div>' +
+    '<div class="bx-sizes" role="group" aria-label="Box size">' +
+      '<button type="button" data-box="size:6" aria-pressed="' + (n === 6) + '">Taste Test &middot; 6 jigs</button>' +
+      '<button type="button" data-box="size:12" aria-pressed="' + (n === 12) + '">Second Helping &middot; 12 jigs</button>' +
+      '<button type="button" data-box="size:24" aria-pressed="' + (n === 24) + '">Fryer Filler &middot; 24 jigs</button>' +
+      '<button type="button" data-box="size:more" aria-pressed="' + (n > 24) + '">' + 'Family Reunion &middot; ' + (n > 24 ? n : (BOXMEM[boxKey(BOX.empty, 30)] || {}).size || 30) + ' jigs' + '</button></div>' +
+    '<div class="bx-layout"><div>' +
+      '<div class="bx-box"><div class="bx-lid"><b>tied <span>&amp;</span> fried co.</b><span>' + esc(boxPackName()) + ' box</span></div>' +
+      '<div class="bx-insert">' + tiles + (n >= 24 && n < BOXMAX ? '<button type="button" class="bx-addrow" data-box="addrow">+ Add a row (3 more jigs)</button>' : '') + boxBrand(g.r || (firstFilled && firstFilled.r) || PRESETS[0].r) + '</div></div>' +
+      '<p class="bx-tip">' + (BOX.empty ? 'Rather start with a full box? <a href="#box" data-boxsize="' + n + '">Fill it with our recipes</a>.'
+                                       : 'Tap a row to change it. Rather start from scratch? <a href="#box" data-boxsize="' + n + '" data-boxempty="1">Build your own box</a>.') + '</p>' +
+    '</div><div class="bx-side"><div class="card">' + side +
+    '</div><div class="card" style="margin-top:14px">' +
+      (open ? '<div class="bx-prog"><span style="width:' + Math.round(100 * (rows - open) / rows) + '%"></span></div><p class="bx-progt">' + (rows - open) + ' of ' + rows + ' rows filled &middot; ' + (open * 3) + ' jigs to go</p>' : '') +
+      '<div class="bx-tot"><span>' + n + ' jigs at ' + money(each) + '</span><b>' + money(each * n) + '</b></div>' +
+      '<button type="button" class="primary" data-box="add"' + (open ? ' disabled' : '') + '>' + (open ? 'Fill every row to add the box' : 'Add this box to my order') + '</button>' +
+      '<div class="bx-row">' + (open ? '<button type="button" class="bx-btn2" data-box="fillrest">Fill the empty rows with our recipes</button>'
+                                     : '<button type="button" class="bx-btn2" data-box="shuffle">Shuffle the box</button>') + '</div>' +
+      '<p class="hint" style="margin-top:10px">' + (each * n >= SHOP.freeShipCents ? 'Ships free.' : 'Shipping ' + money(SHOP.shippingCents) + ', free on ' + dollars(SHOP.freeShipCents) + ' or more.') + '</p>' +
+    '</div></div></div>';
+}
+function boxNextEmpty(){ for (var i = 0; i < BOX.groups.length; i++){ if (!BOX.groups[i].r){ BOX.sel = i; return; } } }
+function homeBoxPic(){   // home page: same backdrop and colored logo as the other cards, with a level box of 12 jigs
+  var m = BOXMEM["fill:12"], g = (m ? m.groups : (HOMEBOX = HOMEBOX || boxFill(4, [], false))).slice(0, 4);
+  if (!ASSET || !BGIMG) return '<div class="ph"></div>';
+  var key = JSON.stringify(g), lead = (g[0] && g[0].r) || PRESETS[0].r, li = logoImage(lead);
+  if (HOMEPIC.k === key && HOMEPIC.url && HOMEPIC.logo) return '<img src="' + HOMEPIC.url + '" alt="A box of hand-tied crappie jigs">';
+  var W = ASSET.w, H = ASSET.h, c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d");
+  x.drawImage(BGIMG, 0, 0, W, H);
+  if (li){ x.globalAlpha = 0.85; x.drawImage(li, 55, 425, 230, 133); x.globalAlpha = 1; }
+  function rr(X, Y, w, h, r){ x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+  var bx = 300, by = 40, bw = 520, bh = 646;
+  x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 22; x.shadowOffsetY = 10;
+  var gr = x.createLinearGradient(bx, by, bx + bw, by + bh); gr.addColorStop(0, "#3a3d40"); gr.addColorStop(1, "#1f2123");
+  rr(bx, by, bw, bh, 30); x.fillStyle = gr; x.fill(); x.restore();
+  var ix = bx + 18, iy = by + 18, iw = bw - 36, ih = bh - 36;
+  x.save(); rr(ix, iy, iw, ih, 16); x.clip(); x.drawImage(BGPLAIN || BGIMG, ix - (ih * W / H - iw) / 2, iy, ih * W / H, ih); x.restore();
+  var crop = boxCrop(), gap = 12, cw = (iw - gap * 3) / 2, jh = cw * crop.h / crop.w, half = (ih - gap * 3) / 2, step = (half - jh) / 2;
+  g.forEach(function(row, k){ if (!row.r) return;
+    var t = document.createElement("canvas"); t.width = W; t.height = H; var im = recolor(row.r), d = im.data;
+    for (var q = 0; q < d.length; q += 4){ if (!boxKeep(q)) d[q + 3] = 0; } t.getContext("2d").putImageData(im, 0, 0);
+    var gx = ix + gap + (k % 2) * (cw + gap), gy = iy + gap + ((k / 2) | 0) * (half + gap);
+    for (var n = 0; n < 3; n++){ x.save(); x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 4; x.shadowOffsetY = 3;
+      x.drawImage(t, crop.x, crop.y, crop.w, crop.h, gx, gy + n * step, cw, jh); x.restore(); }
+  });
+  var s2 = document.createElement("canvas"); s2.width = 640; s2.height = Math.round(640 * H / W); var y2 = s2.getContext("2d"); y2.imageSmoothingQuality = "high"; y2.drawImage(c, 0, 0, s2.width, s2.height);
+  HOMEPIC = { k: key, url: s2.toDataURL("image/png"), logo: !!li };
+  return '<img src="' + HOMEPIC.url + '" alt="A box of hand-tied crappie jigs">';
+}
+var HOMEPIC = {};
+var HOMEBOX = null;
+function boxEditBar(){
+  var on = state.view === "build" && BOX.edit != null;
+  document.body.classList.toggle("boxediting", on);
+  var b = $("#bxedit"); if (on && b) b.querySelector("p").innerHTML = (BOX.groups[BOX.edit] && BOX.groups[BOX.edit].r ? 'Changing' : 'Building') + ' row ' + (BOX.edit + 1) + ' of your ' + esc(boxPackName()) + ' box. We tie 3 of this jig.';
+}
+boxLoad();
+var _repaint = repaint;
+repaint = function(){ _repaint(); if (state.view === "box") renderBox(); };
+var _setView = setView;
+setView = function(v, fromHash){
+  if (v !== "build" && v !== "box") BOX.edit = null;
+  _setView(v, fromHash);
+  if (state.view === "box") renderBox();
+  boxEditBar();
+};
+document.addEventListener("click", function(e){
+  var pk = e.target.closest && e.target.closest("[data-boxsize]");
+  if (pk){ e.preventDefault(); boxStart(+pk.getAttribute("data-boxsize"), pk.hasAttribute("data-boxempty")); if (state.view === "box") renderBox(); else setView("box"); return; }
+  var b = e.target.closest && e.target.closest("[data-box]"); if (!b) return;
+  var a = b.getAttribute("data-box").split(":"), g = BOX.groups[BOX.sel];
+  if (a[0] === "sel"){ BOX.sel = +a[1]; renderBox(); if (window.innerWidth < 900){ var s = document.querySelector(".bx-side"); if (s) s.scrollIntoView({ behavior: scrollBeh(), block: "start" }); } return; }
+  if (a[0] === "size"){ var n = a[1] === "more" ? (BOX.size > 24 ? BOX.size : 30) : +a[1]; if (boxTier(n) === boxTier(BOX.size)) return; boxRemember(); if (!boxRecall(BOX.empty, n)){ BOX.groups = boxFill(n / 3, BOX.groups, BOX.empty); BOX.size = n; BOX.sel = 0; } if (BOX.sel >= BOX.groups.length) BOX.sel = 0; renderBox(); say(boxPackName() + " box, " + n + " jigs."); return; }
+  if (a[0] === "swap"){ var was = !g.r, ff = BOX.groups.filter(function(x){ return x.r; })[0]; g.r = Object.assign({}, PRESETS[+a[1]].r, { weight: g.r ? g.r.weight : ff ? ff.r.weight : PRESETS[+a[1]].r.weight }); if (was) boxNextEmpty(); renderBox(); say("Row " + (BOX.sel + 1) + " is now " + PRESETS[+a[1]].name + "."); return; }
+  if (a[0] === "wt"){ if (!g.r) return; g.r.weight = a[1]; renderBox(); return; }
+  if (a[0] === "addrow"){ if (BOX.size >= BOXMAX) return; BOX.size += 3; BOX.groups = boxFill(BOX.size / 3, BOX.groups, BOX.empty); BOX.sel = BOX.groups.length - 1; renderBox(); say("Row added. " + BOX.size + " jigs."); return; }
+  if (a[0] === "delrow"){ if (BOX.size <= 24) return; BOX.groups.splice(+a[1], 1); BOX.size -= 3; BOX.sel = Math.min(BOX.sel, BOX.groups.length - 1); renderBox(); say("Row removed. " + BOX.size + " jigs."); return; }
+  if (a[0] === "fillrest"){ BOX.groups = boxFill(BOX.size / 3, BOX.groups, false); renderBox(); say("Box filled."); return; }
+  if (a[0] === "shuffle"){ BOX.groups = boxFill(BOX.size / 3, [], false); renderBox(); say("New box."); return; }
+  if (a[0] === "edit"){ BOX.edit = +a[1]; remember(); var gr = BOX.groups[BOX.edit].r, ff2 = BOX.groups.filter(function(x){ return x.r; })[0]; state.recipe = gr ? Object.assign({}, gr) : Object.assign(randomJig(), ff2 ? { weight: ff2.r.weight } : {}); state.twoTone = state.recipe.tailTop !== state.recipe.tailBottom; state.openStep = 2; setView("build"); return; }
+  if (a[0] === "save"){ if (BOX.edit != null){ var wasE = !BOX.groups[BOX.edit].r; BOX.groups[BOX.edit].r = Object.assign({}, state.recipe); BOX.sel = BOX.edit; if (wasE) boxNextEmpty(); } BOX.edit = null; setView("box"); return; }
+  if (a[0] === "cancel"){ BOX.edit = null; setView("box"); return; }
+  if (a[0] === "add"){ if (boxOpen()) return;
+    BOX.groups.forEach(function(x){ var ex = state.cart.filter(function(it){ return sameRecipe(it.recipe, x.r); })[0];
+      if (ex) ex.qty += 3; else state.cart.push({ id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), recipe: Object.assign({}, x.r), qty: 3 }); });
+    save(); setView("checkout"); say(boxPackName() + " box added."); return; }
+});
+window.addEventListener("hashchange", function(){ var v = location.hash.replace("#", ""); if (v === "box" && state.view !== "box") setView("box", true); });
+
 var hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot){ try { hot.snapshot(function(){ return { recipe: state.recipe, cart: state.cart, form: state.form }; }); } catch (e){} }
 if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
