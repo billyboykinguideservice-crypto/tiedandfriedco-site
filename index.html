@@ -1782,7 +1782,7 @@ function renderHome(){
           '<div class="tx"><h2>Shop our recipes</h2><p>Pick one of our ' + PRESETS.length + ' favorite jigs. Ready to buy in two taps.</p>' +
           '<span class="bigbtn xl full alt">See our recipes &rarr;</span></div></a>' +
         /* owner, Dec 7 2026: third way to order, a whole box of jigs */
-        '<a class="choice" href="#box" data-boxsize="12"><div class="win">' + homeBoxPic() + '</div>' +
+        '<a class="choice" href="#box" data-boxsize="12" data-boxhome><div class="win">' + homeBoxPic() + '</div>' +
           '<div class="tx"><h2>Bring home a mess</h2><p>A whole box of jigs, 6 to 60. We fill it, or you build it row by row.</p>' +
           '<span class="bigbtn xl full alt">Fill the skillet &rarr;</span></div></a>' +
       '</div>' +
@@ -2310,15 +2310,17 @@ function boxFill(n, keep, blank){   // keep the rows already there; new rows are
 var BOXMEM = {};   // each box size remembers its rows (and the big box its count), per filled / build-your-own
 function boxTier(n){ return n > 24 ? "big" : String(n); }
 function boxKey(empty, n){ return (empty ? "own:" : "fill:") + boxTier(n); }
-function boxRemember(){ if (BOX.groups.length){ BOXMEM[boxKey(BOX.empty, BOX.size)] = { size: BOX.size, sel: BOX.sel, groups: BOX.groups.map(function(g){ return { r: g.r ? Object.assign({}, g.r) : null }; }) }; boxSave(); } }
+function boxRemember(){ if (BOX.groups.length){ BOXMEM[boxKey(BOX.empty, BOX.size)] = { size: BOX.size, sel: BOX.sel, mine: !!BOX.mine, groups: BOX.groups.map(function(g){ return { r: g.r ? Object.assign({}, g.r) : null }; }) }; boxSave(); } }
 function boxRecall(empty, n){ var m = BOXMEM[boxKey(empty, n)]; if (!m) return false;
-  BOX.empty = !!empty; BOX.size = m.size; BOX.sel = Math.min(m.sel || 0, m.groups.length - 1); BOX.groups = m.groups.map(function(g){ return { r: g.r ? Object.assign({}, g.r) : null }; }); return true; }
+  BOX.empty = !!empty; BOX.mine = !!m.mine; BOX.size = m.size; BOX.sel = Math.min(m.sel || 0, m.groups.length - 1); BOX.groups = m.groups.map(function(g){ return { r: g.r ? Object.assign({}, g.r) : null }; }); return true; }
 function boxSave(){ try { ls("boxes", BOXMEM); } catch (e){} }
-function boxLoad(){ try { var m = ls("boxes"); if (m && typeof m === "object") BOXMEM = m; } catch (e){} }
-function boxStart(size, empty, fresh){
+function boxLoad(){ try { var m = ls("boxes"); if (m && typeof m === "object"){ BOXMEM = m;   // a filled box nobody changed gets new random recipes next visit (owner, Dec 7 2026)
+  Object.keys(m).forEach(function(k){ if (k.indexOf("fill:") === 0 && !m[k].mine) delete m[k]; }); } } catch (e){} }
+function boxStart(size, empty, fresh, groups){   // opening a filled box from a card: new random recipes unless the customer changed that box
   if (BOX.groups.length) boxRemember();
+  var m = BOXMEM[boxKey(!!empty, size)]; if (!empty && m && !m.mine) fresh = true;
   if (!fresh && boxRecall(!!empty, size)) return;
-  BOX.size = size; BOX.empty = !!empty; BOX.groups = boxFill(size / 3, [], !!empty); BOX.sel = 0; boxRemember(); }
+  BOX.size = size; BOX.empty = !!empty; BOX.mine = false; BOX.groups = groups ? groups.map(function(g){ return { r: g.r ? Object.assign({}, g.r) : null }; }) : boxFill(size / 3, [], !!empty); BOX.sel = 0; boxRemember(); }
 function boxBrand(r){   // the logo on the grey backdrop wears the picked row's colors, like the builder
   var li = logoImage(r);
   return '<div class="bx-brand" aria-hidden="true"><div class="lg">' + (li ? '<img src="' + li.src + '" alt="">' : '') + '</div><div class="wm">tied &amp; fried co.<small>we tie \'em. you fry \'em.</small></div></div>';
@@ -2385,7 +2387,8 @@ function renderBox(){
 }
 function boxNextEmpty(){ for (var i = 0; i < BOX.groups.length; i++){ if (!BOX.groups[i].r){ BOX.sel = i; return; } } }
 function homeBoxPic(){   // home page: same backdrop and colored logo as the other cards, with a level box of 12 jigs
-  var m = BOXMEM["fill:12"], g = (m ? m.groups : (HOMEBOX = HOMEBOX || boxFill(4, [], false))).slice(0, 4);
+  if (!HOMEBOX || HOMEBOX.p !== state.homePick) HOMEBOX = { p: state.homePick, g: boxFill(4, [], false) };   // new random box each home visit, like the other cards (owner, Dec 7 2026)
+  var g = HOMEBOX.g.slice(0, 4);
   if (!ASSET || !BGIMG) return '<div class="ph"></div>';
   var key = JSON.stringify(g), lead = (g[0] && g[0].r) || PRESETS[0].r, li = logoImage(lead);
   if (HOMEPIC.k === key && HOMEPIC.url && HOMEPIC.logo) return '<img src="' + HOMEPIC.url + '" alt="A box of hand-tied crappie jigs">';
@@ -2430,19 +2433,19 @@ setView = function(v, fromHash){
 };
 document.addEventListener("click", function(e){
   var pk = e.target.closest && e.target.closest("[data-boxsize]");
-  if (pk){ e.preventDefault(); boxStart(+pk.getAttribute("data-boxsize"), pk.hasAttribute("data-boxempty")); if (state.view === "box") renderBox(); else setView("box"); return; }
+  if (pk){ e.preventDefault(); boxStart(+pk.getAttribute("data-boxsize"), pk.hasAttribute("data-boxempty"), false, pk.hasAttribute("data-boxhome") && HOMEBOX ? HOMEBOX.g : null); if (state.view === "box") renderBox(); else setView("box"); return; }
   var b = e.target.closest && e.target.closest("[data-box]"); if (!b) return;
   var a = b.getAttribute("data-box").split(":"), g = BOX.groups[BOX.sel];
   if (a[0] === "sel"){ BOX.sel = +a[1]; renderBox(); if (window.innerWidth < 900){ var s = document.querySelector(".bx-side"); if (s) s.scrollIntoView({ behavior: scrollBeh(), block: "start" }); } return; }
-  if (a[0] === "size"){ var n = a[1] === "more" ? (BOX.size > 24 ? BOX.size : 30) : +a[1]; if (boxTier(n) === boxTier(BOX.size)) return; boxRemember(); if (!boxRecall(BOX.empty, n)){ BOX.groups = boxFill(n / 3, BOX.groups, BOX.empty); BOX.size = n; BOX.sel = 0; } if (BOX.sel >= BOX.groups.length) BOX.sel = 0; renderBox(); say(boxPackName() + " box, " + n + " jigs."); return; }
-  if (a[0] === "swap"){ var was = !g.r, ff = BOX.groups.filter(function(x){ return x.r; })[0]; g.r = Object.assign({}, PRESETS[+a[1]].r, { weight: g.r ? g.r.weight : ff ? ff.r.weight : PRESETS[+a[1]].r.weight }); if (was) boxNextEmpty(); renderBox(); say("Row " + (BOX.sel + 1) + " is now " + PRESETS[+a[1]].name + "."); return; }
-  if (a[0] === "wt"){ if (!g.r) return; g.r.weight = a[1]; renderBox(); return; }
+  if (a[0] === "size"){ var n = a[1] === "more" ? (BOX.size > 24 ? BOX.size : 30) : +a[1]; if (boxTier(n) === boxTier(BOX.size)) return; boxRemember(); if (!boxRecall(BOX.empty, n)){ BOX.groups = boxFill(n / 3, BOX.groups, BOX.empty); BOX.mine = false; BOX.size = n; BOX.sel = 0; } if (BOX.sel >= BOX.groups.length) BOX.sel = 0; renderBox(); say(boxPackName() + " box, " + n + " jigs."); return; }
+  if (a[0] === "swap"){ BOX.mine = true; var was = !g.r, ff = BOX.groups.filter(function(x){ return x.r; })[0]; g.r = Object.assign({}, PRESETS[+a[1]].r, { weight: g.r ? g.r.weight : ff ? ff.r.weight : PRESETS[+a[1]].r.weight }); if (was) boxNextEmpty(); renderBox(); say("Row " + (BOX.sel + 1) + " is now " + PRESETS[+a[1]].name + "."); return; }
+  if (a[0] === "wt"){ if (!g.r) return; BOX.mine = true; g.r.weight = a[1]; renderBox(); return; }
   if (a[0] === "addrow"){ if (BOX.size >= BOXMAX) return; BOX.size += 3; BOX.groups = boxFill(BOX.size / 3, BOX.groups, BOX.empty); BOX.sel = BOX.groups.length - 1; renderBox(); say("Row added. " + BOX.size + " jigs."); return; }
   if (a[0] === "delrow"){ if (BOX.size <= 24) return; BOX.groups.splice(+a[1], 1); BOX.size -= 3; BOX.sel = Math.min(BOX.sel, BOX.groups.length - 1); renderBox(); say("Row removed. " + BOX.size + " jigs."); return; }
   if (a[0] === "fillrest"){ BOX.groups = boxFill(BOX.size / 3, BOX.groups, false); renderBox(); say("Box filled."); return; }
-  if (a[0] === "shuffle"){ BOX.groups = boxFill(BOX.size / 3, [], false); renderBox(); say("New box."); return; }
+  if (a[0] === "shuffle"){ BOX.mine = false; BOX.groups = boxFill(BOX.size / 3, [], false); renderBox(); say("New box."); return; }
   if (a[0] === "edit"){ BOX.edit = +a[1]; remember(); var gr = BOX.groups[BOX.edit].r, ff2 = BOX.groups.filter(function(x){ return x.r; })[0]; state.recipe = gr ? Object.assign({}, gr) : Object.assign(randomJig(), ff2 ? { weight: ff2.r.weight } : {}); state.twoTone = state.recipe.tailTop !== state.recipe.tailBottom; state.openStep = 2; setView("build"); return; }
-  if (a[0] === "save"){ if (BOX.edit != null){ var wasE = !BOX.groups[BOX.edit].r; BOX.groups[BOX.edit].r = Object.assign({}, state.recipe); BOX.sel = BOX.edit; if (wasE) boxNextEmpty(); } BOX.edit = null; setView("box"); return; }
+  if (a[0] === "save"){ if (BOX.edit != null){ BOX.mine = true; var wasE = !BOX.groups[BOX.edit].r; BOX.groups[BOX.edit].r = Object.assign({}, state.recipe); BOX.sel = BOX.edit; if (wasE) boxNextEmpty(); } BOX.edit = null; setView("box"); return; }
   if (a[0] === "cancel"){ BOX.edit = null; setView("box"); return; }
   if (a[0] === "add"){ if (boxOpen()) return;
     BOX.groups.forEach(function(x){ var ex = state.cart.filter(function(it){ return sameRecipe(it.recipe, x.r); })[0];
