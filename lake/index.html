@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#B6E51E">
+<title>T&amp;F Sales</title>
+<link rel="manifest" href="/lake/manifest.json">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<style>
+  :root { --cream:#FCFBF8; --ink:#1A1A1A; --chart:#B6E51E; --lake:#34505F; --red:#C8432B; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; background:var(--cream); color:var(--ink); font:18px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:480px; margin:0 auto; padding:16px 16px 40px; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  header b { font-size:20px; } header small { color:#666; }
+  .card { background:#fff; border:2px solid var(--ink); border-radius:16px; box-shadow:4px 4px 0 var(--ink); padding:16px; margin-bottom:16px; }
+  .count { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .step { width:72px; height:72px; border-radius:50%; border:2px solid var(--ink); background:var(--cream); font-size:40px; font-weight:700; line-height:1; }
+  .step:active { background:var(--chart); }
+  .num { text-align:center; } .num b { display:block; font-size:56px; line-height:1; } .num span { font-size:16px; color:#555; }
+  .price { text-align:center; margin-top:12px; font-size:64px; font-weight:800; line-height:1; }
+  .price small { display:block; font-size:15px; font-weight:500; color:#555; margin-top:6px; }
+  .quick { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
+  .quick button { padding:10px 0; border:2px solid var(--ink); border-radius:10px; background:var(--cream); font-size:17px; font-weight:600; }
+  .quick button.on { background:var(--chart); }
+  .pay { display:grid; gap:12px; }
+  .pay button { width:100%; padding:20px; border:2px solid var(--ink); border-radius:14px; font-size:24px; font-weight:800; box-shadow:3px 3px 0 var(--ink); }
+  .pay button:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+  #bCash { background:var(--chart); } #bQR { background:#fff; } #bTap { background:var(--lake); color:#fff; }
+  .say { font-size:16px; color:#333; } .say q { font-style:italic; }
+  .log { font-size:15px; } .log div { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #eee; }
+  .log .wait { color:var(--red); }
+  .sheet { position:fixed; inset:0; background:var(--cream); display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; z-index:10; }
+  .sheet.show { display:flex; }
+  .sheet h2 { font-size:30px; margin:0 0 8px; } .sheet p { margin:6px 0; }
+  .sheet .big { font-size:64px; font-weight:800; margin:8px 0; }
+  .sheet button { margin-top:14px; padding:16px 24px; min-width:220px; border:2px solid var(--ink); border-radius:12px; font-size:20px; font-weight:700; background:#fff; }
+  .sheet button.go { background:var(--chart); }
+  #qrBox { background:#fff; padding:12px; border:2px solid var(--ink); border-radius:12px; }
+  #qrBox img { width:min(78vw,320px); height:auto; display:block; image-rendering:pixelated; }
+  .paid { background:var(--chart) !important; }
+  .bad { color:var(--red); font-weight:700; }
+  .test { background:#ffe08a; border:2px dashed var(--ink); border-radius:10px; padding:6px 10px; font-size:14px; margin-bottom:12px; display:none; }
+</style>
+</head>
+<body>
+<main>
+  <header><b>tied &amp; fried · sales</b><small id="who"></small></header>
+  <div class="test" id="testNote">TEST MODE: no real money moves.</div>
+
+  <section class="card">
+    <div class="count">
+      <button class="step" id="minus" aria-label="3 fewer jigs">−</button>
+      <div class="num"><b id="jigs">3</b><span>jigs</span></div>
+      <button class="step" id="plus" aria-label="3 more jigs">+</button>
+    </div>
+    <div class="price" id="price">$15<small>sales tax included</small></div>
+    <div class="quick" id="quick"></div>
+  </section>
+
+  <section class="pay">
+    <button id="bCash">Cash</button>
+    <button id="bQR">QR code (their phone)</button>
+    <button id="bTap">Tap card on my phone</button>
+  </section>
+
+  <section class="card say" style="margin-top:16px">
+    <b>If they ask about the price</b>
+    <p><q>It's $10 for every 3 jigs, plus $5 more on each dozen to cover sales tax. So a dozen runs $45, tax included.</q></p>
+    <p><q>We keep it in even fives with the tax already in, so nobody's digging for change on the water. The more you buy at once, the better it evens out.</q></p>
+  </section>
+
+  <section class="card log"><b>Today</b><div id="log"><p style="color:#777">No sales yet today.</p></div></section>
+</main>
+
+<div class="sheet" id="sCash">
+  <h2>Cash sale</h2><p>Did you get</p><div class="big" id="cashAmt">$15</div><p id="cashJigs">for 3 jigs?</p>
+  <button class="go" id="cashYes">Yes, got the cash</button><button id="cashNo">Cancel</button>
+</div>
+<div class="sheet" id="sQR">
+  <h2 id="qrHead">Have them scan this</h2><p id="qrSub"></p>
+  <div id="qrBox"></div>
+  <p id="qrState">Waiting for payment…</p>
+  <button id="qrDone">Close</button>
+</div>
+<div class="sheet" id="sTap">
+  <h2>Tap a card</h2>
+  <p>1. Open the <b>Stripe Terminal</b> app</p>
+  <p>2. Type this amount and tap <b>Charge</b>:</p>
+  <div class="big" id="tapAmt">$15.00</div>
+  <p>3. They tap their card or phone on the back of yours.</p>
+  <p>4. Green check = paid. Hand over the jigs.</p>
+  <p style="color:#555;font-size:15px">It shows up in the books on its own. Nothing else to do.</p>
+  <button class="go" id="tapOpen">Open Stripe Terminal</button><button id="tapDone">Close</button>
+</div>
+<div class="sheet" id="sMsg"><h2 id="msgHead"></h2><p id="msgText"></p><button class="go" id="msgOk">OK</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js" integrity="sha384-e9EFD6BGC90bkW9aDV5xbbBfzwN7G8YImHao2lfLVKV/hPB0E0go+H3I64h7oHtA" crossorigin="anonymous"></script>
+<script>
+(function () {
+  const API = 'https://script.google.com/macros/s/AKfycbzA7yxriwvtiWu3ncTdD9s7fWtNZSAh9CH_7-zmfPZSjwnbq9bdJBxxv-zhHnbpst1j/exec';
+  const $ = id => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  if (q.get('k')) { localStorage.setItem('lakeKey', q.get('k')); history.replaceState(null, '', '/lake/'); }
+  const KEY = localStorage.getItem('lakeKey') || '';
+  let P = { per3: 10, perDozen: 5, min: 3, max: 120 };
+  let jigs = 3;
+  const price = n => P.per3 * n / 3 + P.perDozen * Math.ceil(n / 12);
+  const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
+
+  function call(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ k: KEY }, body)) })
+      .then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'Something went wrong'); return j; });
+  }
+  function show(id, on) { $(id).classList.toggle('show', on); }
+  function msg(head, text) { $('msgHead').textContent = head; $('msgText').textContent = text; show('sMsg', true); }
+  $('msgOk').onclick = () => show('sMsg', false);
+
+  function render() {
+    $('jigs').textContent = jigs;
+    $('price').firstChild.nodeValue = money(price(jigs));
+    [...$('quick').children].forEach(b => b.classList.toggle('on', Number(b.dataset.n) === jigs));
+  }
+  [3, 6, 12, 24].forEach(n => { const b = document.createElement('button'); b.dataset.n = n; b.textContent = n; b.onclick = () => { jigs = n; render(); }; $('quick').appendChild(b); });
+  $('minus').onclick = () => { jigs = Math.max(P.min, jigs - 3); render(); };
+  $('plus').onclick = () => { jigs = Math.min(P.max, jigs + 3); render(); };
+
+  // ----- today's log + offline queue for cash -----
+  const today = () => new Date().toLocaleDateString();
+  function loadLog() { try { const l = JSON.parse(localStorage.getItem('lakeLog') || '{}'); return l.day === today() ? l : { day: today(), rows: [] }; } catch (e) { return { day: today(), rows: [] }; } }
+  function saveLog(l) { localStorage.setItem('lakeLog', JSON.stringify(l)); drawLog(); }
+  function drawLog() {
+    const l = loadLog(); if (!l.rows.length) return;
+    let total = 0;
+    $('log').innerHTML = l.rows.slice().reverse().map(r => { total += r.price; return '<div><span>' + r.time + ' · ' + r.how + ' · ' + r.jigs + ' jigs</span><span' + (r.pending ? ' class="wait">' : '>') + money(r.price) + (r.pending ? ' (will send)' : '') + '</span></div>'; }).join('') +
+      '<div><b>Total</b><b>' + money(total) + '</b></div>';
+  }
+  function addLog(how, n, p, pending, uid) { const l = loadLog(); l.rows.push({ time: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), how, jigs: n, price: p, pending: !!pending, uid }); saveLog(l); }
+  function queue() { try { return JSON.parse(localStorage.getItem('lakeQueue') || '[]'); } catch (e) { return []; } }
+  function flush() {
+    const qd = queue(); if (!qd.length) return;
+    const item = qd[0];
+    call({ action: 'lakeCash', jigs: item.jigs }).then(() => {
+      localStorage.setItem('lakeQueue', JSON.stringify(queue().filter(x => x.uid !== item.uid)));
+      const l = loadLog(); l.rows.forEach(r => { if (r.uid === item.uid) r.pending = false; }); saveLog(l); flush();
+    }).catch(() => {});
+  }
+  setInterval(flush, 30000); addEventListener('online', flush);
+
+  // ----- cash -----
+  $('bCash').onclick = () => { $('cashAmt').textContent = money(price(jigs)); $('cashJigs').textContent = 'for ' + jigs + ' jigs?'; show('sCash', true); };
+  $('cashNo').onclick = () => show('sCash', false);
+  $('cashYes').onclick = () => {
+    const n = jigs, p = price(n), uid = Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+    show('sCash', false);
+    call({ action: 'lakeCash', jigs: n }).then(() => { addLog('Cash', n, p); msg('Logged ✓', money(p) + ' cash for ' + n + ' jigs. Hand over the jigs.'); })
+      .catch(e => {
+        if (/not valid/i.test(e.message)) return msg('Link problem', e.message);
+        localStorage.setItem('lakeQueue', JSON.stringify(queue().concat([{ uid, jigs: n }]))); addLog('Cash', n, p, true, uid);
+        msg('Saved ✓', 'No signal right now. This cash sale is saved on your phone and sends itself when you have signal. Hand over the jigs.');
+      });
+  };
+
+  // ----- QR code -----
+  let poll = null;
+  $('bQR').onclick = () => {
+    const n = jigs, p = price(n);
+    $('qrHead').textContent = 'Getting the code…'; $('qrSub').textContent = n + ' jigs · ' + money(p); $('qrBox').innerHTML = ''; $('qrState').textContent = '';
+    $('qrBox').classList.remove('paid'); show('sQR', true);
+    call({ action: 'lakeQR', jigs: n }).then(r => {
+      const qr = qrcode(0, 'M'); qr.addData(r.url); qr.make();
+      $('qrBox').innerHTML = qr.createImgTag(8, 8, 'Payment QR code');
+      $('qrHead').textContent = 'Have them scan this';
+      $('qrState').textContent = 'Waiting for payment… Don\'t hand over jigs until this turns green.';
+      let tries = 0;
+      poll = setInterval(() => {
+        if (++tries > 200) { clearInterval(poll); $('qrState').textContent = 'Timed out. Close and try again.'; return; }
+        call({ action: 'lakeStatus', id: r.id }).then(s => {
+          if (s.paid) { clearInterval(poll); $('qrBox').classList.add('paid'); $('qrHead').textContent = 'PAID ✓'; $('qrState').innerHTML = '<b>' + money(p) + ' received. Hand over the jigs.</b>'; addLog('QR', n, p); }
+          else if (s.expired) { clearInterval(poll); $('qrState').textContent = 'This code expired. Close and make a new one.'; }
+        }).catch(() => {});
+      }, 3000);
+    }).catch(e => { $('qrHead').textContent = 'Couldn\'t make the code'; $('qrState').innerHTML = '<span class="bad">' + e.message + '</span><br>No signal? Take cash, or use the tap.'; });
+  };
+  $('qrDone').onclick = () => { clearInterval(poll); show('sQR', false); };
+
+  // ----- card tap (Stripe Terminal app) -----
+  $('bTap').onclick = () => { $('tapAmt').textContent = '$' + price(jigs).toFixed(2); show('sTap', true); };
+  $('tapDone').onclick = () => show('sTap', false);
+  $('tapOpen').onclick = () => { location.href = 'intent://#Intent;package=com.stripe.standalonepos.android;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=com.stripe.standalonepos.android') + ';end'; };
+
+  // ----- start -----
+  if (!KEY) msg('Link needed', 'Open this page from the link Billy texted you once. After that, the icon on your home screen works.');
+  call({ action: 'lakePrices' }).then(r => { P = r; if (r.test) $('testNote').style.display = 'block'; render(); }).catch(() => {});
+  render(); drawLog(); flush();
+})();
+</script>
+</body>
+</html>
