@@ -841,7 +841,9 @@ var FINISH = {
   bodies: [
     { id:"tinsel", label:"Tinsel", hint:"Metallic tinsel chenille: reflective Mylar cut and twisted. The classic crappie jig body, most flash." },
     { id:"fuzzy",  label:"Fuzzy", hint:"Regular chenille (size 2, medium): solid and fuzzy, like Dennis's jig in the photo. Includes fluorescent colors." },
-    { id:"pearl",  label:"Pearl", hint:"Pearl chenille: dense chenille made of pearl Mylar, a softer sparkle than tinsel." }
+    { id:"pearl",  label:"Pearl", hint:"Pearl chenille: dense chenille made of pearl Mylar, a softer sparkle than tinsel." },
+    { id:"ultra",  label:"Ultra", hint:"Ultra chenille: tight, velvety chenille that keeps its color wet. A slim, smooth body." },
+    { id:"rayon",  label:"Rayon", hint:"Rayon chenille: soft chenille with a silky sheen, brighter than regular chenille." }
   ],
   marabou: [
     { id:"marabou",  label:"Marabou", hint:"Strung marabou (blood quill): soft and fluffy, breathes in the water at the slightest twitch." },
@@ -907,7 +909,11 @@ var CATALOG = {
       ["041","Tan","#A0986D","Biscuit"],["045","Root Beer","#634625","Sorghum"],["047","Brown","#2A3021","Pecan Pie"],["050","Golden Olive","#7F951D","Sweet Relish"],["062","Green","#28781E","Green Bean"],
       ["104","Light Pink","#E2A6B3","Strawberry Milk"],["125","Pearl Gray","#93A693","Dumplings"],["181","Peach","#D8976B","Peach Cobbler"],["194","Peacock","#255222","Gumbo"],
       ["502","Fl. Yellow","#AFEC08","Lemon Chess"],["505","Fl. Fire Orange","#E36623","Crawfish"],["511","Fl. Cerise","#DD2C9F","Pickled Beets"]],
-      "mat", "pearl", "pc-", "pearl chenille (medium)")
+      "mat", "pearl", "pc-", "pearl chenille (medium)"),
+    /* Dec 7 2026 (owner): Dennis's own Ultra Chenille (medium) and rayon chenille, shown only while the Inventory tab has them.
+       New names PROPOSED (owner to OK): Blueberry Muffin, Snap Peas, Fried Chicken, Mud Pie; Smokehouse reused for Dark Gray. */
+    cls([["", "Fl. Pink", "#F7338A", "Pink Lemonade"], ["", "Red", "#B3121B", "Red Beans"], ["", "Wine", "#5A1630", "Muscadine Wine"], ["", "Dark Olive", "#33361A", "Pot Likker"], ["", "Purple", "#4B2380", "Muscadine"], ["", "Olive", "#55562A", "Collard Greens"], ["", "Fl. Chartreuse", "#B8F01E", "Pickle Juice"], ["", "Kingfisher Blue", "#1F7FC4", "Blueberry Muffin"], ["", "Caddis Green", "#4E7A2C", "Snap Peas"], ["", "Worm Green", "#8E9A2A", "Butter Beans"], ["", "Fl. Yellow", "#EEF20A", "Lemon Chess"], ["", "Yellow", "#F4D21F", "Cornmeal"], ["", "White", "#EEEDE6", "Buttermilk"], ["", "Black", "#141414", "Cast Iron"], ["", "Dark Tan", "#8A6A42", "Fried Chicken"], ["", "Tan", "#C29A62", "Biscuit"], ["", "Brown", "#5A3418", "Pecan Pie"], ["", "Golden Brown", "#9A5A12", "Hushpuppy"], ["", "Dark Brown", "#2E1A0E", "Chicory"], ["", "Worm Brown", "#6B4A33", "Mud Pie"], ["", "Cream", "#E8DDB5", "Banana Pudding"], ["", "Fl. Orange", "#F7860F", "Sweet Potato"], ["", "Burnt Orange", "#B04A0C", "Pumpkin Pie"], ["", "Light Gray", "#A3A7A6", "Dumplings"], ["", "Dark Gray", "#4A4D4F", "Smokehouse"], ["", "Fl. Cerise", "#E0279E", "Pickled Beets"]], "mat", "ultra", "uc-", "Ultra Chenille size 2 (medium)", { supplier: "Barlow's" }),
+    cls([["", "White", "#F2F1EC", "Buttermilk"], ["", "Red", "#C0141E", "Red Beans"], ["", "Blue", "#2552B8", "Blue Plate"], ["", "Purple", "#5B2C93", "Muscadine"], ["", "Pink", "#F38DB4", "Strawberry Cake"], ["", "Orange", "#F06A12", "Marmalade"], ["", "Yellow", "#F6D62A", "Cornmeal"], ["", "Green", "#2E8B3A", "Green Bean"], ["", "Brown", "#5C3519", "Pecan Pie"]], "mat", "rayon", "rc-", "rayon chenille (medium)", { supplier: "Dennis" })
   ),
   // Tail (top or bottom). Key stays "marabou" for older saved recipes; it now holds all three tail materials.
   marabou: [].concat(
@@ -970,7 +976,15 @@ var START_STOCK = {
 var FULLCAT = { weights: CATALOG.weights.slice(), heads: CATALOG.heads, eyes: CATALOG.eyes, bodies: CATALOG.bodies, marabou: CATALOG.marabou };
 var FINISH_ALL = { heads: FINISH.heads.slice(), eyes: FINISH.eyes.slice(), bodies: FINISH.bodies.slice(), marabou: FINISH.marabou.slice() };
 var STOCK_LIVE = false;
-function stockHas(av, k, id){ var a = av[k]; if (!a) return false; return Array.isArray(a) ? a.indexOf(id) > -1 : Object.prototype.hasOwnProperty.call(a, id); }
+function stockHas(av, k, id){ var a = av[k]; if (!a) return false; return Array.isArray(a) ? a.indexOf(id) > -1 : (Object.prototype.hasOwnProperty.call(a, id) && a[id] > 0); }
+/* Dec 7 2026 (owner): the builder only offers what's on Dennis's bench (Inventory tab), and options come back on their own
+   when the Inventory tab is restocked. Our recipes stay for sale even when a part is off the bench (we order it after);
+   SELL = everything the backend will take an order for (on hand OR at Barlow's). */
+var SELL = null;
+function sellable(k, id){ if (k === "eyes" && id === "none") return true;
+  if (!SELL) return FULLCAT[k].some(function(o){ return o.id === id; });
+  var a = SELL[k]; return !!a && Object.prototype.hasOwnProperty.call(a, id); }
+function ourRecipe(r){ return PRESETS.some(function(p){ var q = p.r; return q.head === r.head && q.eye === r.eye && q.body === r.body && q.tailTop === r.tailTop && q.tailBottom === r.tailBottom; }); }
 function applyStock(av){
   var w = FULLCAT.weights.filter(function(o){ return stockHas(av, "weights", o.id); });
   CATALOG.weights = w.length ? w : FULLCAT.weights.slice();
@@ -983,8 +997,9 @@ function applyStock(av){
   });
 }
 function inStock(k, id){ return CATALOG[k].some(function(o){ return o.id === id; }); }
-function recipeOK(r){ return inStock("weights", r.weight) && inStock("heads", r.head) && inStock("eyes", r.eye) && inStock("bodies", r.body) && inStock("marabou", r.tailTop) && inStock("marabou", r.tailBottom); }
+function recipeOK(r){ return sellable("weights", r.weight) && sellable("heads", r.head) && sellable("eyes", r.eye) && sellable("bodies", r.body) && sellable("marabou", r.tailTop) && sellable("marabou", r.tailBottom); }
 function fixRecipe(r){
+  if (ourRecipe(r) && recipeOK(r)) return r;
   function pick(k, id){ if (inStock(k, id)) return id; var cur = FULLCAT[k].filter(function(o){ return o.id === id; })[0];
     if (!cur) return CATALOG[k][0].id; var n = nearestIn(k, cur[CLASSF[k]], cur); return inStock(k, n.id) ? n.id : CATALOG[k][0].id; }
   if (!inStock("weights", r.weight)) r.weight = CATALOG.weights[0].id;
@@ -999,8 +1014,8 @@ function fixRecipe(r){
    Dec 6 2026 (owner): list every Barlow's color from the first paint, even ones not on the bench; we buy material after
    the order. Until the backend answers, the whole Barlow's catalog shows and START_STOCK only steers random jigs.
    Hareline squirrel tails stay out. */
-["heads","eyes","bodies","marabou"].forEach(function(k){ FULLCAT[k] = FULLCAT[k].filter(function(o){ return !o.supplier || o.supplier === "Barlow's"; }); });
-applyStock((function(){ var a = {}; Object.keys(FULLCAT).forEach(function(k){ a[k] = FULLCAT[k].map(function(o){ return o.id; }); }); return a; })());
+["heads","eyes","bodies","marabou"].forEach(function(k){ FULLCAT[k] = FULLCAT[k].filter(function(o){ return !o.supplier || o.supplier === "Barlow's" || o.supplier === "Dennis"; }); });
+applyStock(START_STOCK);   // Dec 7 2026 (owner): bench only, not the whole Barlow's catalog
 var TOORDER = {};
 ["heads","eyes","bodies","marabou"].forEach(function(k){ TOORDER[k] = {}; FULLCAT[k].forEach(function(o){ if (o.id !== "none" && START_STOCK[k].indexOf(o.id) < 0) TOORDER[k][o.id] = true; }); });
 var DELAY_MSG = "Please note: some of these colors need material we have to order, so these jigs may take longer than our usual " + SHOP.shipPromise + ". We'll make your jigs a priority as soon as the materials arrive.";
@@ -1242,6 +1257,8 @@ function recolor(r){
       case "glow": shade(C, code * 0.6 + 0.35, out); mix(out, WH, 0.06); break;
       case "holo": shade(C, code * 1.2, out); mix(out, hue(((x * 0.09 + y * 0.06) % 6 + 6) % 6), 0.22); h = hsh(x >> 1, y >> 1); if (h > 0.9) mix(out, WH, 0.45); break;
       case "fuzzy": shade(C, code * 0.85, out); break;
+      case "ultra": shade(C, code * 0.7, out); break;
+      case "rayon": shade(C, code * 1.15 + 0.08, out); if (hsh(x >> 1, y) > 0.93) mix(out, WH, 0.18); break;
       case "kip": shade(C, code * 1.25 + 0.3 * Math.sin(y * 0.8 + x * 0.12), out); break;
       case "squirrel":
         var sc = sqCol(C, o), t = (x - TL.a) / ((TL.b - TL.a) || 1), j = (hsh(7, y >> 1) - 0.5) * 0.14;
@@ -1557,11 +1574,11 @@ function accStep(n, title, sum, body, ord){
 function renderBuilder(){
   var r = state.recipe, two = state.twoTone || r.tailTop !== r.tailBottom;
   var eyes = CATALOG.eyes.slice().sort(function(a, b){ return (a.id === "none") - (b.id === "none"); });
-  var fw = find(CATALOG.weights, r.weight), tt = find(CATALOG.marabou, r.tailTop), tb = find(CATALOG.marabou, r.tailBottom);
+  var fw = find(FULLCAT.weights, r.weight), tt = find(FULLCAT.marabou, r.tailTop), tb = find(FULLCAT.marabou, r.tailBottom);
   var h = accStep(1, "Size", fw ? esc(fw.label) : "", function(){ return chipGroup("weight", "Head weight", CATALOG.weights, r.weight, function(i){ return i.hook + " hook"; }); });
-  h += accStep(2, "Head color", stepSum(find(CATALOG.heads, r.head), "head"), function(){ return pileGroup("head", "Paint", CATALOG.heads, r.head); });
-  h += accStep(3, "Eye", stepSum(find(CATALOG.eyes, r.eye), "eye"), function(){ return pileGroup("eye", "Eye color", eyes, r.eye); });
-  h += accStep(4, "Body color", stepSum(find(CATALOG.bodies, r.body), "body"), function(){ return pileGroup("body", "Chenille", CATALOG.bodies, r.body); });
+  h += accStep(2, "Head color", stepSum(find(FULLCAT.heads, r.head), "head"), function(){ return pileGroup("head", "Paint", CATALOG.heads, r.head); });
+  h += accStep(3, "Eye", stepSum(find(FULLCAT.eyes, r.eye), "eye"), function(){ return pileGroup("eye", "Eye color", eyes, r.eye); });
+  h += accStep(4, "Body color", stepSum(find(FULLCAT.bodies, r.body), "body"), function(){ return pileGroup("body", "Chenille", CATALOG.bodies, r.body); });
   h += accStep(5, "Tail color", two ? stepSum(tt, "tail") + ' <span class="acc-over">over</span> ' + stepSum(tb, "tail") : stepSum(tb, "tail"), function(){
     return '<label class="chk big2"><input type="checkbox" id="twotone"' + (two ? " checked" : "") + '> Two colors in the tail</label>' +
       (two ? tailTwoHTML(r, tt, tb) : pileGroup("tail", "Tail color", CATALOG.marabou, r.tailBottom)); });
@@ -1651,7 +1668,7 @@ function getQuote(){
 function loadStock(){
   return fetch(API + "?a=availability").then(function(r){ return r.json(); }).then(function(av){
     if (!av || !av.ok) return;
-    applyStock(av); STOCK_LIVE = true;
+    applyStock(av); SELL = av; STOCK_LIVE = true;
     TOORDER = {}; var to = av.toOrder || {}; Object.keys(to).forEach(function(k){ TOORDER[k] = {}; (to[k] || []).forEach(function(id){ TOORDER[k][id] = true; }); });
     if (state.view === "recipes" && typeof renderRecipes === "function") renderRecipes();
     fixRecipe(state.recipe);
@@ -2081,7 +2098,7 @@ document.addEventListener("click", function(ev){
     remember();
     if (k === "tail"){ state.recipe.tailTop = v; state.recipe.tailBottom = v; } else state.recipe[k] = v;
     if (k === "tailTop" || k === "tailBottom"){            // both halves of a two-tone tail are one material
-      var other = k === "tailTop" ? "tailBottom" : "tailTop", m = find(CATALOG.marabou, v).mat, oo = find(CATALOG.marabou, state.recipe[other]);
+      var other = k === "tailTop" ? "tailBottom" : "tailTop", m = find(FULLCAT.marabou, v).mat, oo = find(FULLCAT.marabou, state.recipe[other]);
       if (oo.mat !== m) state.recipe[other] = nearestIn("marabou", m, oo).id;
       if (k === "tailTop" && state.tailSide !== "bottom"){ state.tailSide = "bottom"; refresh(null, '[data-act="tside:bottom"]'); say("Top color set. Now tap a color for the bottom."); return; }
     }
