@@ -1545,7 +1545,7 @@ function gwHTML(){
 var PILE_LABEL = {
   head: { solid:"Regular", pearl:"Pearl", metal:"Metallic", candy:"Candy (see-through shine)", flake:"Flake & pepper", glow:"Glow in the dark", matte:"Flat (no shine)" },
   eye:  { noeye:"", solid:"Regular", holo:"Holographic", pearl:"Pearl & chrome" },
-  body: { tinsel:"Sparkle", fuzzy:"Fuzzy", pearl:"Pearl" },
+  body: { tinsel:"Sparkle", fuzzy:"Fuzzy", pearl:"Pearl", ultra:"Ultra chenille", rayon:"Rayon chenille" },
   tail: { marabou:"Fluffy (marabou)", kip:"Straight hair (kiptail)", squirrel:"Squirrel hair" }
 };
 function tileHTML(key, i, selId, tags){
@@ -1558,7 +1558,9 @@ function pileGroup(key, label, items, selId, tags){
   var order = [], by = {};
   items.forEach(function(i){ var c = i.id === "none" ? "noeye" : (i.fin || i.mat || ""); if (!by[c]){ by[c] = []; order.push(c); } by[c].push(i); });
   var body = order.length < 2 ? '<div class="pile" role="group" aria-label="' + label + '">' + items.map(function(i){ return tileHTML(key, i, selId, tags); }).join("") + '</div>'
-    : order.map(function(c){ var nm = L[c] || ""; return (nm ? '<div class="pile-sub">' + esc(nm) + '</div>' : '') + '<div class="pile" role="group" aria-label="' + esc(label + (nm ? ", " + nm : "")) + '">' + by[c].map(function(i){ return tileHTML(key, i, selId, tags); }).join("") + '</div>'; }).join("");
+    : (function(){ var segs = [];   // a group with no heading (No eye) joins the pile before it, so no stray half-empty rows
+        order.forEach(function(c){ var nm = L[c] || ""; if (!nm && segs.length) segs[segs.length - 1].items = segs[segs.length - 1].items.concat(by[c]); else segs.push({ nm: nm, items: by[c].slice() }); });
+        return segs.map(function(s){ return (s.nm ? '<div class="pile-sub">' + esc(s.nm) + '</div>' : '') + '<div class="pile" role="group" aria-label="' + esc(label + (s.nm ? ", " + s.nm : "")) + '">' + s.items.map(function(i){ return tileHTML(key, i, selId, tags); }).join("") + '</div>'; }).join(""); })();
   return '<div class="opt pileopt"><div class="opt-h"><span>' + label + '</span><span class="val">' + esc(here ? (here.id === "none" ? "No eye" : (here.brand || here.name)) : "") + '</span></div>' + body + '</div>';
 }
 /* Builder steps fold open one at a time (owner, Dec 4 2026): pick a color and the next step opens. */
