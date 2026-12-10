@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://tiedandfriedco.com/">
 <meta property="og:title" content="tied &amp; fried co. | Custom crappie jigs, hand-tied to your recipe">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tiedandfriedco.com/#org", "name": "tied & fried co.", "url": "https://tiedandfriedco.com/", "logo": "https://tiedandfriedco.com/favicon.png", "email": "hello@tiedandfriedco.com", "description": "Hand-tied crappie hair jigs, made to order in Mississippi.", "sameAs": ["https://www.facebook.com/profile.php?id=61597254127661", "https://www.instagram.com/tiedandfriedco/", "https://www.youtube.com/@tiedandfriedco", "https://www.tiktok.com/@tiedandfriedco"]}, {"@type": "WebSite", "@id": "https://tiedandfriedco.com/#site", "name": "tied & fried co.", "url": "https://tiedandfriedco.com/", "publisher": {"@id": "https://tiedandfriedco.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tiedandfriedco.com/#org", "name": "tied & fried co.", "url": "https://tiedandfriedco.com/", "logo": "https://tiedandfriedco.com/favicon.png", "email": "hello@tiedandfriedco.com", "description": "Hand-tied crappie hair jigs, made to order.", "sameAs": ["https://www.facebook.com/profile.php?id=61597254127661", "https://www.instagram.com/tiedandfriedco/", "https://www.youtube.com/@tiedandfriedco", "https://www.tiktok.com/@tiedandfriedco"]}, {"@type": "WebSite", "@id": "https://tiedandfriedco.com/#site", "name": "tied & fried co.", "url": "https://tiedandfriedco.com/", "publisher": {"@id": "https://tiedandfriedco.com/#org"}}]}</script>
 <meta property="og:description" content="Crappie jigs tied by hand, to your recipe. we tie 'em. you fry 'em.">
 <meta property="og:image" content="https://tiedandfriedco.com/og.png">
 <meta name="description" content="Custom hand-tied crappie hair jigs. Pick the head, body and tail colors; we tie 'em, you fry 'em.">
@@ -765,6 +765,48 @@ main.wrap{min-height:100vh}  /* SEO (Dec 10 2026): footer stays below the fold w
 /* home club card lines up with the cards above it on phones, and shows the whole jig picture */
 @media (max-width:700px){.rotm-home .rh-pic img{aspect-ratio:auto;object-fit:fill}}
 @media (max-width:600px){.rotm-home{padding-left:14px;padding-right:14px}.rotm-home.sec{padding-top:26px}.rotm-home .rh{box-shadow:4px 4px 0 var(--ink)}}
+
+/* Phone pass (Dec 10 2026): same side margins, same card padding, bigger text for older eyes */
+@media (max-width:600px){
+  body{font-size:17px}
+  .hm{padding-left:16px;padding-right:16px}
+  .hm.rpage{padding-left:0;padding-right:0}
+  .band .hm{padding:36px 16px}
+  .sec{padding-top:40px}
+  .steps{gap:10px;margin-top:16px}
+  .steps div,.steps.big div{padding:14px 16px;display:flex;gap:14px;align-items:center}
+  .steps b,.steps.big b{font-size:34px;margin:0;flex:0 0 74px}
+  .steps.big p{font-size:18px;line-height:1.35}
+  .pk{padding:16px 18px;gap:4px}
+  .pk .nm{font-size:26px}
+  .pk a + a{font-size:16px}
+  .rgrid2{gap:14px}
+  .rc2{padding:12px}
+  .rc2 .nm{font-size:24px}
+  .rc2 .rlab small,.buyrow .howmany small{font-size:15px}
+  .crew figcaption{padding:12px 14px 14px}
+  .crew p{font-size:16px;line-height:1.4}
+  .crew .cw-role{font-size:13px}
+  .choice .tx p{font-size:16px;line-height:1.3}
+  .fine,.fine.big,.hint,p.hint,.pane-hint,.pane-sub{font-size:16px}
+  .acc-c,.acc-n,.acc-v,.acc-over,.tr-ask,.randbtn{font-size:15px}
+  .rotm-home .rh-kick{font-size:14px}
+  .rotm-home .rh-pic{max-width:280px;margin:0 auto;width:100%}
+  .rotm-home p{font-size:17px}
+  .faq summary{font-size:19px}
+  .faq details p{font-size:17px}
+  .fnav{font-size:17px;gap:4px 20px}
+  .fnav a{padding:8px 0}
+  .bx-rec{font-size:14px}
+  .h3hero .fine.big{font-size:15px;line-height:1.4}
+  .rgrid2 .rc2{display:grid;grid-template-columns:42% minmax(0,1fr);gap:8px 12px;align-items:center}
+  .rgrid2 .rc2>*{grid-column:1 / -1}
+  .rgrid2 .rc2 .pic{grid-column:1;grid-row:1}
+  .rgrid2 .rc2 .nm{grid-column:2;grid-row:1;margin:0;font-size:22px}
+  .rgrid2 .rc2 .rfirst{margin-top:0;padding-top:4px}
+  .bx-big{max-width:240px;margin-left:auto;margin-right:auto}
+  .bx-h3{font-size:14px}
+}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e43ca5ca48354ad9935adc6833a29f79"}'></script>
 </head>
@@ -1992,14 +2034,14 @@ function renderHome(){
       '<div class="choose">' +
         /* owner, Dec 4 2026 11:13 pm: the custom builder comes first, above the recipes */
         '<a class="choice" href="#build"><div class="win">' + jigIMG(state.recipe) + '</div>' +
-          '<div class="tx"><h2>Build your own jig</h2><p>Pick every color yourself and watch your jig come together.</p>' +
+          '<div class="tx"><h2>Build your own jig</h2><p>Pick every color. Watch it come together.</p>' +
           '<span class="bigbtn xl full">Start building &rarr;</span></div></a>' +
         '<a class="choice" href="#recipes"><div class="win">' + jigIMG(pa.r) + '</div>' +
-          '<div class="tx"><h2>Shop our recipes</h2><p>Pick one of our ' + PRESETS.length + ' favorite jigs. Ready to buy in two taps.</p>' +
+          '<div class="tx"><h2>Shop our recipes</h2><p>Pick one of our ' + PRESETS.length + ' favorite jigs, ready to buy.</p>' +
           '<span class="bigbtn xl full alt">See our recipes &rarr;</span></div></a>' +
         /* owner, Dec 7 2026: third way to order, a whole box of jigs */
         '<a class="choice" href="#box" data-boxsize="12" data-boxhome><div class="win">' + homeBoxPic() + '</div>' +
-          '<div class="tx"><h2>Bring home a mess</h2><p>A whole box of jigs, 6 to 60. We fill it, or you build it row by row.</p>' +
+          '<div class="tx"><h2>Bring home a mess</h2><p>A box of 6 to 60 jigs. We fill it or you do.</p>' +
           '<span class="bigbtn xl full alt">Fill the skillet &rarr;</span></div></a>' +
       '</div>' +
       '<p class="fine big">From ' + money(eachCents(24)) + ' a jig · ' + SHOP.minOrder + ' jigs minimum · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more · ships in ' + esc(SHOP.shipPromise) + '</p>' +
