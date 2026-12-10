@@ -1,0 +1,38 @@
+# SEO build: whenever the site changes, rebuild the jig recipe pages, sitemap and robots from index.html,
+# check every page, and commit the result. Then tell Bing (IndexNow) which pages changed.
+# If the check fails, nothing is committed and the live site stays as it was.
+name: SEO build
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "**/index.html", "tools/seo/**", ".github/workflows/seo.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: seo, cancel-in-progress: false }
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm i --no-save puppeteer-core@23
+      - name: Build and check
+        env: { CHROME: /usr/bin/google-chrome }
+        run: node tools/seo/build.mjs .
+      - name: Commit if anything changed
+        id: commit
+        run: |
+          git add -A jigs img/jigs sitemap.xml robots.txt
+          if git diff --cached --quiet; then echo "changed=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "changed=$(git diff --cached --name-only | grep -E '(^|/)index.html$' | sed -E 's#index.html$##' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          git -c user.name="tied & fried SEO bot" -c user.email="actions@users.noreply.github.com" commit -m "SEO: rebuild recipe pages and sitemap"
+          git push
+      - name: Tell Bing (IndexNow)
+        if: steps.commit.outputs.changed != ''
+        run: |
+          urls=$(for p in ${{ steps.commit.outputs.changed }}; do printf '"https://tiedandfriedco.com/%s",' "$p"; done)
+          curl -s -X POST https://api.indexnow.org/indexnow -H 'content-type: application/json' \
+            -d "{\"host\":\"tiedandfriedco.com\",\"key\":\"faada34d67f5c3db953d95cb346e92ee\",\"keyLocation\":\"https://tiedandfriedco.com/faada34d67f5c3db953d95cb346e92ee.txt\",\"urlList\":[${urls%,}]}" || true
