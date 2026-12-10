@@ -1524,9 +1524,12 @@ function save(){ ls("recipe", state.recipe); ls("cart", state.cart); ls("orders"
 function remember(){ state.mineMsg = ""; var last = state.hist[state.hist.length - 1], cur = JSON.stringify({ r: state.recipe, t: state.twoTone }); if (last !== cur){ state.hist.push(cur); if (state.hist.length > 80) state.hist.shift(); } state.fut = []; }
 function totalJigs(){ return state.cart.reduce(function(n, i){ return n + i.qty; }, 0); }
 function eachCents(n){ for (var i = 0; i < SHOP.priceTiers.length; i++){ if (n >= SHOP.priceTiers[i].min) return SHOP.priceTiers[i].cents; } return SHOP.priceTiers[SHOP.priceTiers.length - 1].cents; }
+/* Recipe of the Month club members (signed in with their club email): 10% off + free shipping at $50. The backend checks this again at checkout. */
+function clubPerk(){ var d = typeof acct !== "undefined" && acct.data; return d && d.club ? { pct: Number(d.clubPct) || 0.1, at: Math.round((Number(d.clubFreeShipAt) || 50) * 100) } : null; }
+function freeShipAt(){ var p = clubPerk(); return p ? p.at : SHOP.freeShipCents; }
 function totals(cart){
-  var n = cart.reduce(function(a, i){ return a + i.qty; }, 0), each = eachCents(n), sub = n * each, ship = n && sub < SHOP.freeShipCents ? SHOP.shippingCents : 0;
-  return { n: n, each: each, sub: sub, ship: ship, total: sub + ship };
+  var p = clubPerk(), n = cart.reduce(function(a, i){ return a + i.qty; }, 0), each = p ? Math.round(eachCents(n) * (1 - p.pct)) : eachCents(n), sub = n * each, ship = n && sub < freeShipAt() ? SHOP.shippingCents : 0;
+  return { n: n, each: each, sub: sub, ship: ship, total: sub + ship, club: !!p };
 }
 function sameRecipe(a, b){ return JSON.stringify(a) === JSON.stringify(b); }
 function say(msg){ var el = $("#live"); if (el) el.textContent = msg; }
@@ -1591,12 +1594,12 @@ function paneShipText(each){
 }
 function dollars(c){ return c % 100 ? money(c) : "$" + (c / 100); }
 function shipText(tt){ return tt.n && !tt.ship ? "Free" : money(tt.ship); }
-function freeShipNudge(sub){ var left = SHOP.freeShipCents - sub; return left > 0 ? "Add " + money(left) + " more for free shipping." : "Your order ships free."; }
+function freeShipNudge(sub){ var left = freeShipAt() - sub; return left > 0 ? "Add " + money(left) + " more for free shipping." : "Your order ships free."; }
 function packPrice(n){ var c = eachCents(n); return money(c) + " a jig · " + money(c * n); }
 function packFor(n){ for (var i = 0; i < SHOP.priceTiers.length; i++){ if (n >= SHOP.priceTiers[i].min) return SHOP.priceTiers[i]; } return SHOP.priceTiers[SHOP.priceTiers.length - 1]; }
 function tierText(){
   var t = SHOP.priceTiers.slice().sort(function(a, b){ return a.min - b.min; });
-  return t.map(function(x, i){ var hi = t[i + 1] ? t[i + 1].min - 1 : null, lo = Math.max(x.min, SHOP.minOrder); return (x.pack ? x.pack + ": " : "") + (hi ? lo + " to " + hi + " jigs" : lo + " or more") + ", " + money(x.cents) + " each"; }).join(". ") + ". Free shipping on " + dollars(SHOP.freeShipCents) + " or more.";
+  return t.map(function(x, i){ var hi = t[i + 1] ? t[i + 1].min - 1 : null, lo = Math.max(x.min, SHOP.minOrder); return (x.pack ? x.pack + ": " : "") + (hi ? lo + " to " + hi + " jigs" : lo + " or more") + ", " + money(x.cents) + " each"; }).join(". ") + ". Free shipping on " + dollars(SHOP.freeShipCents) + " or more." + (clubPerk() ? " Club members: 10% off and free shipping on " + dollars(freeShipAt()) + " or more." : "");
 }
 function cartHTML(){
   var tt = totals(state.cart);
@@ -1607,7 +1610,7 @@ function cartHTML(){
     return '<li class="item"><div class="mini">' + jigIMG(it.recipe) + '</div><div><div class="item-t">' + esc(t.title) + '</div><div class="item-s">' + esc(t.size + ", " + t.hook) + '</div></div>' +
       '<div class="item-c"><span class="stepper"><button type="button" data-act="cq:' + it.id + ':-1" aria-label="One fewer"' + (it.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output>' + it.qty + '</output><button type="button" data-act="cq:' + it.id + ':1" aria-label="One more">+</button></span>' +
       '<span class="amt">' + money(it.qty * tt.each) + '</span><button type="button" class="linkbtn" data-act="rm:' + it.id + '">Remove</button></div></li>';
-  }).join("") + '</ul><dl class="totals"><dt>' + tt.n + ' jigs at ' + money(tt.each) + '</dt><dd>' + money(tt.sub) + '</dd><dt>Tracked shipping</dt><dd>' + shipText(tt) + '</dd><dt class="grand">Total</dt><dd class="grand">' + money(tt.total) + '</dd></dl>' +
+  }).join("") + '</ul><dl class="totals"><dt>' + tt.n + ' jigs at ' + money(tt.each) + (tt.club ? ' (club price)' : '') + '</dt><dd>' + money(tt.sub) + '</dd><dt>Tracked shipping</dt><dd>' + shipText(tt) + '</dd><dt class="grand">Total</dt><dd class="grand">' + money(tt.total) + '</dd></dl>' +
     '<button type="button" class="primary" data-act="go:checkout"' + (short > 0 ? " disabled" : "") + '>Check out</button>' +
     '<p class="ship-nudge">' + freeShipNudge(tt.sub) + '</p>' +
     '<p class="hint">' + (short > 0 ? 'Orders start at ' + SHOP.minOrder + ' jigs. Add ' + short + ' more to check out. ' : '') + tierText() + '</p></div>';
@@ -1758,7 +1761,7 @@ function stepGo(n){
 function summaryHTML(cart){
   var tt = totals(cart);
   return '<div class="card" style="margin-bottom:16px"><ul class="items">' + cart.map(function(it){ var t = describe(it.recipe); return '<li class="item" style="grid-template-columns:1fr auto"><div><div class="item-t">' + it.qty + ' &times; ' + esc(t.title) + '</div><div class="item-s">' + esc(t.size + ", " + t.hook) + '</div></div><span class="amt" style="font-weight:700">' + money(it.qty * tt.each) + '</span></li>'; }).join("") +
-    '</ul><dl class="totals" style="margin:0"><dt>' + tt.n + ' jigs at ' + money(tt.each) + '</dt><dd>' + money(tt.sub) + '</dd><dt>Tracked shipping</dt><dd>' + shipText(tt) + '</dd><dt class="grand">Total</dt><dd class="grand">' + money(tt.total) + '</dd></dl></div>';
+    '</ul><dl class="totals" style="margin:0"><dt>' + tt.n + ' jigs at ' + money(tt.each) + (tt.club ? ' (club price)' : '') + '</dt><dd>' + money(tt.sub) + '</dd><dt>Tracked shipping</dt><dd>' + shipText(tt) + '</dd><dt class="grand">Total</dt><dd class="grand">' + money(tt.total) + '</dd></dl></div>';
 }
 function field(id, label, opts){
   opts = opts || {};
@@ -1812,7 +1815,7 @@ function jigPic(r){
 function api(body){ return fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) }).then(function(r){ return r.json(); }); }
 function getQuote(){
   var st = state.form.state; if (!st || !state.cart.length || SHOP.restrictedStates.indexOf(st) > -1 || totalJigs() < SHOP.minOrder) return;
-  api({ action: "quote", cart: apiCart() }).then(function(q){
+  api({ action: "quote", cart: apiCart(), session: acct.session || undefined }).then(function(q){
     if (q && q.total != null){ q.state = st; state.quote = q; state.errors = []; } else if (q && q.error){ state.errors = [q.error]; }
     if (state.view === "checkout") renderCheckout();
   }).catch(function(){});
@@ -2065,7 +2068,7 @@ function renderCheckout(){
     '<aside class="cbox csum"><h2>Summary</h2>' +
     (state.errors.length ? '<div class="errs" role="alert" id="errs" tabindex="-1"><b>Fix this to check out</b><ul>' + state.errors.map(function(e){ return '<li>' + esc(e) + '</li>'; }).join("") + '</ul></div>' : '') +
     '<form id="co-form" novalidate>' + field("state", "Ship-to state", { type: "select" }) +
-    '<dl class="totals" style="margin-top:14px"><dt>' + tt.n + ' jigs × ' + money(tt.each) + '</dt><dd>' + money(tt.sub) + '</dd><dt>Tracked shipping</dt><dd>' + (fresh ? (q.ship ? money(Math.round(q.ship * 100)) : "Free") : shipText(tt)) + '</dd>' +
+    '<dl class="totals" style="margin-top:14px"><dt>' + tt.n + ' jigs × ' + money(tt.each) + (tt.club ? ' (club price)' : '') + '</dt><dd>' + money(tt.sub) + '</dd><dt>Tracked shipping</dt><dd>' + (fresh ? (q.ship ? money(Math.round(q.ship * 100)) : "Free") : shipText(tt)) + '</dd>' +
       (fresh && q.tax ? '<dt>Mississippi sales tax</dt><dd>' + money(Math.round(q.tax * 100)) + '</dd>' : '') +
       '<dt class="grand">Total</dt><dd class="grand">' + (fresh ? money(Math.round(q.total * 100)) : money(tt.total) + (state.form.state ? "" : "*")) + '</dd></dl>' +
     (fresh || !state.form.state ? '' : '<p class="hint">Getting your total&hellip;</p>') +
@@ -2141,6 +2144,7 @@ function acctLoad(then){
     if (r && r.ok){ acct.data = r; mergeMine(r.recipes); acct.lastSync = JSON.stringify(r.recipes || []); syncMine(); }
     else { acct.session = null; acct.data = null; ls("session", null); }
     acctLabel(); if (state.view === "account") renderAccount(); if (state.view === "build") renderBuilder();
+    if (r && r.club && state.view === "checkout") renderCheckout();
     if (then) then();
   }).catch(function(){});
 }
