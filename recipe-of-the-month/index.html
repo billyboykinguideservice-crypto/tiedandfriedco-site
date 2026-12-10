@@ -517,7 +517,7 @@ img{max-width:100%;height:auto}
  var STATES = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]], BLOCK = ["ME","MA","NH"], TAX = 0.07;
  $("shipState").insertAdjacentHTML("beforeend", STATES.map(function(s){ return '<option value="' + s[0] + '">' + s[1] + (BLOCK.indexOf(s[0]) > -1 ? " (can't ship lead jigs)" : "") + '</option>'; }).join(""));
  var PLANS = { me: [{ id: "m", name: "Monthly", sub: "Cancel anytime", price: 24.99, per: "a month, shipped" }],
-  gift: [{ id: "g3", name: "3 months", sub: "3 boxes", price: 72, per: "$24.00 a box" }, { id: "g6", name: "6 months", sub: "6 boxes", price: 139, per: "$23.17 a box" }, { id: "g12", name: "12 months", sub: "12 boxes, a whole year of recipes", price: 269, per: "$22.42 a box" }] };
+  gift: [{ id: "g1", name: "1 month", sub: "1 box", price: 24.99, per: "shipped" }, { id: "g3", name: "3 months", sub: "3 boxes", price: 72, per: "$24.00 a box" }, { id: "g6", name: "6 months", sub: "6 boxes", price: 139, per: "$23.17 a box" }, { id: "g12", name: "12 months", sub: "12 boxes, a whole year of recipes", price: 269, per: "$22.42 a box" }] };
  var mode = "me", pick = "m";
  var money = function(n){ return "$" + n.toFixed(2).replace(/\.00$/, ""); };
  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(ch){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
@@ -536,7 +536,7 @@ img{max-width:100%;height:auto}
   msg("");
  }
  $("forMe").addEventListener("click", function(){ mode = "me"; pick = "m"; render(); });
- $("forGift").addEventListener("click", function(){ mode = "gift"; pick = "g3"; render(); });
+ $("forGift").addEventListener("click", function(){ mode = "gift"; pick = "g1"; render(); });
  $("plans").addEventListener("change", function(e){ pick = e.target.value; render(); });
  $("size").addEventListener("change", render);
  $("shipState").addEventListener("change", render);
