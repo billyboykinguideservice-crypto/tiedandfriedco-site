@@ -670,6 +670,18 @@ body.boxediting #stage-order,body.boxediting #blk-cart{display:none}
 @media (max-width:600px) and (max-height:620px){.h3hero .lede{display:none}.choice .tx p{font-size:14px}.choice .tx{padding-top:9px;padding-bottom:9px}}
 
 
+/* meet the crew, Dec 10 2026 */
+.crew-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:8px 0 18px}
+.crew{margin:0;background:#FFF;border:1.5px solid var(--ink);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.crew img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-bottom:1.5px solid var(--ink)}
+.crew figcaption{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px}
+.crew .cw-nm{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.1}
+.crew .cw-role{align-self:flex-start;background:var(--yellow);border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700}
+.crew p{margin:0;font-size:17px;line-height:1.45;color:#2A2925}
+.crew-story{font-size:18px;line-height:1.5;max-width:760px}
+@media (max-width:900px){.crew-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.crew-grid{gap:12px}.crew figcaption{padding:12px 12px 14px}.crew .cw-nm{font-size:20px}.crew p{font-size:15px}.crew .cw-role{font-size:12px}}
+
 /* reviews, Dec 10 2026 */
 .rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin:8px 0 22px}
 .rv{margin:0;background:#FFF;border:1.5px solid var(--ink);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
@@ -683,6 +695,24 @@ body.boxediting #stage-order,body.boxediting #blk-cart{display:none}
 .rv-ask b{font-family:"Bricolage Grotesque",sans-serif;font-size:26px;font-weight:800}
 .rv-ask p{margin:4px 0 0;font-size:18px;color:var(--ink)}
 .rv-ask .bigbtn{background:#FFF}
+
+/* Recipe of the Month: nav link, phone pill, home feature (Dec 10 2026) */
+.nav a.nv-rotm{gap:6px}
+.nav a.nv-rotm::after{content:"New";font:800 11px/1 var(--display);background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:3px 6px}
+.rotm-pill{display:none}
+@media (max-width:1100px) and (min-width:761px){.nav .nv-hide{display:none}}
+@media (max-width:760px){
+  .nav .nv-rotm{display:none}
+  .rotm-pill{display:inline-flex;align-items:center;order:2;margin-left:auto;background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:4px 10px;font:800 12.5px/1.1 var(--display);text-decoration:none;white-space:nowrap;box-shadow:2px 2px 0 var(--ink)}
+}
+@media (max-width:350px){.rotm-pill{font-size:11px;padding:3px 7px}}
+.rotm-home .rh{margin-bottom:40px;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:center;background:#FFF;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:18px}
+.rotm-home .rh-pic img{display:block;width:100%;height:auto;border-radius:12px;border:1.5px solid var(--ink)}
+.rotm-home .rh-kick{display:inline-block;background:var(--yellow);border:1.5px solid var(--ink);border-radius:999px;padding:3px 12px;font:800 13px var(--display);margin-bottom:10px}
+.rotm-home h2{margin:0 0 8px}
+.rotm-home p{margin:0 0 16px;font-size:18px;line-height:1.5;max-width:46ch}
+.rotm-home .rh-b{display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:700px){.rotm-home .rh-pic img{aspect-ratio:16/10;object-fit:cover}.rotm-home .rh{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}.rotm-home p{font-size:16px}.rotm-home .rh-b .bigbtn{flex:1 1 100%;justify-content:center}}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e43ca5ca48354ad9935adc6833a29f79"}'></script>
 </head>
@@ -731,10 +761,12 @@ body.boxediting #stage-order,body.boxediting #blk-cart{display:none}
 </g>
 </svg>
 <span class="bt">tied &amp; fried co.</span></a>
+    <a class="rotm-pill" href="/recipe-of-the-month/">Recipe of the Month</a>
     <nav class="nav" aria-label="Main">
       <a href="#build" data-nav="build">Build your own</a>
       <a href="#recipes" data-nav="recipes">Our recipes</a>
       <a href="#box" data-nav="box">Bring home a mess</a>
+      <a href="/recipe-of-the-month/" class="nv-rotm">Recipe of the Month</a>
       <a href="#status" data-nav="status" class="nv-hide">Check an order</a>
       <span class="nvu"><a href="#account" data-nav="account" id="acct-link">Sign in</a>
       <a class="orderbtn" href="#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a></span>
@@ -821,7 +853,7 @@ body.boxediting #stage-order,body.boxediting #blk-cart{display:none}
 </svg>
 <div><span class="bt">tied &amp; fried co.</span><small>A brand of Billy Boykin Guide Service, LLC · Mississippi · &copy; 2026</small></div></div>
     <nav class="fnav" aria-label="Footer">
-      <a href="#build">Build a jig</a><a href="#status">Check an order</a><a href="#account">My account</a><a href="#shipping">Shipping &amp; returns</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="mailto:hello@tiedandfriedco.com">hello@tiedandfriedco.com</a>
+      <a href="#build">Build a jig</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="#crew">Meet the crew</a><a href="#status">Check an order</a><a href="#account">My account</a><a href="#shipping">Shipping &amp; returns</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="mailto:hello@tiedandfriedco.com">hello@tiedandfriedco.com</a>
     </nav>
   </div>
 </footer>
@@ -1840,12 +1872,29 @@ function randomRecipeIndex(){
 }
 
 /* ============================ home (v5) ============================ */
-var HOME_ANCHORS = ["how", "lines", "packs", "about", "faq"];
+var HOME_ANCHORS = ["club", "how", "lines", "packs", "about", "crew", "reviews", "faq"];
 /* owner, Dec 10 2026: reviews. Add real reviews only, newest first. connection: "" or e.g. "Friend of the shop" (FTC: insiders disclose). Post every genuine review, good or bad. */
 var REVIEW_URL = "https://www.facebook.com/profile.php?id=61597254127661&sk=reviews";
 var REVIEWS = [
   /* { name: "First L.", town: "Town, MS", stars: 5, date: "Dec 2026", text: "...", source: "Facebook", connection: "" } */
 ];
+/* owner, Dec 10 2026: meet the crew. One big family, not owner and employees. */
+var CREW = [
+  { name: "Dennis", role: "Ties every jig", img: "img/crew/dennis.jpg", text: "Retired, and fishes every chance he gets. One of the best crappie snatchers on Eagle Lake." },
+  { name: "Betty", role: "Dennis's boss", img: "img/crew/betty.jpg", text: "Keeps Dennis in line. He wouldn't trade her for anything." },
+  { name: "Billy", role: "Back of the house", img: "img/crew/billy.jpg", text: "Runs the website and the orders. Taylor calls him a computer and fishing nerd." },
+  { name: "Taylor", role: "Billy's boss", img: "img/crew/taylor.jpg", text: "Runs Billy. He'll tell you he loves it." }
+];
+function crewHTML(){
+  return '<section class="hm sec" id="crew"><h2 class="h2 xl">Meet the crew</h2>' +
+    '<p class="crew-story">We\'re two fishing families. Billy took Dennis and Betty out one spring day, and they both caught their biggest crappie ever. We\'ve been fishing together since.</p>' +
+    '<div class="crew-grid">' + CREW.map(function(c){
+      return '<figure class="crew"><img src="' + esc(c.img) + '" alt="' + esc(c.name) + ' holding a crappie" width="720" height="900" loading="lazy">' +
+        '<figcaption><span class="cw-nm">' + esc(c.name) + '</span><span class="cw-role">' + esc(c.role) + '</span><p>' + esc(c.text) + '</p></figcaption></figure>';
+    }).join("") + '</div>' +
+    '<p class="sub big">Got a question? Email us at <a href="mailto:' + SHOP.contactEmail + '">' + SHOP.contactEmail + '</a>. One of us will get back to you.</p>' +
+  '</section>';
+}
 function reviewsHTML(){
   var cards = REVIEWS.map(function(r){
     var st = r.stars ? '<span class="rv-st" aria-label="' + r.stars + ' out of 5 stars">' + "\u2605\u2605\u2605\u2605\u2605".slice(0, r.stars) + '<span class="rv-off">' + "\u2605\u2605\u2605\u2605\u2605".slice(r.stars) + '</span></span>' : "";
@@ -1902,6 +1951,15 @@ function renderHome(){
       '<p class="fine big">From ' + money(eachCents(24)) + ' a jig · ' + SHOP.minOrder + ' jigs minimum · free shipping on ' + dollars(SHOP.freeShipCents) + ' or more · ships in ' + esc(SHOP.shipPromise) + '</p>' +
     '</section>' +
 
+    /* owner, Dec 10 2026: Recipe of the Month club */
+    '<section class="hm sec rotm-home" id="club"><div class="rh">' +
+      '<a class="rh-pic" href="/recipe-of-the-month/" tabindex="-1" aria-hidden="true"><img src="/recipe-of-the-month/etouffee-jig.webp" alt="" width="600" height="509" loading="lazy" decoding="async"></a>' +
+      '<div class="rh-tx"><span class="rh-kick">New · Recipe of the Month</span>' +
+        '<h2 class="h2 xl">January: Crispy crappie étouffée</h2>' +
+        '<p>Billy\'s favorite way to eat crappie, and the jig to catch \'em. Join the club for 6 jigs a month, $24.99 shipped. Makes a good gift too.</p>' +
+        '<div class="rh-b"><a class="bigbtn xl" href="/recipe-of-the-month/">Get the recipe &rarr;</a><a class="bigbtn xl alt" href="/recipe-of-the-month/#join">Join the club</a></div>' +
+      '</div></div></section>' +
+
     '<section class="band" id="how"><div class="hm"><h2 class="h2 xl">How it works</h2><div class="steps big">' +
       '<div><b>1. Pick</b><p>Build a jig, pick a recipe, or fill a whole box.</p></div>' +
       '<div><b>2. Pay</b><p>Card, Apple Pay, Google Pay or Cash App.</p></div>' +
@@ -1914,6 +1972,8 @@ function renderHome(){
       '<div class="pk"><span class="kick">Better price</span><span class="nm">Second Helping · 12</span><span class="pr">' + packPrice(12) + '</span><a href="#box" data-boxsize="12">Fill a 12-jig box</a><a href="#box" data-boxsize="12" data-boxempty="1">or build your own</a></div>' +
       '<div class="pk best"><span class="kick">Best price</span><span class="nm">Fryer Filler · 24</span><span class="pr">' + packPrice(24) + '</span><a href="#box" data-boxsize="24">Fill a 24-jig box</a><a href="#box" data-boxsize="24" data-boxempty="1">or build your own</a></div>' +
     '</div><div class="pk-more"><span class="kick">Family Reunion</span><b>Cooking for the whole family reunion?</b> Go past 24 jigs at the same ' + money(eachCents(24)) + ' a jig. <a href="#box" data-boxsize="30">Fill a big box</a> <a href="#box" data-boxsize="30" data-boxempty="1">or build your own</a></div><p class="sub big" style="margin-top:14px">Shipping is ' + money(SHOP.shippingCents) + ', or free on ' + dollars(SHOP.freeShipCents) + ' or more. At least ' + SHOP.minPerDesign + ' of each recipe.</p></section>' +
+
+    crewHTML() +
 
     reviewsHTML() +
 
