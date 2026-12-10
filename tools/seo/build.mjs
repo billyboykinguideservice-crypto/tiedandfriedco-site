@@ -1,0 +1,268 @@
+// tied & fried co. SEO build (Dec 2026)
+// Reads the live recipes, prices and FAQ straight out of index.html (by loading it in headless Chrome),
+// then writes:
+//   jigs/index.html            all recipes, one crawlable page
+//   jigs/<slug>/index.html     one page per recipe (Product + Breadcrumb schema)
+//   img/jigs/<slug>.webp       jig picture for the page (same render the site draws)
+//   img/jigs/<slug>-share.jpg  1200x630 share picture (Facebook, Google, texts)
+//   sitemap.xml                every indexable page in the repo, found on its own
+//   robots.txt
+// Then checks every page (titles, descriptions, canonical, JSON-LD, alt text) and fails loud if something is off.
+// Usage: node tools/seo/build.mjs [siteRoot]   (needs puppeteer-core + Chrome; CHROME env var or /usr/bin/google-chrome)
+import fs from "node:fs";
+import path from "node:path";
+import http from "node:http";
+import { execSync } from "node:child_process";
+import puppeteer from "puppeteer-core";
+
+const ROOT = path.resolve(process.argv[2] || ".");
+const SITE = "https://tiedandfriedco.com";
+const CHROME = process.env.CHROME || "/usr/bin/google-chrome";
+const BRAND = "tied & fried co.";
+const SOCIAL = [
+  "https://www.facebook.com/profile.php?id=61597254127661",
+  "https://www.instagram.com/tiedandfriedco/",
+  "https://www.youtube.com/@tiedandfriedco",
+  "https://www.tiktok.com/@tiedandfriedco"
+];
+// pages that must never be in the sitemap (private tools, redirects)
+const SKIP_DIRS = ["lake", "review", "tools", "node_modules", ".git", ".github", "img"];
+
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const slug = n => n.toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const money = c => "$" + (c / 100).toFixed(2);
+const write = (rel, data) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); };
+
+/* ---------- 1. read the shop out of index.html ---------- */
+const INDEX = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const HOOK_AT = "var RSEL = {};";
+if (INDEX.split(HOOK_AT).length !== 2) throw new Error("build.mjs: can't find '" + HOOK_AT + "' once in index.html; update HOOK_AT");
+const HOOKED = INDEX.replace(HOOK_AT, "window.__seo={get P(){return PRESETS},get F(){return FAQ},get S(){return SHOP},jc:jigCanvas,pa:parts};\n" + HOOK_AT);
+
+const TYPES = { ".html": "text/html", ".png": "image/png", ".jpg": "image/jpeg", ".json": "application/json", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp" };
+const server = http.createServer((req, res) => {
+  const u = decodeURIComponent(req.url.split("?")[0]);
+  if (u === "/" || u === "/index.html") { res.writeHead(200, { "content-type": "text/html" }); return res.end(HOOKED); }
+  const f = path.join(ROOT, u);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
+}).listen(0);
+const PORT = server.address().port;
+
+const browser = await puppeteer.launch({ executablePath: CHROME, args: ["--no-sandbox", "--headless=new"] });
+const page = await browser.newPage();
+await page.setRequestInterception(true);
+page.on("request", r => (r.url().startsWith("http://127.0.0.1:" + PORT) || r.url().startsWith("data:")) ? r.continue() : r.abort());
+await page.goto("http://127.0.0.1:" + PORT + "/", { waitUntil: "domcontentloaded" });
+await page.waitForFunction("window.__seo && window.__seo.P", { timeout: 30000 });
+const shop = await page.evaluate(async () => {
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const pic = async r => { let c; for (let k = 0; k < 60; k++){ c = __seo.jc(r, true); if (c && c.width) break; await wait(200); } return c; };
+  const out = [];
+  for (const ps of __seo.P){
+    const c = await pic(ps.r), q = __seo.pa(ps.r);
+    // page picture: 720 wide webp
+    const w = 720, h = Math.round(c.height * w / c.width), a = document.createElement("canvas"); a.width = w; a.height = h;
+    a.getContext("2d").drawImage(c, 0, 0, w, h);
+    // share picture: 1200x630, top of the render (the jig), no stretching
+    const s = document.createElement("canvas"); s.width = 1200; s.height = 630;
+    const sh = c.width * 630 / 1200; s.getContext("2d").drawImage(c, 0, 0, c.width, sh, 0, 0, 1200, 630);
+    const pick = o => o && { name: o.name, brand: o.brand, mat: o.mat, fin: o.fin, label: o.label, hook: o.hook };
+    out.push({ name: ps.name, note: ps.note || "", r: ps.r, p: { w: pick(q.w), head: pick(q.head), eye: pick(q.eye), body: pick(q.body), top: pick(q.top), bottom: pick(q.bottom) },
+      webp: a.toDataURL("image/webp", 0.82), share: s.toDataURL("image/jpeg", 0.82), iw: w, ih: h });
+  }
+  return { recipes: out, faq: __seo.F, shop: JSON.parse(JSON.stringify(__seo.S)) };
+});
+await browser.close(); server.close();
+if (!shop.recipes.length) throw new Error("no recipes found");
+
+/* ---------- 2. plain-English words for Google (the fun names stay on the page too) ---------- */
+const plain = n => String(n || "").replace(/^Fl\. /, "fluorescent ").replace(/^Glow /, "glow ").replace(/\bRobins\b/, "robin's").toLowerCase();
+const MAT = { pearl: "pearl chenille", fuzzy: "chenille", tinsel: "tinsel chenille", marabou: "marabou", kip: "kip tail" };
+function words(p){
+  const two = p.top.name !== p.bottom.name;
+  const tailMat = MAT[p.bottom.mat] || p.bottom.mat || "marabou";
+  return {
+    head: plain(p.head.name) + (p.head.fin === "candy" ? " candy" : "") ,
+    eye: p.eye && p.eye.name ? plain(p.eye.name) + " 3-D eye" : "no eye",
+    body: plain(p.body.name) + " " + (MAT[p.body.mat] || "chenille"),
+    tail: (two ? plain(p.top.name) + " over " + plain(p.bottom.name) : plain(p.top.name)) + " " + tailMat,
+    tailShort: two ? plain(p.top.name) + " and " + plain(p.bottom.name) : plain(p.top.name)
+  };
+}
+const S = shop.shop;
+const tiers = S.priceTiers.slice().sort((a, b) => a.min - b.min);         // 1, 12, 24
+const low = Math.min(...tiers.map(t => t.cents)), high = Math.max(...tiers.map(t => t.cents));
+const priceLine = tiers.map((t, i) => i === 0 ? money(t.cents) + " a jig" : money(t.cents) + " at " + t.min + "+").join(", ");
+const SIZES = "1/32, 1/16 or 1/8 oz";
+const today = new Date().toISOString().slice(0, 10);
+const recipes = shop.recipes.map(x => ({ ...x, slug: slug(x.name), w: words(x.p) }));
+
+/* ---------- 3. page shell: same brand look, tiny and fast (no app JS) ---------- */
+// header + footer: taken from the Recipe of the Month page (the static-page version of the site header), so every
+// static page matches it; falls back to a plain header if that page or its marker comment goes away.
+const ROTM = fs.existsSync(path.join(ROOT, "recipe-of-the-month/index.html")) ? fs.readFileSync(path.join(ROOT, "recipe-of-the-month/index.html"), "utf8") : "";
+const rotmCSS = (ROTM.match(/<style[^>]*>([\s\S]*?)<\/style>/) || ["", ""])[1];
+const cut = rotmCSS.indexOf("/* site header + footer");
+const SITECSS = cut > -1 ? rotmCSS.slice(cut) : "";
+const unCurrent = s => s.replace(/ aria-current="page"/g, "");
+let HEADER = SITECSS ? unCurrent((ROTM.match(/<header class="top">[\s\S]*?<\/header>/) || [""])[0]) : "";
+let FOOTER = SITECSS ? unCurrent((ROTM.match(/<footer class="foot">[\s\S]*?<\/footer>/) || [""])[0]) : "";
+if (!HEADER || !FOOTER){
+  const logo = (INDEX.match(/<a class="brand"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || "";
+  const footNav = ((INDEX.match(/<nav class="fnav"[\s\S]*?<\/nav>/) || [""])[0]).replace(/href="#/g, 'href="/#');
+  HEADER = `<header class="top"><div class="top-in"><a class="brand" href="/" aria-label="tied &amp; fried co. home">${logo}</a><nav class="nav" aria-label="Main"><a href="/#build">Build your own</a><a href="/jigs/">Our recipes</a><a href="/#box">Bring home a mess</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="/#checkout">Cart</a></nav></div></header>`;
+  FOOTER = `<footer class="foot"><div class="foot-in"><div><b>${esc(BRAND)}</b><br><small>Hand-tied in Mississippi</small></div>${footNav}</div></footer>`;
+}
+const beacon = (INDEX.match(/<!-- Cloudflare Web Analytics -->[\s\S]*?<\/script>/) || [""])[0];
+const CSS = `:root{--chart:#B6E51E;--lake:#34505F;--hand:"Caveat",cursive;--paper:#FCFBF8;--card:#fff;--ink:#1A1A1A;--quiet:#55534D;--line:#DEDAD0;--yellow:#B6E51E;--focus:#34505F;--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Barlow","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)}a{color:inherit}:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:10px 20px}
+.top{border-bottom:2px solid var(--ink)}.top-in,.foot-in{max-width:1100px;margin:0 auto;padding:10px 20px}.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}.brand svg{width:56px;height:auto;display:block}.brand .bt{font:700 30px/1 "Caveat",cursive}
+.nav{display:flex;gap:6px 16px;flex-wrap:wrap;font-weight:600}.nav a{text-decoration:none;padding:6px 2px}.nav a:hover{text-decoration:underline}@media(max-width:600px){.top-in{padding:8px 14px;row-gap:2px}.brand svg{width:44px}.brand .bt{font-size:26px}.nav{width:100%;justify-content:space-between;gap:4px 8px;font-size:14px}}
+.crumbs{font-size:14px;color:var(--quiet);margin:18px 0 6px}.crumbs a{color:var(--quiet)}
+h1,h2{font-family:var(--display);font-weight:800;line-height:1.08;letter-spacing:-.01em;margin:.2em 0 .35em}h1{font-size:clamp(34px,6vw,56px)}h2{font-size:clamp(24px,3.4vw,32px);margin-top:1.6em}
+.jp-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}@media(max-width:760px){.jp-hero{grid-template-columns:1fr;gap:16px}}
+.pic{background:#C4C4C4;border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}.pic img{display:block;width:100%;height:auto}
+.lead{font-size:19px;margin:0 0 14px}.price{font-size:20px;font-weight:700;margin:0 0 4px}.small{color:var(--quiet);font-size:15px;margin:0 0 18px}
+.bigbtn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:14px;font-weight:700;font-size:19px;text-decoration:none;box-shadow:4px 4px 0 var(--ink)}.bigbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btns{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;margin:6px 0 18px}.link{font-weight:700}
+dl.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;padding:16px 18px;background:var(--card);border:1.5px solid var(--line);border-radius:14px}dl.spec dt{font-weight:700}dl.spec dd{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;padding:0;list-style:none}.card{display:block;text-decoration:none;background:var(--card);border:2px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:4px 4px 0 var(--ink)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:720/611;background:#C4C4C4}.card b{display:block;font:800 20px/1.15 var(--display);padding:10px 12px 0}.card span{display:block;padding:2px 12px 12px;color:var(--quiet);font-size:14.5px}
+.faq dt{font-weight:700;margin-top:12px}.faq dd{margin:2px 0 0}
+.foot{background:var(--ink);color:var(--paper);margin-top:56px}.foot-in{padding:28px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;font-size:14.5px}.fnav{display:flex;flex-wrap:wrap;gap:8px 18px}.foot a{color:var(--paper)}`;
+const CSS_ALL = SITECSS ? CSS.split("\n").filter(l => !/^\.(top|brand|nav|foot)\b|^\.foot\{|^\.top\{/.test(l)).join("\n") + "\n" + SITECSS : CSS;
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">';
+const ORG = { "@type": "Organization", "@id": SITE + "/#org", name: BRAND, url: SITE + "/", logo: SITE + "/favicon.png", email: S.contactEmail, sameAs: SOCIAL };
+
+function shell({ url, title, desc, image, ld, body, type = "website" }){
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="${esc(BRAND)}">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${image}">
+<meta name="twitter:card" content="summary_large_image">
+${FONTS}
+<style>${CSS_ALL}</style>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": ld }).replace(/</g, "\\u" + "003c")}</script>
+${beacon}
+</head>
+<body>
+${HEADER}
+<main class="wrap">
+${body}
+</main>
+${FOOTER}
+</body>
+</html>
+`;
+}
+const crumbsLD = items => ({ "@type": "BreadcrumbList", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it[0], item: it[1] })) });
+const card = x => `<li><a class="card" href="/jigs/${x.slug}/"><img src="/img/jigs/${x.slug}.webp" width="${x.iw}" height="${x.ih}" loading="lazy" decoding="async" alt="${esc(x.name)} crappie jig: ${esc(x.w.head)} head, ${esc(x.w.tailShort)} tail"><b>${esc(x.name)}</b><span>${esc(cap(x.w.head))} head, ${esc(x.w.tailShort)} tail</span></a></li>`;
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+const faqHTML = '<h2>Good to know</h2><dl class="faq">' + shop.faq.map(f => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("") + "</dl>";
+
+/* ---------- 4. write the pages ---------- */
+fs.rmSync(path.join(ROOT, "jigs"), { recursive: true, force: true });
+for (const x of recipes){
+  write(`img/jigs/${x.slug}.webp`, Buffer.from(x.webp.split(",")[1], "base64"));
+  write(`img/jigs/${x.slug}-share.jpg`, Buffer.from(x.share.split(",")[1], "base64"));
+  const url = `${SITE}/jigs/${x.slug}/`, img = `${SITE}/img/jigs/${x.slug}-share.jpg`;
+  const title = `${x.name} Crappie Jig | ${BRAND}`;
+  const desc = `${x.name} crappie jig: ${x.w.head} head, ${x.w.tailShort} tail. Hand-tied in Mississippi in ${SIZES}. From ${money(low)} a jig.`;
+  const others = recipes.filter(o => o !== x);
+  const ld = [ORG,
+    { "@type": "Product", "@id": url + "#product", name: `${x.name} crappie jig`, url, image: [img, `${SITE}/img/jigs/${x.slug}.webp`],
+      description: `Hand-tied crappie hair jig. ${cap(x.w.head)} head, ${x.w.eye}, ${x.w.body} body, ${x.w.tail} tail. Comes in ${SIZES}.`,
+      sku: "TF-" + x.slug, brand: { "@type": "Brand", name: BRAND }, category: "Fishing Lures > Jigs",
+      offers: { "@type": "Offer", url, priceCurrency: "USD", price: (high / 100).toFixed(2), availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": SITE + "/#org" },
+        priceSpecification: tiers.map(t => ({ "@type": "UnitPriceSpecification", price: (t.cents / 100).toFixed(2), priceCurrency: "USD", eligibleQuantity: { "@type": "QuantitativeValue", minValue: t.min, unitCode: "C62" } })),
+        shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: (S.shippingCents / 100).toFixed(2), currency: "USD" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
+          deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 7, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" } } } } },
+    crumbsLD([["Home", SITE + "/"], ["Jig recipes", SITE + "/jigs/"], [x.name, url]])];
+  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jigs/">Jig recipes</a> › ${esc(x.name)}</nav>
+<div class="jp-hero">
+<div class="pic"><img src="/img/jigs/${x.slug}.webp" width="${x.iw}" height="${x.ih}" fetchpriority="high" alt="${esc(x.name)} crappie jig: ${esc(x.w.head)} head, ${esc(x.w.body)} body, ${esc(x.w.tail)} tail"></div>
+<div>
+<h1>${esc(x.name)}</h1>
+<p class="lead">${esc(cap(x.w.head))} head, ${esc(x.w.body)} body and a ${esc(x.w.tail)} tail. Tied by hand in Mississippi.</p>
+<p class="price">${priceLine}</p>
+<p class="small">${SHOP_LINE()}</p>
+<div class="btns"><a class="bigbtn" href="/#recipes">Order ${esc(x.name)}</a><a class="link" href="/#build">Change the colors</a></div>
+<dl class="spec">
+<dt>Head</dt><dd>${esc(x.p.head.brand)} (${esc(x.w.head)})</dd>
+<dt>Eye</dt><dd>${esc(x.p.eye.brand || "")} (${esc(x.w.eye)})</dd>
+<dt>Body</dt><dd>${esc(x.p.body.brand)} (${esc(x.w.body)})</dd>
+<dt>Tail</dt><dd>${esc(x.p.top.brand === x.p.bottom.brand ? x.p.top.brand : x.p.top.brand + " over " + x.p.bottom.brand)} (${esc(x.w.tail)})</dd>
+<dt>Sizes</dt><dd>1/32 oz (#6 hook), 1/16 oz (#4 hook), 1/8 oz (#2 hook)</dd>
+</dl>
+</div>
+</div>
+<h2>More of our recipes</h2>
+<ul class="grid">${others.map(card).join("")}</ul>
+${faqHTML}`;
+  write(`jigs/${x.slug}/index.html`, shell({ url, title, desc, image: img, ld, body, type: "product" }));
+}
+function SHOP_LINE(){ return `Pick ${S.minPerDesign} or more of a recipe, ${S.minOrder} jigs per order. Ships in ${S.shipPromise}. ${money(S.shippingCents)} shipping, free over ${money(S.freeShipCents)}.`; }
+
+{ // all recipes
+  const url = `${SITE}/jigs/`;
+  const ld = [ORG, { "@type": "CollectionPage", "@id": url, name: "Crappie jig recipes", url,
+    mainEntity: { "@type": "ItemList", itemListElement: recipes.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/jigs/${x.slug}/`, name: x.name })) } },
+    crumbsLD([["Home", SITE + "/"], ["Jig recipes", url]])];
+  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Jig recipes</nav>
+<h1>Our crappie jig recipes</h1>
+<p class="lead">Hand-tied hair jigs, named like Sunday supper. Every one comes in ${SIZES}. ${priceLine}.</p>
+<div class="btns"><a class="bigbtn" href="/#recipes">Order recipes</a><a class="link" href="/#build">Or build your own</a></div>
+<ul class="grid">${recipes.map(card).join("")}</ul>
+${faqHTML}`;
+  write("jigs/index.html", shell({ url, title: `Crappie Jig Recipes, Hand-Tied | ${BRAND}`, desc: `Hand-tied crappie hair jigs in ${recipes.length} recipes, from Pink Lemonade to Moonshine. ${SIZES}. From ${money(low)} a jig. Tied in Mississippi.`, image: `${SITE}/og.png`, ld, body }));
+}
+
+/* ---------- 5. sitemap + robots: every indexable page, found on its own ---------- */
+function htmlFiles(dir, rel = ""){
+  let out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })){
+    if (e.isDirectory()){ if (!SKIP_DIRS.includes(e.name) || rel) out = out.concat(htmlFiles(path.join(dir, e.name), rel + e.name + "/")); }
+    else if (e.name === "index.html") out.push(rel);
+  }
+  return out;
+}
+const lastmod = rel => { try { const d = execSync(`git -C "${ROOT}" log -1 --format=%cs -- "${rel}index.html"`, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); return d || today; } catch (e){ return today; } };
+const pages = htmlFiles(ROOT).filter(rel => !/<meta[^>]+name="robots"[^>]+noindex/i.test(fs.readFileSync(path.join(ROOT, rel, "index.html"), "utf8")));
+pages.sort((a, b) => a.length - b.length || a.localeCompare(b));
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  pages.map(rel => `  <url><loc>${SITE}/${rel}</loc><lastmod>${lastmod(rel)}</lastmod></url>`).join("\n") + "\n</urlset>\n");
+write("robots.txt", `User-agent: *\nDisallow: /lake/\n\nSitemap: ${SITE}/sitemap.xml\n`);
+
+/* ---------- 6. checks: fail the build instead of shipping a bad page ---------- */
+const problems = [], titles = {};
+for (const rel of pages){
+  const raw = fs.readFileSync(path.join(ROOT, rel, "index.html"), "utf8"), where = "/" + rel;
+  const h = raw.replace(/<script(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, "");   // check the HTML Google sees first, not JS strings
+  const t = (h.match(/<title>([^<]*)<\/title>/) || [])[1], d = (h.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+  if (!t) problems.push(where + ": no title"); else { if (titles[t]) problems.push(where + ": same title as " + titles[t]); titles[t] = where; const tl = t.replace(/&[a-z#0-9]+;/gi, "x").length; if (tl > 70) problems.push(where + ": title over 70 characters (" + tl + ")"); }
+  if (!d) problems.push(where + ": no meta description"); else if (d.replace(/&[a-z#0-9]+;/gi, "x").length > 170) problems.push(where + ": description over 170 characters (" + d.length + ")");
+  const can = (h.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];
+  if (!can) problems.push(where + ": no canonical link"); else if (can !== SITE + "/" + rel) problems.push(where + ": canonical points to " + can);
+  if ((h.match(/<h1[\s>]/g) || []).length !== 1) problems.push(where + ": needs exactly one h1 in the HTML");
+  for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){ try { JSON.parse(m[1]); } catch (e){ problems.push(where + ": broken JSON-LD"); } }
+  for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/\balt="/.test(m[0])) problems.push(where + ": picture with no alt text");   // alt="" is fine for decoration
+  for (const m of h.matchAll(/(?:src|href)="(\/[^"#?]*)"/g)){ const f = path.join(ROOT, m[1]); if (!fs.existsSync(f.endsWith("/") ? path.join(f, "index.html") : f)) problems.push(where + ": broken link " + m[1]); }
+}
+console.log(`SEO build: ${recipes.length} recipe pages, ${pages.length} pages in sitemap.`);
+pages.forEach(p => console.log("  /" + p));
+if (problems.length){ console.error("SEO check found problems:\n  " + problems.join("\n  ")); process.exit(1); }
+console.log("SEO check passed.");
