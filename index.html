@@ -809,6 +809,28 @@ main.wrap{min-height:100vh}  /* SEO (Dec 10 2026): footer stays below the fold w
 }
 </style>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e43ca5ca48354ad9935adc6833a29f79"}'></script>
+<style id="audit-fixes">
+/* Audit fixes, header + footer (Dec 10 2026): bigger Recipe of the Month button, thumb-size footer links */
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){.nav a.nv-rotm{font-size:14px;min-height:38px}}
+@media (max-width:390px){.nav a.nv-rotm{font-size:14px;padding:4px 10px}}
+@media (max-width:345px){.nav a.nv-rotm{font-size:13px;padding:3px 8px}}
+.fnav a{display:inline-block;padding:10px 0}
+@media (max-width:600px){.fnav{font-size:17px;gap:2px 20px}.fb small{font-size:15px}}
+/* Audit fixes, home (Dec 10 2026): even space between sections, bigger small print, links big enough to tap */
+#view-home > .sec:not(.rotm-home) > :last-child{margin-bottom:0}
+.rotm-home .rh-kick,.pk-more .kick{font-size:14px}
+@media (max-width:600px){
+  #view-home > .sec:not(.rotm-home){padding-top:56px}
+  .band .hm{padding:40px 16px}
+  .steps b,.steps.big b{white-space:nowrap;flex:0 0 100px;font-size:30px}
+  .pk{flex-flow:row wrap;gap:0 22px}
+  .pk > :not(a){flex-basis:100%}
+  .pk a,.pk a + a{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:17px}
+  .pk-more{row-gap:0}
+  .pk-more a{display:inline-flex;align-items:center;min-height:44px}
+  .kick,.pk-more .kick,.rotm-home .rh-kick,.crew .cw-role{font-size:15px}
+}
+</style>
 </head>
 <body>
 <header class="top">
