@@ -1506,7 +1506,6 @@ function orderPaneHTML(){
     '<button type="button" class="primary buynow" data-act="buy">Add to cart <span>' + state.qty + ' jigs &middot; ' + money(state.qty * each) + '</span></button>' +
     '<p class="pane-hint">' + money(each) + ' each. At least ' + SHOP.minPerDesign + ' of a recipe. ' + paneShipText(each) + '</p>' +
     '<div class="saverow"><label for="mine-name" class="sr">Recipe name</label><input id="mine-name" maxlength="40" autocomplete="off" placeholder="Name this recipe to save it" value="' + esc(state.mineName) + '"><button type="button" class="savebtn" data-act="mine-save">' + (state.gwOn ? "Save &amp; enter" : "Save") + '</button></div>' +
-    (SHOP.giveawayOpen ? '<label class="chk gwchk"><input type="checkbox" id="gw-on"' + (state.gwOn ? " checked" : "") + '> Enter it in the ' + esc(SHOP.giveaway) + '</label>' : '') +
     (state.gwOn ? contactHTML() : '') +
     (state.mineMsg ? '<p class="msg" role="status">' + esc(state.mineMsg) + '</p>' : '');
 }
