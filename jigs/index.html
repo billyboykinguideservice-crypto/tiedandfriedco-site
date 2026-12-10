@@ -102,6 +102,39 @@ img{max-width:100%;height:auto}
 @media(max-width:820px){.hero>div:first-child{order:2}.vid{margin:0 auto}.vidcap{margin:14px auto 0;text-align:center}}
 .btn[disabled]{opacity:.6;cursor:wait}
 .sum .tax{font-size:14px;color:#C9C7C0;margin:0 0 14px}
+
+/* phone header v2 (Dec 10 2026): short labels. Portrait: logo + account/cart on top, links + Recipe of the Month under.
+   Sideways phones get the same look on one row. */
+.nav .ns{display:none}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){
+  .top-in{position:relative;padding:6px 12px;gap:2px 10px;flex-wrap:wrap}
+  .brand svg{width:44px}.brand .bt{font-size:24px}
+  .rotm-pill{display:none!important}
+  .nav .nv-hide{display:none}
+  .nav .nl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nav .ns{display:inline}
+  .nav{order:2;flex:1 1 auto;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:2px;font-size:15px;margin:0;overflow:visible}
+  .nav a{padding:6px 8px;min-height:40px;white-space:nowrap}
+  .nav a.nv-rotm{display:inline-flex;margin-left:auto;background:var(--chart);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:4px 11px;min-height:32px;font:800 13px/1.1 var(--display);box-shadow:2px 2px 0 var(--ink)}
+  .nav a.nv-rotm::after{display:none}
+  .nav a.nv-rotm:hover{background:var(--chart)}
+  .nav a.nv-rotm[aria-current="page"]{text-decoration:none}
+  .nvu{display:flex;align-items:center;gap:2px;margin-left:4px}
+  #acct-link{font-size:0;width:34px;justify-content:center}
+  #acct-link::before{content:"";width:23px;height:23px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Ccircle%20cx%3D'12'%20cy%3D'7.5'%20r%3D'4.2'%20fill%3D'black'%2F%3E%3Cpath%20d%3D'M3.5%2021.5c0-4.8%203.8-7.8%208.5-7.8s8.5%203%208.5%207.8z'%20fill%3D'black'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Ccircle%20cx%3D'12'%20cy%3D'7.5'%20r%3D'4.2'%20fill%3D'black'%2F%3E%3Cpath%20d%3D'M3.5%2021.5c0-4.8%203.8-7.8%208.5-7.8s8.5%203%208.5%207.8z'%20fill%3D'black'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+  .orderbtn{font-size:0;margin-left:2px;padding:4px 6px;min-height:36px;gap:3px}
+  .orderbtn::before{content:"";width:23px;height:23px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M2.5%203.5h2.6l2.5%2011a1.2%201.2%200%200%200%201.2.9h9a1.2%201.2%200%200%200%201.2-.9L21%207H6'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3Ccircle%20cx%3D'9.5'%20cy%3D'20'%20r%3D'1.7'%20fill%3D'black'%2F%3E%3Ccircle%20cx%3D'17.5'%20cy%3D'20'%20r%3D'1.7'%20fill%3D'black'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M2.5%203.5h2.6l2.5%2011a1.2%201.2%200%200%200%201.2.9h9a1.2%201.2%200%200%200%201.2-.9L21%207H6'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3Ccircle%20cx%3D'9.5'%20cy%3D'20'%20r%3D'1.7'%20fill%3D'black'%2F%3E%3Ccircle%20cx%3D'17.5'%20cy%3D'20'%20r%3D'1.7'%20fill%3D'black'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+  .orderbtn b{font-size:13px}
+  .nav #acct-link{width:38px;padding:6px 4px}
+  #acct-link::before,.orderbtn::before{flex:none}
+}
+@media (max-width:600px),(max-width:760px) and (min-height:501px){
+  .brand{min-height:42px}
+  .nav{flex-basis:100%;margin:0 -8px}
+  .nvu{position:absolute;top:5px;right:10px;margin:0}
+}
+@media (max-width:390px){.nav{font-size:14.5px}.nav a{padding:6px 6px}.nav a.nv-rotm{font-size:12.5px;padding:4px 9px}}
+@media (max-width:345px){.nav{font-size:13.5px}.nav a{padding:6px 4px}.nav a.nv-rotm{font-size:11.5px;padding:3px 7px}.brand .bt{font-size:21px}.brand svg{width:38px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tiedandfriedco.com/#org","name":"tied & fried co.","url":"https://tiedandfriedco.com/","logo":"https://tiedandfriedco.com/favicon.png","email":"hello@tiedandfriedco.com","sameAs":["https://www.facebook.com/profile.php?id=61597254127661","https://www.instagram.com/tiedandfriedco/","https://www.youtube.com/@tiedandfriedco","https://www.tiktok.com/@tiedandfriedco"]},{"@type":"CollectionPage","@id":"https://tiedandfriedco.com/jigs/","name":"Crappie jig recipes","url":"https://tiedandfriedco.com/jigs/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://tiedandfriedco.com/jigs/pink-lemonade/","name":"Pink Lemonade"},{"@type":"ListItem","position":2,"url":"https://tiedandfriedco.com/jigs/ambrosia/","name":"Ambrosia"},{"@type":"ListItem","position":3,"url":"https://tiedandfriedco.com/jigs/moonshine/","name":"Moonshine"},{"@type":"ListItem","position":4,"url":"https://tiedandfriedco.com/jigs/pepper-jelly/","name":"Pepper Jelly"},{"@type":"ListItem","position":5,"url":"https://tiedandfriedco.com/jigs/blueberry-cobbler/","name":"Blueberry Cobbler"},{"@type":"ListItem","position":6,"url":"https://tiedandfriedco.com/jigs/ds-sweet-tea/","name":"D's Sweet Tea"},{"@type":"ListItem","position":7,"url":"https://tiedandfriedco.com/jigs/ketchup-and-fries/","name":"Ketchup and Fries"},{"@type":"ListItem","position":8,"url":"https://tiedandfriedco.com/jigs/pickled-pigs-feet/","name":"Pickled Pigs' Feet"},{"@type":"ListItem","position":9,"url":"https://tiedandfriedco.com/jigs/jd4020/","name":"JD4020"},{"@type":"ListItem","position":10,"url":"https://tiedandfriedco.com/jigs/cotton-candy/","name":"Cotton Candy"},{"@type":"ListItem","position":11,"url":"https://tiedandfriedco.com/jigs/strawberry-shortcake/","name":"Strawberry Shortcake"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiedandfriedco.com/"},{"@type":"ListItem","position":2,"name":"Jig recipes","item":"https://tiedandfriedco.com/jigs/"}]}]}</script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e43ca5ca48354ad9935adc6833a29f79"}'></script>
@@ -151,11 +184,10 @@ img{max-width:100%;height:auto}
 </g>
 </svg>
 <span class="bt">tied &amp; fried co.</span></a>
-    <a class="rotm-pill" href="/recipe-of-the-month/">Recipe of the Month</a>
     <nav class="nav" aria-label="Main">
-      <a href="/#build" data-nav="build">Build your own</a>
-      <a href="/#recipes" data-nav="recipes">Our recipes</a>
-      <a href="/#box" data-nav="box">Bring home a mess</a>
+      <a href="/#build" data-nav="build"><span class="nl">Build your own</span><span class="ns" aria-hidden="true">Build</span></a>
+      <a href="/#recipes" data-nav="recipes"><span class="nl">Our recipes</span><span class="ns" aria-hidden="true">Recipes</span></a>
+      <a href="/#box" data-nav="box"><span class="nl">Bring home a mess</span><span class="ns" aria-hidden="true">Packs</span></a>
       <a href="/recipe-of-the-month/" class="nv-rotm">Recipe of the Month</a>
       <a href="/#status" data-nav="status" class="nv-hide">Check an order</a>
       <span class="nvu"><a href="/#account" data-nav="account" id="acct-link">Sign in</a>
