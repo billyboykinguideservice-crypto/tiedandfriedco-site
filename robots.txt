@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /lake/
+
+Sitemap: https://tiedandfriedco.com/sitemap.xml
