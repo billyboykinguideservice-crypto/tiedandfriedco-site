@@ -100,6 +100,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(27px,6.4vw,40px);l
 .bd{font-family:var(--chip);font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;border:1.5px solid rgba(42,33,0,.35);background:transparent;color:var(--yellow-ink);min-height:34px}
 .bd[aria-pressed="true"]{background:var(--yellow-ink);color:var(--yellow);border-color:var(--yellow-ink)}
 .ph{aspect-ratio:855/726}
+img.jq{aspect-ratio:855/726;background:#EEF2F0;object-fit:cover}
 .jigcard-line{margin:9px 0 0;font-weight:600;font-size:14px;line-height:1.25}
 @media (min-width:480px){.jigcard-line{font-size:15px}}
 .pop{transform-box:fill-box;transform-origin:left center}
@@ -1223,14 +1224,18 @@ function loadAssets(done){
           if ((l2 === 1 || l2 === 2 || g2 === 101 || g2 === 102) && g2 !== 100){ var x2 = (q2 >> 2) % w, y2 = (q2 >> 2) / w | 0; if (x2 < hx0) hx0 = x2; if (x2 > hx1) hx1 = x2; if (y2 < hy0) hy0 = y2; if (y2 > hy1) hy1 = y2; } }
         ASSET.head = { cx: (hx0 + hx1) / 2, cy: (hy0 + hy1) / 2, r: Math.max(hx1 - hx0, hy1 - hy0) / 2 || 1 };
         ASSET.tail = Math.abs(hx - tx0) < Math.abs(hx - tx1) ? { a: tx0, b: tx1 } : { a: tx1, b: tx0 };   // a = end at the chenille, b = tips
+        var w2 = Math.round(w / 2), h2 = Math.round(h / 2), c2 = document.createElement("canvas"); c2.width = w2; c2.height = h2;   // half-size copy for box pictures
+        var x2 = c2.getContext("2d"); x2.imageSmoothingQuality = "high"; x2.drawImage(imgs.base, 0, 0, w2, h2); var b2 = x2.getImageData(0, 0, w2, h2).data;
+        x2.clearRect(0, 0, w2, h2); x2.imageSmoothingEnabled = false; x2.drawImage(imgs.map, 0, 0, w2, h2); var m2 = x2.getImageData(0, 0, w2, h2).data;
+        ASSET.small = { w: w2, h: h2, base: b2, map: m2, sc: w / w2, head: ASSET.head, tail: ASSET.tail };
         done();
       }
     };
     im.src = PHOTO[k];
   });
 }
-function recolor(r){
-  var p = parts(r), A = ASSET, out = new Uint8ClampedArray(A.base.length), T = PHOTO.tex;
+function recolor(r, A0){
+  var p = parts(r), A = A0 || ASSET, SC = A.sc || 1, out = new Uint8ClampedArray(A.base.length), T = PHOTO.tex;
   var col = { 1: rgb(p.head.hex), 3: rgb(p.body.hex), 4: rgb(p.bottom.hex), 5: rgb(p.top.hex) };
   if (p.eye.id !== "none") col[2] = rgb(p.eye.hex);
   if (p.flash.id !== "none") col[6] = rgb(p.flash.hex);
@@ -1246,12 +1251,13 @@ function recolor(r){
   var prep = {}, FL = {};
   [p.head, p.body, p.top, p.bottom, p.flash, p.eye].forEach(function(o){ if (o && o.hex && /^Fl\.|Glow|Chartreuse|Lime/.test(o.name)) FL[rgb(o.hex).join(",")] = 1; });
   function prepColor(C){
-    var key = C.join(","); if (prep[key]) return prep[key];
+    if (C.__pt === prep) return C.__pv;   /* speed (Dec 9 2026): skip building a text key for every pixel */
+    var key = C.join(","); if (prep[key]){ C.__pt = prep; return (C.__pv = prep[key]); }
     var c = [C[0] / 255, C[1] / 255, C[2] / 255], Y0 = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
     var EXPOSURE = FL[key] ? 1.0 : 0.88 + 0.06 * Y0, Y = Y0 * EXPOSURE;
     Y = Math.min(Math.max(Y, 0.004), 0.985);
     var cc = [c[0] * EXPOSURE, c[1] * EXPOSURE, c[2] * EXPOSURE];
-    return (prep[key] = { c: cc, Y: Y, lo: Math.log(Y / (1 - Y)) });
+    C.__pt = prep; return (C.__pv = prep[key] = { c: cc, Y: Y, lo: Math.log(Y / (1 - Y)) });
   }
   function shade(C, code, o){
     var P = prepColor(C);
@@ -1280,7 +1286,7 @@ function recolor(r){
   function spec(x, y, s){ var dx = (x - (HD.cx - 0.32 * HD.r)) / HD.r, dy = (y - (HD.cy - 0.38 * HD.r)) / HD.r; return Math.exp(-(dx * dx + dy * dy) / s); }
   function rim(x, y){ var dx = (x - HD.cx) / HD.r, dy = (y - HD.cy) / HD.r; return Math.max(0, Math.sqrt(dx * dx + dy * dy) - 0.55); }
   function fshade(o, C, code, out, i){
-    var f = o ? (o.name === "Chrome" ? "metal" : (o.fin || o.mat || "solid")) : "solid", x = (i >> 2) % A.w, y = ((i >> 2) / A.w) | 0, h, isHead = o === p.head;
+    var f = o ? (o.name === "Chrome" ? "metal" : (o.fin || o.mat || "solid")) : "solid", x = ((i >> 2) % A.w) * SC, y = (((i >> 2) / A.w) | 0) * SC, h, isHead = o === p.head;
     switch (f){
       case "matte": shade(C, code > 0 ? code * 0.3 : code * 0.85, out); break;
       case "metal": shade(C, code * 1.5 + 0.15, out); if (isHead){ mix(out, BK, rim(x, y) * 0.9); var hz = (y - (HD.cy + 0.16 * HD.r)) / (0.14 * HD.r); mix(out, [C[0] * 0.5, C[1] * 0.5, C[2] * 0.55], Math.exp(-hz * hz) * 0.4); mix(out, WH, spec(x, y, 0.05) * 0.95); } break;
@@ -1373,24 +1379,44 @@ function logoImage(r){
   if (e) return e.ok ? e.img : null;
   var svg = LOGO_SVG.split("{HEAD}").join(p.head.hex).split("{BODY}").join(p.body.hex).split("{TOP}").join(p.top.hex).split("{BOT}").join(p.bottom.hex);
   var im = new Image(); e = LOGOIMG[k] = { img: im, ok: false };
-  im.onload = function(){ e.ok = true; IMGCACHE = {}; if (ASSET){ if (typeof repaint === "function") repaint(); else if (state.view === "build") renderStage(); } };
+  im.onload = function(){ e.ok = true; if (ASSET){ jqRun(); if (typeof repaint === "function") laterRepaint(); else if (state.view === "build") renderStage(); } };
   im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   return null;
 }
+/* speed (Dec 9 2026): jig pictures are painted after the page shows, one per turn, the ones on screen first.
+   Until then a same-size placeholder holds the spot. Finished pictures are kept for the visit (IMGCACHE), by look. */
+var JQ = [], JQID = {}, JQN = 0, JQT = null, RPT = null;
+var BLANKGIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+function laterRepaint(){ if (!RPT) RPT = setTimeout(function(){ RPT = null; repaint(); }, 120); }
+function lookKey(r){ return [r.head, r.eye, r.body, r.tailTop, r.tailBottom].join("|"); }   // what the picture shows (size and hook don't change it)
+function jigThumb(r){
+  var big = jigCanvas(r, false), s = document.createElement("canvas"); s.width = 420; s.height = Math.round(420 * ASSET.h / ASSET.w);
+  var x = s.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(big, 0, 0, s.width, s.height);
+  return s.toDataURL("image/jpeg", 0.92);
+}
 function jigIMG(r){
   if (!ASSET) return '<div class="ph"></div>';
-  var key = JSON.stringify(r);
-  if (!IMGCACHE[key]){
-    /* every jig picture wears the tied & fried logo in the jig's own colors, like the builder preview */
-    var ready = !!(BGIMG && logoImage(r));
-    var big = jigCanvas(r, false), s = document.createElement("canvas"); s.width = 420; s.height = Math.round(420 * ASSET.h / ASSET.w);
-    var x = s.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(big, 0, 0, s.width, s.height);
-    var url = s.toDataURL("image/png");
-    if (!ready) return '<img src="' + url + '" alt="' + esc(describe(r).title) + '">';
-    IMGCACHE[key] = url;
+  var key = lookKey(r), alt = esc(describe(r).title);
+  if (IMGCACHE[key]) return '<img src="' + IMGCACHE[key] + '" alt="' + alt + '">';
+  var id = JQID[key] || (JQID[key] = "q" + (++JQN));
+  if (!JQ.some(function(q){ return q.k === key; })) JQ.push({ k: key, r: Object.assign({}, r), id: id });
+  jqRun();
+  return '<img class="jq" data-jq="' + id + '" src="' + BLANKGIF + '" alt="' + alt + '">';
+}
+function jqRun(){ if (!JQT && JQ.length) JQT = setTimeout(jqStep, 0); }
+function jqStep(){
+  JQT = null; var vh = window.innerHeight || 800, best = -1, bestD = 1e9;
+  for (var n = JQ.length - 1; n >= 0; n--){
+    var els = document.querySelectorAll('img[data-jq="' + JQ[n].id + '"]');
+    if (!els.length){ if (JQ[n].seen) JQ.splice(n, 1); else JQ[n].seen = 1; continue; }   // its card is gone
+    if (!(BGIMG && logoImage(JQ[n].r))) continue;   // waits for its colored logo; the logo's onload runs the queue again
+    var d = 1e8; for (var e = 0; e < els.length; e++){ var b = els[e].getBoundingClientRect(); if (b.width || b.height){ var dd = b.bottom < 0 ? -b.bottom : b.top > vh ? b.top - vh : 0; if (dd < d) d = dd; } }
+    if (d <= bestD){ bestD = d; best = n; }
   }
-  var t = describe(r);
-  return '<img src="' + IMGCACHE[key] + '" alt="' + esc(t.title) + '">';
+  if (best < 0){ if (JQ.length) JQT = setTimeout(jqStep, 300); return; }
+  var q = JQ.splice(best, 1)[0], url = IMGCACHE[q.k] || (IMGCACHE[q.k] = jigThumb(q.r));
+  document.querySelectorAll('img[data-jq="' + q.id + '"]').forEach(function(im){ im.src = url; im.removeAttribute("data-jq"); im.classList.remove("jq"); });
+  jqRun();
 }
 /* ============================ state ============================ */
 var DEFAULT = Object.assign({}, PRESETS[0].r, { tailTop: PRESETS[0].r.tailBottom });   // builder opens on a solid tail
@@ -2327,6 +2353,11 @@ var BOX = { size: 12, groups: [], sel: 0, edit: null, empty: false };
 var BOXJIG = {}, BOXCROP = null;
 function boxKeep(q){ var m = ASSET.map, y = ((q >> 2) / ASSET.w) | 0;   // jig pixels only; the vise (and the hook point inside it) drops out
   if (!m[q + 3]) return false; if (m[q] === 128 && m[q + 1] === 0 && m[q + 2] === 0 && y >= 338) return false; return true; }
+function boxKeepS(q){ var A = ASSET.small, m = A.map, y = (((q >> 2) / A.w) | 0) * A.sc;   // boxKeep for the half-size copy
+  if (!m[q + 3]) return false; if (m[q] === 128 && m[q + 1] === 0 && m[q + 2] === 0 && y >= 338) return false; return true; }
+function boxCropS(){ var c = boxCrop(), k = ASSET.small.sc; return { x: c.x / k, y: c.y / k, w: c.w / k, h: c.h / k }; }
+function boxJigS(r){ var A = ASSET.small, t = document.createElement("canvas"); t.width = A.w; t.height = A.h;
+  var im = recolor(r, A), d = im.data; for (var q = 0; q < d.length; q += 4){ if (!boxKeepS(q)) d[q + 3] = 0; } t.getContext("2d").putImageData(im, 0, 0); return t; }
 function boxCrop(){
   if (BOXCROP || !ASSET) return BOXCROP;
   var A = ASSET, x0 = A.w, y0 = A.h, x1 = 0, y1 = 0;
@@ -2338,8 +2369,8 @@ function boxJig(r){   // the jig alone, no backdrop, cropped tight: how it sits 
   if (!ASSET) return '<div class="ph"></div>';
   var k = JSON.stringify(r);
   if (!BOXJIG[k]){
-    var t = document.createElement("canvas"); t.width = ASSET.w; t.height = ASSET.h; var im = recolor(r), d = im.data || im; for (var q = 0; q < d.length; q += 4){ if (!boxKeep(q)) d[q + 3] = 0; } t.getContext("2d").putImageData(im.data ? im : new ImageData(d, ASSET.w, ASSET.h), 0, 0);
-    var c = boxCrop(), s = document.createElement("canvas"); s.width = 320; s.height = Math.round(320 * c.h / c.w);
+    var t = boxJigS(r);
+    var c = boxCropS(), s = document.createElement("canvas"); s.width = 320; s.height = Math.round(320 * c.h / c.w);
     var x = s.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(t, c.x, c.y, c.w, c.h, 0, 0, s.width, s.height);
     BOXJIG[k] = s.toDataURL("image/png");
   }
@@ -2457,14 +2488,13 @@ function homeBoxPic(){   // home page: same backdrop and colored logo as the oth
   x.save(); rr(ix, iy, iw, ih, 16); x.clip(); x.drawImage(BGPLAIN || BGIMG, ix - (ih * W / H - iw) / 2, iy, ih * W / H, ih); x.restore();
   var crop = boxCrop(), gap = 12, cw = (iw - gap * 3) / 2, jh = cw * crop.h / crop.w, half = (ih - gap * 3) / 2, step = (half - jh) / 2;
   g.forEach(function(row, k){ if (!row.r) return;
-    var t = document.createElement("canvas"); t.width = W; t.height = H; var im = recolor(row.r), d = im.data;
-    for (var q = 0; q < d.length; q += 4){ if (!boxKeep(q)) d[q + 3] = 0; } t.getContext("2d").putImageData(im, 0, 0);
+    var t = boxJigS(row.r), crop = boxCropS();
     var gx = ix + gap + (k % 2) * (cw + gap), gy = iy + gap + ((k / 2) | 0) * (half + gap);
     for (var n = 0; n < 3; n++){ x.save(); x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 4; x.shadowOffsetY = 3;
       x.drawImage(t, crop.x, crop.y, crop.w, crop.h, gx, gy + n * step, cw, jh); x.restore(); }
   });
   var s2 = document.createElement("canvas"); s2.width = 640; s2.height = Math.round(640 * H / W); var y2 = s2.getContext("2d"); y2.imageSmoothingQuality = "high"; y2.drawImage(c, 0, 0, s2.width, s2.height);
-  HOMEPIC = { k: key, url: s2.toDataURL("image/png"), logo: !!li };
+  HOMEPIC = { k: key, url: s2.toDataURL("image/jpeg", 0.92), logo: !!li };
   return '<img src="' + HOMEPIC.url + '" alt="A box of hand-tied crappie jigs">';
 }
 var HOMEPIC = {};
