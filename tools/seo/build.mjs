@@ -112,7 +112,7 @@ if (!HEADER || !FOOTER){
   const logo = (INDEX.match(/<a class="brand"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || "";
   const footNav = ((INDEX.match(/<nav class="fnav"[\s\S]*?<\/nav>/) || [""])[0]).replace(/href="#/g, 'href="/#');
   HEADER = `<header class="top"><div class="top-in"><a class="brand" href="/" aria-label="tied &amp; fried co. home">${logo}</a><nav class="nav" aria-label="Main"><a href="/#build">Build your own</a><a href="/jigs/">Our recipes</a><a href="/#box">Bring home a mess</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="/#checkout">Cart</a></nav></div></header>`;
-  FOOTER = `<footer class="foot"><div class="foot-in"><div><b>${esc(BRAND)}</b><br><small>Hand-tied in Mississippi</small></div>${footNav}</div></footer>`;
+  FOOTER = `<footer class="foot"><div class="foot-in"><div><b>${esc(BRAND)}</b><br><small>Hand-tied crappie jigs</small></div>${footNav}</div></footer>`;
 }
 const beacon = (INDEX.match(/<!-- Cloudflare Web Analytics -->[\s\S]*?<\/script>/) || [""])[0];
 const CSS = `:root{--chart:#B6E51E;--lake:#34505F;--hand:"Caveat",cursive;--paper:#FCFBF8;--card:#fff;--ink:#1A1A1A;--quiet:#55534D;--line:#DEDAD0;--yellow:#B6E51E;--focus:#34505F;--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Barlow","Helvetica Neue",Arial,sans-serif}
@@ -131,6 +131,7 @@ h1,h2{font-family:var(--display);font-weight:800;line-height:1.08;letter-spacing
 dl.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;padding:16px 18px;background:var(--card);border:1.5px solid var(--line);border-radius:14px}dl.spec dt{font-weight:700}dl.spec dd{margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;padding:0;list-style:none}.card{display:block;text-decoration:none;background:var(--card);border:2px solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:4px 4px 0 var(--ink)}
 .card img{display:block;width:100%;height:auto;aspect-ratio:720/611;background:#C4C4C4}.card b{display:block;font:800 20px/1.15 var(--display);padding:10px 12px 0}.card span{display:block;padding:2px 12px 12px;color:var(--quiet);font-size:14.5px}
+@media(max-width:600px){body{font-size:17px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card b{font-size:17px;padding:8px 10px 0}.card span{font-size:15px;padding:2px 10px 10px;line-height:1.3}.crumbs{font-size:15px}.small{font-size:16px}.grid>li{display:flex}.grid .card{flex:1}}
 .faq dt{font-weight:700;margin-top:12px}.faq dd{margin:2px 0 0}
 .foot{background:var(--ink);color:var(--paper);margin-top:56px}.foot-in{padding:28px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;font-size:14.5px}.fnav{display:flex;flex-wrap:wrap;gap:8px 18px}.foot a{color:var(--paper)}`;
 const CSS_ALL = SITECSS ? CSS.split("\n").filter(l => !/^\.(top|brand|nav|foot)\b|^\.foot\{|^\.top\{/.test(l)).join("\n") + "\n" + SITECSS : CSS;
@@ -181,7 +182,7 @@ for (const x of recipes){
   write(`img/jigs/${x.slug}-share.jpg`, Buffer.from(x.share.split(",")[1], "base64"));
   const url = `${SITE}/jigs/${x.slug}/`, img = `${SITE}/img/jigs/${x.slug}-share.jpg`;
   const title = `${x.name} Crappie Jig | ${BRAND}`;
-  const desc = `${x.name} crappie jig: ${x.w.head} head, ${x.w.tailShort} tail. Hand-tied in Mississippi in ${SIZES}. From ${money(low)} a jig.`;
+  const desc = `${x.name} crappie jig: ${x.w.head} head, ${x.w.tailShort} tail. Hand-tied in ${SIZES}. From ${money(low)} a jig.`;
   const others = recipes.filter(o => o !== x);
   const ld = [ORG,
     { "@type": "Product", "@id": url + "#product", name: `${x.name} crappie jig`, url, image: [img, `${SITE}/img/jigs/${x.slug}.webp`],
@@ -197,7 +198,7 @@ for (const x of recipes){
 <div class="pic"><img src="/img/jigs/${x.slug}.webp" width="${x.iw}" height="${x.ih}" fetchpriority="high" alt="${esc(x.name)} crappie jig: ${esc(x.w.head)} head, ${esc(x.w.body)} body, ${esc(x.w.tail)} tail"></div>
 <div>
 <h1>${esc(x.name)}</h1>
-<p class="lead">${esc(cap(x.w.head))} head, ${esc(x.w.body)} body and a ${esc(x.w.tail)} tail. Tied by hand in Mississippi.</p>
+<p class="lead">${esc(cap(x.w.head))} head, ${esc(x.w.body)} body and a ${esc(x.w.tail)} tail. Tied by hand.</p>
 <p class="price">${priceLine}</p>
 <p class="small">${SHOP_LINE()}</p>
 <div class="btns"><a class="bigbtn" href="/#recipes">Order ${esc(x.name)}</a><a class="link" href="/#build">Change the colors</a></div>
@@ -228,7 +229,7 @@ function SHOP_LINE(){ return `Pick ${S.minPerDesign} or more of a recipe, ${S.mi
 <div class="btns"><a class="bigbtn" href="/#recipes">Order recipes</a><a class="link" href="/#build">Or build your own</a></div>
 <ul class="grid">${recipes.map(card).join("")}</ul>
 ${faqHTML}`;
-  write("jigs/index.html", shell({ url, title: `Crappie Jig Recipes, Hand-Tied | ${BRAND}`, desc: `Hand-tied crappie hair jigs in ${recipes.length} recipes, from Pink Lemonade to Moonshine. ${SIZES}. From ${money(low)} a jig. Tied in Mississippi.`, image: `${SITE}/og.png`, ld, body }));
+  write("jigs/index.html", shell({ url, title: `Crappie Jig Recipes, Hand-Tied | ${BRAND}`, desc: `Hand-tied crappie hair jigs in ${recipes.length} recipes, from Pink Lemonade to Moonshine. ${SIZES}. From ${money(low)} a jig.`, image: `${SITE}/og.png`, ld, body }));
 }
 
 /* ---------- 5. sitemap + robots: every indexable page, found on its own ---------- */
