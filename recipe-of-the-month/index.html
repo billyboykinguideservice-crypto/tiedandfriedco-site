@@ -115,9 +115,24 @@ textarea{min-height:80px;resize:vertical}
 .fine{font-size:14px;color:var(--quiet);border-top:2px solid var(--ink);padding:18px 0 30px}
 .cap{font-size:14px;color:var(--quiet);margin-top:8px}
 @media(max-width:820px){.hero,.recipe,.jig,.picker{grid-template-columns:minmax(0,1fr)}.box,.past{grid-template-columns:minmax(0,1fr)}.how{grid-template-columns:repeat(2,minmax(0,1fr))}.vid{max-width:300px}}
-@media(max-width:420px){.how{grid-template-columns:minmax(0,1fr)}.hook img{width:84px}}
+@media(max-width:420px){.how{grid-template-columns:minmax(0,1fr)}.hook img{width:104px;flex:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+/* Dec 10 2026: play button over the cover (controls show once playing); recipe folds up until tapped */
+.vid{position:relative}
+.vplay{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;padding:0;cursor:pointer;border-radius:inherit}
+.vplay:focus-visible{outline:3px solid var(--chart);outline-offset:-4px}
+.rdet>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:16px 56px 16px 18px;position:relative;max-width:640px}
+.rdet>summary::-webkit-details-marker{display:none}
+.rdet>summary::after{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+.rdet[open]>summary::after{transform:translateY(-30%) rotate(225deg)}
+.rdet>summary:hover{background:#F6F5EF}
+.rdet>summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.rs-t{font:800 20px/1.15 var(--display)}
+.rs-s{color:var(--quiet);font-size:15px}
+.rdet[open]>summary{margin-bottom:22px}
+.rdet[open] .rs-t::after{content:" (tap to fold up)";font-weight:600;font-size:15px;color:var(--quiet)}
 /* site header + footer (copied from index.html) */
 .top-in{margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-family:var(--display);line-height:1;color:inherit;text-decoration:none;display:flex}
@@ -191,6 +206,39 @@ img{max-width:100%;height:auto}
 @media(max-width:820px){.hero>div:first-child{order:2}.vid{margin:0 auto}.vidcap{margin:14px auto 0;text-align:center}}
 .btn[disabled]{opacity:.6;cursor:wait}
 .sum .tax{font-size:14px;color:#C9C7C0;margin:0 0 14px}
+
+/* phone header v2 (Dec 10 2026): short labels. Portrait: logo + account/cart on top, links + Recipe of the Month under.
+   Sideways phones get the same look on one row. */
+.nav .ns{display:none}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){
+  .top-in{position:relative;padding:6px 12px;gap:2px 10px;flex-wrap:wrap}
+  .brand svg{width:44px}.brand .bt{font-size:24px}
+  .rotm-pill{display:none!important}
+  .nav .nv-hide{display:none}
+  .nav .nl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .nav .ns{display:inline}
+  .nav{order:2;flex:1 1 auto;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:2px;font-size:15px;margin:0;overflow:visible}
+  .nav a{padding:6px 8px;min-height:40px;white-space:nowrap}
+  .nav a.nv-rotm{display:inline-flex;margin-left:auto;background:var(--chart);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:4px 11px;min-height:32px;font:800 13px/1.1 var(--display);box-shadow:2px 2px 0 var(--ink)}
+  .nav a.nv-rotm::after{display:none}
+  .nav a.nv-rotm:hover{background:var(--chart)}
+  .nav a.nv-rotm[aria-current="page"]{text-decoration:none}
+  .nvu{display:flex;align-items:center;gap:2px;margin-left:4px}
+  #acct-link{font-size:0;width:34px;justify-content:center}
+  #acct-link::before{content:"";width:23px;height:23px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Ccircle%20cx%3D'12'%20cy%3D'7.5'%20r%3D'4.2'%20fill%3D'black'%2F%3E%3Cpath%20d%3D'M3.5%2021.5c0-4.8%203.8-7.8%208.5-7.8s8.5%203%208.5%207.8z'%20fill%3D'black'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Ccircle%20cx%3D'12'%20cy%3D'7.5'%20r%3D'4.2'%20fill%3D'black'%2F%3E%3Cpath%20d%3D'M3.5%2021.5c0-4.8%203.8-7.8%208.5-7.8s8.5%203%208.5%207.8z'%20fill%3D'black'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+  .orderbtn{font-size:0;margin-left:2px;padding:4px 6px;min-height:36px;gap:3px}
+  .orderbtn::before{content:"";width:23px;height:23px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M2.5%203.5h2.6l2.5%2011a1.2%201.2%200%200%200%201.2.9h9a1.2%201.2%200%200%200%201.2-.9L21%207H6'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3Ccircle%20cx%3D'9.5'%20cy%3D'20'%20r%3D'1.7'%20fill%3D'black'%2F%3E%3Ccircle%20cx%3D'17.5'%20cy%3D'20'%20r%3D'1.7'%20fill%3D'black'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M2.5%203.5h2.6l2.5%2011a1.2%201.2%200%200%200%201.2.9h9a1.2%201.2%200%200%200%201.2-.9L21%207H6'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2.2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3Ccircle%20cx%3D'9.5'%20cy%3D'20'%20r%3D'1.7'%20fill%3D'black'%2F%3E%3Ccircle%20cx%3D'17.5'%20cy%3D'20'%20r%3D'1.7'%20fill%3D'black'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+  .orderbtn b{font-size:13px}
+  .nav #acct-link{width:38px;padding:6px 4px}
+  #acct-link::before,.orderbtn::before{flex:none}
+}
+@media (max-width:600px),(max-width:760px) and (min-height:501px){
+  .brand{min-height:42px}
+  .nav{flex-basis:100%;margin:0 -8px}
+  .nvu{position:absolute;top:5px;right:10px;margin:0}
+}
+@media (max-width:390px){.nav{font-size:14.5px}.nav a{padding:6px 6px}.nav a.nv-rotm{font-size:12.5px;padding:4px 9px}}
+@media (max-width:345px){.nav{font-size:13.5px}.nav a{padding:6px 4px}.nav a.nv-rotm{font-size:11.5px;padding:3px 7px}.brand .bt{font-size:21px}.brand svg{width:38px}}
 </style>
 </head>
 <body>
@@ -238,11 +286,10 @@ img{max-width:100%;height:auto}
 </g>
 </svg>
 <span class="bt">tied &amp; fried co.</span></a>
-    <a class="rotm-pill" href="/recipe-of-the-month/" aria-current="page">Recipe of the Month</a>
     <nav class="nav" aria-label="Main">
-      <a href="/#build" data-nav="build">Build your own</a>
-      <a href="/#recipes" data-nav="recipes">Our recipes</a>
-      <a href="/#box" data-nav="box">Bring home a mess</a>
+      <a href="/#build" data-nav="build"><span class="nl">Build your own</span><span class="ns" aria-hidden="true">Build</span></a>
+      <a href="/#recipes" data-nav="recipes"><span class="nl">Our recipes</span><span class="ns" aria-hidden="true">Recipes</span></a>
+      <a href="/#box" data-nav="box"><span class="nl">Bring home a mess</span><span class="ns" aria-hidden="true">Packs</span></a>
       <a href="/recipe-of-the-month/" class="nv-rotm" aria-current="page">Recipe of the Month</a>
       <a href="/#status" data-nav="status" class="nv-hide">Check an order</a>
       <span class="nvu"><a href="/#account" data-nav="account" id="acct-link">Sign in</a>
@@ -254,7 +301,7 @@ img{max-width:100%;height:auto}
  <div class="joined" id="joined" hidden tabindex="-1"><h2 id="jT">Thanks! Checking your signup&hellip;</h2><p id="jP">Hang on a second while we confirm it with the bank.</p></div>
  <div class="hero" id="top">
   <div>
-   <div class="vid"><video controls playsinline preload="none" width="720" height="1280" poster="crappie-etouffee-poster.jpg" aria-label="Billy's video of crispy crappie étouffée"><source src="crappie-etouffee.mp4" type="video/mp4"></video></div>
+   <div class="vid"><video controls playsinline id="vid" preload="none" width="720" height="1280" poster="crappie-etouffee-poster.jpg" aria-label="Billy's video of crispy crappie étouffée"><source src="crappie-etouffee.mp4" type="video/mp4"></video><button type="button" class="vplay" id="vplay" hidden aria-label="Play Billy's video"></button></div>
    <p class="vidcap"><q>That's the move. That's delicious.</q>Billy's video. 78,000 views on TikTok.</p>
   </div>
   <div>
@@ -269,6 +316,7 @@ img{max-width:100%;height:auto}
 
  <section id="recipe">
   <h2>The recipe</h2>
+  <details class="rdet" id="rdet"><summary><span class="rs-t">Show the full recipe</span><span class="rs-s">Ingredients, shopping list and 7 easy steps</span></summary>
   <div class="recipe">
    <div class="rc">
     <h3>What you need</h3>
@@ -282,6 +330,7 @@ img{max-width:100%;height:auto}
     <div class="tip"><b>Billy's tip:</b> make the étouffée first and keep it warm on low. The crappie only takes 12 minutes and it's best straight out of the air fryer, while it's real crispy.</div>
    </div>
   </div>
+  </details>
  </section>
 </main>
 
@@ -479,6 +528,17 @@ img{max-width:100%;height:auto}
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.target === top) topOut = !e.isIntersecting; else joinIn = e.isIntersecting; }); upd(); });
   io.observe(top); io.observe(join);
  }
+})();
+</script>
+<script>
+(function(){
+  var d=document.getElementById('rdet');
+  function openIf(){ if(d && location.hash==='#recipe'){ d.open=true; } }
+  openIf(); window.addEventListener('hashchange',openIf);
+  [].forEach.call(document.querySelectorAll('a[href="#recipe"]'),function(a){ a.addEventListener('click',function(){ if(d) d.open=true; }); });
+  var v=document.getElementById('vid'), b=document.getElementById('vplay');
+  if(v&&b){ v.removeAttribute('controls'); b.hidden=false;
+    b.addEventListener('click',function(){ v.setAttribute('controls',''); b.remove(); var p=v.play(); if(p&&p.catch) p.catch(function(){}); v.focus(); }); }
 })();
 </script>
 </body>
