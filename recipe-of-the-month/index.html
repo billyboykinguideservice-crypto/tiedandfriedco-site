@@ -129,6 +129,11 @@ textarea{min-height:80px;resize:vertical}
 .vid{position:relative}
 .vplay{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;padding:0;cursor:pointer;border-radius:inherit}
 .vplay:focus-visible{outline:3px solid var(--chart);outline-offset:-4px}
+.vplay .pb{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(26,26,26,.78);border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.vplay .pb::after{content:"";margin-left:7px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #fff}
+.vplay .vt{position:absolute;top:12px;right:12px;background:rgba(26,26,26,.82);color:#fff;font:700 13px/1 var(--body);padding:6px 9px;border-radius:999px;display:flex;align-items:center;gap:5px}
+.vplay .vt::before{content:"";border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff}
+.vplay:hover .pb{background:rgba(26,26,26,.9);transform:scale(1.05)}
 .rdet>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:16px 56px 16px 18px;position:relative;max-width:640px}
 .rdet>summary::-webkit-details-marker{display:none}
 .rdet>summary::after{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .15s}
@@ -307,7 +312,7 @@ img{max-width:100%;height:auto}
  <div class="joined" id="joined" hidden tabindex="-1"><h2 id="jT">Thanks! Checking your signup&hellip;</h2><p id="jP">Hang on a second while we confirm it with the bank.</p></div>
  <div class="hero" id="top">
   <div>
-   <div class="vid"><video controls playsinline id="vid" preload="none" width="720" height="1280" poster="crappie-etouffee-poster.jpg" aria-label="Billy's video of crispy crappie étouffée"><source src="crappie-etouffee.mp4" type="video/mp4"></video><button type="button" class="vplay" id="vplay" hidden aria-label="Play Billy's video"></button></div>
+   <div class="vid"><video controls playsinline id="vid" preload="none" width="720" height="1280" poster="crappie-etouffee-poster.jpg" aria-label="Billy's video of crispy crappie étouffée"><source src="crappie-etouffee.mp4" type="video/mp4"></video><button type="button" class="vplay" id="vplay" hidden aria-label="Play Billy's video (57 seconds)"><span class="pb" aria-hidden="true"></span><span class="vt" aria-hidden="true">Video · 0:57</span></button></div>
    <p class="vidcap"><q>That's the move. That's delicious.</q>Billy's video. 78,000 views on TikTok.</p>
   </div>
   <div>
