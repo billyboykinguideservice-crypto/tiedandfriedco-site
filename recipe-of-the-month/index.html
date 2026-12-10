@@ -144,6 +144,31 @@ textarea{min-height:80px;resize:vertical}
 .rs-s{color:var(--quiet);font-size:15px}
 .rdet[open]>summary{margin-bottom:22px}
 .rdet[open] .rs-t::after{content:" (tap to fold up)";font-weight:600;font-size:15px;color:var(--quiet)}
+/* Phone pass (Dec 10 2026): compact cards, bigger text */
+@media (max-width:600px){
+  body{font-size:17px}
+  section{padding:24px 0}
+  .box{gap:14px}
+  .tile{display:grid;grid-template-columns:42% minmax(0,1fr);gap:4px 14px;align-items:center;padding:12px}
+  .tile .pic{grid-row:1 / span 2;margin:0}
+  .tile b{font-size:18px;align-self:end}
+  .tile p{align-self:start;font-size:16px;line-height:1.35}
+  .pic.mini{flex-direction:column;padding:8px;gap:4px;justify-content:center}
+  .pic.mini svg{width:56%}
+  .pic.mini .mt{font-size:18px;margin:0;text-align:center}
+  .pic.mini .ms{display:none}
+  .how{gap:10px}
+  .how li{display:flex;gap:12px;align-items:center;padding:12px 14px;font-size:17px}
+  .how li::before{flex:none;margin:0}
+  .past{gap:12px}
+  .pastc{min-height:0;padding:14px 16px}
+  .facts li{font-size:16px}
+  .hook span{font-size:16px}
+  .vidcap{font-size:15px}
+  .fine{font-size:16px}
+  .perks .pfine{font-size:15px}
+  .perks li{font-size:17px}
+}
 /* site header + footer (copied from index.html) */
 .top-in{margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-family:var(--display);line-height:1;color:inherit;text-decoration:none;display:flex}
