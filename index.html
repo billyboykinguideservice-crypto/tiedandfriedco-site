@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tied &amp; fried co. | Custom crappie jigs, hand-tied to your recipe</title>
 <link rel="icon" type="image/png" href="/favicon.png">
-<meta property="og:title" content="tied &amp; fried co.">
+<link rel="canonical" href="https://tiedandfriedco.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="tied &amp; fried co.">
+<meta property="og:url" content="https://tiedandfriedco.com/">
+<meta property="og:title" content="tied &amp; fried co. | Custom crappie jigs, hand-tied to your recipe">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tiedandfriedco.com/#org", "name": "tied & fried co.", "url": "https://tiedandfriedco.com/", "logo": "https://tiedandfriedco.com/favicon.png", "email": "hello@tiedandfriedco.com", "description": "Hand-tied crappie hair jigs, made to order in Mississippi.", "sameAs": ["https://www.facebook.com/profile.php?id=61597254127661", "https://www.instagram.com/tiedandfriedco/", "https://www.youtube.com/@tiedandfriedco", "https://www.tiktok.com/@tiedandfriedco"]}, {"@type": "WebSite", "@id": "https://tiedandfriedco.com/#site", "name": "tied & fried co.", "url": "https://tiedandfriedco.com/", "publisher": {"@id": "https://tiedandfriedco.com/#org"}}]}</script>
 <meta property="og:description" content="Crappie jigs tied by hand, to your recipe. we tie 'em. you fry 'em.">
 <meta property="og:image" content="https://tiedandfriedco.com/og.png">
 <meta name="description" content="Custom hand-tied crappie hair jigs. Pick the head, body and tail colors; we tie 'em, you fry 'em.">
@@ -713,6 +719,8 @@ body.boxediting #stage-order,body.boxediting #blk-cart{display:none}
 .rotm-home p{margin:0 0 16px;font-size:18px;line-height:1.5;max-width:46ch}
 .rotm-home .rh-b{display:flex;gap:12px;flex-wrap:wrap}
 @media (max-width:700px){.rotm-home .rh-pic img{aspect-ratio:16/10;object-fit:cover}.rotm-home .rh{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}.rotm-home p{font-size:16px}.rotm-home .rh-b .bigbtn{flex:1 1 100%;justify-content:center}}
+.nm a{color:inherit;text-decoration:none}.nm a:hover{text-decoration:underline}
+main.wrap{min-height:100vh}  /* SEO (Dec 10 2026): footer stays below the fold while views draw */
 </style>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e43ca5ca48354ad9935adc6833a29f79"}'></script>
 </head>
@@ -853,7 +861,7 @@ body.boxediting #stage-order,body.boxediting #blk-cart{display:none}
 </svg>
 <div><span class="bt">tied &amp; fried co.</span><small>A brand of Billy Boykin Guide Service, LLC · Mississippi · &copy; 2026</small></div></div>
     <nav class="fnav" aria-label="Footer">
-      <a href="#build">Build a jig</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="#crew">Meet the crew</a><a href="#status">Check an order</a><a href="#account">My account</a><a href="#shipping">Shipping &amp; returns</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="mailto:hello@tiedandfriedco.com">hello@tiedandfriedco.com</a>
+      <a href="#build">Build a jig</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="/jigs/">All our recipes</a><a href="#crew">Meet the crew</a><a href="#status">Check an order</a><a href="#account">My account</a><a href="#shipping">Shipping &amp; returns</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="mailto:hello@tiedandfriedco.com">hello@tiedandfriedco.com</a>
     </nav>
   </div>
 </footer>
@@ -1922,7 +1930,7 @@ function recipeWith(i){ var r = Object.assign({}, PRESETS[i].r); r.weight = rsel
 function homeRecipeCard(ps, i){
   var sel = rsel(i), r = recipeWith(i), t = describe(r), cost = sel.q * eachCents(sel.q);
   return '<div class="rc2"><button type="button" class="pic" data-act="start:' + i + '" aria-label="Change the colors of ' + esc(ps.name) + '">' + jigIMG(r) + '</button>' +
-    '<div class="nm">' + esc(ps.name) + '</div>' +
+    '<div class="nm"><a href="/jigs/' + ps.name.toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + '/">' + esc(ps.name) + '</a></div>' +
     '<div class="rlab rfirst">Size <small>(ounces)</small></div><div class="rsize" role="group" aria-label="Size for ' + esc(ps.name) + '">' +
       CATALOG.weights.map(function(w){ return '<button type="button" data-act="rw:' + i + ':' + w.id + '" aria-pressed="' + (w.id === sel.w) + '">' + esc(w.id) + '</button>'; }).join("") + '</div>' +
     '<div class="rlab">How many? <small>(' + SHOP.minPerDesign + ' Minimum)</small></div><div class="rqty"><span class="stepper"><button type="button" data-act="rq:' + i + ':-1" aria-label="One fewer"' + (sel.q <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output aria-label="How many">' + sel.q + '</output><button type="button" data-act="rq:' + i + ':1" aria-label="One more">+</button></span></div>' +
