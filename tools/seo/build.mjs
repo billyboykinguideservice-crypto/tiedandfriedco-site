@@ -97,6 +97,9 @@ const priceLine = tiers.map((t, i) => i === 0 ? money(t.cents) + " a jig" : mone
 const SIZES = "1/32, 1/16 or 1/8 oz";
 const today = new Date().toISOString().slice(0, 10);
 const recipes = shop.recipes.map(x => ({ ...x, slug: slug(x.name), w: words(x.p) }));
+/* Dec 11 2026 (owner): visible color lines use our brand names; plain words stay in alt text and meta for Google */
+const brandLine = x => { const p = x.p, two = p.top && p.bottom && p.top.brand !== p.bottom.brand;
+  return `${p.head.brand} head, ${p.body.brand} body, ${two ? p.top.brand + " over " + p.bottom.brand : p.bottom.brand} tail`; };
 
 /* ---------- 3. page shell: same brand look, tiny and fast (no app JS) ---------- */
 // header + footer: taken from the Recipe of the Month page (the static-page version of the site header), so every
@@ -122,7 +125,7 @@ const CSS = `:root{--chart:#B6E51E;--lake:#34505F;--hand:"Caveat",cursive;--pape
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none}.brand svg{width:56px;height:auto;display:block}.brand .bt{font:700 30px/1 "Caveat",cursive}
 .nav{display:flex;gap:6px 16px;flex-wrap:wrap;font-weight:600}.nav a{text-decoration:none;padding:6px 2px}.nav a:hover{text-decoration:underline}@media(max-width:600px){.top-in{padding:8px 14px;row-gap:2px}.brand svg{width:44px}.brand .bt{font-size:26px}.nav{width:100%;justify-content:space-between;gap:4px 8px;font-size:14px}}
 .crumbs{font-size:14px;color:var(--quiet);margin:18px 0 6px}.crumbs a{color:var(--quiet)}
-h1,h2{font-family:var(--display);font-weight:800;line-height:1.08;letter-spacing:-.01em;margin:.2em 0 .35em}h1{font-size:clamp(34px,6vw,56px)}h2{font-size:clamp(24px,3.4vw,32px);margin-top:1.6em}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.08;letter-spacing:-.01em;margin:.2em 0 .35em}h1{font-size:clamp(34px,6vw,56px)}h2{font-size:clamp(24px,3.4vw,32px);margin-top:1.6em}h3{font-size:22px;margin-top:1.2em}
 .jp-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}@media(max-width:760px){.jp-hero{grid-template-columns:1fr;gap:16px}}
 .pic{background:#C4C4C4;border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}.pic img{display:block;width:100%;height:auto}
 .lead{font-size:19px;margin:0 0 14px}.price{font-size:20px;font-weight:700;margin:0 0 4px}.small{color:var(--quiet);font-size:15px;margin:0 0 18px}
@@ -172,10 +175,34 @@ ${FOOTER}
 `;
 }
 const crumbsLD = items => ({ "@type": "BreadcrumbList", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it[0], item: it[1] })) });
-const card = x => `<li><a class="card" href="/jigs/${x.slug}/"><img src="/img/jigs/${x.slug}.webp" width="${x.iw}" height="${x.ih}" loading="lazy" decoding="async" alt="${esc(x.name)} crappie jig: ${esc(x.w.head)} head, ${esc(x.w.tailShort)} tail"><b>${esc(x.name)}</b><span>${esc(cap(x.w.head))} head, ${esc(x.w.tailShort)} tail</span></a></li>`;
+const card = x => `<li><a class="card" href="/jigs/${x.slug}/"><img src="/img/jigs/${x.slug}.webp" width="${x.iw}" height="${x.ih}" loading="lazy" decoding="async" alt="${esc(x.name)} crappie jig: ${esc(x.w.head)} head, ${esc(x.w.tailShort)} tail"><b>${esc(x.name)}</b><span>${esc(brandLine(x))}</span></a></li>`;
 function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 const faqHTML = '<h2>Good to know</h2><dl class="faq">' + shop.faq.map(f => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("") + "</dl>";
 
+/* ---------- 3b. when to fish each recipe (color guide). Names not listed just skip the line. ---------- */
+const BEST_FOR = {
+  "Silver Queen": "Sunny days and clear water, and the week after a cold front.",
+  "Buttermilk": "Clear to lightly stained water, fall and winter. White with a chartreuse kick.",
+  "Blue Plate Special": "Clear water and the week after a cold front.",
+  "Moonshine": "Clear water and shad-eating fish.",
+  "Ketchup and Fries": "Clear water, any season.",
+  "Cotton Candy": "Clear water on bright days.",
+  "Sweet Potato Pie": "Spring, stained water and a rising lake. Orange and gold.",
+  "Hot Tamale": "Muddy water and warming weeks. Orange and chartreuse.",
+  "Pepper Jelly": "Summer and stained water. Orange and chartreuse.",
+  "Pink Lemonade": "Clear to lightly stained water, any season.",
+  "Ambrosia": "Stained water on bright days.",
+  "Blueberry Cobbler": "Stained water, blue and chartreuse.",
+  "Black-Eyed Peas": "Cloudy days and stained water. Black and chartreuse, a year-round standby.",
+  "Muscadine": "Cloudy days and dingy water. Purple and chartreuse.",
+  "Blackberry Jam": "Dark, cloudy days. Dark body with a hot pink tail.",
+  "D's Sweet Tea": "Stained water and cloudy days.",
+  "JD4020": "Stained water. Chartreuse and green.",
+  "Pickled Pigs' Feet": "Calm, clear days. Hot pink and white.",
+  "Strawberry Shortcake": "Early, late and low light. Glow head.",
+  "Church Punch": "Clear to lightly stained water on bright days. Pink and pearl.",
+  "Boudin": "Warming weeks and stained water. Brown and chartreuse."
+};
 /* ---------- 4. write the pages ---------- */
 fs.rmSync(path.join(ROOT, "jigs"), { recursive: true, force: true });
 for (const x of recipes){
@@ -200,6 +227,7 @@ for (const x of recipes){
 <div>
 <h1>${esc(x.name)}</h1>
 <p class="lead">${esc(cap(x.w.head))} head, ${esc(x.w.body)} body and a ${esc(x.w.tail)} tail. Tied by hand.</p>
+${BEST_FOR[x.name] ? `<p class="small"><b>Best for:</b> ${esc(BEST_FOR[x.name])} <a href="/crappie-jig-colors/">How we pick colors</a></p>` : ""}
 <p class="price">${priceLine}</p>
 <p class="small">${SHOP_LINE()}</p>
 <div class="btns"><a class="bigbtn" href="/#recipes">Order ${esc(x.name)}</a><a class="link" href="/#build">Change the colors</a></div>
@@ -212,6 +240,7 @@ for (const x of recipes){
 </dl>
 </div>
 </div>
+<p class="small">Not sure which color? <a href="/crappie-jig-colors/">Here's how we pick</a>.</p>
 <h2>More of our recipes</h2>
 <ul class="grid">${others.map(card).join("")}</ul>
 ${faqHTML}`;
@@ -229,8 +258,103 @@ function SHOP_LINE(){ return `Pick ${S.minPerDesign} or more of a recipe, ${S.mi
 <p class="lead">Hand-tied hair jigs, named like Sunday supper. Every one comes in ${SIZES}. ${priceLine}.</p>
 <div class="btns"><a class="bigbtn" href="/#recipes">Order recipes</a><a class="link" href="/#build">Or build your own</a></div>
 <ul class="grid">${recipes.map(card).join("")}</ul>
+<p class="small">Not sure which color? <a href="/crappie-jig-colors/">Here's how we pick</a>.</p>
 ${faqHTML}`;
   write("jigs/index.html", shell({ url, title: `Crappie Jig Recipes, Hand-Tied | ${BRAND}`, desc: `Hand-tied crappie hair jigs in ${recipes.length} recipes, from Pink Lemonade to Moonshine. ${SIZES}. From ${money(low)} a jig.`, image: `${SITE}/og.png`, ld, body }));
+}
+
+{ // color guide: interactive "what color should I throw?" picker + cheat sheet + seasons
+  const url = `${SITE}/crappie-jig-colors/`;
+  const by = n => recipes.find(x => x.name.toLowerCase() === n.toLowerCase());
+  const M = { sunny: { clear: "Silver Queen", stained: "Sweet Potato Pie", muddy: "Hot Tamale" },
+              cloudy: { clear: "Moonshine", stained: "Black-Eyed Peas", muddy: "Pepper Jelly" } };
+  const T = {"sunny|clear|normal|day": "Silver Queen", "sunny|clear|normal|low": "Moonshine", "sunny|clear|front|day": "Blue Plate Special", "sunny|clear|front|low": "Silver Queen", "sunny|clear|warm|day": "Buttermilk", "sunny|clear|warm|low": "Blue Plate Special", "sunny|clear|rise|day": "Ketchup and Fries", "sunny|clear|rise|low": "Strawberry Shortcake", "sunny|stained|normal|day": "Sweet Potato Pie", "sunny|stained|normal|low": "Strawberry Shortcake", "sunny|stained|front|day": "Silver Queen", "sunny|stained|front|low": "Blue Plate Special", "sunny|stained|warm|day": "Pepper Jelly", "sunny|stained|warm|low": "Black-Eyed Peas", "sunny|stained|rise|day": "Hot Tamale", "sunny|stained|rise|low": "Pepper Jelly", "sunny|muddy|normal|day": "Hot Tamale", "sunny|muddy|normal|low": "Pink Lemonade", "sunny|muddy|front|day": "Blueberry Cobbler", "sunny|muddy|front|low": "Strawberry Shortcake", "sunny|muddy|warm|day": "Pink Lemonade", "sunny|muddy|warm|low": "Pepper Jelly", "sunny|muddy|rise|day": "Pepper Jelly", "sunny|muddy|rise|low": "Hot Tamale", "cloudy|clear|normal|day": "Moonshine", "cloudy|clear|normal|low": "Blackberry Jam", "cloudy|clear|front|day": "Blueberry Cobbler", "cloudy|clear|front|low": "Strawberry Shortcake", "cloudy|clear|warm|day": "Black-Eyed Peas", "cloudy|clear|warm|low": "Muscadine", "cloudy|clear|rise|day": "D's Sweet Tea", "cloudy|clear|rise|low": "Black-Eyed Peas", "cloudy|stained|normal|day": "Black-Eyed Peas", "cloudy|stained|normal|low": "Muscadine", "cloudy|stained|front|day": "Muscadine", "cloudy|stained|front|low": "Black-Eyed Peas", "cloudy|stained|warm|day": "JD4020", "cloudy|stained|warm|low": "Pepper Jelly", "cloudy|stained|rise|day": "Pepper Jelly", "cloudy|stained|rise|low": "Hot Tamale", "cloudy|muddy|normal|day": "Pepper Jelly", "cloudy|muddy|normal|low": "Hot Tamale", "cloudy|muddy|front|day": "Black-Eyed Peas", "cloudy|muddy|front|low": "Muscadine", "cloudy|muddy|warm|day": "Muscadine", "cloudy|muddy|warm|low": "Black-Eyed Peas", "cloudy|muddy|rise|day": "Hot Tamale", "cloudy|muddy|rise|low": "Pepper Jelly"};
+  const EXTRA = [...new Set(Object.values(T))];
+  const names = [...new Set([...Object.values(M.sunny), ...Object.values(M.cloudy), ...EXTRA])];
+  const J = {}; names.forEach(n => { const x = by(n); if (x) J[n] = { s: x.slug, w: x.iw, h: x.ih, d: brandLine(x) }; });
+  const im = (n, cls = "") => { const x = J[n]; return x ? `<img${cls ? ` class="${cls}"` : ""} src="/img/jigs/${x.s}.webp" width="${x.w}" height="${x.h}" decoding="async" alt="${esc(n)} crappie jig">` : ""; };
+  const chips = (q, label, opts) => `<fieldset class="cg-q"><legend>${label}</legend><div class="cg-chips">${opts.map(([v, t], i) =>
+    `<label><input type="radio" name="${q}" value="${v}"${i ? "" : " checked"}><span>${t}</span></label>`).join("")}</div></fieldset>`;
+  const SEASON = [
+    ["Winter", "Chartreuse, orange and pearl. Go easy on the glitter.", ["#B6E51E", "#F26A1B", "#EDEBE4"]],
+    ["Spring", "Orange and gold. Black and chartreuse when it clouds up.", ["#F26A1B", "#D9A520", "#1A1A1A"]],
+    ["Summer", "Orange and chartreuse. Silver on bright days.", ["#F26A1B", "#B6E51E", "#C3C7CB"]],
+    ["Fall", "White and silver, with black and chartreuse.", ["#FFFFFF", "#C3C7CB", "#1A1A1A"]]
+  ];
+  const FAQS = [
+    ["What color jig is best for crappie?", "There's no one color. Natural and shiny when it's bright and clear, darker when it's cloudy, orange or chartreuse when the water's stained or muddy."],
+    ["What color crappie jig for muddy water?", "Loud colors with no glitter. Orange and chartreuse stand out best."],
+    ["What color crappie jig on a cloudy day?", "Darker colors with little or no glitter, like black and chartreuse."],
+    ["What color crappie jig after a cold front?", "Blue, silver and shad colors, fished slow."]
+  ];
+  const ld = [ORG,
+    { "@type": "Article", "@id": url + "#article", headline: "What color crappie jig should I throw?", url, image: [`${SITE}/img/jigs/${J["Silver Queen"].s}-share.jpg`],
+      author: { "@id": SITE + "/#org" }, publisher: { "@id": SITE + "/#org" }, datePublished: "2026-12-10", mainEntityOfPage: url },
+    { "@type": "FAQPage", "@id": url + "#faq", mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    crumbsLD([["Home", SITE + "/"], ["Jig recipes", SITE + "/jigs/"], ["Jig colors", url]])];
+  const css = `<style>
+.cg-kick{display:inline-block;background:var(--chart);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;box-shadow:3px 3px 0 var(--ink);margin:6px 0 10px}
+.cg-tool{background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;margin:18px 0 8px}
+.cg-ask{padding:20px 22px;border-right:2px solid var(--ink)}.cg-ask h2,.cg-res h2{font:700 30px/1 var(--hand);margin:0 0 10px;letter-spacing:0}
+.cg-q{border:0;padding:0;margin:0 0 14px}.cg-q legend{font-weight:700;font-size:17px;padding:0;margin-bottom:6px}
+.cg-chips{display:flex;flex-wrap:wrap;gap:8px}.cg-chips input{position:absolute;opacity:0;pointer-events:none}
+.cg-chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:999px;font-weight:600;font-size:16px;cursor:pointer;background:var(--paper)}
+.cg-chips input:checked+span{background:var(--ink);color:#fff}.cg-chips input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.cg-res{padding:20px 22px;background:#F3F7E6;display:flex;flex-direction:column}
+.cg-res .pic{margin:4px 0 12px;max-width:420px}.cg-name{font:800 30px/1.05 var(--display);margin:0}.cg-d{color:var(--quiet);font-size:16px;margin:2px 0 10px}
+.cg-why{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:6px}.cg-why li{font-size:17px;padding-left:22px;position:relative}.cg-why li:before{content:"";position:absolute;left:2px;top:.45em;width:11px;height:11px;border-radius:50%;background:var(--chart);border:2px solid var(--ink)}
+.cg-res .bigbtn{align-self:flex-start}
+.cg-row h3{margin:18px 0 8px;font-size:22px}.cg-cells{max-width:760px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cg-cells a{display:block;text-decoration:none;background:var(--card);border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
+.cg-cells i{display:block;font-style:normal;font-weight:700;font-size:15px;padding:6px 10px;background:var(--ink);color:#fff}.cg-cells img{display:block;width:100%;height:auto;background:#C4C4C4}.cg-cells b{display:block;padding:8px 10px 10px;font:800 18px/1.1 var(--display);overflow-wrap:anywhere}
+.cg-seas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;list-style:none}
+.cg-seas li{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;box-shadow:3px 3px 0 var(--ink)}.cg-seas b{display:block;font:800 22px/1 var(--display);margin-bottom:8px}.cg-seas p{margin:8px 0 0;font-size:16px}
+.cg-dots{display:flex;gap:6px}.cg-dots i{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink)}
+.cg-faq details{border-bottom:1.5px solid var(--line)}.cg-faq summary{font-weight:700;font-size:17px;min-height:48px;display:flex;align-items:center;cursor:pointer}.cg-faq p{margin:0 0 14px;font-size:17px}
+@media(max-width:760px){.cg-tool{grid-template-columns:1fr}.cg-ask{border-right:0;border-bottom:2px solid var(--ink)}.cg-seas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cg-cells{gap:8px}.cg-cells i{padding:5px 7px}.cg-cells b{font-size:15px;padding:6px 7px 8px}}
+</style>`;
+  const WL = { clear: "Clear", stained: "Stained", muddy: "Muddy" };
+  const sheet = `<div class="cg-sheet">${["sunny", "cloudy"].map(s =>
+    `<div class="cg-row"><h3>${s === "sunny" ? "Sunny day" : "Cloudy day"}</h3><div class="cg-cells">${["clear", "stained", "muddy"].map(w => { const n = M[s][w]; return `<a href="/jigs/${J[n].s}/"><i>${WL[w]} water</i>${im(n)}<b>${esc(n)}</b></a>`; }).join("")}</div></div>`).join("")}</div>`;
+  const body = `${css}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jigs/">Jig recipes</a> › Jig colors</nav>
+<span class="cg-kick">Color guide</span>
+<h1>What color should I throw?</h1>
+<p class="lead">Tell us what it's like on the water and we'll hand you a jig.</p>
+<form class="cg-tool" id="cg" onsubmit="return false">
+<div class="cg-ask"><h2>What's it like out there?</h2>
+${chips("sky", "Sky", [["sunny", "Sunny"], ["cloudy", "Cloudy"]])}
+${chips("water", "Water", [["clear", "Clear"], ["stained", "Stained"], ["muddy", "Muddy"]])}
+${chips("week", "This week", [["normal", "Normal"], ["front", "Cold front"], ["warm", "Warming up"], ["rise", "Lake rising"]])}
+${chips("time", "Time of day", [["day", "Daytime"], ["low", "Early, late or night"]])}
+</div>
+<div class="cg-res" aria-live="polite"><h2>Throw this</h2>
+<div class="pic" id="cg-pic">${im("Silver Queen")}</div>
+<p class="cg-name" id="cg-name">Silver Queen</p><p class="cg-d" id="cg-d">${esc(J["Silver Queen"].d)}</p>
+<ul class="cg-why" id="cg-why"><li>Sunny: natural with some flash.</li><li>Clear water: keep it natural.</li></ul>
+<a class="bigbtn" id="cg-go" href="/jigs/${J["Silver Queen"].s}/">Get this jig</a></div>
+</form>
+<h2>The cheat sheet</h2>
+${sheet}
+<h2>By season</h2>
+<ul class="cg-seas">${SEASON.map(([n, t, c]) => `<li><b>${n}</b><div class="cg-dots">${c.map(x => `<i style="background:${x}"></i>`).join("")}</div><p>${esc(t)}</p></li>`).join("")}</ul>
+<p class="small">Built from four years of weekly fishing reports, matched to the weather that week.</p>
+<h2>Questions</h2>
+<div class="cg-faq">${FAQS.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+<div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">See all our recipes</a><a class="link" href="/#build">Build your own</a></div>
+<script>(function(){var J=${JSON.stringify(J)},T=${JSON.stringify(T)},f=document.getElementById("cg");
+var W={sunny:"Sunny: natural with some flash.",cloudy:"Cloudy: darker, no glitter.",clear:"Clear water: keep it natural.",stained:"Stained water: orange and gold stand out.",muddy:"Muddy water: loud colors they can find.",front:"Cold front: blue and silver, and slow down.",warm:"Warming up: chartreuse gets hot.",rise:"Lake rising: orange is the call.",low:"Low light: a darker shape or a glow head shows up best."};
+function v(n){return f.querySelector('input[name="'+n+'"]:checked').value}
+function go(){var s=v("sky"),w=v("water"),k=v("week"),t=v("time"),n=T[[s,w,k,t].join("|")],why=[W[s],W[w]];if(W[k])why.push(W[k]);if(W[t])why.push(W[t]);
+var j=J[n];if(!j)return;var p=document.getElementById("cg-pic"),i=p.querySelector("img");
+i.src="/img/jigs/"+j.s+".webp";i.alt=n+" crappie jig";
+document.getElementById("cg-name").textContent=n;document.getElementById("cg-d").textContent=j.d;
+var u=document.getElementById("cg-why");u.innerHTML="";why.forEach(function(x){var l=document.createElement("li");l.textContent=x;u.appendChild(l)});
+document.getElementById("cg-go").href="/jigs/"+j.s+"/"}
+f.addEventListener("change",go)})();</script>`;
+  write("crappie-jig-colors/index.html", shell({ url, title: `What Color Crappie Jig Should I Throw? | ${BRAND}`,
+    desc: "Pick your sky, water and weather and we'll hand you the crappie jig color to throw. Plus a quick cheat sheet and a guide by season.",
+    image: `${SITE}/img/jigs/${J["Silver Queen"].s}-share.jpg`, ld, body, type: "article" }));
 }
 
 /* ---------- 5. sitemap + robots: every indexable page, found on its own ---------- */
