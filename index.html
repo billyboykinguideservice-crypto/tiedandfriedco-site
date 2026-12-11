@@ -992,6 +992,7 @@ main.wrap:has(> #view-home:not([hidden])){padding-bottom:0}
 </style>
 
 <style id="fry-builder">
+.fry .board-help{margin:16px 0 0;font-size:18px;text-align:center}.fry .board-help a{font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 0}
 /* Fry Shack jig builder (Dec 11 2026) */
 #view-build .intro{padding:28px 0 8px}
 #view-build .intro .kick{font:700 28px/1 Caveat,cursive;color:#C8321F;margin-bottom:4px}
@@ -1023,7 +1024,7 @@ main.wrap:has(> #view-home:not([hidden])){padding-bottom:0}
 .rc2{border:3px solid #1A1A1A!important;box-shadow:5px 5px 0 #1A1A1A}
 #view-build .pane-title,#view-build .pane-sub{display:none}
 img.jr{background:#e9e4df;object-fit:contain}
-.fry .item{grid-template-columns:150px 1fr}.fry .item img{width:150px;aspect-ratio:723/405}.fry .card .pic{aspect-ratio:723/405;background:#e9e4df}.fry .card .pic img{aspect-ratio:723/405}
+.fry .item{grid-template-columns:150px minmax(0,1fr)}.fry .item>div{min-width:0}.fry .item h4{min-width:0;overflow-wrap:anywhere}@media(max-width:600px){.fry .item{grid-template-columns:110px minmax(0,1fr);gap:12px}.fry .item img{width:110px}}.fry .item img{width:150px;aspect-ratio:723/405}.fry .card .pic{aspect-ratio:723/405;background:#e9e4df}.fry .card .pic img{aspect-ratio:723/405}
 </style>
 </head>
 <body>
@@ -1491,7 +1492,18 @@ var PRESETS = [
   { name:"JD4020", note:"", r:{ weight:"1/16", hook:"bronze", head:"candy-lime", eye:"chartreuse", body:"fz-insect-green", tailTop:"yellow", tailBottom:"light-olive" } },
   { name:"Cotton Candy", note:"", r:{ weight:"1/16", hook:"bronze", head:"robins-egg-blue", eye:"silver-holographic", body:"pc-purple", tailTop:"pink", tailBottom:"pink" } },
   /* owner, Dec 6 2026: from the owner's builder screenshot */
-  { name:"Strawberry Shortcake", note:"", r:{ weight:"1/16", hook:"bronze", head:"glow-hot-pink", eye:"chartreuse", body:"copper", tailTop:"white", tailBottom:"fl-pink" } }
+  { name:"Strawberry Shortcake", note:"", r:{ weight:"1/16", hook:"bronze", head:"glow-hot-pink", eye:"chartreuse", body:"copper", tailTop:"white", tailBottom:"fl-pink" } },
+  /* Dec 11 2026: condition recipes from our color study (sun, water color, weather), built from rendered parts */
+  { name:"Silver Queen", note:"", r:{ weight:"1/16", hook:"bronze", head:"disco-silver", eye:"fire-red", body:"silver", tailTop:"pearl-gray", tailBottom:"white" } },
+  { name:"Buttermilk", note:"", r:{ weight:"1/16", hook:"bronze", head:"white", eye:"chartreuse", body:"pc-pearl", tailTop:"white", tailBottom:"fl-chartreuse" } },
+  { name:"Blue Plate Special", note:"", r:{ weight:"1/16", hook:"bronze", head:"disco-blue", eye:"white", body:"silver", tailTop:"blue", tailBottom:"white" } },
+  { name:"Sweet Potato Pie", note:"", r:{ weight:"1/16", hook:"bronze", head:"disco-orange", eye:"white", body:"gold", tailTop:"orange", tailBottom:"yellow" } },
+  { name:"Hot Tamale", note:"", r:{ weight:"1/16", hook:"bronze", head:"red", eye:"chartreuse", body:"pc-orange", tailTop:"red", tailBottom:"yellow" } },
+  { name:"Black-Eyed Peas", note:"", r:{ weight:"1/16", hook:"bronze", head:"black", eye:"chartreuse", body:"pc-fl-chartreuse", tailTop:"black", tailBottom:"fl-chartreuse" } },
+  { name:"Muscadine", note:"", r:{ weight:"1/16", hook:"bronze", head:"purple", eye:"chartreuse", body:"fz-purple", tailTop:"purple", tailBottom:"fl-chartreuse" } },
+  { name:"Blackberry Jam", note:"", r:{ weight:"1/16", hook:"bronze", head:"black", eye:"chartreuse", body:"fz-black", tailTop:"fl-pink", tailBottom:"fl-pink" } },
+  { name:"Church Punch", note:"", r:{ weight:"1/16", hook:"bronze", head:"pink-pearl", eye:"pearl", body:"pc-pearl", tailTop:"white", tailBottom:"pink" } },
+  { name:"Boudin", note:"", r:{ weight:"1/16", hook:"bronze", head:"brown", eye:"chartreuse", body:"pc-brown", tailTop:"brown", tailBottom:"fl-chartreuse" } }
 ];
 
 var STATES = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
@@ -2281,7 +2293,7 @@ function renderHome(){
           (sl === "ds-sweet-tea" ? ' <span class="tag">Dennis\'s pick</span>' : '') + (ok ? '' : ' <span class="tag">Sold out</span>') +
           '</h4><span class="dots"></span><span class="price">' + money(tiers[0].cents).replace(".00", "") + '</span></div><p>' + esc(fryColors(ps)) + '</p></div></a>';
       }).join("") +
-      '</div><div class="board-foot"><p>Mix and match. Order at least ' + SHOP.minPerDesign + ' of a recipe and ' + SHOP.minOrder + ' jigs total.</p><a class="btn lime" href="#recipes">Order up</a></div></div>' +
+      '</div><div class="board-foot"><p>Mix and match. Order at least ' + SHOP.minPerDesign + ' of a recipe and ' + SHOP.minOrder + ' jigs total.</p><a class="btn lime" href="#recipes">Order up</a></div><p class="board-help">Not sure what to throw? <a href="/crappie-jig-colors/">Tell us what it\'s like out there</a> and we\'ll pick one.</p></div>' +
     '</div></section>' +
 
     '<section id="packs"><div class="wrap"><div class="kick">Pick your plate</div><h2 class="h2">The more you get, the less each</h2><div class="plates">' +
@@ -2852,7 +2864,15 @@ function jigIMG(r){
   jrURL(r, function(url){ document.querySelectorAll('img[data-jr="' + id + '"]').forEach(function(im){ im.src = url; im.removeAttribute("data-jr"); }); });
   return '<img class="jr" data-jr="' + id + '" src="' + BLANKGIF + '" alt="' + alt + '" width="723" height="405">';
 }
-function jigCanvas(r){ var c = document.createElement("canvas"); c.width = JR_W; c.height = JR_H; jrPaint(c, Object.assign({}, r)); return c; }
+/* jigCanvas(r, true) is what the SEO page build calls (it polls until width > 0): hand back an empty canvas until the
+   render is fully painted, so recipe pages never get a blank picture. Other callers get a canvas that paints itself. */
+var JR_CV = {};
+function jigCanvas(r, plain){
+  if (plain === true){ var k = lookKey(r), o = JR_CV[k];
+    if (!o){ var cv = document.createElement("canvas"); cv.width = JR_W; cv.height = JR_H; o = JR_CV[k] = { c: cv, done: false };
+      jrPaint(cv, Object.assign({}, r)).then(function(){ o.done = true; }); }
+    if (o.done) return o.c; var e = document.createElement("canvas"); e.width = 0; e.height = 0; return e; }
+  var c = document.createElement("canvas"); c.width = JR_W; c.height = JR_H; jrPaint(c, Object.assign({}, r)); return c; }
 function jigPic(r){ var u = jrURL(r); return u && u.length < 200000 ? u : ""; }
 function renderStage(){
   var t = describe(state.recipe), el = $("#jig");
@@ -2921,7 +2941,11 @@ document.addEventListener("click", function(ev){
   if (t.hasAttribute("data-jt")){ state.jtab = t.getAttribute("data-jt"); renderBuilder(); return; }
   remember(); state.recipe.tailBottom = state.recipe.tailTop; refresh();
 }, true);
-window.TF_JR = { url: jrURL, presets: PRESETS };
+window.TF_JR = { url: jrURL, presets: PRESETS,
+  check: function(r){ try { var p = parts(r); return { title: describe(r).title, head: !!jrHead(p.head), body: !!jrBody(p.body),
+    top: p.top.mat === "squirrel" ? !!JR_SQ[p.top.name] : !!jrTail(p.top), bot: p.bottom.mat === "squirrel" ? !!JR_SQ[p.bottom.name] : !!jrTail(p.bottom),
+    eye: !p.eye || p.eye.id === "none" || !!JR_EYE[p.eye.name], sell: recipeOK(r) }; } catch (e) { return { err: String(e) }; } },
+  cat: function(k){ return FULLCAT[k].map(function(o){ return [o.id, o.brand || o.name, o[CLASSF[k]], o.name]; }); } };
 
 function start(data){
   PRESETS.forEach(function(p){ var t = describe(p.r).title, k = t.indexOf(": "); p.note = k > -1 ? t.slice(k + 2) : t; });
