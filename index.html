@@ -808,6 +808,9 @@ main.wrap{min-height:100vh}  /* SEO (Dec 10 2026): footer stays below the fold w
   .bx-big{max-width:240px;margin-left:auto;margin-right:auto}
   .bx-h3{font-size:14px}
 }
+
+/* Christmas cutoff banner, Dec 11 2026 (hides itself after Tue Dec 15 11:59 pm CT) */
+.xmas{background:#C4331E;color:#FCFBF8;text-align:center;padding:12px 16px;font-size:19px;line-height:1.35;font-weight:600}.xmas b{font-weight:800}.xmas a{color:#FCFBF8;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin-left:6px;white-space:nowrap}@media(max-width:600px){.xmas{font-size:18px;padding:10px 12px}}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e43ca5ca48354ad9935adc6833a29f79"}'></script>
 <style id="audit-fixes">
@@ -1029,6 +1032,8 @@ img.jr{background:#e9e4df;object-fit:contain}
 </style>
 </head>
 <body>
+<div class="xmas" id="xmas">🎄 <b>Want it by Christmas?</b> Order by Tue, Dec 15. <a href="#box" data-boxsize="12">Fill a box</a></div>
+<script>if(Date.now()>Date.parse("2026-12-16T05:59:59Z")){var x=document.getElementById("xmas");if(x)x.remove();}</script>
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#home" aria-label="tied &amp; fried co. home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="92 52 420 258" width="420" height="258"><g transform="translate(44.0 33) scale(1)">
