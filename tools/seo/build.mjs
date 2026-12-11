@@ -160,7 +160,7 @@ function shell({ url, title, desc, image, ld, body, type = "website" }){
 <meta property="og:image" content="${image}">
 <meta name="twitter:card" content="summary_large_image">
 ${FONTS}
-<style>${CSS_ALL}img.jr,#jig canvas,img[src*="/img/jigs/"],img[src\$="-jig-new.jpg"]{filter:brightness(1.1) contrast(1.1) saturate(1.25)}</style>
+<style>${CSS_ALL}</style>
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": ld }).replace(/</g, "\\u" + "003c")}</script>
 ${beacon}
 </head>
