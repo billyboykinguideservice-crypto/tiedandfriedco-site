@@ -98,7 +98,16 @@ const low = Math.min(...tiers.map(t => t.cents)), high = Math.max(...tiers.map(t
 const priceLine = tiers.map((t, i) => i === 0 ? money(t.cents) + " a jig" : money(t.cents) + " at " + t.min + "+").join(", ");
 const SIZES = "1/32, 1/16 or 1/8 oz";
 const today = new Date().toISOString().slice(0, 10);
-const recipes = shop.recipes.map(x => ({ ...x, slug: slug(x.name), w: words(x.p) }));
+/* Dec 11 2026 (owner): every visible color word is our brand name + the material, never plain or Barlow's color words */
+const FIN = { flake: "flake", candy: "candy", glow: "glow", metal: "metallic", pearl: "pearl", matte: "matte" };
+function bwords(p){
+  const two = p.top.brand !== p.bottom.brand, tm = MAT[p.bottom.mat] || p.bottom.mat || "marabou";
+  return { head: p.head.brand + (FIN[p.head.fin] ? " " + FIN[p.head.fin] : ""),
+    eye: p.eye && p.eye.name ? (p.eye.brand || "") + " 3-D eye" : "No eye",
+    body: p.body.brand + " " + (MAT[p.body.mat] || "chenille"),
+    tail: (two ? p.top.brand + " over " + p.bottom.brand : p.top.brand) + " " + tm };
+}
+const recipes = shop.recipes.map(x => ({ ...x, slug: slug(x.name), w: words(x.p), b: bwords(x.p) }));
 /* Dec 11 2026 (owner): visible color lines use our brand names; plain words stay in alt text and meta for Google */
 const brandLine = x => { const p = x.p, two = p.top && p.bottom && p.top.brand !== p.bottom.brand;
   return `${p.head.brand} head, ${p.body.brand} body, ${two ? p.top.brand + " over " + p.bottom.brand : p.bottom.brand} tail`; };
@@ -184,25 +193,25 @@ const faqHTML = '<h2>Good to know</h2><dl class="faq">' + shop.faq.map(f => `<dt
 /* ---------- 3b. when to fish each recipe (color guide). Names not listed just skip the line. ---------- */
 const BEST_FOR = {
   "Silver Queen": "Sunny days and clear water, and the week after a cold front.",
-  "Buttermilk": "Clear to lightly stained water, fall and winter. White with a chartreuse kick.",
+  "Buttermilk": "Clear to lightly stained water, fall and winter. Buttermilk with a Pickle Juice kick.",
   "Blue Plate Special": "Clear water and the week after a cold front.",
   "Moonshine": "Clear water and shad-eating fish.",
   "Ketchup and Fries": "Clear water, any season.",
   "Cotton Candy": "Clear water on bright days.",
-  "Sweet Potato Pie": "Spring, stained water and a rising lake. Orange and gold.",
-  "Hot Tamale": "Muddy water and warming weeks. Orange and chartreuse.",
-  "Pepper Jelly": "Summer and stained water. Orange and chartreuse.",
+  "Sweet Potato Pie": "Spring, stained water and a rising lake. Sweet Potato and Cornbread.",
+  "Hot Tamale": "Muddy water and warming weeks. Red Beans and Cornmeal.",
+  "Pepper Jelly": "Summer and stained water. Sweet Potato and Pickle Juice.",
   "Pink Lemonade": "Clear to lightly stained water, any season.",
   "Ambrosia": "Stained water on bright days.",
-  "Blueberry Cobbler": "Stained water, blue and chartreuse.",
-  "Black-Eyed Peas": "Cloudy days and stained water. Black and chartreuse, a year-round standby.",
-  "Muscadine": "Cloudy days and dingy water. Purple and chartreuse.",
-  "Blackberry Jam": "Dark, cloudy days. Dark body with a hot pink tail.",
+  "Blueberry Cobbler": "Stained water. Blue Plate and Pickle Juice.",
+  "Black-Eyed Peas": "Cloudy days and stained water. Cast Iron and Pickle Juice, a year-round standby.",
+  "Muscadine": "Cloudy days and dingy water. Muscadine and Pickle Juice.",
+  "Blackberry Jam": "Dark, cloudy days. Cast Iron body with a Pink Lemonade tail.",
   "D's Sweet Tea": "Stained water and cloudy days.",
-  "JD4020": "Stained water. Chartreuse and green.",
-  "Pickled Pigs' Feet": "Calm, clear days. Hot pink and white.",
+  "JD4020": "Stained water. Lime Sherbet and Turnip Greens.",
+  "Pickled Pigs' Feet": "Calm, clear days. Pink Lemonade and Grits.",
   "Strawberry Shortcake": "Early, late and low light. Glow head.",
-  "Boudin": "Warming weeks and stained water. Brown and chartreuse."
+  "Boudin": "Warming weeks and stained water. Pecan Pie and Pickle Juice."
 };
 /* ---------- 4. write the pages ---------- */
 fs.rmSync(path.join(ROOT, "jigs"), { recursive: true, force: true });
@@ -227,16 +236,16 @@ for (const x of recipes){
 <div class="pic"><img src="/img/jigs/${x.slug}.webp" width="${x.iw}" height="${x.ih}" fetchpriority="high" alt="${esc(x.name)} crappie jig: ${esc(x.w.head)} head, ${esc(x.w.body)} body, ${esc(x.w.tail)} tail"></div>
 <div>
 <h1>${esc(x.name)}</h1>
-<p class="lead">${esc(cap(x.w.head))} head, ${esc(x.w.body)} body and a ${esc(x.w.tail)} tail. Tied by hand.</p>
+<p class="lead">${esc(x.b.head)} head, ${esc(x.b.body)} body and a ${esc(x.b.tail)} tail. Tied by hand.</p>
 ${BEST_FOR[x.name] ? `<p class="small"><b>Best for:</b> ${esc(BEST_FOR[x.name])} <a href="/crappie-jig-colors/">How we pick colors</a></p>` : ""}
 <p class="price">${priceLine}</p>
 <p class="small">${SHOP_LINE()}</p>
 <div class="btns"><a class="bigbtn" href="/#recipes">Order ${esc(x.name)}</a><a class="link" href="/#build">Change the colors</a></div>
 <dl class="spec">
-<dt>Head</dt><dd>${esc(x.p.head.brand)} (${esc(x.w.head)})</dd>
-<dt>Eye</dt><dd>${esc(x.p.eye.brand || "")} (${esc(x.w.eye)})</dd>
-<dt>Body</dt><dd>${esc(x.p.body.brand)} (${esc(x.w.body)})</dd>
-<dt>Tail</dt><dd>${esc(x.p.top.brand === x.p.bottom.brand ? x.p.top.brand : x.p.top.brand + " over " + x.p.bottom.brand)} (${esc(x.w.tail)})</dd>
+<dt>Head</dt><dd>${esc(x.b.head)}</dd>
+<dt>Eye</dt><dd>${esc(x.b.eye)}</dd>
+<dt>Body</dt><dd>${esc(x.b.body)}</dd>
+<dt>Tail</dt><dd>${esc(x.b.tail)}</dd>
 <dt>Sizes</dt><dd>1/32 oz (#6 hook), 1/16 oz (#4 hook), 1/8 oz (#2 hook)</dd>
 </dl>
 </div>
@@ -277,16 +286,16 @@ ${faqHTML}`;
   const chips = (q, label, opts) => `<fieldset class="cg-q"><legend>${label}</legend><div class="cg-chips">${opts.map(([v, t], i) =>
     `<label><input type="radio" name="${q}" value="${v}"${i ? "" : " checked"}><span>${t}</span></label>`).join("")}</div></fieldset>`;
   const SEASON = [
-    ["Winter", "Chartreuse, orange and pearl. Go easy on the glitter.", ["#B6E51E", "#F26A1B", "#EDEBE4"]],
-    ["Spring", "Orange and gold. Black and chartreuse when it clouds up.", ["#F26A1B", "#D9A520", "#1A1A1A"]],
-    ["Summer", "Orange and chartreuse. Silver on bright days.", ["#F26A1B", "#B6E51E", "#C3C7CB"]],
-    ["Fall", "White and silver, with black and chartreuse.", ["#FFFFFF", "#C3C7CB", "#1A1A1A"]]
+    ["Winter", "Pickle Juice, Sweet Potato and Grits. Go easy on the glitter.", ["#B6E51E", "#F26A1B", "#EDEBE4"]],
+    ["Spring", "Sweet Potato and Cornbread. Cast Iron and Pickle Juice when it clouds up.", ["#F26A1B", "#D9A520", "#1A1A1A"]],
+    ["Summer", "Sweet Potato and Pickle Juice. Tinfoil on bright days.", ["#F26A1B", "#B6E51E", "#C3C7CB"]],
+    ["Fall", "Buttermilk and Tinfoil, with Cast Iron and Pickle Juice.", ["#FFFFFF", "#C3C7CB", "#1A1A1A"]]
   ];
   const FAQS = [
-    ["What color jig is best for crappie?", "There's no one color. Natural and shiny when it's bright and clear, darker when it's cloudy, orange or chartreuse when the water's stained or muddy."],
-    ["What color crappie jig for muddy water?", "Loud colors with no glitter. Orange and chartreuse stand out best."],
-    ["What color crappie jig on a cloudy day?", "Darker colors with little or no glitter, like black and chartreuse."],
-    ["What color crappie jig after a cold front?", "Blue, silver and shad colors, fished slow."]
+    ["What color jig is best for crappie?", "There's no one color. Natural and shiny when it's bright and clear, darker when it's cloudy, Sweet Potato or Pickle Juice when the water's stained or muddy. Try Silver Queen, Moonshine or Hot Tamale."],
+    ["What color crappie jig for muddy water?", "Loud colors with no glitter. Sweet Potato and Pickle Juice stand out best, like Hot Tamale or Pepper Jelly."],
+    ["What color crappie jig on a cloudy day?", "Darker colors with little or no glitter, like Cast Iron and Pickle Juice. Try Black-Eyed Peas."],
+    ["What color crappie jig after a cold front?", "Blue Plate, Tinfoil and shad colors, fished slow. Try Blue Plate Special."]
   ];
   const ld = [ORG,
     { "@type": "Article", "@id": url + "#article", headline: "What color crappie jig should I throw?", url, image: [`${SITE}/img/jigs/${J["Silver Queen"].s}-share.jpg`],
@@ -344,7 +353,7 @@ ${sheet}
 <div class="cg-faq">${FAQS.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">See all our recipes</a><a class="link" href="/#build">Build your own</a></div>
 <script>(function(){var J=${JSON.stringify(J)},T=${JSON.stringify(T)},f=document.getElementById("cg");
-var W={sunny:"Sunny: natural with some flash.",cloudy:"Cloudy: darker, no glitter.",clear:"Clear water: keep it natural.",stained:"Stained water: orange and gold stand out.",muddy:"Muddy water: loud colors they can find.",front:"Cold front: blue and silver, and slow down.",warm:"Warming up: chartreuse gets hot.",rise:"Lake rising: orange is the call.",low:"Low light: a darker shape or a glow head shows up best."};
+var W={sunny:"Sunny: natural with some flash.",cloudy:"Cloudy: darker, no glitter.",clear:"Clear water: keep it natural.",stained:"Stained water: Sweet Potato and Cornbread stand out.",muddy:"Muddy water: loud colors they can find.",front:"Cold front: Blue Plate and Tinfoil, and slow down.",warm:"Warming up: Pickle Juice gets hot.",rise:"Lake rising: Sweet Potato is the call.",low:"Low light: a darker shape or a glow head shows up best."};
 function v(n){return f.querySelector('input[name="'+n+'"]:checked').value}
 function go(){var s=v("sky"),w=v("water"),k=v("week"),t=v("time"),n=T[[s,w,k,t].join("|")],why=[W[s],W[w]];if(W[k])why.push(W[k]);if(W[t])why.push(W[t]);
 var j=J[n];if(!j)return;var p=document.getElementById("cg-pic"),i=p.querySelector("img");
