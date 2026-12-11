@@ -20,9 +20,9 @@
   .count { display:flex; align-items:center; justify-content:space-between; gap:12px; }
   .step { width:72px; height:72px; border-radius:50%; border:2px solid var(--ink); background:var(--cream); font-size:40px; font-weight:700; line-height:1; }
   .step:active { background:var(--chart); }
-  .num { text-align:center; } .num b { display:block; font-size:56px; line-height:1; } .num span { font-size:16px; color:#555; }
+  .num { text-align:center; } .num b { display:block; font-size:56px; line-height:1; } .num span { font-size:16px; color:#55534D; }
   .price { text-align:center; margin-top:12px; font-size:64px; font-weight:800; line-height:1; }
-  .price small { display:block; font-size:15px; font-weight:500; color:#555; margin-top:6px; }
+  .price small { display:block; font-size:15px; font-weight:500; color:#55534D; margin-top:6px; }
   .quick { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
   .quick button { padding:10px 0; border:2px solid var(--ink); border-radius:10px; background:var(--cream); font-size:17px; font-weight:600; }
   .quick button.on { background:var(--chart); }
@@ -30,7 +30,7 @@
   .pay button { width:100%; padding:20px; border:2px solid var(--ink); border-radius:14px; font-size:24px; font-weight:800; box-shadow:3px 3px 0 var(--ink); }
   .pay button:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
   #bCash { background:var(--chart); } #bQR { background:#fff; } #bTap { background:var(--lake); color:#fff; }
-  .say { font-size:16px; color:#333; } .say q { font-style:italic; }
+  .say { font-size:16px; color:#1A1A1A; } .say q { font-style:italic; }
   .log { font-size:15px; } .log div { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #eee; }
   .log .wait { color:var(--red); }
   .sheet { position:fixed; inset:0; background:var(--cream); display:none; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; z-index:10; }
@@ -74,7 +74,7 @@
     <p><q>We keep it in even tens with the tax already in, so nobody's digging for change on the water.</q></p>
   </section>
 
-  <section class="card log"><b>Today</b><div id="log"><p style="color:#777">No sales yet today.</p></div></section>
+  <section class="card log"><b>Today</b><div id="log"><p style="color:#55534D">No sales yet today.</p></div></section>
 </main>
 
 <div class="sheet" id="sCash">
@@ -94,7 +94,7 @@
   <div class="big" id="tapAmt">$10.00</div>
   <p>3. They tap their card or phone on the back of yours.</p>
   <p>4. Green check = paid. Hand over the jigs.</p>
-  <p style="color:#555;font-size:15px">It shows up in the books on its own. Nothing else to do.</p>
+  <p style="color:#55534D;font-size:15px">It shows up in the books on its own. Nothing else to do.</p>
   <button class="go" id="tapOpen">Open Stripe Terminal</button><button id="tapDone">Close</button>
 </div>
 <div class="sheet" id="sMsg"><h2 id="msgHead"></h2><p id="msgText"></p><button class="go" id="msgOk">OK</button></div>
