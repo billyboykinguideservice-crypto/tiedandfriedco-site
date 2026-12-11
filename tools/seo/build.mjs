@@ -200,7 +200,6 @@ const BEST_FOR = {
   "JD4020": "Stained water. Chartreuse and green.",
   "Pickled Pigs' Feet": "Calm, clear days. Hot pink and white.",
   "Strawberry Shortcake": "Early, late and low light. Glow head.",
-  "Church Punch": "Clear to lightly stained water on bright days. Pink and pearl.",
   "Boudin": "Warming weeks and stained water. Brown and chartreuse."
 };
 /* ---------- 4. write the pages ---------- */
