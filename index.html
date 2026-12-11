@@ -2256,7 +2256,7 @@ var FRYCOLORS = {  /* plain color words for the menu board (owner can edit) */
   "cotton-candy": "Blue head, purple body, pink tail.",
   "strawberry-shortcake": "Glow pink head, copper body, white and pink tail."
 };
-function fryColors(ps){ var sl = fryslug(ps.name); if (FRYCOLORS[sl]) return FRYCOLORS[sl]; var t = describe(ps.r).title; return t.slice(t.indexOf(": ") + 2) + "."; }
+function fryColors(ps){ var t = describe(ps.r).title; return t.slice(t.indexOf(": ") + 2) + "."; }   /* Billy Dec 11: our brand names, not plain colors */
 function renderHome(){
   var el = $("#view-home"), tiers = SHOP.priceTiers.slice().sort(function(a, b){ return a.min - b.min; });
   function rng(k){ var t = tiers[k], nx = tiers[k + 1]; return nx ? Math.max(t.min, SHOP.minOrder) + " to " + (nx.min - 1) + " jigs" : t.min + " jigs or more"; }
