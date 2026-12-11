@@ -78,6 +78,8 @@ if (!shop.recipes.length) throw new Error("no recipes found");
 
 /* ---------- 2. plain-English words for Google (the fun names stay on the page too) ---------- */
 const plain = n => String(n || "").replace(/^Fl\. /, "fluorescent ").replace(/^Glow /, "glow ").replace(/\bRobins\b/, "robin's").toLowerCase();
+// "Pearl" color in pearl chenille reads "white pearl chenille", not "pearl pearl chenille"
+const bodyWords = (n, m) => n === m.split(" ")[0] ? (n === "pearl" ? "white " : "") + m : n + " " + m;
 const MAT = { pearl: "pearl chenille", fuzzy: "chenille", tinsel: "tinsel chenille", marabou: "marabou", kip: "kip tail" };
 function words(p){
   const two = p.top.name !== p.bottom.name;
@@ -85,7 +87,7 @@ function words(p){
   return {
     head: plain(p.head.name) + (p.head.fin === "candy" ? " candy" : "") ,
     eye: p.eye && p.eye.name ? plain(p.eye.name) + " 3-D eye" : "no eye",
-    body: plain(p.body.name) + " " + (MAT[p.body.mat] || "chenille"),
+    body: bodyWords(plain(p.body.name), MAT[p.body.mat] || "chenille"),
     tail: (two ? plain(p.top.name) + " over " + plain(p.bottom.name) : plain(p.top.name)) + " " + tailMat,
     tailShort: two ? plain(p.top.name) + " and " + plain(p.bottom.name) : plain(p.top.name)
   };
