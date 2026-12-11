@@ -814,6 +814,9 @@ main.wrap{min-height:100vh}  /* SEO (Dec 10 2026): footer stays below the fold w
 </style>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e43ca5ca48354ad9935adc6833a29f79"}'></script>
 <style id="audit-fixes">
+/* menu board on phones (Billy Dec 11, option B): two jigs across, name + price under, colors on the jig page */
+@media(max-width:600px){body .fry .items{grid-template-columns:1fr 1fr;column-gap:14px}body .fry .item{grid-template-columns:1fr;gap:8px;align-content:start;border-bottom:2px dashed #CFC8B8!important}body .fry .item img{width:100%;height:auto;aspect-ratio:723/405}body .fry .item .row{flex-direction:column;align-items:flex-start;gap:2px}body .fry .item .dots{display:none}body .fry .item h4{font-size:20px}body .fry .item p{display:none}}
+
 /* brand text colors (Billy Dec 11): plain links use the ink color, never browser blue */a:not([class]){color:inherit}.bx-tip a{color:#1A1A1A;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* Audit fixes, header + footer (Dec 10 2026): bigger Recipe of the Month button, thumb-size footer links */
