@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with: { fetch-depth: 0 }
+        with: { fetch-depth: 0, ref: main }   # build the newest site, not the commit that started this run
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: npm i --no-save puppeteer-core@23
@@ -28,8 +28,15 @@ jobs:
           git add -A jigs img/jigs crappie-jig-colors sitemap.xml robots.txt
           if git diff --cached --quiet; then echo "changed=" >> "$GITHUB_OUTPUT"; exit 0; fi
           echo "changed=$(git diff --cached --name-only | grep -E '(^|/)index.html$' | sed -E 's#index.html$##' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
-          git -c user.name="tied & fried SEO bot" -c user.email="actions@users.noreply.github.com" commit -m "SEO: rebuild recipe pages and sitemap"
-          git push
+          git config user.name "tied & fried SEO bot"; git config user.email "actions@users.noreply.github.com"
+          git commit -m "SEO: rebuild recipe pages and sitemap"
+          # Other site uploads can land while this runs. Catch up and retry instead of failing.
+          for i in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            if ! git pull --rebase origin main; then git rebase --abort; echo "A newer upload changed the same pages; its own run will rebuild them."; exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1
       - name: Tell Bing (IndexNow)
         if: steps.commit.outputs.changed != ''
         run: |
