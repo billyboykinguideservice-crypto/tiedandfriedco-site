@@ -22,7 +22,7 @@
    ],
    [
     "Baits",
-    "Two jigs, or a jig and a minnow, hanging under the sinker on short leaders. 1/16 oz jigs are standard."
+    "Two jigs, or a jig and a minnow, on a 3-way swivel. One trails on a side leader. The sinker sits on the bottom leader just under the swivel, with the other bait on the end. 1/16 oz jigs are standard."
    ],
    [
     "Minnow hook",
@@ -30,12 +30,12 @@
    ],
    [
     "Holders",
-    "A rod holder rack across the bow, tips level and 6 to 8 inches off the water."
+    "Two 4-rod holder bars on the front deck, one for each of you. Middle rods point almost straight ahead, outside rods almost straight out to the sides. Tips level and 6 to 8 inches off the water."
    ]
   ],
   "steps": [
    "Find fish or a breakline on your graph first. Note the depth they're holding at.",
-   "Rig it with the sinker on top. Hang your two baits below it on short leaders, one a little longer than the other so they don't tangle.",
+   "Tie your main line to a 3-way swivel. Run a side leader to one bait. On the bottom leader, put the sinker just under the swivel and the other bait on the end.",
    "Set the rods at different depths to start, a foot or two apart.",
    "Push into the wind with the trolling motor at 0.5 mph or slower.",
    "Run parallel to the breakline, not across it.",
@@ -72,7 +72,7 @@
    ],
    [
     "Where does the weight go on a spider rig?",
-    "Above the baits. The sinker rides on the main line and your jigs or minnows dangle below it on short leaders."
+    "Between the baits. The main line goes to a 3-way swivel. One bait trails on a side leader, and the sinker rides on the bottom leader just under the swivel with the other bait on the end."
    ],
    [
     "How much weight do I need?",
@@ -80,12 +80,17 @@
    ],
    [
     "Jigs or minnows on a spider rig?",
-    "Both work. A lot of folks hang a jig and a minnow under the sinker and let the fish pick."
+    "Both work. A lot of folks put a jig on one leader and a minnow on the other and let the fish pick."
    ]
   ],
   "data": "Most people say start with 16 ft rods and a 1/4 oz sinker.",
   "jig": "Black-Eyed Peas",
-  "jig_why": "Black and chartreuse stands out in the stained water where spider rigs shine."
+  "jig_why": "Black and chartreuse stands out in the stained water where spider rigs shine.",
+  "fig": {
+   "svg": "spider-rig.svg",
+   "file": "/crappie/img/spider-rig.svg",
+   "cap": "How the boat and rig are set up. Tap the picture to open it full size."
+  }
  },
  {
   "slug": "long-line-trolling-for-crappie",
