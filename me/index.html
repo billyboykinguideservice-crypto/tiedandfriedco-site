@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Don't count me | tied &amp; fried co.</title>
+<style>body{margin:0;font-family:Georgia,serif;background:#faf6ee;color:#222;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}main{max-width:420px}h1{font-size:30px;margin:0 0 12px}p{font-size:20px;line-height:1.4;margin:0 0 18px}a{color:#b5121b;font-size:18px}</style></head>
+<body><main><h1 id="h">You're all set.</h1><p id="p">Visits from this device won't count in the site numbers.</p><p><a href="/">Go to the store</a></p><p><a id="u" href="/me/?off">Count me again</a></p></main>
+<script>var off=location.search.indexOf('off')>-1;try{if(off){localStorage.removeItem('tf_me')}else{localStorage.setItem('tf_me','1')}}catch(e){}if(off){document.getElementById('h').textContent='Counting you again.';document.getElementById('p').textContent='Visits from this device will count like normal.';document.getElementById('u').style.display='none'}</script>
+</body></html>
