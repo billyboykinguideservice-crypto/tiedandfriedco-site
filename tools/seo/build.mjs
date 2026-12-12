@@ -369,6 +369,8 @@ f.addEventListener("change",go)})();</script>`;
 }
 
 const CONDS = fs.existsSync(path.join(ROOT, "tools/seo/tips.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/tips.json"), "utf8")) : [];
+const GUIDE = fs.existsSync(path.join(ROOT, "tools/seo/guide.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/guide.json"), "utf8")) : [];
+const GTITLE = Object.fromEntries([...CONDS, ...GUIDE].map(x => [x.slug, x.title]));
 /* ---------- 4c. crappie jig basics: plain answers AI search and Google can quote (Dec 12 2026) ---------- */
 {
   const url = `${SITE}/crappie-jig-basics/`;
@@ -389,6 +391,7 @@ const CONDS = fs.existsSync(path.join(ROOT, "tools/seo/tips.json")) ? JSON.parse
 <p class="lead">Straight answers to what folks ask us most. Dennis ties every one of our jigs, and this is what he'd tell you at the ramp.</p>
 <dl class="faq">${QA.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}${/color/i.test(q) ? ' <a href="/crappie-jig-colors/">Pick a color</a>' : ""}</dd>`).join("")}</dl>
 <h2>What to throw, day by day</h2><ul class="cd-more" style="display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none">${CONDS.map(c => `<li><a style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)" href="/crappie/${c.slug}/">${esc(c.title)}</a></li>`).join("")}</ul>
+<p><a href="/crappie/">See the full crappie fishing guide</a>: rigs for boat and bank, wind, pressure, water temperature and more.</p>
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">See our jigs</a><a class="link" href="/#build">Build your own</a></div>`;
   write("crappie-jig-basics/index.html", shell({ url, title: `Crappie Jig Basics: Size, Color, How to Fish | ${BRAND}`,
     desc: "What size crappie jig to use, hair jig or plastic, how to fish it, what line and what color. Short, straight answers.", image: `${SITE}/og.png`, ld, body, type: "article" }));
@@ -451,6 +454,10 @@ Dennis, a retired crappie fisherman from Eagle Lake, ties every jig by hand. Bil
 - [Crappie jig basics](${SITE}/crappie-jig-basics/): size, hair vs plastic, how to fish it, line, hooksets
 ${CONDS.map(c => `- [${c.title}](${SITE}/crappie/${c.slug}/): ${c.q}`).join("\n")}
 
+## Crappie fishing guide
+- [Crappie fishing guide](${SITE}/crappie/): every page in one place
+${GUIDE.map(g => `- [${g.title}](${SITE}/crappie/${g.slug}/): ${g.q}`).join("\n")}
+
 ## Recipes
 ${recipes.map(x => `- [${x.name}](${SITE}/jigs/${x.slug}/): ${hd(x.w.head)} head, ${x.w.tailShort} tail${best(x.name) ? ". Best for " + lc(best(x.name)) : ""}`).join("\n")}
 
@@ -459,6 +466,11 @@ ${recipes.map(x => `- [${x.name}](${SITE}/jigs/${x.slug}/): ${hd(x.w.head)} head
 `);
 }
 
+/* shared bits for /crappie/ pages: boat + bank tips, FAQs, rig links */
+const LIST = (h, a, cls = "") => a && a.length ? `<h2>${h}</h2><ul class="cd-steps${cls}">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+const GSECT = c => [LIST("From a boat", c.boat), LIST("From the bank", c.bank),
+  c.rigs && c.rigs.length ? `<h2>Rigs for this</h2><ul class="cd-more">${c.rigs.filter(r => GTITLE[r]).map(r => `<li><a href="/crappie/${r}/">${esc(GTITLE[r])}</a></li>`).join("")}</ul>` : "",
+  c.faq && c.faq.length ? `<h2>Questions folks ask</h2><dl class="faq">${c.faq.map(f => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("")}</dl>` : ""].join("\n");
 /* ---------- 4e. crappie by condition: jig-first pages that answer one fishing question each (Dec 12 2026) ----------
    Content lives in tools/seo/tips.json (q, short, steps, data, jig). Add a row there and the page builds itself. */
 {
@@ -474,9 +486,9 @@ ${recipes.map(x => `- [${x.name}](${SITE}/jigs/${x.slug}/): ${hd(x.w.head)} head
     const j = byName[c.jig]; if (!j) throw new Error("tips.json: no recipe named " + c.jig);
     const url = `${SITE}/crappie/${c.slug}/`;
     const ld = [ORG,
-      { "@type": "FAQPage", "@id": url + "#faq", mainEntity: [{ "@type": "Question", name: c.q, acceptedAnswer: { "@type": "Answer", text: c.short + " Our pick: the " + j.name + " crappie jig." } }] },
-      crumbsLD([["Home", SITE + "/"], ["Jig recipes", SITE + "/jigs/"], [c.title, url]])];
-    const body = `${COND_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jigs/">Jig recipes</a> › ${esc(c.title)}</nav>
+      { "@type": "FAQPage", "@id": url + "#faq", mainEntity: [{ "@type": "Question", name: c.q, acceptedAnswer: { "@type": "Answer", text: c.short + " Our pick: the " + j.name + " crappie jig." } }, ...(c.faq || []).map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } }))] },
+      crumbsLD([["Home", SITE + "/"], ["Crappie guide", SITE + "/crappie/"], [c.title, url]])];
+    const body = `${COND_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › ${esc(c.title)}</nav>
 <h1>${esc(c.title)}</h1>
 <div class="cd-throw"><a href="/jigs/${j.slug}/"><img src="/img/jigs/${j.slug}.webp" width="${j.iw}" height="${j.ih}" fetchpriority="high" alt="${esc(j.name)} crappie jig: ${esc(j.w.head)} head, ${esc(j.w.tailShort)} tail"></a>
 <div><p class="cd-k">Throw this</p><p class="cd-n">${esc(j.name)}</p><p class="small">${esc(brandLine(j))}. Tied by hand in ${SIZES}.</p>
@@ -485,11 +497,76 @@ ${recipes.map(x => `- [${x.name}](${SITE}/jigs/${x.slug}/): ${hd(x.w.head)} head
 <p class="lead">${esc(c.short)}</p>
 <ol class="cd-steps">${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
 ${c.data ? `<p class="cd-data">${esc(c.data)}</p>` : ""}
+${GSECT(c)}
 <p class="small">Not sure what you're looking at on the water? <a href="/crappie-jig-colors/">Use our color picker</a> or read the <a href="/crappie-jig-basics/">crappie jig basics</a>.</p>
 ${more(c)}`;
     write(`crappie/${c.slug}/index.html`, shell({ url, title: `${c.title}: Best Jig and How to Fish It | ${BRAND}`.replace(/: Best Jig and How to Fish It \| /, (m) => (c.title.length > 26 ? ": What to Throw | " : m)),
-      desc: (c.short.length > 120 ? c.short.split(". ")[0] + "." : c.short) + ` Throw ${j.name}.`, image: `${SITE}/img/jigs/${j.slug}-share.jpg`, ld, body, type: "article" }));
+      desc: c.desc || ((c.short.length > 120 ? c.short.split(". ")[0] + "." : c.short) + ` Throw ${j.name}.`), image: `${SITE}/img/jigs/${j.slug}-share.jpg`, ld, body, type: "article" }));
   }
+}
+
+/* ---------- 4f. crappie fishing guide: rigs (boat + bank) and know-how pages from tools/seo/guide.json, plus the /crappie/ hub (Dec 12 2026)
+   Each row: slug, kind (rig|topic), who, title, q, desc, short, gear [[k,v]], steps, boat, bank, when, mistakes, faq [[q,a]], data, jig, jig_why. */
+{
+  const byName = Object.fromEntries(recipes.map(x => [x.name, x]));
+  const G_CSS = `<style>.cd-throw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px;margin:10px 0 22px}
+.cd-throw img{display:block;width:100%;height:auto;background:#C4C4C4;border-radius:12px}.cd-k{font:700 26px/1 var(--hand);margin:0}.cd-n{font:800 clamp(30px,5vw,44px)/1.05 var(--display);margin:2px 0 8px}
+.cd-steps{padding-left:1.2em;font-size:18px}.cd-steps li{margin:6px 0}.cd-data{border-left:5px solid var(--chart);padding:6px 0 6px 14px;font-size:17px;color:var(--quiet)}
+.cd-more{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.cd-more a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)}
+.gear{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;font-size:18px;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;margin:8px 0 18px}.gear dt{font-weight:700}.gear dd{margin:0}
+.who{display:inline-block;font-weight:700;font-size:15px;border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;margin:0 6px 8px 0;background:var(--card)}
+@media(max-width:760px){.cd-throw{grid-template-columns:1fr;gap:12px}.gear{grid-template-columns:1fr;gap:2px 0}.gear dd{margin-bottom:8px}}</style>`;
+  const WHO = { boat: ["Boat"], bank: ["Bank"], both: ["Boat", "Bank"] };
+  const RIGS = GUIDE.filter(g => g.kind === "rig"), TOPICS = GUIDE.filter(g => g.kind !== "rig");
+  const pills = (arr, cur) => `<ul class="cd-more">${arr.filter(x => x !== cur).map(x => `<li><a href="/crappie/${x.slug}/">${esc(x.title)}</a></li>`).join("")}</ul>`;
+  for (const g of GUIDE){
+    const j = byName[g.jig]; if (!j) throw new Error("guide.json: no recipe named " + g.jig);
+    const url = `${SITE}/crappie/${g.slug}/`;
+    const faqs = [[g.q, g.short], ...(g.faq || [])];
+    const ld = [ORG,
+      { "@type": "FAQPage", "@id": url + "#faq", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+      ...(g.kind === "rig" ? [{ "@type": "HowTo", "@id": url + "#howto", name: g.title, description: g.short,
+        supply: (g.gear || []).map(([k, v]) => ({ "@type": "HowToSupply", name: k + ": " + v })),
+        step: g.steps.map((t, i) => ({ "@type": "HowToStep", position: i + 1, text: t })) }] : []),
+      crumbsLD([["Home", SITE + "/"], ["Crappie guide", SITE + "/crappie/"], [g.title, url]])];
+    const body = `${G_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › ${esc(g.title)}</nav>
+<h1>${esc(g.title)}</h1>
+<p>${WHO[g.who || "both"].map(w => `<span class="who">${w}</span>`).join("")}</p>
+<h2>${esc(g.q)}</h2>
+<p class="lead">${esc(g.short)}</p>
+${g.gear && g.gear.length ? `<h2>What you need</h2><dl class="gear">${g.gear.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
+<h2>How to do it</h2><ol class="cd-steps">${g.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+${LIST("From a boat", g.boat)}
+${LIST("From the bank", g.bank)}
+${LIST("When it works best", g.when)}
+${LIST("Mistakes to skip", g.mistakes)}
+${g.data ? `<p class="cd-data">${esc(g.data)}</p>` : ""}
+<div class="cd-throw"><a href="/jigs/${j.slug}/"><img src="/img/jigs/${j.slug}.webp" width="${j.iw}" height="${j.ih}" loading="lazy" alt="${esc(j.name)} crappie jig: ${esc(j.w.head)} head, ${esc(j.w.tailShort)} tail"></a>
+<div><p class="cd-k">Tie this on</p><p class="cd-n">${esc(j.name)}</p><p>${esc(g.jig_why || "")}</p><p class="small">${esc(brandLine(j))}. Tied by hand in ${SIZES}.</p>
+<div class="btns"><a class="bigbtn" href="/jigs/${j.slug}/">Get ${esc(j.name)}</a></div></div></div>
+${g.faq && g.faq.length ? `<h2>Questions folks ask</h2><dl class="faq">${g.faq.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("")}</dl>` : ""}
+<h2>More rigs</h2>${pills(RIGS, g)}
+<h2>More crappie know-how</h2>${pills(TOPICS, g)}
+<p class="small"><a href="/crappie/">The whole crappie guide</a> · <a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Jig basics</a></p>`;
+    write(`crappie/${g.slug}/index.html`, shell({ url, title: `${g.title} | ${BRAND}`, desc: g.desc, image: `${SITE}/img/jigs/${j.slug}-share.jpg`, ld, body, type: "article" }));
+  }
+  // hub
+  const url = `${SITE}/crappie/`;
+  const all = [...CONDS, ...GUIDE];
+  const ld = [ORG, { "@type": "CollectionPage", "@id": url, name: "Crappie fishing guide", url,
+      hasPart: all.map(x => ({ "@type": "WebPage", name: x.title, url: `${SITE}/crappie/${x.slug}/` })) },
+    crumbsLD([["Home", SITE + "/"], ["Crappie guide", url]])];
+  const sec = (h, p, arr) => `<h2>${h}</h2><p>${p}</p><ul class="cd-more">${arr.map(x => `<li><a href="/crappie/${x.slug}/">${esc(x.title)}</a></li>`).join("")}</ul>`;
+  const body = `${G_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Crappie guide</nav>
+<h1>Crappie fishing guide</h1>
+<p class="lead">How to find and catch crappie, from the boat or the bank. Rigs, weather, water and what to throw. Built from four years of weekly fishing reports.</p>
+${sec("Rigs", "How to set up and fish each one.", RIGS)}
+${sec("What to throw, day by day", "Muddy water, a cold front, a rising lake and more.", CONDS)}
+${sec("Know-how", "Wind, pressure, water temperature, line, jig size and more.", TOPICS)}
+<p class="small"><a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Jig basics</a> · <a href="/jigs/">Our jigs</a></p>`;
+  write("crappie/index.html", shell({ url, title: `Crappie Fishing Guide: Rigs, Weather, Water | ${BRAND}`,
+    desc: "How to catch crappie from a boat or the bank: spider rigging, long lining, slip corks, dock shooting, wind, pressure, water temperature and more.",
+    image: `${SITE}/og.png`, ld, body, type: "website" }));
 }
 
 /* ---------- 5. sitemap + robots: every indexable page, found on its own ---------- */

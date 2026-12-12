@@ -1,142 +1,442 @@
 [
-  {
-    "slug": "crappie-after-a-cold-front",
-    "q": "How do you catch crappie after a cold front?",
-    "short": "Slow way down and get tight to cover. After a front, crappie stack up in brush and go off their feed for a day or two. Go natural: silver, blue and shad colors.",
-    "steps": [
-      "A hard front pushes them deeper for a few days. Check the steep banks and brush just off where they were.",
-      "Hold the jig still. Lift it an inch and let it sit.",
-      "Drop to a 1/32 or 1/16 oz jig so it falls slow.",
-      "Bluebird sky after a front? Throw some flash."
-    ],
-    "data": "In four years of weekly fishing reports, blue and silver jigs got called out 1.5 times as often the week after a cold front.",
-    "jig": "Silver Queen",
-    "title": "Cold front crappie"
-  },
-  {
-    "slug": "crappie-in-muddy-water",
-    "q": "What do you throw for crappie in muddy water?",
-    "short": "Go loud. Orange, chartreuse and dark colors that stand out. Fish shallow and tight to cover, and slow enough that they can find it.",
-    "steps": [
-      "Bright or dark, not in between. Pink and pearl fade out in mud.",
-      "Fish the cover close to the bank. Crappie don't roam in dirty water.",
-      "Slow it down and keep it in one spot longer.",
-      "A 1/16 oz jig under a cork lets it hang right in front of them."
-    ],
-    "data": "In four years of weekly fishing reports, orange and gold jigs got called 1.5 times as often in stained or muddy water, and dark jigs 1.4 times.",
-    "jig": "Hot Tamale",
-    "title": "Muddy water crappie"
-  },
-  {
-    "slug": "crappie-in-clear-water",
-    "q": "What works for crappie in clear water?",
-    "short": "Go natural and go light. Shad, silver and white colors on light line. Crappie can see you, so keep your distance.",
-    "steps": [
-      "Natural colors: shad, silver, white and smoke.",
-      "4 lb line if you can get away with it.",
-      "Make longer casts, or fish a little deeper.",
-      "Sunny day in clear water? A little glitter helps."
-    ],
-    "data": "In four years of weekly fishing reports, light shad colors got called 1.3 times as often when the water was low and clear.",
-    "jig": "Moonshine",
-    "title": "Clear water crappie"
-  },
-  {
-    "slug": "crappie-when-the-lake-is-rising",
-    "q": "Where do crappie go when the lake is rising?",
-    "short": "Shallow, into the new water. Crappie follow the rising lake into fresh flooded cover in the backs of creeks. Orange and gold jigs shine here.",
-    "steps": [
-      "Head to the backs of creeks and flats that just went under.",
-      "Fish the new cover: bushes, grass and stumps that were dry last week.",
-      "Use a cork and keep the jig just over the cover.",
-      "Water's usually stained when it's coming up, so go bright."
-    ],
-    "data": "In four years of weekly fishing reports, orange and gold jigs got called 1.4 times as often during weeks the lake was rising.",
-    "jig": "Sweet Potato Pie",
-    "title": "Rising lake crappie"
-  },
-  {
-    "slug": "winter-crappie",
-    "q": "How do you catch crappie in the winter?",
-    "short": "Find them deep and fish slow. Winter crappie bunch up tight on deep brush and channel edges, often 20 feet or more in big lakes. A few warm days will pull them shallow again.",
-    "steps": [
-      "Look for channel edges and the deepest brush around. Your graph is your best friend.",
-      "Fish straight down and barely move the jig. They won't chase in cold water.",
-      "One side of a brush pile can be loaded while the other side's empty. Work all of it.",
-      "Bites are soft. If your line moves at all, set the hook."
-    ],
-    "data": "In four years of weekly fishing reports, the coldest weeks (air under 55°F) had the least glitter called out of any weather.",
-    "jig": "Buttermilk",
-    "title": "Winter crappie"
-  },
-  {
-    "slug": "spring-crappie",
-    "q": "When and where do crappie spawn in the spring?",
-    "short": "Crappie spawn when the water hits about 55 to 65 degrees. Before that, in the upper 40s and low 50s, they stage on drops near the spawning spots. Then they move up shallow on stumps, brush and hard bottom.",
-    "steps": [
-      "Watch the water temp. Upper 40s to mid 50s, they're staging. 55 to 65, they're spawning.",
-      "Muddy water, they'll spawn in a foot or two. Clear water, they can spawn a lot deeper.",
-      "A jig under a cork, barely moving, is hard to beat.",
-      "Bright colors around the beds: orange, pink and chartreuse."
-    ],
-    "data": "In two years of weekly fishing reports, orange/gold and black/chartreuse led the spring color calls.",
-    "jig": "Sweet Potato Pie",
-    "title": "Spring crappie"
-  },
-  {
-    "slug": "summer-crappie",
-    "q": "Where do crappie go in the summer?",
-    "short": "Deeper and tighter to cover. Summer crappie hang in brush in about 15 to 20 feet of water, usually 10 to 15 feet down, and bite best early, late and at night.",
-    "steps": [
-      "Fish deep brush piles, standing timber on creek channels and bridge pilings.",
-      "Start about 10 feet down and work deeper until you find them.",
-      "Use a 1/16 or 1/8 oz jig to get down to them.",
-      "Hot nights, fish under lights. Bait and crappie both pull up to them."
-    ],
-    "data": "In two years of weekly fishing reports, orange and chartreuse led the summer color calls.",
-    "jig": "Pepper Jelly",
-    "title": "Summer crappie"
-  },
-  {
-    "slug": "fall-crappie",
-    "q": "How do you find crappie in the fall?",
-    "short": "Follow the shad, and don't skip the docks. When the water cools off, crappie chase bait into creeks and get aggressive. Docks and brush in the top 10 feet hold a bunch of them.",
-    "steps": [
-      "Look for shad on your graph, or birds working the surface.",
-      "Shoot or cast the docks and let the jig sink 2 or 3 seconds before you reel.",
-      "Warm fall days pull them back to the same shallow brush they spawned on.",
-      "White, chartreuse and silver match the shad."
-    ],
-    "data": "In two years of weekly fishing reports, white/chartreuse and silver led the fall color calls.",
-    "jig": "Buttermilk",
-    "title": "Fall crappie"
-  },
-  {
-    "slug": "crappie-sunny-vs-cloudy-days",
-    "q": "Should you change jig colors on sunny or cloudy days?",
-    "short": "Yes. Sunny days, go bright or natural with some glitter. Cloudy days, go darker and leave the glitter at home.",
-    "steps": [
-      "Sunny: silver, white, shad and glitter heads.",
-      "Cloudy: black, purple, orange and darker combos.",
-      "Same water can call for a different jig once the clouds roll in.",
-      "Not sure? Our color picker will tell you."
-    ],
-    "data": "In four years of weekly fishing reports, glitter got called out on 38% of sunny weeks against 30% of cloudy weeks.",
-    "jig": "Black-Eyed Peas",
-    "title": "Sunny vs cloudy day crappie"
-  },
-  {
-    "slug": "crappie-early-late-and-at-night",
-    "q": "What jig works for crappie early, late or at night?",
-    "short": "Glow and dark colors. In low light, crappie see a glow head or a dark outline best. Fish around lights, bridges and docks after dark.",
-    "steps": [
-      "Charge a glow head with a flashlight before every few casts.",
-      "Dark jigs show up as a clear outline against the sky.",
-      "At night, fish under bridge lights or a light you hang off the boat.",
-      "Shad and crappie both pull up toward light, so fish shallower than you think."
-    ],
-    "data": "",
-    "jig": "Strawberry Shortcake",
-    "title": "Early, late and night crappie"
-  }
+ {
+  "slug": "crappie-after-a-cold-front",
+  "q": "How do you catch crappie after a cold front?",
+  "short": "Slow way down and get tight to cover. After a front, crappie stack up in brush and go off their feed for a day or two. Go natural: silver, blue and shad colors.",
+  "steps": [
+   "A hard front pushes them deeper for a few days. Check the steep banks and brush just off where they were.",
+   "Hold the jig still. Lift it an inch and let it sit.",
+   "Drop to a 1/32 or 1/16 oz jig so it falls slow.",
+   "Bluebird sky after a front? Throw some flash."
+  ],
+  "data": "In four years of weekly fishing reports, blue and silver jigs got called out 1.5 times as often the week after a cold front.",
+  "jig": "Silver Queen",
+  "title": "Cold front crappie",
+  "boat": [
+   "Check deeper brush and the first break; fish may move down or tuck into the thick cover.",
+   "Slowly spider-rig or drop a small jig near bottom. Hold it in front of fish and give them time.",
+   "Check suspended fish again around midday; some lift off bottom as the day warms."
+  ],
+  "bank": [
+   "Fish quietly and cast beyond the bank cover; a splash can spook shallow fish.",
+   "Look off the bank too. Fish may hold in 5 ft or in 8–10 ft during a cold snap.",
+   "Use a slip cork to hold a minnow at the fish’s depth without making them chase."
+  ],
+  "rigs": [
+   "spider-rigging-for-crappie",
+   "vertical-jigging-crappie",
+   "slip-cork-for-crappie"
+  ],
+  "faq": [
+   {
+    "q": "How long does it take crappie to bite again after a cold front?",
+    "a": "It can be a few hours or a couple of days. Keep fishing and adjust your depth and presentation instead of assuming they left."
+   },
+   {
+    "q": "Where should I look for crappie after a cold front?",
+    "a": "Start deeper, near the bottom and in brush. Keep checking nearby water too, since fish can shift depth or location."
+   },
+   {
+    "q": "Should I keep moving my jig after a cold front?",
+    "a": "No. Downsize and hold it nearly still in front of fish, or let it fall where they can see it."
+   }
+  ],
+  "desc": "Catch crappie after a cold front by slowing down, downsizing, and fishing deep cover. Throw Silver Queen."
+ },
+ {
+  "slug": "crappie-in-muddy-water",
+  "q": "What do you throw for crappie in muddy water?",
+  "short": "Go loud. Orange, chartreuse and dark colors that stand out. Fish shallow and tight to cover, and slow enough that they can find it.",
+  "steps": [
+   "Bright or dark, not in between. Pink and pearl fade out in mud.",
+   "Fish the cover close to the bank. Crappie don't roam in dirty water.",
+   "Slow it down and keep it in one spot longer.",
+   "A 1/16 oz jig under a cork lets it hang right in front of them."
+  ],
+  "data": "In four years of weekly fishing reports, orange and gold jigs got called 1.5 times as often in stained or muddy water, and dark jigs 1.4 times.",
+  "jig": "Hot Tamale",
+  "title": "Muddy water crappie",
+  "boat": [
+   "Work the mudline or the clearer side after runoff. In heavy current, check slack water and eddies.",
+   "Approach quietly and stay ahead of fish. Hold the bait close and still instead of making them chase it.",
+   "Check shallower and higher in the water column; muddy-water crappie may suspend near the surface."
+  ],
+  "bank": [
+   "Fish a slip cork near laydowns, timber, or dock pilings. Set it shallow and let the bait sit.",
+   "After runoff, follow the edge where muddy and clearer water mix. Fish the clearer side first.",
+   "Try opaque orange, chartreuse, or dark colors. If a fresh mudline shuts down the bite, give fish time to adjust."
+  ],
+  "rigs": [
+   "slip-cork-for-crappie",
+   "vertical-jigging-crappie",
+   "spider-rigging-for-crappie"
+  ],
+  "faq": [
+   {
+    "q": "What color jig works best in muddy water?",
+    "a": "Start with orange and chartreuse, black and chartreuse, or another bright or dark color. Change colors if the fish do not respond."
+   },
+   {
+    "q": "Should I fish shallow when the water gets muddy?",
+    "a": "Check shallower water and fish higher in the column. Crappie can suspend near the surface, even over deep water."
+   },
+   {
+    "q": "How do you present a jig in muddy water?",
+    "a": "Put it close to the fish and slow down. Hold it steady long enough for them to find it."
+   }
+  ],
+  "desc": "Throw a bright or dark jig close to shallow cover, and slow it down so crappie can find it. Throw Hot Tamale."
+ },
+ {
+  "slug": "crappie-in-clear-water",
+  "q": "What works for crappie in clear water?",
+  "short": "Go natural and go light. Shad, silver and white colors on light line. Crappie can see you, so keep your distance.",
+  "steps": [
+   "Natural colors: shad, silver, white and smoke.",
+   "4 lb line if you can get away with it.",
+   "Make longer casts, or fish a little deeper.",
+   "Sunny day in clear water? A little glitter helps."
+  ],
+  "data": "In four years of weekly fishing reports, light shad colors got called 1.3 times as often when the water was low and clear.",
+  "jig": "Moonshine",
+  "title": "Clear water crappie",
+  "boat": [
+   "Stay back from brush or suspended fish and cast a small bait into their path. Stop it short, then retrieve it away briskly.",
+   "Use light line and a small, natural-looking jig. Fish deeper, and keep any weight well above the bait.",
+   "If fish spook at the boat, coast in quietly or spread baits farther out with long lines or planer boards."
+  ],
+  "bank": [
+   "Make longer casts so you do not crowd shallow fish. Cast a swimming-tail minnow to the bank and retrieve it briskly.",
+   "Try a slip cork to suspend a small bait above fish while keeping your distance.",
+   "Use light line and a small, natural-looking jig; adjust the retrieve if fish follow but hesitate."
+  ],
+  "rigs": [
+   "casting-jigs-for-crappie",
+   "slip-cork-for-crappie",
+   "long-line-trolling-for-crappie"
+  ],
+  "faq": [
+   {
+    "q": "How do you get crappie to bite in really clear water?",
+    "a": "Fish deeper with light line and a small, natural-looking bait. Stop it well before the fish, then retrieve it away briskly."
+   },
+   {
+    "q": "How far should I stay from crappie in clear water?",
+    "a": "Stay back as far as the fish allow. When casting to brush in calm, clear water, start about 30–35 feet away."
+   },
+   {
+    "q": "Should I use clear line for crappie in clear water?",
+    "a": "Light line helps, and clear or low-visibility line can help with finicky fish. Use a line you can cast and manage confidently."
+   }
+  ],
+  "desc": "Use light line and a small natural bait, stay back, and retrieve it briskly. Throw Moonshine."
+ },
+ {
+  "slug": "crappie-when-the-lake-is-rising",
+  "q": "Where do crappie go when the lake is rising?",
+  "short": "Shallow, into the new water. Crappie follow the rising lake into fresh flooded cover in the backs of creeks. Orange and gold jigs shine here.",
+  "steps": [
+   "Head to the backs of creeks and flats that just went under.",
+   "Fish the new cover: bushes, grass and stumps that were dry last week.",
+   "Use a cork and keep the jig just over the cover.",
+   "Water's usually stained when it's coming up, so go bright."
+  ],
+  "data": "In four years of weekly fishing reports, orange and gold jigs got called 1.4 times as often during weeks the lake was rising.",
+  "jig": "Sweet Potato Pie",
+  "title": "Rising lake crappie",
+  "boat": [
+   "Check your old spots first, then work newly flooded cover and nearby current breaks.",
+   "If the rise is fast, check the fish’s old depth too. They may not move up right away.",
+   "When water gets muddy, try clearer water and fish out of the main current."
+  ],
+  "bank": [
+   "Wade flooded grass, cattails and brush carefully; check dingy pockets for fish.",
+   "Use a small cork to keep your jig just above flooded cover.",
+   "Fish clear-water docks in the slips, shade and gaps before the mud line arrives."
+  ],
+  "rigs": [
+   "slip-cork-for-crappie",
+   "casting-jigs-for-crappie",
+   "spider-rigging-for-crappie"
+  ],
+  "faq": [
+   {
+    "q": "Do crappie always move shallow when the lake rises?",
+    "a": "They often move up into fresh flooded cover, but a fast rise can leave them at their old depth at first. Check both."
+   },
+   {
+    "q": "Where should I look when rising water brings strong current?",
+    "a": "Start in slack water, eddies and protected areas near the lake edge. Fish may avoid the main current."
+   },
+   {
+    "q": "What should I fish in newly flooded water?",
+    "a": "Try bushes, grass, stumps and shallow pockets. Keep your jig just over the cover, or fish a small cork beside it."
+   }
+  ],
+  "desc": "Crappie often move into fresh flooded cover as the lake rises. Check old spots, shallow pockets and current breaks. Throw Sweet Potato Pie."
+ },
+ {
+  "slug": "winter-crappie",
+  "q": "How do you catch crappie in the winter?",
+  "short": "Find them deep and fish slow. Winter crappie bunch up tight on deep brush and channel edges, often 20 feet or more in big lakes. A few warm days will pull them shallow again.",
+  "steps": [
+   "Look for channel edges and the deepest brush around. Your graph is your best friend.",
+   "Fish straight down and barely move the jig. They won't chase in cold water.",
+   "One side of a brush pile can be loaded while the other side's empty. Work all of it.",
+   "Bites are soft. If your line moves at all, set the hook."
+  ],
+  "data": "In four years of weekly fishing reports, the coldest weeks (air under 55°F) had the least glitter called out of any weather.",
+  "jig": "Buttermilk",
+  "title": "Winter crappie",
+  "boat": [
+   "Idle channel edges, bluffs and deep flats with side and down imaging. Check open water as well as brush.",
+   "Set the bait at the fish’s depth or just above it. In cold water, hold it still and give them time.",
+   "If fish are tight to brush, work the whole pile slowly. Try a slip-cork or vertical jig instead of trolling."
+  ],
+  "bank": [
+   "Try bridges, creek mouths and dam eddies; cast a slip cork toward deeper water.",
+   "Fish a creek channel or the back of a sheltered creek. Winter fish can be shallow, so check more than deep water.",
+   "Use a small jig under a slip cork and leave it nearly still. Watch the line for a soft bite."
+  ],
+  "rigs": [
+   "vertical-jigging-crappie",
+   "slip-cork-for-crappie",
+   "spider-rigging-for-crappie"
+  ],
+  "faq": [
+   {
+    "q": "Do crappie always go deep in winter?",
+    "a": "No. Check deep brush and channel edges, but look shallow too. Fish can hold high in the water or in a creek."
+   },
+   {
+    "q": "How slow should I fish for winter crappie?",
+    "a": "Hold the jig nearly still in front of the fish. If they do not bite, wait, then add a small shake."
+   },
+   {
+    "q": "Can I catch winter crappie from the bank?",
+    "a": "Yes. Try bridges, creek access and dam eddies, and fish a slip cork toward deeper water."
+   }
+  ],
+  "desc": "Winter crappie hold on channel edges, deep brush and sunny shallow pockets. Fish slow and hold the jig still. Throw Buttermilk."
+ },
+ {
+  "slug": "spring-crappie",
+  "q": "When and where do crappie spawn in the spring?",
+  "short": "Crappie spawn when the water hits about 55 to 65 degrees. Before that, in the upper 40s and low 50s, they stage on drops near the spawning spots. Then they move up shallow on stumps, brush and hard bottom.",
+  "steps": [
+   "Watch the water temp. Upper 40s to mid 50s, they're staging. 55 to 65, they're spawning.",
+   "Muddy water, they'll spawn in a foot or two. Clear water, they can spawn a lot deeper.",
+   "A jig under a cork, barely moving, is hard to beat.",
+   "Bright colors around the beds: orange, pink and chartreuse."
+  ],
+  "data": "In two years of weekly fishing reports, orange/gold and black/chartreuse led the spring color calls.",
+  "jig": "Sweet Potato Pie",
+  "title": "Spring crappie",
+  "boat": [
+   "Approach shallow cover slowly. Wind can drift the boat into fish and spoil the spot.",
+   "Check shallow, mid-depth and deep water. Clear lakes can hold spawning fish well off the bank.",
+   "Look along creek channels and ledges, then move with the fish as spring conditions change."
+  ],
+  "bank": [
+   "Cast likely banks and cover water; check laydowns, stickups, pea gravel and brush.",
+   "Use a slip cork and jig near shallow cover. In very shallow water, set the bait just 6–8 inches deep.",
+   "If the bank goes quiet, cast farther out toward a drop or creek channel."
+  ],
+  "rigs": [
+   "slip-cork-for-crappie",
+   "casting-jigs-for-crappie",
+   "spider-rigging-for-crappie"
+  ],
+  "faq": [
+   {
+    "q": "How deep do crappie spawn?",
+    "a": "It depends on water clarity and cover. Muddy water often means shallow fish, while clear lakes can hold spawners well off the bank."
+   },
+   {
+    "q": "Do all crappie spawn at the same time?",
+    "a": "No. Fish move in and out in waves, so keep checking productive areas and different depths through the spring."
+   },
+   {
+    "q": "Where should I look before crappie move shallow?",
+    "a": "Check creek mouths, channel ledges and drops near spawning areas. Around a steady 50°F, staging fish may start showing up there."
+   }
+  ],
+  "desc": "Crappie spawn as spring water warms, but depth varies with clarity and cover. Look shallow and beyond the bank. Throw Sweet Potato Pie."
+ },
+ {
+  "slug": "summer-crappie",
+  "q": "Where do crappie go in the summer?",
+  "short": "Deeper and tighter to cover. Summer crappie hang in brush in about 15 to 20 feet of water, usually 10 to 15 feet down, and bite best early, late and at night.",
+  "steps": [
+   "Fish deep brush piles, standing timber on creek channels and bridge pilings.",
+   "Start about 10 feet down and work deeper until you find them.",
+   "Use a 1/16 or 1/8 oz jig to get down to them.",
+   "Hot nights, fish under lights. Bait and crappie both pull up to them."
+  ],
+  "data": "In two years of weekly fishing reports, orange and chartreuse led the summer color calls.",
+  "jig": "Pepper Jelly",
+  "title": "Summer crappie",
+  "boat": [
+   "Stay 30 feet or more off brush and cast in; boat noise and shade can spook summer fish.",
+   "Check shallow cover as well as deep brush, and keep baits above the thermocline if one has formed.",
+   "Move after a few fish or when bites fade. Check another pile, then return later if needed."
+  ],
+  "bank": [
+   "Try a slip bobber, split shot, gold hook and live minnow; watch the float for a slow dip.",
+   "Fish shaded docks and shallow cover too. Summer crappie can hold shallow, even in hot water.",
+   "Cast a small jig to reachable cover and vary the fall and retrieve until fish respond."
+  ],
+  "rigs": [
+   "casting-jigs-for-crappie",
+   "vertical-jigging-crappie",
+   "slip-cork-for-crappie"
+  ],
+  "faq": [
+   {
+    "q": "Do crappie always move deep in summer?",
+    "a": "No. Check shallow cover, docks and creek pockets as well as deep brush. If there is a thermocline, fish above it."
+   },
+   {
+    "q": "What time of day is best for summer crappie?",
+    "a": "The bite can improve after the sun gets up, when fish settle onto structure. Try later morning, and consider night fishing in the heat."
+   },
+   {
+    "q": "What should I do if summer crappie follow but won't bite?",
+    "a": "Downsize the bait and jig head, slow down, or change your retrieve. Keep the bait in front of the fish and try a minnow if needed."
+   }
+  ],
+  "desc": "Summer crappie hold on brush, docks, or shallow cover; check several depths and fish above the thermocline. Throw Pepper Jelly."
+ },
+ {
+  "slug": "fall-crappie",
+  "q": "How do you find crappie in the fall?",
+  "short": "Follow the shad, and don't skip the docks. When the water cools off, crappie chase bait into creeks and get aggressive. Docks and brush in the top 10 feet hold a bunch of them.",
+  "steps": [
+   "Look for shad on your graph, or birds working the surface.",
+   "Shoot or cast the docks and let the jig sink 2 or 3 seconds before you reel.",
+   "Warm fall days pull them back to the same shallow brush they spawned on.",
+   "White, chartreuse and silver match the shad."
+  ],
+  "data": "In two years of weekly fishing reports, white/chartreuse and silver led the fall color calls.",
+  "jig": "Buttermilk",
+  "title": "Fall crappie",
+  "boat": [
+   "Follow shad into creek channels and check several depths; fall fish may roam, suspend or stay on brush.",
+   "Use sonar to find suspended schools, then cast to them or long-line jigs when they are scattered.",
+   "Check brush and stumps briefly, then move if fish are roaming. Recheck shallow flats when they warm."
+  ],
+  "bank": [
+   "Work docks from a distance and let a small jig fall before you retrieve it; repeat the countdown that gets bites.",
+   "Cast creek points and channel edges, let the jig fall, then reel slowly. Check more than one depth.",
+   "Stay back from clear or pressured fish. Cast past them and let the bait fall close without splashing down on them."
+  ],
+  "rigs": [
+   "long-line-trolling-for-crappie",
+   "dock-shooting-crappie",
+   "casting-jigs-for-crappie"
+  ],
+  "faq": [
+   {
+    "q": "Do crappie move shallow in the fall?",
+    "a": "Some follow shad into creeks, but others stay deep or suspend. Check the channel and several depths, then try shallow flats when they warm."
+   },
+   {
+    "q": "Is long-lining good for fall crappie?",
+    "a": "Yes, especially when fish suspend or scatter. If they stay tight to brush, use a presentation that keeps the bait near cover."
+   },
+   {
+    "q": "Should I use a small jig in the fall?",
+    "a": "Start small when fish are slow or finicky. When they feed aggressively, try a larger profile and let their response guide you."
+   }
+  ],
+  "desc": "Find fall crappie by following shad into creeks and checking docks, brush, and suspended schools. Throw Buttermilk."
+ },
+ {
+  "slug": "crappie-sunny-vs-cloudy-days",
+  "q": "Should you change jig colors on sunny or cloudy days?",
+  "short": "Yes. Sunny days, go bright or natural with some glitter. Cloudy days, go darker and leave the glitter at home.",
+  "steps": [
+   "Sunny: silver, white, shad and glitter heads.",
+   "Cloudy: black, purple, orange and darker combos.",
+   "Same water can call for a different jig once the clouds roll in.",
+   "Not sure? Our color picker will tell you."
+  ],
+  "data": "In four years of weekly fishing reports, glitter got called out on 38% of sunny weeks against 30% of cloudy weeks.",
+  "jig": "Black-Eyed Peas",
+  "title": "Sunny vs cloudy day crappie",
+  "boat": [
+   "In bright, calm sun, cast before moving over fish. Keep the boat and its shadow off them.",
+   "Check shaded brush and docks in sun, but try the sunny side too. On cloudy days, move among more spots.",
+   "Start with glitter or natural colors in sun and darker, less-glittered colors in clouds. Change if bites say so."
+  ],
+  "bank": [
+   "Cast and reel around shallow cover; bank anglers caught fish in 3–10 ft.",
+   "On sunny days, try sunlit shallow water early, then check shade as the sun climbs.",
+   "Clouds can spread fish across a dock or shoreline. Cover more spots and change color if bites slow."
+  ],
+  "rigs": [
+   "casting-jigs-for-crappie",
+   "dock-shooting-crappie",
+   "vertical-jigging-crappie"
+  ],
+  "faq": [
+   {
+    "q": "Do crappie bite better on sunny or cloudy days?",
+    "a": "They feed in both. Stable weather matters more than sun or clouds, so let the fish and the bite guide you."
+   },
+   {
+    "q": "Should I use glitter on a cloudy day?",
+    "a": "Start with less glitter and a darker or solid color. If they will not bite, change colors; fish do not always follow the rule."
+   },
+   {
+    "q": "Where should I look for crappie when the sun comes out?",
+    "a": "Check shaded brush and docks, plus suspended fish nearby. In the morning, shallow sunlit areas can hold fish too."
+   }
+  ],
+  "desc": "Sunny days, go bright or natural with some glitter. Cloudy days, go darker with less flash. Throw Black-Eyed Peas."
+ },
+ {
+  "slug": "crappie-early-late-and-at-night",
+  "q": "What jig works for crappie early, late or at night?",
+  "short": "Glow and dark colors. In low light, crappie see a glow head or a dark outline best. Fish around lights, bridges and docks after dark.",
+  "steps": [
+   "Charge a glow head with a flashlight before every few casts.",
+   "Dark jigs show up as a clear outline against the sky.",
+   "At night, fish under bridge lights or a light you hang off the boat.",
+   "Shad and crappie both pull up toward light, so fish shallower than you think."
+  ],
+  "data": "",
+  "jig": "Strawberry Shortcake",
+  "title": "Early, late and night crappie",
+  "boat": [
+   "Before sunrise, check shallow water near baitfish. Fish can be sunning in open light, not just shade.",
+   "At night, start near spots you know. Check just off the structure and around both the light edge and the lit water.",
+   "Give fishing lights 20–30 minutes to draw baitfish. Wear a life jacket and navigate slow in the dark."
+  ],
+  "bank": [
+   "Fish the outside edge of dock lights, where crappie can ambush baitfish.",
+   "Hang a light and give it time to draw bait in. Try fishing about an hour before daylight, too.",
+   "Use a slip bobber to keep a minnow or jig at the depth where fish are holding."
+  ],
+  "rigs": [
+   "slip-cork-for-crappie",
+   "casting-jigs-for-crappie",
+   "vertical-jigging-crappie"
+  ],
+  "faq": [
+   {
+    "q": "Should I fish under the light or outside it?",
+    "a": "Try both. Crappie may bite under the light or along its darker edge, where they can ambush baitfish."
+   },
+   {
+    "q": "How long should I wait after setting out lights?",
+    "a": "Give the lights about 20–30 minutes to draw baitfish in, then fish around the school."
+   },
+   {
+    "q": "Is early morning always the best time?",
+    "a": "No. Fish can feed at night and bite slowly at sunrise. Check again as the morning settles in."
+   }
+  ],
+  "desc": "Glow or dark jigs help crappie spot your bait in low light. Fish around lights, bridges and docks. Throw Strawberry Shortcake."
+ }
 ]
