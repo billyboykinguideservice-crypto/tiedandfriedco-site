@@ -78,7 +78,7 @@
     "Both work. A lot of folks run a jig on top and a minnow on the bottom and let the fish pick."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, 16 ft rods and a 1/4 oz sinker came up more than any other spider rig setup.",
+  "data": "In weekly fishing reports, 16 ft rods and a 1/4 oz sinker came up more than any other spider rig setup.",
   "jig": "Black-Eyed Peas",
   "jig_why": "Black and chartreuse stands out in the stained water where spider rigs shine."
  },
@@ -156,7 +156,7 @@
     "6 lb mono on every rod. Go to 4 lb to run deeper or 10 to 12 lb to keep jigs shallow."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, 1.2 mph was named as the long line speed more than 60 times, about three times as often as any other speed.",
+  "data": "In weekly fishing reports, 1.2 mph was named as the long line speed more than 60 times, about three times as often as any other speed.",
   "jig": "Pink Lemonade",
   "jig_why": "Pink and chartreuse is a proven trolling color and easy for roaming fish to spot."
  },
@@ -233,7 +233,7 @@
     "Use a line counter reel and a trolling depth chart for that exact bait and line size."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, 1.5 to 1.8 mph and thin braid were the most repeated crankbait setup.",
+  "data": "In weekly fishing reports, 1.5 to 1.8 mph and thin braid were the most repeated crankbait setup.",
   "jig": "Pepper Jelly",
   "jig_why": "When the crankbait bite slows, orange and chartreuse on a long line keeps you catching."
  },
@@ -243,7 +243,7 @@
   "who": "boat",
   "title": "Vertical jigging crappie",
   "q": "How do you vertical jig crappie in brush and over fish?",
-  "desc": "Vertical jigging crappie: hold a 1/16 oz jig still just above brush or fish, add a 1/2 oz weight 12 to 20 in up when it's deep or windy.",
+  "desc": "Vertical jigging crappie with and without LiveScope: hold a still jig just over brush, or drop it right in front of a fish on screen.",
   "short": "Drop your jig straight down and stop it just above the brush or the fish. Then hold it still. Most bites come on a still jig, not a hopping one.",
   "gear": [
    [
@@ -309,11 +309,86 @@
    [
     "What did everyone do before LiveScope?",
     "The same thing. Find brush with a map or 2D sonar, hold a jig over it and fish it slow."
+   ],
+   [
+    "How do you vertical jig crappie on LiveScope?",
+    "Set up about 20 ft off a fish, lower the jig to just over its head and hold it still. Set the hook when the fish moves on it."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, a still jig held just above fish or brush was the most repeated vertical jigging advice.",
+  "data": "In weekly fishing reports, a still jig held just above fish or brush was the most repeated vertical jigging advice.",
   "jig": "Strawberry Shortcake",
-  "jig_why": "The glow head shows up deep in brush and timber where it's dark."
+  "jig_why": "The glow head shows up deep in brush and timber where it's dark.",
+  "ways": [
+   {
+    "h": "Vertical jigging without LiveScope",
+    "lead": "You fish the cover, not a fish you can see. Find it, sit over it and keep the jig still.",
+    "gear": [
+     [
+      "Rod",
+      "A 10 to 16 ft jig pole. 11 to 13 ft weaves through timber best. 16 to 18 ft for spooky fish."
+     ],
+     [
+      "Line",
+      "6 lb most days. 10 to 12 lb in heavy brush."
+     ],
+     [
+      "Jig",
+      "1/16 oz. 1/8 oz when it's deep or windy. 1/32 oz after a cold front."
+     ]
+    ],
+    "steps": [
+     "Find brush, stumps or timber with 2D sonar, side imaging or a map, or fish brush you already know.",
+     "Ease in quiet. No slamming lids or running the trolling motor hard.",
+     "Let the jig down and stop it 1 to 2 ft above the top of the brush.",
+     "Hold it dead still. A tiny pop now and then is plenty.",
+     "Nothing? Drop it into a dark hole in the cover, let it settle, then lift a little.",
+     "Work all the way around the pile and try a few depths before you leave."
+    ],
+    "tips": [
+     "Watch your line for a twitch or slack. A lot of bites just feel like weight.",
+     "Wind: shorten your line and hold the rod with both hands to soak up the bounce. Sticking the rod tip in the water helps too.",
+     "Deep fish: a 3/8 to 1/2 oz weight 18 to 20 in above a 1/32 or 1/16 oz jig.",
+     "Heavy timber: one weedless jig so you don't hang up.",
+     "Muddy water: fish let the boat get closer, so vertical often beats casting.",
+     "Caught a couple and it quit? Move to the next spot."
+    ]
+   },
+   {
+    "h": "Vertical jigging with LiveScope",
+    "lead": "You pick out a fish, ease up next to it and drop right in front of its face.",
+    "gear": [
+     [
+      "Rod",
+      "One long rod, 12 to 16 ft. Longer keeps you back from shallow fish."
+     ],
+     [
+      "Weight",
+      "1/2 oz, 14 to 18 in above a 1/16 or 1/24 oz jig. 3/4 to 1 oz when it's deep or windy."
+     ],
+     [
+      "Reel",
+      "A baitcaster makes it easy to stop the jig right at the fish."
+     ]
+    ],
+    "steps": [
+     "Scan 50 to 60 ft out. Slow down when you find fish or a good tree.",
+     "Ease in and zoom in. Set up about 20 ft off, line up with the wind and let the boat settle.",
+     "Lower the jig out in front of you, in the beam, with no splash.",
+     "Stop it 1 1/2 to 2 ft above the fish and line it up. Then ease it down to a few inches over its head.",
+     "Hold it still and let the fish come to it. Keep it a few inches off. Don't bump the fish.",
+     "Fish lunges, flashes or the jig disappears? Set the hook."
+    ],
+    "tips": [
+     "Drop on the side the fish is facing.",
+     "Don't drop below a fish and lift up into it.",
+     "Fish looks but won't bite? Raise the jig a hair with a little quiver.",
+     "Fish following it up? Keep raising slow and steady. Don't stop or drop it.",
+     "Deep fish nosing down? Wait, and show it the jig when it comes back up.",
+     "Two or three drops with no interest, go to the next fish.",
+     "In deep water the jig can drift out of the beam. Sweep the trolling motor to find it."
+    ]
+   }
+  ]
  },
  {
   "slug": "dock-shooting-crappie",
@@ -382,7 +457,7 @@
     "Count the jig down. A 1/16 oz falls about a foot a second. When you get bit, repeat that count."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, a 1/16 oz jig on 6 lb line was the most repeated dock shooting setup.",
+  "data": "In weekly fishing reports, a 1/16 oz jig on 6 lb line was the most repeated dock shooting setup.",
   "jig": "Blue Plate Special",
   "jig_why": "Blue and white looks natural in the shade under clear-water docks."
  },
@@ -457,7 +532,7 @@
     "At the fish's depth or a little above. Spawners in mud might be 1 1/2 ft. Winter fish might be 10 ft or more."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, setting the cork at or just above the fish was the most repeated slip cork advice.",
+  "data": "In weekly fishing reports, setting the cork at or just above the fish was the most repeated slip cork advice.",
   "jig": "Ambrosia",
   "jig_why": "Hot pink and chartreuse is easy for slow fish to find while it sits still."
  },
@@ -467,7 +542,7 @@
   "who": "both",
   "title": "Casting jigs for crappie",
   "q": "How do you cast and swim a jig for crappie?",
-  "desc": "Casting jigs for crappie: a 1/16 oz jig on 6 lb line, cast past the fish, let it fall to just above them and swim it back steady.",
+  "desc": "Casting jigs for crappie with and without LiveScope: count a 1/16 oz jig down over brush, or aim it at one fish on screen.",
   "short": "Stay back, cast past the fish, let the jig fall to just above them, then swim it back slow and steady. Count it down so you can hit the same depth again.",
   "gear": [
    [
@@ -527,11 +602,76 @@
    [
     "What colors for murky water?",
     "Bright or dark. Black and chartreuse or orange and chartreuse are good starts."
+   ],
+   [
+    "Do you need LiveScope to cast for crappie?",
+    "No. Find brush with side imaging or a map, count your jig down and swim it over the top. LiveScope just lets you aim at one fish."
+   ],
+   [
+    "How far off the fish do you sit when casting on LiveScope?",
+    "About 30 to 40 ft, with your range set around 40 ft. Spooky shallow fish, at least 20 ft."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, 1/16 oz jigs on 6 lb line were named for casting more than any other setup.",
+  "data": "In weekly fishing reports, 1/16 oz jigs on 6 lb line were named for casting more than any other setup.",
   "jig": "Buttermilk",
-  "jig_why": "White and chartreuse with a silver head is a can't-miss casting color."
+  "jig_why": "White and chartreuse with a silver head is a can't-miss casting color.",
+  "ways": [
+   {
+    "h": "Casting without LiveScope",
+    "lead": "Most folks fish this way. You find the cover first, then your count tells you how deep the jig is.",
+    "steps": [
+     "Find brush, stumps or a dock with side imaging or a map. Drop a marker buoy on brush, then back off.",
+     "Sit 25 to 40 ft back. Shallow or clear water, stay farther.",
+     "Cast 5 to 10 ft past the target.",
+     "Count it down. Drop the jig by the boat first and count till the line goes slack. A 1/16 oz on 6 to 8 lb line falls about a foot a second.",
+     "Start reeling a count or two before it gets to the top of the brush. Swim it slow and steady over the cover.",
+     "Remember the count when you get bit and keep hitting it."
+    ],
+    "tips": [
+     "On a drop-off, go a count deeper each cast till you find them, then stay there.",
+     "Work a dock from the outside in, a few casts from each spot.",
+     "Watch your line. A jump or slack line is a bite, so set the hook even without a tap.",
+     "Wind bowing your line? Hold the rod tip low while it falls, then raise it and take up slack.",
+     "Fish won't chase? Put a cork on it and hold it at their depth.",
+     "Nothing after a few casts? Go to the next pile and come back later."
+    ]
+   },
+   {
+    "h": "Casting with LiveScope",
+    "lead": "Now you can see the fish and your jig. It's less about the cover and more about putting the jig right in front of one fish.",
+    "gear": [
+     [
+      "Jig",
+      "1/16 oz, or a 1/16 over a 1/32 about 10 to 12 in apart. Two jigs show up better on screen."
+     ],
+     [
+      "Weight",
+      "Deep fish or wind? A 1/2 oz egg sinker 14 to 18 in above the jig gets it down and makes it easy to see."
+     ],
+     [
+      "Screen",
+      "About 100 to 120 ft range to search. About 40 ft to cast."
+     ]
+    ],
+    "steps": [
+     "Search slow, around 2 mph. Slow down when you spot fish.",
+     "Stop 30 to 40 ft off them. Shallow or spooky fish, stay at least 20 ft off and drift the last bit quiet.",
+     "Turn the range down to about 40 ft and keep the fish on screen.",
+     "Cast past the fish so the jig comes to it from the far side.",
+     "Close the bail a few feet above the fish and let the jig fall to just over its head. Don't let it drop below the fish.",
+     "Missed it? Sweep the trolling motor a little left and right to see where the jig is, then reel up and cast again.",
+     "Fish rushes it or the jig disappears? Set the hook. Don't wait to feel it."
+    ],
+    "tips": [
+     "Fish following? Keep the jig moving above it. Slow down if it loses interest, speed up if it chases.",
+     "Fish looks but won't eat? Stop the jig just above it and give it a tiny shake.",
+     "Crappie usually show up as a still, football-shaped mark. A fish swimming flat with a big tail wag usually isn't one.",
+     "No bites after 3 or 4 casts? Leave that school and come back in about 20 minutes.",
+     "Muddy water: don't filter the screen too much or bites show up late.",
+     "A wider view is easier to learn on. A narrow one is sharper but takes tighter casts."
+    ]
+   }
+  ]
  },
  {
   "slug": "tight-line-minnows-for-crappie",
@@ -599,7 +739,7 @@
     "Both catch fish. Minnows shine when fish are slow and won't chase."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, a 1/2 oz sinker was the most repeated starting weight for minnow rigs.",
+  "data": "In weekly fishing reports, a 1/2 oz sinker was the most repeated starting weight for minnow rigs.",
   "jig": "Muscadine",
   "jig_why": "Purple and chartreuse is a strong color to pair with a minnow rig."
  },
@@ -667,7 +807,7 @@
     "Start on the bank the wind is blowing into. If it's too rough, find a protected cove nearby."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, finding protected water was the most repeated wind advice, named 14 times.",
+  "data": "In weekly fishing reports, finding protected water was the most repeated wind advice, named 14 times.",
   "jig": "Hot Tamale",
   "jig_why": "Red and yellow shows up in the stirred up, choppy water wind makes."
  },
@@ -920,7 +1060,7 @@
     "Walked the bank, fished a cork at different depths and kept moving. Still works."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, a jig or minnow under a cork was the most repeated bank setup.",
+  "data": "In weekly fishing reports, a jig or minnow under a cork was the most repeated bank setup.",
   "jig": "Pepper Jelly",
   "jig_why": "Orange and chartreuse is bright enough to find in stained spring water near the bank."
  },
@@ -993,7 +1133,7 @@
     "6 lb mono is right in the pocket."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, 6 lb line was named about twice as often as any other size.",
+  "data": "In weekly fishing reports, 6 lb line was named about twice as often as any other size.",
   "jig": "Moonshine",
   "jig_why": "Shad gray and pearl is the natural look you want on light line in clear water."
  },
@@ -1066,7 +1206,7 @@
     "Sometimes. A 1/8 oz can trigger spawners on cover, but start smaller when they're picky."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, 1/16 oz was the most named jig size, with 1/32 oz a close second.",
+  "data": "In weekly fishing reports, 1/16 oz was the most named jig size, with 1/32 oz a close second.",
   "jig": "D's Sweet Tea",
   "jig_why": "Brown and yellow comes in all three sizes and fits most water."
  },
@@ -1131,7 +1271,7 @@
     "Change their water slowly, a few degrees at a time, and keep it cool and aerated."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, jigs and minnows both caught crappie on every kind of lake. The fish decide.",
+  "data": "In weekly fishing reports, jigs and minnows both caught crappie on every kind of lake. The fish decide.",
   "jig": "Cotton Candy",
   "jig_why": "Pink and light blue gives a soft, natural look when fish are too picky for a big bait."
  },
@@ -1198,7 +1338,7 @@
     "Idle near channel bends and points with side imaging. Mark every pile so you can fish it later."
    ]
   ],
-  "data": "Across four years of weekly fishing reports, catching crappie with no forward-facing sonar came up again and again, usually by spider rigging or long lining.",
+  "data": "In weekly fishing reports, catching crappie with no forward-facing sonar came up again and again, usually by spider rigging or long lining.",
   "jig": "Blueberry Cobbler",
   "jig_why": "Chartreuse and blue is a strong search color when you're still finding fish."
  }
