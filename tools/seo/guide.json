@@ -104,6 +104,10 @@
     "Two jigs per line. Two 1/32s for shallow fish, two 1/16s or 1/8s to run deeper."
    ],
    [
+    "Baits",
+    "Most people pull a curly tail plastic on a pony style head with a willow leaf blade."
+   ],
+   [
     "Double rig",
     "Bottom jig on a 1 inch loop, top jig on a 3 to 4 inch loop so it rides clear."
    ],
@@ -157,7 +161,7 @@
   ],
   "data": "Most people say start at 1.2 mph and adjust from there.",
   "jig": "Pink Lemonade",
-  "jig_why": "Pink and chartreuse is a proven trolling color and easy for roaming fish to spot.",
+  "jig_why": "Want a hair jig in the spread? Pink and chartreuse is a proven trolling color and easy for roaming fish to spot.",
   "chart": {
    "h": "Jig depth chart",
    "note": "Two jigs per line, 6 lb fluorocarbon, 70 to 80 ft back. These are starting points. Blade heads, current and line out all change it, so check your graph.",
@@ -206,8 +210,8 @@
   "who": "boat",
   "title": "Pulling crankbaits for crappie",
   "q": "How do you troll crankbaits for crappie?",
-  "desc": "Pulling crankbaits for crappie: 1.5 to 1.8 mph, thin braid, line counter reels and a spread of long rods. Set depth by line out.",
-  "short": "Pull small crankbaits at about 1.5 to 1.8 mph on thin braid with line counter reels. Set your depth by how much line is out, and run them just above the fish.",
+  "desc": "Pulling crankbaits for crappie: one size of crankbait, line counter reels, 1.5 to 1.8 mph, and a dive chart for how much line to let out.",
+  "short": "Pick one size of crankbait and set your depth by how much line is out on line counter reels. Most folks run a 300 size. Pull at about 1.5 to 1.8 mph, just above the fish.",
   "gear": [
    [
     "Reels",
@@ -223,7 +227,7 @@
    ],
    [
     "Baits",
-    "Small crappie crankbaits in a few dive depths: shallow, mid and deep."
+    "One size on every rod. Most people run a Bandit 300. It's proven around here and comes in crappie colors."
    ],
    [
     "Speed",
@@ -232,7 +236,7 @@
   ],
   "steps": [
    "Find fish on your graph and note how deep they're suspended.",
-   "Use a trolling chart for your bait and line to set how much line goes out for that depth.",
+   "Find that depth on the dive chart below. That's how much line to let out.",
    "Let out line until the counter hits your number. Only line in the water counts.",
    "Set rods with the longest on the outside and tips 10 to 12 inches off the water.",
    "Pull at 1.5 to 1.8 mph.",
@@ -240,7 +244,7 @@
    "Use two colors of high-vis line on alternating rods so tangles are easy to sort."
   ],
   "boat": [
-   "One common bait runs about 9 ft deep with 45 ft of line out and about 11 ft with 55 ft out. Check your own chart.",
+   "Need to go shallower or deeper? Change the line out, not the bait.",
    "Pushing cranks off the front? Put a 2 to 3 oz weight about 2 to 3 ft above the bait.",
    "If the bite is slow, run baits 3 to 5 ft above the fish. Crappie look up."
   ],
@@ -253,9 +257,14 @@
   "mistakes": [
    "Guessing at line out. Without a counter you can't repeat what worked.",
    "Dragging bottom. Crappie sit above the bottom more often than on it.",
-   "Mono when braid would dive deeper with less line."
+   "Mono when braid would dive deeper with less line.",
+   "Running a mix of crankbait sizes. One size and a line counter keep it simple."
   ],
   "faq": [
+   [
+    "What size crankbait for crappie?",
+    "Most people run a 300 size, some a 200. Pick one size and set your depth with line out."
+   ],
    [
     "What speed should I troll crankbaits for crappie?",
     "About 1.5 to 1.8 mph. Start near 1.8 and slow down if they won't commit."
@@ -270,12 +279,73 @@
    ],
    [
     "How do I know how deep my crankbait runs?",
-    "Use a line counter reel and a trolling depth chart for that exact bait and line size."
+    "Use a line counter reel and the dive chart on this page. With a 300 size, 20 ft of line out runs about 7 ft deep."
    ]
   ],
   "data": "Most people say 1.5 to 1.8 mph on thin braid.",
   "jig": "Pepper Jelly",
-  "jig_why": "When the crankbait bite slows, orange and chartreuse on a long line keeps you catching."
+  "jig_why": "When the crankbait bite slows, orange and chartreuse on a long line keeps you catching.",
+  "chart": {
+   "h": "Crankbait dive chart",
+   "note": "Line in the water, 10 lb mono, about 1.5 mph. Thin braid runs a little deeper with the same line out. Check it against your graph.",
+   "cols": [
+    "Line out",
+    "200 size",
+    "300 size"
+   ],
+   "rows": [
+    [
+     "20 ft",
+     "6 ft",
+     "7 ft"
+    ],
+    [
+     "30 ft",
+     "7.5 ft",
+     "9 ft"
+    ],
+    [
+     "40 ft",
+     "8.5 ft",
+     "10.5 ft"
+    ],
+    [
+     "50 ft",
+     "9.5 ft",
+     "11.5 ft"
+    ],
+    [
+     "60 ft",
+     "10 ft",
+     "12.5 ft"
+    ],
+    [
+     "80 ft",
+     "12 ft",
+     "14.5 ft"
+    ],
+    [
+     "100 ft",
+     "12.5 ft",
+     "15.5 ft"
+    ],
+    [
+     "125 ft",
+     "13.5 ft",
+     "17 ft"
+    ],
+    [
+     "150 ft",
+     "14 ft",
+     "17.5 ft"
+    ]
+   ],
+   "tips": [
+    "Depth comes from line out. At normal pulling speeds, speed barely changes it.",
+    "Count only the line in the water, not what hangs off the rod tip.",
+    "Fill your spool. A half-empty reel makes the counter read wrong."
+   ]
+  }
  },
  {
   "slug": "vertical-jigging-crappie",
