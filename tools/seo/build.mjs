@@ -7,6 +7,7 @@
 //   img/jigs/<slug>-share.jpg  1200x630 share picture (Facebook, Google, texts)
 //   sitemap.xml                every indexable page in the repo, found on its own
 //   robots.txt
+//   crappie-jig-basics/index.html, feeds/chatgpt-products.jsonl, feeds/google-products.xml, llms.txt (Dec 12 2026)
 // Then checks every page (titles, descriptions, canonical, JSON-LD, alt text) and fails loud if something is off.
 // Usage: node tools/seo/build.mjs [siteRoot]   (needs puppeteer-core + Chrome; CHROME env var or /usr/bin/google-chrome)
 import fs from "node:fs";
@@ -365,6 +366,94 @@ f.addEventListener("change",go)})();</script>`;
   write("crappie-jig-colors/index.html", shell({ url, title: `What Color Crappie Jig Should I Throw? | ${BRAND}`,
     desc: "Pick your sky, water and weather and we'll hand you the crappie jig color to throw. Plus a quick cheat sheet and a guide by season.",
     image: `${SITE}/img/jigs/${J["Silver Queen"].s}-share.jpg`, ld, body, type: "article" }));
+}
+
+/* ---------- 4c. crappie jig basics: plain answers AI search and Google can quote (Dec 12 2026) ---------- */
+{
+  const url = `${SITE}/crappie-jig-basics/`;
+  const QA = [
+    ["What size jig is best for crappie?", "A 1/16 oz jig does most of the work. Go 1/32 oz for shallow water, cold water or picky fish. Go 1/8 oz in wind, deep water or current."],
+    ["Hair jig or plastic?", "Plastic is cheap and easy to swap. A hair jig breathes when it sits still, and that's when crappie eat it best, especially in cold water. Keep both in the boat."],
+    ["How do you fish a hair jig for crappie?", "Slow. Hang it under a cork by brush or docks, or drop it straight down beside a brush pile. Lift it a few inches and let it sit. Most bites come while it's sitting still."],
+    ["What line should I use?", "4 to 6 lb line. Light line lets the jig fall natural and you'll feel the tap."],
+    ["What color jig should I throw?", "Clear water, go natural or silver. Stained water, go bright like chartreuse. Muddy water or cloudy days, go dark. Our color picker will tell you which one."],
+    ["Where do crappie hang out?", "Brush piles, stumps, docks and bridges. Shallow in the spring, deeper in summer and winter. Find one and there's usually a bunch."],
+    ["How hard do I set the hook?", "Easy. Just lift and reel. Crappie have soft mouths and a hard hookset tears right out."]
+  ];
+  const ld = [ORG,
+    { "@type": "FAQPage", "@id": url + "#faq", mainEntity: QA.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    crumbsLD([["Home", SITE + "/"], ["Crappie jig basics", url]])];
+  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Crappie jig basics</nav>
+<h1>Crappie jig basics</h1>
+<p class="lead">Straight answers to what folks ask us most. Dennis ties every one of our jigs, and this is what he'd tell you at the ramp.</p>
+<dl class="faq">${QA.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}${/color/i.test(q) ? ' <a href="/crappie-jig-colors/">Pick a color</a>' : ""}</dd>`).join("")}</dl>
+<div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">See our jigs</a><a class="link" href="/#build">Build your own</a></div>`;
+  write("crappie-jig-basics/index.html", shell({ url, title: `Crappie Jig Basics: Size, Color, How to Fish | ${BRAND}`,
+    desc: "What size crappie jig to use, hair jig or plastic, how to fish it, what line and what color. Short, straight answers.", image: `${SITE}/og.png`, ld, body, type: "article" }));
+}
+
+/* ---------- 4d. product feeds for ChatGPT (Business Hub) and Google Merchant Center, plus llms.txt (Dec 12 2026) ---------- */
+{
+  const one = (high / 100).toFixed(2);
+  const best = n => BEST_FOR[n] ? BEST_FOR[n].split(/(?<=\.) /)[0] : "";   // first sentence only (rest uses our color names)
+  const hd = s => s.replace(/^candy (.*) candy$/, "$1 candy");
+  const items = recipes.map(x => ({
+    id: "TF-" + x.slug, title: `${x.name} hand-tied crappie jig`, url: `${SITE}/jigs/${x.slug}/`, img: `${SITE}/img/jigs/${x.slug}-share.jpg`,
+    desc: `Hand-tied crappie hair jig. ${cap(x.w.head)} head, ${x.w.eye}, ${x.w.body} body, ${x.w.tail} tail. Comes in ${SIZES}.` +
+      (best(x.name) ? ` Best for: ${best(x.name)}` : "") + ` ${cap(priceLine)}. Tied by hand in Mississippi.`
+  }));
+  // ChatGPT: JSONL, OpenAI product feed schema (stable), discovery fields only
+  write("feeds/chatgpt-products.jsonl", items.map(i => JSON.stringify({ item_id: i.id, title: i.title, description: i.desc, url: i.url,
+    brand: BRAND, seller_name: BRAND, image_url: i.img, availability: "in_stock", price: one + " USD",
+    target_countries: ["US"], store_country: "US" })).join("\n") + "\n");
+  // Google Merchant Center: RSS 2.0 with g: fields (scheduled fetch of this URL)
+  write("feeds/google-products.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+<channel>
+<title>${esc(BRAND)}</title>
+<link>${SITE}/</link>
+<description>Hand-tied crappie jigs</description>
+${items.map(i => `<item>
+<g:id>${esc(i.id)}</g:id>
+<g:title>${esc(i.title)}</g:title>
+<g:description>${esc(i.desc)}</g:description>
+<g:link>${esc(i.url)}</g:link>
+<g:image_link>${esc(i.img)}</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>${one} USD</g:price>
+<g:brand>${esc(BRAND)}</g:brand>
+<g:condition>new</g:condition>
+<g:identifier_exists>no</g:identifier_exists>
+<g:google_product_category>Sporting Goods &gt; Outdoor Recreation &gt; Fishing &gt; Fishing Tackle &gt; Fishing Baits &amp; Lures</g:google_product_category>
+<g:product_type>Fishing Lures &gt; Jigs &gt; Crappie Jigs</g:product_type>
+<g:shipping><g:country>US</g:country><g:price>${(S.shippingCents / 100).toFixed(2)} USD</g:price></g:shipping>
+</item>`).join("\n")}
+</channel>
+</rss>
+`);
+  // llms.txt: a plain map of the shop for AI assistants
+  const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
+  write("llms.txt", `# ${BRAND}
+
+> Hand-tied crappie hair jigs from Mississippi. ${recipes.length} recipes named like Sunday supper, or build your own colors. Every jig comes in ${SIZES}. ${cap(priceLine)}. Flat $${(S.shippingCents / 100).toFixed(2)} tracked shipping in the US.
+
+Dennis, a retired crappie fisherman from Eagle Lake, ties every jig by hand. Billy, a crappie fishing guide, runs the shop.
+
+## Shop
+- [All jig recipes](${SITE}/jigs/): every recipe with colors, sizes and price
+- [Build your own jig](${SITE}/#build): pick head, eye, body and tail colors
+- [Recipe of the Month club](${SITE}/recipe-of-the-month/): a new recipe every month
+
+## Help picking
+- [What color crappie jig should I throw?](${SITE}/crappie-jig-colors/): pick by sky, water and weather
+- [Crappie jig basics](${SITE}/crappie-jig-basics/): size, hair vs plastic, how to fish it, line, hooksets
+
+## Recipes
+${recipes.map(x => `- [${x.name}](${SITE}/jigs/${x.slug}/): ${hd(x.w.head)} head, ${x.w.tailShort} tail${best(x.name) ? ". Best for " + lc(best(x.name)) : ""}`).join("\n")}
+
+## Contact
+- Email: ${S.contactEmail}
+`);
 }
 
 /* ---------- 5. sitemap + robots: every indexable page, found on its own ---------- */
