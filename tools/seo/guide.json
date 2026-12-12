@@ -5,8 +5,8 @@
   "who": "boat",
   "title": "Spider rigging for crappie",
   "q": "How do you spider rig for crappie?",
-  "desc": "Spider rigging for crappie: 14 to 16 ft rods across the front, 10 lb line, a 1/4 to 1/2 oz sinker and 0.3 to 0.7 mph. Here's the setup.",
-  "short": "Set 4 to 8 long rods across the front of the boat, each at a different depth, and push slow, about 0.3 to 0.7 mph. Once one depth gets bit, set every rod there.",
+  "desc": "Spider rigging for crappie: 14 to 16 ft rods across the front, 10 lb line, a 1/4 to 1/2 oz sinker and 0.5 mph or slower. Here's the setup.",
+  "short": "Set 4 to 8 long rods across the front of the boat, each at a different depth, and push slow, 0.5 mph or less. Once one depth gets bit, set every rod there.",
   "gear": [
    [
     "Rods",
@@ -36,7 +36,7 @@
   "steps": [
    "Find fish or a breakline on your graph first. Note the depth they're holding at.",
    "Set the rods at different depths to start, a foot or two apart.",
-   "Push into the wind with the trolling motor at about 0.3 to 0.7 mph.",
+   "Push into the wind with the trolling motor at 0.5 mph or slower.",
    "Run parallel to the breakline, not across it.",
    "Watch the tips. A tap then a pull down is a bite. A tip that pops up straight means a fish lifted the bait.",
    "Set the hook with a quick wrist pop and keep steady pressure. Don't horse them.",
@@ -51,8 +51,8 @@
   "when": [
    "Best when fish are scattered on flats, channel edges and breaklines.",
    "Cold, slow winter fish: drop to 0.2 to 0.4 mph and hold baits in front of them.",
-   "Fall searching: speed up to 0.7 to 1 mph to cover water.",
-   "Followers that won't bite a minnow: try 1.2 to 1.4 mph. Sometimes faster gets them."
+   "Fall searching: stay near the top end, about 0.4 to 0.5 mph, to cover more water.",
+   "Fish looking but not biting? Kill the motor and let the baits swing, then ease back up to speed."
   ],
   "mistakes": [
    "Running more rods than you can watch. Tangles kill your fishing time.",
@@ -67,7 +67,7 @@
    ],
    [
     "What speed do you spider rig for crappie?",
-    "About 0.3 to 0.7 mph. Slower in cold water, faster when you're searching or fish follow but won't eat."
+    "0.5 mph or slower. Start around 0.2 to 0.3 and bump it up till they bite. Go slower in cold water."
    ],
    [
     "How much weight do I need?",
@@ -708,8 +708,8 @@
    "When the tip loads up, lift and reel. No big hookset needed."
   ],
   "boat": [
-   "Push slow, about 0.6 mph in 8 to 12 ft, with a 1/2 oz rig.",
-   "Followers that won't eat? Speed up to 1.2 to 1.4 mph."
+   "Push slow, 0.5 mph or less, in 8 to 12 ft with a 1/2 oz rig.",
+   "Followers that won't eat? Kill the motor and let the baits swing, then move again."
   ],
   "bank": [
    "From the bank, a slip bobber, split shot, gold hook and a live minnow on 6 lb line is all you need.",
@@ -1306,7 +1306,7 @@
    "Go to the next spot that matches."
   ],
   "boat": [
-   "Spider rig slow, 0.3 to 0.7 mph, with rods at different depths.",
+   "Spider rig slow, 0.5 mph or less, with rods at different depths.",
    "Long line 1/32 oz jigs at 1.2 mph in 5 to 6 ft of water to find shallow fish.",
    "Tight bait balls on your graph mean feeding fish. Check under them for crappie."
   ],
