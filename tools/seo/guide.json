@@ -14,7 +14,7 @@
    ],
    [
     "Line",
-    "10 lb mono or high-vis line. Easy to see, easy to untangle."
+    "10 lb fluorocarbon. High-vis line is easier to see and untangle. Mono below 40°F."
    ],
    [
     "Sinker",
@@ -104,10 +104,6 @@
     "Two jigs per line. Two 1/32s for shallow fish, two 1/16s or 1/8s to run deeper."
    ],
    [
-    "Baits",
-    "Most people pull a curly tail plastic on a pony style head with a willow leaf blade."
-   ],
-   [
     "Double rig",
     "Bottom jig on a 1 inch loop, top jig on a 3 to 4 inch loop so it rides clear."
    ],
@@ -127,7 +123,6 @@
   ],
   "boat": [
    "Too shallow? Slow down, go a jig size heavier or use thinner line. Too deep? Speed up or go lighter.",
-   "Blade jig heads ride a little higher than plain ones.",
    "In wind, make big wide turns. If it pushes you off line, reel up and start a new pass."
   ],
   "bank": [],
@@ -161,10 +156,10 @@
   ],
   "data": "Most people say start at 1.2 mph and adjust from there.",
   "jig": "Pink Lemonade",
-  "jig_why": "Want a hair jig in the spread? Pink and chartreuse is a proven trolling color and easy for roaming fish to spot.",
+  "jig_why": "Pink and chartreuse is a proven trolling color and easy for roaming fish to spot.",
   "chart": {
    "h": "Jig depth chart",
-   "note": "Two jigs per line, 6 lb fluorocarbon, 70 to 80 ft back. These are starting points. Blade heads, current and line out all change it, so check your graph.",
+   "note": "Two jigs per line, 6 lb fluorocarbon, 70 to 80 ft back. These are starting points. Current and line out change it, so check your graph.",
    "cols": [
     "Two jigs",
     "1.0 mph",
@@ -362,7 +357,7 @@
    ],
    [
     "Line",
-    "8 to 12 lb. Heavier helps pull fish out of brush. Mono below 40°F."
+    "8 to 12 lb fluorocarbon. Heavier helps pull fish out of brush. Mono below 40°F."
    ],
    [
     "Jig",
@@ -556,7 +551,7 @@
   "faq": [
    [
     "What line is best for dock shooting?",
-    "6 lb mono you can see. It shoots smoother than braid."
+    "6 lb fluorocarbon. It shoots smoother than braid."
    ],
    [
     "What size jig for dock shooting?",
@@ -582,7 +577,7 @@
   "gear": [
    [
     "Line",
-    "6 lb mono. It floats. Sinking line can pull a light cork under."
+    "6 lb fluorocarbon. Mono below 40°F."
    ],
    [
     "Cork",
@@ -802,7 +797,7 @@
    ],
    [
     "Line",
-    "6 to 12 lb mono."
+    "6 to 12 lb fluorocarbon. Mono below 40°F."
    ],
    [
     "Hooking",
@@ -1120,7 +1115,7 @@
    ],
    [
     "Line",
-    "6 lb mono."
+    "6 lb fluorocarbon. Mono below 40°F."
    ],
    [
     "Jig",
@@ -1180,12 +1175,12 @@
   "who": "both",
   "title": "Best line for crappie",
   "q": "What line is best for crappie?",
-  "desc": "Best line for crappie: 6 lb mono for casting, 6 lb fluoro for long lining, 4 lb in clear water, braid for cranks, 10 to 12 lb in brush.",
-  "short": "6 lb mono does most of it. Long line on 6 lb fluorocarbon. Go 4 lb for clear water, braid for crankbaits, and 10 to 12 lb around heavy brush.",
+  "desc": "Best line for crappie: 6 lb fluorocarbon for most fishing, braid for pulling crankbaits, mono below 40°F, 10 to 12 lb in heavy brush.",
+  "short": "6 lb fluorocarbon does most of it. Use thin braid for pulling crankbaits and mono when it's below 40°F. Go 4 lb in clear water and 10 to 12 lb around heavy brush.",
   "gear": [
    [
     "Casting",
-    "6 lb mono. Smooth, easy to manage, easy to see bites."
+    "6 lb fluorocarbon. Low stretch, so you feel light bites."
    ],
    [
     "Long lining",
@@ -1197,15 +1192,15 @@
    ],
    [
     "Vertical in brush",
-    "10 to 12 lb. Mono below 40°F, since fluoro can ice up."
+    "10 to 12 lb fluorocarbon. Mono below 40°F, since fluoro can ice up."
    ],
    [
     "Corks",
-    "6 lb mono. It floats. Sinking line pulls light corks under."
+    "6 lb fluorocarbon. Mono below 40°F."
    ]
   ],
   "steps": [
-   "Start with 6 lb mono for casting and 6 lb fluorocarbon for long lining.",
+   "Start with 6 lb fluorocarbon for almost everything.",
    "Go to 4 lb in clear water or when fish are picky.",
    "Step up to 8 to 12 lb in thick brush.",
    "Use the same line on every trolling rod so depths match.",
@@ -1216,7 +1211,7 @@
    "Alternate two line colors on trolling rods so tangles are easy to sort out."
   ],
   "bank": [
-   "6 lb high-vis mono shows a light bite on a cast jig.",
+   "Like to watch your line for bites? High-vis line helps on a cast jig.",
    "Dock shooting? 6 lb shoots smoother than braid."
   ],
   "when": [
@@ -1232,7 +1227,11 @@
   "faq": [
    [
     "Mono, braid or fluoro for crappie?",
-    "Mono for most things. Fluoro for long lining, clear water and vertical fishing. Braid for crankbaits."
+    "Fluoro for almost everything. Thin braid for pulling crankbaits. Mono when it's below 40°F."
+   ],
+   [
+    "Why fluorocarbon over mono?",
+    "It's low stretch, sinks and is hard for fish to see. Most days it's the better line. Below 40°F it gets stiff and can ice up, so go mono."
    ],
    [
     "Why use light line for crappie?",
@@ -1240,7 +1239,7 @@
    ],
    [
     "What line for a 7 1/2 ft casting rod?",
-    "6 lb mono is right in the pocket."
+    "6 lb fluorocarbon is right in the pocket."
    ]
   ],
   "data": "Most people say 6 lb line.",
