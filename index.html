@@ -2306,7 +2306,7 @@ function renderHome(){
       '</div><div class="board-foot"><p>Mix and match. Order at least ' + SHOP.minPerDesign + ' of a recipe and ' + SHOP.minOrder + ' jigs total.</p><a class="btn lime" href="#recipes">Order up</a></div><p class="board-help">Not sure what to throw? <a href="/crappie-jig-colors/">Tell us what it\'s like out there</a> and we\'ll pick one.</p></div>' +
     '</div></section>' +
 
-    '<section id="packs"><div class="wrap"><div class="kick">Pick your plate</div><h2 class="h2">The more you get, the less each</h2><div class="plates">' +
+    '<section id="packs"><div class="wrap"><div class="kick">Pick your plate</div><h2 class="h2">The more you buy, the better the price</h2><div class="plates">' +
       tiers.map(function(t, k){
         return '<a class="plate' + (k === tiers.length - 1 ? ' best' : '') + '" href="#box" data-boxsize="' + Math.max(t.min, SHOP.minOrder) + '"><div class="lbl">' + lbl[k] + '</div><h3>' + esc(t.pack) + '</h3><div class="n">' + rng(k) + '</div><div class="p">' + money(t.cents) + '<small>a jig</small></div><span class="go">Fill a box &rarr;</span></a>';
       }).join("") +
