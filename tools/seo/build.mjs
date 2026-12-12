@@ -368,6 +368,7 @@ f.addEventListener("change",go)})();</script>`;
     image: `${SITE}/img/jigs/${J["Silver Queen"].s}-share.jpg`, ld, body, type: "article" }));
 }
 
+const CONDS = fs.existsSync(path.join(ROOT, "tools/seo/tips.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/tips.json"), "utf8")) : [];
 /* ---------- 4c. crappie jig basics: plain answers AI search and Google can quote (Dec 12 2026) ---------- */
 {
   const url = `${SITE}/crappie-jig-basics/`;
@@ -387,6 +388,7 @@ f.addEventListener("change",go)})();</script>`;
 <h1>Crappie jig basics</h1>
 <p class="lead">Straight answers to what folks ask us most. Dennis ties every one of our jigs, and this is what he'd tell you at the ramp.</p>
 <dl class="faq">${QA.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}${/color/i.test(q) ? ' <a href="/crappie-jig-colors/">Pick a color</a>' : ""}</dd>`).join("")}</dl>
+<h2>What to throw, day by day</h2><ul class="cd-more" style="display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none">${CONDS.map(c => `<li><a style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)" href="/crappie/${c.slug}/">${esc(c.title)}</a></li>`).join("")}</ul>
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">See our jigs</a><a class="link" href="/#build">Build your own</a></div>`;
   write("crappie-jig-basics/index.html", shell({ url, title: `Crappie Jig Basics: Size, Color, How to Fish | ${BRAND}`,
     desc: "What size crappie jig to use, hair jig or plastic, how to fish it, what line and what color. Short, straight answers.", image: `${SITE}/og.png`, ld, body, type: "article" }));
@@ -400,7 +402,7 @@ f.addEventListener("change",go)})();</script>`;
   const items = recipes.map(x => ({
     id: "TF-" + x.slug, title: `${x.name} hand-tied crappie jig`, url: `${SITE}/jigs/${x.slug}/`, img: `${SITE}/img/jigs/${x.slug}-share.jpg`,
     desc: `Hand-tied crappie hair jig. ${cap(x.w.head)} head, ${x.w.eye}, ${x.w.body} body, ${x.w.tail} tail. Comes in ${SIZES}.` +
-      (best(x.name) ? ` Best for: ${best(x.name)}` : "") + ` ${cap(priceLine)}. Tied by hand in Mississippi.`
+      (best(x.name) ? ` Best for: ${best(x.name)}` : "") + ` ${cap(priceLine)}.`
   }));
   // ChatGPT: JSONL, OpenAI product feed schema (stable), discovery fields only
   write("feeds/chatgpt-products.jsonl", items.map(i => JSON.stringify({ item_id: i.id, title: i.title, description: i.desc, url: i.url,
@@ -435,7 +437,7 @@ ${items.map(i => `<item>
   const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
   write("llms.txt", `# ${BRAND}
 
-> Hand-tied crappie hair jigs from Mississippi. ${recipes.length} recipes named like Sunday supper, or build your own colors. Every jig comes in ${SIZES}. ${cap(priceLine)}. Flat $${(S.shippingCents / 100).toFixed(2)} tracked shipping in the US.
+> Hand-tied crappie hair jigs. ${recipes.length} recipes named like Sunday supper, or build your own colors. Every jig comes in ${SIZES}. ${cap(priceLine)}. Flat $${(S.shippingCents / 100).toFixed(2)} tracked shipping in the US.
 
 Dennis, a retired crappie fisherman from Eagle Lake, ties every jig by hand. Billy, a crappie fishing guide, runs the shop.
 
@@ -447,6 +449,7 @@ Dennis, a retired crappie fisherman from Eagle Lake, ties every jig by hand. Bil
 ## Help picking
 - [What color crappie jig should I throw?](${SITE}/crappie-jig-colors/): pick by sky, water and weather
 - [Crappie jig basics](${SITE}/crappie-jig-basics/): size, hair vs plastic, how to fish it, line, hooksets
+${CONDS.map(c => `- [${c.title}](${SITE}/crappie/${c.slug}/): ${c.q}`).join("\n")}
 
 ## Recipes
 ${recipes.map(x => `- [${x.name}](${SITE}/jigs/${x.slug}/): ${hd(x.w.head)} head, ${x.w.tailShort} tail${best(x.name) ? ". Best for " + lc(best(x.name)) : ""}`).join("\n")}
@@ -454,6 +457,39 @@ ${recipes.map(x => `- [${x.name}](${SITE}/jigs/${x.slug}/): ${hd(x.w.head)} head
 ## Contact
 - Email: ${S.contactEmail}
 `);
+}
+
+/* ---------- 4e. crappie by condition: jig-first pages that answer one fishing question each (Dec 12 2026) ----------
+   Content lives in tools/seo/tips.json (q, short, steps, data, jig). Add a row there and the page builds itself. */
+{
+  const byName = Object.fromEntries(recipes.map(x => [x.name, x]));
+  fs.rmSync(path.join(ROOT, "crappie"), { recursive: true, force: true });
+  const COND_CSS = `<style>.cd-throw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px;margin:10px 0 22px}
+.cd-throw img{display:block;width:100%;height:auto;background:#C4C4C4;border-radius:12px}.cd-k{font:700 26px/1 var(--hand);margin:0}.cd-n{font:800 clamp(30px,5vw,44px)/1.05 var(--display);margin:2px 0 8px}
+.cd-steps{padding-left:1.2em;font-size:18px}.cd-steps li{margin:6px 0}.cd-data{border-left:5px solid var(--chart);padding:6px 0 6px 14px;font-size:17px;color:var(--quiet)}
+.cd-more{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.cd-more a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)}
+@media(max-width:760px){.cd-throw{grid-template-columns:1fr;gap:12px}}</style>`;
+  const more = cur => `<h2>Other days on the water</h2><ul class="cd-more">${CONDS.filter(c => c !== cur).map(c => `<li><a href="/crappie/${c.slug}/">${esc(c.title)}</a></li>`).join("")}</ul>`;
+  for (const c of CONDS){
+    const j = byName[c.jig]; if (!j) throw new Error("tips.json: no recipe named " + c.jig);
+    const url = `${SITE}/crappie/${c.slug}/`;
+    const ld = [ORG,
+      { "@type": "FAQPage", "@id": url + "#faq", mainEntity: [{ "@type": "Question", name: c.q, acceptedAnswer: { "@type": "Answer", text: c.short + " Our pick: the " + j.name + " crappie jig." } }] },
+      crumbsLD([["Home", SITE + "/"], ["Jig recipes", SITE + "/jigs/"], [c.title, url]])];
+    const body = `${COND_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jigs/">Jig recipes</a> › ${esc(c.title)}</nav>
+<h1>${esc(c.title)}</h1>
+<div class="cd-throw"><a href="/jigs/${j.slug}/"><img src="/img/jigs/${j.slug}.webp" width="${j.iw}" height="${j.ih}" fetchpriority="high" alt="${esc(j.name)} crappie jig: ${esc(j.w.head)} head, ${esc(j.w.tailShort)} tail"></a>
+<div><p class="cd-k">Throw this</p><p class="cd-n">${esc(j.name)}</p><p class="small">${esc(brandLine(j))}. Tied by hand in ${SIZES}.</p>
+<div class="btns"><a class="bigbtn" href="/jigs/${j.slug}/">Get ${esc(j.name)}</a></div></div></div>
+<h2>${esc(c.q)}</h2>
+<p class="lead">${esc(c.short)}</p>
+<ol class="cd-steps">${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+${c.data ? `<p class="cd-data">${esc(c.data)}</p>` : ""}
+<p class="small">Not sure what you're looking at on the water? <a href="/crappie-jig-colors/">Use our color picker</a> or read the <a href="/crappie-jig-basics/">crappie jig basics</a>.</p>
+${more(c)}`;
+    write(`crappie/${c.slug}/index.html`, shell({ url, title: `${c.title}: Best Jig and How to Fish It | ${BRAND}`.replace(/: Best Jig and How to Fish It \| /, (m) => (c.title.length > 26 ? ": What to Throw | " : m)),
+      desc: (c.short.length > 120 ? c.short.split(". ")[0] + "." : c.short) + ` Throw ${j.name}.`, image: `${SITE}/img/jigs/${j.slug}-share.jpg`, ld, body, type: "article" }));
+  }
 }
 
 /* ---------- 5. sitemap + robots: every indexable page, found on its own ---------- */
