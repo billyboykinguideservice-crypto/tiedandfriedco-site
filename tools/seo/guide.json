@@ -22,7 +22,7 @@
    ],
    [
     "Baits",
-    "Two jigs, or a jig and a minnow, above the sinker. 1/16 oz jigs are standard."
+    "Two jigs, or a jig and a minnow, hanging under the sinker on short leaders. 1/16 oz jigs are standard."
    ],
    [
     "Minnow hook",
@@ -35,6 +35,7 @@
   ],
   "steps": [
    "Find fish or a breakline on your graph first. Note the depth they're holding at.",
+   "Rig it with the sinker on top. Hang your two baits below it on short leaders, one a little longer than the other so they don't tangle.",
    "Set the rods at different depths to start, a foot or two apart.",
    "Push into the wind with the trolling motor at 0.5 mph or slower.",
    "Run parallel to the breakline, not across it.",
@@ -70,12 +71,16 @@
     "0.5 mph or slower. Start around 0.2 to 0.3 and bump it up till they bite. Go slower in cold water."
    ],
    [
+    "Where does the weight go on a spider rig?",
+    "Above the baits. The sinker rides on the main line and your jigs or minnows dangle below it on short leaders."
+   ],
+   [
     "How much weight do I need?",
     "A 1/4 oz sinker in 5 to 14 ft and 1/2 oz deeper. Go heavier past 20 ft so baits stay straight down."
    ],
    [
     "Jigs or minnows on a spider rig?",
-    "Both work. A lot of folks run a jig on top and a minnow on the bottom and let the fish pick."
+    "Both work. A lot of folks hang a jig and a minnow under the sinker and let the fish pick."
    ]
   ],
   "data": "Most people say start with 16 ft rods and a 1/4 oz sinker.",
@@ -157,47 +162,85 @@
   "data": "Most people say start at 1.2 mph and adjust from there.",
   "jig": "Pink Lemonade",
   "jig_why": "Pink and chartreuse is a proven trolling color and easy for roaming fish to spot.",
-  "chart": {
-   "h": "Jig depth chart",
-   "note": "Two jigs per line, 6 lb fluorocarbon, 70 to 80 ft back. These are starting points. Current and line out change it, so check your graph.",
-   "cols": [
-    "Two jigs",
-    "1.0 mph",
-    "1.2 mph",
-    "1.4 mph"
-   ],
-   "rows": [
-    [
-     "1/32 oz",
-     "4 to 6 ft",
-     "3 to 5 ft",
-     "2 to 4 ft"
+  "chart": [
+   {
+    "h": "Two jig depth chart",
+    "note": "Two jigs per line, 6 lb fluorocarbon, 70 to 80 ft back. These are starting points. Current and line out change it, so check your graph.",
+    "cols": [
+     "Two jigs",
+     "1.0 mph",
+     "1.2 mph",
+     "1.4 mph"
     ],
-    [
-     "1/16 oz",
-     "8 to 10 ft",
-     "7 to 9 ft",
-     "6 to 8 ft"
-    ],
-    [
-     "1/8 oz",
-     "11 to 14 ft",
-     "10 to 13 ft",
-     "9 to 11 ft"
-    ],
-    [
-     "1/4 oz",
-     "16 to 18 ft",
-     "14 to 16 ft",
-     "12 to 14 ft"
+    "rows": [
+     [
+      "1/32 oz",
+      "4 to 6 ft",
+      "3 to 5 ft",
+      "2 to 4 ft"
+     ],
+     [
+      "1/16 oz",
+      "8 to 10 ft",
+      "7 to 9 ft",
+      "6 to 8 ft"
+     ],
+     [
+      "1/8 oz",
+      "11 to 14 ft",
+      "10 to 13 ft",
+      "9 to 11 ft"
+     ],
+     [
+      "1/4 oz",
+      "16 to 18 ft",
+      "14 to 16 ft",
+      "12 to 14 ft"
+     ]
     ]
-   ],
-   "tips": [
-    "Every 0.2 mph faster raises your jigs about 1 to 2 ft. Slower drops them.",
-    "On a turn, outside rods speed up and rise. Inside rods slow down and drop.",
-    "Fluorocarbon sinks, so it runs a touch deeper than mono at the same speed."
-   ]
-  }
+   },
+   {
+    "h": "One jig depth chart",
+    "note": "One jig, 6 lb fluorocarbon, 70 to 80 ft back. A single jig runs shallower than two. These are rougher numbers, so check your graph.",
+    "cols": [
+     "One jig",
+     "1.0 mph",
+     "1.2 mph",
+     "1.4 mph"
+    ],
+    "rows": [
+     [
+      "1/32 oz",
+      "2 to 3 ft",
+      "1 to 2 ft",
+      "about 1 ft"
+     ],
+     [
+      "1/16 oz",
+      "4 to 6 ft",
+      "3 to 5 ft",
+      "2 to 4 ft"
+     ],
+     [
+      "1/8 oz",
+      "7 to 8 ft",
+      "6 to 7 ft",
+      "5 to 6 ft"
+     ],
+     [
+      "1/4 oz",
+      "10 to 12 ft",
+      "9 to 11 ft",
+      "8 to 10 ft"
+     ]
+    ],
+    "tips": [
+     "Every 0.2 mph faster raises your jigs about 1 to 2 ft. Slower drops them.",
+     "On a turn, outside rods speed up and rise. Inside rods slow down and drop.",
+     "Fluorocarbon sinks, so it runs a touch deeper than mono at the same speed."
+    ]
+   }
+  ]
  },
  {
   "slug": "pulling-crankbaits-for-crappie",
