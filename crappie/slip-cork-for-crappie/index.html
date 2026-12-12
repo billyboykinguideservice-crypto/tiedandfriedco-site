@@ -144,6 +144,52 @@ img{max-width:100%;height:auto}
 @media (max-width:345px){.nav a.nv-rotm{font-size:13px;padding:3px 8px}}
 .fnav a{display:inline-block;padding:10px 0}
 @media (max-width:600px){.fnav{font-size:17px;gap:2px 20px}.fb small{font-size:15px}}
+
+/* ===== MENU v1 (Dec 12 2026): hamburger menu with every page + a few quick links. Keep this block last. ===== */
+.top .top-in{flex-wrap:nowrap;justify-content:flex-start;gap:10px}
+.top .brand{margin-right:auto;min-width:0}
+.tfm{position:static}
+.tfm>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 14px 0 12px;border:3px solid #1A1A1A;border-radius:14px;background:#FCFBF8;color:#1A1A1A;font:800 18px/1 var(--display);user-select:none;-webkit-tap-highlight-color:transparent}
+.tfm>summary::-webkit-details-marker{display:none}
+.tfm>summary:hover{background:#F4EFE4}
+.tfm-ico{display:inline-grid;gap:4px;width:24px}
+.tfm-ico i{display:block;height:3px;border-radius:2px;background:#1A1A1A}
+.tfm-back{position:fixed;inset:0;background:rgba(26,26,26,.55);z-index:90;animation:tfmFade .18s ease-out}
+.tfm-panel{position:fixed;top:0;left:0;bottom:0;width:min(88vw,380px);background:#FCFBF8;border-right:3px solid #1A1A1A;z-index:91;overflow-y:auto;overscroll-behavior:contain;padding:0 0 28px;display:flex;flex-direction:column;animation:tfmIn .22s ease-out;box-shadow:6px 0 0 rgba(26,26,26,.12)}
+.tfm-hd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 20px;border-bottom:3px solid #1A1A1A;background:#B6E51E;position:sticky;top:0}
+.tfm-hd b{font:700 32px/1 Caveat,cursive;color:#1A1A1A}
+.tfm-x{width:48px;height:48px;border:3px solid #1A1A1A;border-radius:12px;background:#FCFBF8;color:#1A1A1A;font:800 22px/1 var(--display);cursor:pointer}
+.tfm-h{margin:20px 20px 4px;font:800 15px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:#34505F}
+.tfm-panel a{display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 20px;font:700 20px/1.2 var(--body);color:#1A1A1A;text-decoration:none;border-bottom:1px solid #DEDAD0}
+.tfm-panel a:hover,.tfm-panel a:focus-visible{background:#F4EFE4}
+.tfm-panel a[aria-current="page"]{background:#F4EFE4;box-shadow:inset 6px 0 0 #B6E51E}
+.tfm-panel a em{font:800 13px/1 var(--display);font-style:normal;background:#B6E51E;border:2px solid #1A1A1A;border-radius:999px;padding:4px 8px}
+.tfm-panel #acct-link{font-size:20px;width:auto;justify-content:flex-start}
+.tfm-panel #acct-link::before{display:none}
+.tfq{display:flex;align-items:center;gap:4px}
+.tfq .tfq-l{display:inline-flex;align-items:center;min-height:48px;padding:0 12px;border-radius:10px;font:700 17px/1 var(--body);color:#1A1A1A;text-decoration:none;white-space:nowrap}
+.tfq .tfq-l:hover{background:#F4EFE4}
+.tfq .tfq-l[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:3px}
+.top .tfq .orderbtn{font-size:17px;margin-left:6px;min-height:48px;padding:0 16px;gap:8px;background:#B6E51E;color:#1A1A1A;border:3px solid #1A1A1A;border-radius:999px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.top .tfq .orderbtn::before{display:none}
+.top .tfq .orderbtn b{background:#1A1A1A;color:#B6E51E;border-radius:999px;min-width:26px;height:26px;padding:0 7px;display:inline-grid;place-items:center;font-size:15px}
+html.tfm-lock,html.tfm-lock body{overflow:hidden}
+@keyframes tfmIn{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes tfmFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tfm-panel,.tfm-back{animation:none}}
+@media (max-width:1060px){.tfq .tfq-x{display:none}}
+@media (max-width:860px){.tfq .tfq-l{display:none}}
+@media (max-width:760px),(max-height:500px) and (max-width:1000px){
+  .top .top-in{padding:8px 12px;gap:8px}
+  .top .brand svg{width:42px}
+  .top .brand .bt{font-size:25px}
+}
+@media (max-width:480px){
+  .tfm>summary{padding:0;width:50px;justify-content:center}
+  .tfm-w{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .top .tfq .orderbtn{padding:0 12px;margin-left:0}
+}
+@media (max-width:350px){.top .brand .bt{font-size:21px}.top .brand svg{width:34px}.top .tfq .orderbtn{padding:0 9px;gap:5px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tiedandfriedco.com/#org","name":"tied & fried co.","url":"https://tiedandfriedco.com/","logo":"https://tiedandfriedco.com/favicon.png","email":"hello@tiedandfriedco.com","sameAs":["https://www.facebook.com/profile.php?id=61597254127661","https://www.instagram.com/tiedandfriedco/","https://www.youtube.com/@tiedandfriedco","https://www.tiktok.com/@tiedandfriedco"]},{"@type":"FAQPage","@id":"https://tiedandfriedco.com/crappie/slip-cork-for-crappie/#faq","mainEntity":[{"@type":"Question","name":"How do you fish a jig or minnow under a slip cork for crappie?","acceptedAnswer":{"@type":"Answer","text":"Set a bobber stop at the fish's depth, cast past them and let the jig or minnow sit right in front of them. It's the best way to hold a bait still for slow fish."}},{"@type":"Question","name":"What's the bead for on a slip cork?","acceptedAnswer":{"@type":"Answer","text":"It sits between the bobber stop and the cork so the stop can't slip through the cork's hole."}},{"@type":"Question","name":"Why do my sinkers slide down over my bobber stops?","acceptedAnswer":{"@type":"Answer","text":"Use a bead above the cork and a snug stop. Put split shot 1 to 1 1/2 in above the hook or use two small ones."}},{"@type":"Question","name":"How deep do I set a slip cork for crappie?","acceptedAnswer":{"@type":"Answer","text":"At the fish's depth or a little above. Spawners in mud might be 1 1/2 ft. Winter fish might be 10 ft or more."}}]},{"@type":"HowTo","@id":"https://tiedandfriedco.com/crappie/slip-cork-for-crappie/#howto","name":"Slip cork for crappie","description":"Set a bobber stop at the fish's depth, cast past them and let the jig or minnow sit right in front of them. It's the best way to hold a bait still for slow fish.","supply":[{"@type":"HowToSupply","name":"Line: 6 lb mono. It floats. Sinking line can pull a light cork under."},{"@type":"HowToSupply","name":"Cork: Match it to your jig. A 1/16 oz cork for a 1/16 oz jig."},{"@type":"HowToSupply","name":"Stop and bead: A bobber stop and a small bead above the cork so you can change depth."},{"@type":"HowToSupply","name":"Jig: 1/16 oz for most, 1/32 oz for fish 4 to 5 ft or shallower."},{"@type":"HowToSupply","name":"Minnow: Sitting still: hook it near the tail. Moving it often: hook it near the front."}],"step":[{"@type":"HowToStep","position":1,"text":"Find the depth the fish are holding."},{"@type":"HowToStep","position":2,"text":"Slide the stop so your bait sits right at that depth or a little above."},{"@type":"HowToStep","position":3,"text":"Stay 20 to 30 ft away and cast past the fish."},{"@type":"HowToStep","position":4,"text":"Let it settle and sit. Give them time."},{"@type":"HowToStep","position":5,"text":"Watch the cork. It may ease under, lie flat, tip over or rise. Any of that is a bite."},{"@type":"HowToStep","position":6,"text":"Reel up slack, then set with steady pressure."}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiedandfriedco.com/"},{"@type":"ListItem","position":2,"name":"Crappie guide","item":"https://tiedandfriedco.com/crappie/"},{"@type":"ListItem","position":3,"name":"Slip cork for crappie","item":"https://tiedandfriedco.com/crappie/slip-cork-for-crappie/"}]}]}</script>
 <!-- Cloudflare Web Analytics --><script>(function(){try{if(localStorage.getItem('tf_me'))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "e43ca5ca48354ad9935adc6833a29f79"}');document.head.appendChild(s)})();</script>
@@ -151,6 +197,36 @@ img{max-width:100%;height:auto}
 <body>
 <header class="top">
   <div class="top-in">
+    <details class="tfm" id="tfm">
+      <summary aria-label="Open menu"><span class="tfm-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="tfm-w">Menu</span></summary>
+      <div class="tfm-back" data-tfm-close></div>
+      <nav class="tfm-panel" aria-label="Main">
+        <div class="tfm-hd"><b>tied &amp; fried co.</b><button type="button" class="tfm-x" data-tfm-close aria-label="Close menu">&#x2715;</button></div>
+        <p class="tfm-h">Shop jigs</p>
+        <a href="/#build" data-nav="build">Build your own</a>
+        <a href="/#recipes" data-nav="recipes">Our recipes</a>
+        <a href="/#box" data-nav="box">Jig packs</a>
+        <a href="/recipe-of-the-month/">Recipe of the Month <em>New</em></a>
+        <p class="tfm-h">Crappie fishing help</p>
+        <a href="/crappie/">Crappie fishing guide</a>
+        <a href="/crappie-jig-colors/">Jig color guide</a>
+        <a href="/crappie-jig-basics/">Crappie jig basics</a>
+        <p class="tfm-h">Your order</p>
+        <a href="/#checkout" data-nav="checkout">Cart</a>
+        <a href="/#status" data-nav="status">Check an order</a>
+        <a href="/#account" data-nav="account" id="acct-link">Sign in</a>
+        <p class="tfm-h">About us</p>
+        <a href="/#crew">Meet the crew</a>
+        <a href="/#faq">Questions</a>
+        <a href="/#shipping" data-nav="shipping">Shipping &amp; returns</a>
+        <a href="mailto:hello@tiedandfriedco.com">Email us</a>
+      </nav>
+    </details>
+    <script>(function(){var d=document.getElementById("tfm");if(!d)return;var r=document.documentElement;function x(){d.open=false}
+d.addEventListener("toggle",function(){r.classList.toggle("tfm-lock",d.open);if(d.open){var b=d.querySelector(".tfm-x");b&&b.focus()}});
+d.addEventListener("click",function(e){var t=e.target;if(t.closest&&(t.closest("[data-tfm-close]")||t.closest(".tfm-panel a")))x()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){x();d.querySelector("summary").focus()}});
+window.addEventListener("hashchange",x)})();</script>
     <a class="brand" href="/" aria-label="tied &amp; fried co. home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="92 52 420 258" width="420" height="258"><g transform="translate(44.0 33) scale(1)">
 <path d="M150 105 L131.5 122.5 M150 105 L168.5 123.5" stroke="#B6E51E" stroke-width="3.5" stroke-linecap="round" fill="none"></path>
 <path d="M150 113.3 L131.5 131.8 M150 113.3 L169.6 131.8" stroke="#89AC17" stroke-width="3.5" stroke-linecap="round" fill="none"></path>
@@ -193,14 +269,11 @@ img{max-width:100%;height:auto}
 </g>
 </svg>
 <span class="bt">tied &amp; fried co.</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="/#build" data-nav="build"><span class="nl">Build your own</span><span class="ns" aria-hidden="true">Build</span></a>
-      <a href="/#recipes" data-nav="recipes"><span class="nl">Our recipes</span><span class="ns" aria-hidden="true">Recipes</span></a>
-      <a href="/#box" data-nav="box"><span class="nl">Bring home a mess</span><span class="ns" aria-hidden="true">Packs</span></a>
-      <a href="/recipe-of-the-month/" class="nv-rotm">Recipe of the Month</a>
-      <a href="/#status" data-nav="status" class="nv-hide">Check an order</a>
-      <span class="nvu"><a href="/#account" data-nav="account" id="acct-link">Sign in</a>
-      <a class="orderbtn" href="/#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a></span>
+    <nav class="tfq" aria-label="Quick links">
+      <a class="tfq-l" href="/#build" data-nav="build">Build your own</a>
+      <a class="tfq-l" href="/#recipes" data-nav="recipes">Our recipes</a>
+      <a class="tfq-l tfq-x" href="/recipe-of-the-month/">Recipe of the Month</a>
+      <a class="orderbtn" href="/#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a>
     </nav>
   </div>
 </header>
