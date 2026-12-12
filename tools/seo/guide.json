@@ -30,7 +30,7 @@
    ],
    [
     "Holders",
-    "A rod holder rack across the bow, tips level and 6 to 8 in off the water."
+    "A rod holder rack across the bow, tips level and 6 to 8 inches off the water."
    ]
   ],
   "steps": [
@@ -78,7 +78,7 @@
     "Both work. A lot of folks run a jig on top and a minnow on the bottom and let the fish pick."
    ]
   ],
-  "data": "In weekly fishing reports, 16 ft rods and a 1/4 oz sinker came up more than any other spider rig setup.",
+  "data": "Most people say start with 16 ft rods and a 1/4 oz sinker.",
   "jig": "Black-Eyed Peas",
   "jig_why": "Black and chartreuse stands out in the stained water where spider rigs shine."
  },
@@ -88,8 +88,8 @@
   "who": "boat",
   "title": "Long line trolling for crappie",
   "q": "How do you long line troll jigs for crappie?",
-  "desc": "Long line trolling for crappie: 1/32 oz jigs on 6 lb line, 60 to 80 ft back, at about 1.2 mph. Speeds, depths and line sizes that work.",
-  "short": "Cast jigs 60 to 80 ft behind the boat on 6 lb line and pull them at about 1.2 mph. You control depth with speed, jig weight, line size and how much line is out.",
+  "desc": "Long line trolling for crappie: two jigs per line on 6 lb fluorocarbon, 60 to 80 ft back at about 1.2 mph, plus a jig depth chart.",
+  "short": "Run two jigs per line, 60 to 80 ft behind the boat on 6 lb fluorocarbon, and pull them at about 1.2 mph. Depth comes from jig weight, speed, line size and how much line is out.",
   "gear": [
    [
     "Rods",
@@ -97,15 +97,15 @@
    ],
    [
     "Line",
-    "6 lb mono on every rod. Same line on every rod keeps depths even."
+    "6 lb fluorocarbon on every rod. Same line on every rod keeps depths even."
    ],
    [
     "Jigs",
-    "Start with 1/32 oz. Go to 1/16 oz or two jigs to run deeper."
+    "Two jigs per line. Two 1/32s for shallow fish, two 1/16s or 1/8s to run deeper."
    ],
    [
     "Double rig",
-    "Bottom jig on a 1 in loop, top jig on a 3 to 4 in loop so it rides clear."
+    "Bottom jig on a 1 inch loop, top jig on a 3 to 4 inch loop so it rides clear."
    ],
    [
     "Speed",
@@ -114,7 +114,7 @@
   ],
   "steps": [
    "Find fish on your graph and note how deep they are.",
-   "Pick your jig weight for that depth. 1/32 oz for shallow, two 1/16s for 9 to 12 ft.",
+   "Pick your jig weight for that depth off the chart below.",
    "Cast each jig 60 to 80 ft back. Make every cast the same length so you can repeat what works.",
    "Set rods in holders, longest on the outside.",
    "Pull at 1.2 mph and hold that speed.",
@@ -122,16 +122,15 @@
    "When a rod gets bit, copy its jig, length and side on the other rods."
   ],
   "boat": [
-   "Too shallow? Thinner 4 lb line or a heavier jig runs deeper. Too deep? 10 to 12 lb line keeps jigs higher.",
-   "A single 1/32 oz jig about 65 ft back runs only about 18 inches deep. Great for fish up high.",
+   "Too shallow? Slow down, go a jig size heavier or use thinner line. Too deep? Speed up or go lighter.",
+   "Blade jig heads ride a little higher than plain ones.",
    "In wind, make big wide turns. If it pushes you off line, reel up and start a new pass."
   ],
   "bank": [],
   "when": [
    "Best when fish are suspended or scattered in open water, especially spring and fall.",
    "Works best above about 45°F. In colder water fish get slow and won't chase.",
-   "Fish not hitting hard? Slow to 0.8 or 0.9 mph. Below about 0.8 mph the jigs sag.",
-   "Two 1/32s at 1.2 mph run about 3 to 4 ft. Two 1/4 oz jigs at 1 mph get down about 16 to 18 ft."
+   "Fish not hitting hard? Slow to 0.8 or 0.9 mph. Below about 0.8 mph the jigs sag."
   ],
   "mistakes": [
    "Tipping long line jigs with minnows. They spin and twist your line.",
@@ -145,7 +144,7 @@
    ],
    [
     "How deep are you long lining in October?",
-    "Wherever the fish are on your graph. Match jig weight and line out to that depth. Two 1/16 oz jigs at 1.2 mph run about 9 to 12 ft."
+    "Wherever the fish are on your graph. Match jig weight and line out to that depth. Two 1/16s at 1.2 mph run about 7 to 9 ft."
    ],
    [
     "Should I tip my jigs with minnows when long lining?",
@@ -153,12 +152,53 @@
    ],
    [
     "What line do you use for long lining?",
-    "6 lb mono on every rod. Go to 4 lb to run deeper or 10 to 12 lb to keep jigs shallow."
+    "6 lb fluorocarbon on every rod. Go 4 lb to run deeper or 10 lb to keep jigs higher."
    ]
   ],
-  "data": "In weekly fishing reports, 1.2 mph was named as the long line speed more than 60 times, about three times as often as any other speed.",
+  "data": "Most people say start at 1.2 mph and adjust from there.",
   "jig": "Pink Lemonade",
-  "jig_why": "Pink and chartreuse is a proven trolling color and easy for roaming fish to spot."
+  "jig_why": "Pink and chartreuse is a proven trolling color and easy for roaming fish to spot.",
+  "chart": {
+   "h": "Jig depth chart",
+   "note": "Two jigs per line, 6 lb fluorocarbon, 70 to 80 ft back. These are starting points. Blade heads, current and line out all change it, so check your graph.",
+   "cols": [
+    "Two jigs",
+    "1.0 mph",
+    "1.2 mph",
+    "1.4 mph"
+   ],
+   "rows": [
+    [
+     "1/32 oz",
+     "4 to 6 ft",
+     "3 to 5 ft",
+     "2 to 4 ft"
+    ],
+    [
+     "1/16 oz",
+     "8 to 10 ft",
+     "7 to 9 ft",
+     "6 to 8 ft"
+    ],
+    [
+     "1/8 oz",
+     "11 to 14 ft",
+     "10 to 13 ft",
+     "9 to 11 ft"
+    ],
+    [
+     "1/4 oz",
+     "16 to 18 ft",
+     "14 to 16 ft",
+     "12 to 14 ft"
+    ]
+   ],
+   "tips": [
+    "Every 0.2 mph faster raises your jigs about 1 to 2 ft. Slower drops them.",
+    "On a turn, outside rods speed up and rise. Inside rods slow down and drop.",
+    "Fluorocarbon sinks, so it runs a touch deeper than mono at the same speed."
+   ]
+  }
  },
  {
   "slug": "pulling-crankbaits-for-crappie",
@@ -194,7 +234,7 @@
    "Find fish on your graph and note how deep they're suspended.",
    "Use a trolling chart for your bait and line to set how much line goes out for that depth.",
    "Let out line until the counter hits your number. Only line in the water counts.",
-   "Set rods with the longest on the outside and tips 10 to 12 in off the water.",
+   "Set rods with the longest on the outside and tips 10 to 12 inches off the water.",
    "Pull at 1.5 to 1.8 mph.",
    "Run baits at or just above the fish. Don't chase the bottom.",
    "Use two colors of high-vis line on alternating rods so tangles are easy to sort."
@@ -233,7 +273,7 @@
     "Use a line counter reel and a trolling depth chart for that exact bait and line size."
    ]
   ],
-  "data": "In weekly fishing reports, 1.5 to 1.8 mph and thin braid were the most repeated crankbait setup.",
+  "data": "Most people say 1.5 to 1.8 mph on thin braid.",
   "jig": "Pepper Jelly",
   "jig_why": "When the crankbait bite slows, orange and chartreuse on a long line keeps you catching."
  },
@@ -260,7 +300,7 @@
    ],
    [
     "Weight",
-    "For deep or windy days, a 1/2 oz sinker 12 to 20 in above a light jig."
+    "For deep or windy days, a 1/2 oz sinker 12 to 20 inches above a light jig."
    ],
    [
     "In heavy brush",
@@ -277,7 +317,7 @@
   ],
   "boat": [
    "Face into the wind and hold with the trolling motor or spot lock.",
-   "Fish hitting the weight instead of the jig? Move the weight up to 18 to 24 in.",
+   "Fish hitting the weight instead of the jig? Move the weight up to 18 to 24 inches.",
    "Work the whole pile slowly. Fish sit on different sides and depths."
   ],
   "bank": [
@@ -304,7 +344,7 @@
    ],
    [
     "Where do I put the sinker?",
-    "About 12 to 20 in above the jig. If fish hit the weight, move it farther up."
+    "About 12 to 20 inches above the jig. If fish hit the weight, move it farther up."
    ],
    [
     "What did everyone do before LiveScope?",
@@ -315,7 +355,7 @@
     "Set up about 20 ft off a fish, lower the jig to just over its head and hold it still. Set the hook when the fish moves on it."
    ]
   ],
-  "data": "In weekly fishing reports, a still jig held just above fish or brush was the most repeated vertical jigging advice.",
+  "data": "Most people say hold the jig still, just above the fish or the brush.",
   "jig": "Strawberry Shortcake",
   "jig_why": "The glow head shows up deep in brush and timber where it's dark.",
   "ways": [
@@ -347,7 +387,7 @@
     "tips": [
      "Watch your line for a twitch or slack. A lot of bites just feel like weight.",
      "Wind: shorten your line and hold the rod with both hands to soak up the bounce. Sticking the rod tip in the water helps too.",
-     "Deep fish: a 3/8 to 1/2 oz weight 18 to 20 in above a 1/32 or 1/16 oz jig.",
+     "Deep fish: a 3/8 to 1/2 oz weight 18 to 20 inches above a 1/32 or 1/16 oz jig.",
      "Heavy timber: one weedless jig so you don't hang up.",
      "Muddy water: fish let the boat get closer, so vertical often beats casting.",
      "Caught a couple and it quit? Move to the next spot."
@@ -363,7 +403,7 @@
      ],
      [
       "Weight",
-      "1/2 oz, 14 to 18 in above a 1/16 or 1/24 oz jig. 3/4 to 1 oz when it's deep or windy."
+      "1/2 oz, 14 to 18 inches above a 1/16 or 1/24 oz jig. 3/4 to 1 oz when it's deep or windy."
      ],
      [
       "Reel",
@@ -457,7 +497,7 @@
     "Count the jig down. A 1/16 oz falls about a foot a second. When you get bit, repeat that count."
    ]
   ],
-  "data": "In weekly fishing reports, a 1/16 oz jig on 6 lb line was the most repeated dock shooting setup.",
+  "data": "Most people say a 1/16 oz jig on 6 lb line for shooting docks.",
   "jig": "Blue Plate Special",
   "jig_why": "Blue and white looks natural in the shade under clear-water docks."
  },
@@ -505,7 +545,7 @@
   ],
   "bank": [
    "Spawning fish on the bank? Set it just 1 1/2 to 2 ft deep around laydowns and brush.",
-   "Fish only 6 to 8 in deep? Set the cork 6 to 8 in so the bait rides just over them.",
+   "Fish only 6 to 8 inches deep? Set the cork 6 to 8 inches so the bait rides just over them.",
    "Bank's dead? Cast farther out each time toward the drop or creek channel."
   ],
   "when": [
@@ -525,14 +565,14 @@
    ],
    [
     "Why do my sinkers slide down over my bobber stops?",
-    "Use a bead above the cork and a snug stop. Put split shot 1 to 1 1/2 in above the hook or use two small ones."
+    "Use a bead above the cork and a snug stop. Put split shot 1 to 1 1/2 inches above the hook or use two small ones."
    ],
    [
     "How deep do I set a slip cork for crappie?",
     "At the fish's depth or a little above. Spawners in mud might be 1 1/2 ft. Winter fish might be 10 ft or more."
    ]
   ],
-  "data": "In weekly fishing reports, setting the cork at or just above the fish was the most repeated slip cork advice.",
+  "data": "Most people say set the cork so the jig sits at or just above the fish.",
   "jig": "Ambrosia",
   "jig_why": "Hot pink and chartreuse is easy for slow fish to find while it sits still."
  },
@@ -559,7 +599,7 @@
    ],
    [
     "Two-jig rig",
-    "A 1/16 oz on top, a 1/32 oz on the bottom, about 10 to 12 in apart."
+    "A 1/16 oz on top, a 1/32 oz on the bottom, about 10 to 12 inches apart."
    ]
   ],
   "steps": [
@@ -593,7 +633,7 @@
   "faq": [
    [
     "How do you tie a two-jig casting rig?",
-    "Put the heavier jig on top and the lighter one about 10 to 12 in below. Keep the top jig's loop short."
+    "Put the heavier jig on top and the lighter one about 10 to 12 inches below. Keep the top jig's loop short."
    ],
    [
     "What if fish follow but won't bite?",
@@ -612,7 +652,7 @@
     "About 30 to 40 ft, with your range set around 40 ft. Spooky shallow fish, at least 20 ft."
    ]
   ],
-  "data": "In weekly fishing reports, 1/16 oz jigs on 6 lb line were named for casting more than any other setup.",
+  "data": "Most people say a 1/16 oz jig on 6 lb line for casting.",
   "jig": "Buttermilk",
   "jig_why": "White and chartreuse with a silver head is a can't-miss casting color.",
   "ways": [
@@ -642,11 +682,11 @@
     "gear": [
      [
       "Jig",
-      "1/16 oz, or a 1/16 over a 1/32 about 10 to 12 in apart. Two jigs show up better on screen."
+      "1/16 oz, or a 1/16 over a 1/32 about 10 to 12 inches apart. Two jigs show up better on screen."
      ],
      [
       "Weight",
-      "Deep fish or wind? A 1/2 oz egg sinker 14 to 18 in above the jig gets it down and makes it easy to see."
+      "Deep fish or wind? A 1/2 oz egg sinker 14 to 18 inches above the jig gets it down and makes it easy to see."
      ],
      [
       "Screen",
@@ -739,7 +779,7 @@
     "Both catch fish. Minnows shine when fish are slow and won't chase."
    ]
   ],
-  "data": "In weekly fishing reports, a 1/2 oz sinker was the most repeated starting weight for minnow rigs.",
+  "data": "Most people say start with a 1/2 oz sinker on a minnow rig.",
   "jig": "Muscadine",
   "jig_why": "Purple and chartreuse is a strong color to pair with a minnow rig."
  },
@@ -807,7 +847,7 @@
     "Start on the bank the wind is blowing into. If it's too rough, find a protected cove nearby."
    ]
   ],
-  "data": "In weekly fishing reports, finding protected water was the most repeated wind advice, named 14 times.",
+  "data": "Most people say get out of the wind first and find protected water.",
   "jig": "Hot Tamale",
   "jig_why": "Red and yellow shows up in the stirred up, choppy water wind makes."
  },
@@ -872,7 +912,7 @@
     "Not usually. Some folks see the morning bite start later, around 9 or 10 a.m. Go fish."
    ]
   ],
-  "data": "We lined up 224 fishing reports with the weather from the week before each one. Good days came about half the time whether pressure was rising, falling or steady.",
+  "data": "Good days came about as often whether pressure was rising, falling or steady.",
   "jig": "Silver Queen",
   "jig_why": "Natural silver and pearl works best when post-front fish get picky."
  },
@@ -930,7 +970,7 @@
     "When the water holds steady around 60°F. Pre-spawn fish stage near creek mouths around 50°F."
    ]
   ],
-  "data": "We sorted over 300 fishing reports by water temperature. 60 to 64°F was the most reported range, right in the spawn.",
+  "data": "Most people say 60 to 64°F is when the spawn really gets going.",
   "jig": "Sweet Potato Pie",
   "jig_why": "Orange and yellow is a spring favorite when water warms toward the spawn."
  },
@@ -991,7 +1031,7 @@
     "Scan 4 to 20 ft and fish 1 to 2 ft off the bottom where you mark them."
    ]
   ],
-  "data": "In the reports we studied, a fast drop of about a foot in a day left fish tight to the bottom until the lake leveled out.",
+  "data": "Most people say a fast drop, about a foot in a day, pushes fish tight to the bottom till the lake levels out.",
   "jig": "Black-Eyed Peas",
   "jig_why": "Black and chartreuse stands out in the stained water a falling lake leaves behind."
  },
@@ -1060,7 +1100,7 @@
     "Walked the bank, fished a cork at different depths and kept moving. Still works."
    ]
   ],
-  "data": "In weekly fishing reports, a jig or minnow under a cork was the most repeated bank setup.",
+  "data": "Most people say a jig or minnow under a cork is the best bank setup.",
   "jig": "Pepper Jelly",
   "jig_why": "Orange and chartreuse is bright enough to find in stained spring water near the bank."
  },
@@ -1070,8 +1110,8 @@
   "who": "both",
   "title": "Best line for crappie",
   "q": "What line is best for crappie?",
-  "desc": "Best line for crappie: 6 lb mono for casting and long lining, 4 lb to run deeper or in clear water, braid for crankbaits, 10 to 12 lb in brush.",
-  "short": "6 lb mono does most of it. Go 4 lb for clear water or to run long line jigs deeper. Use braid for crankbaits, and 10 to 12 lb around heavy brush.",
+  "desc": "Best line for crappie: 6 lb mono for casting, 6 lb fluoro for long lining, 4 lb in clear water, braid for cranks, 10 to 12 lb in brush.",
+  "short": "6 lb mono does most of it. Long line on 6 lb fluorocarbon. Go 4 lb for clear water, braid for crankbaits, and 10 to 12 lb around heavy brush.",
   "gear": [
    [
     "Casting",
@@ -1079,7 +1119,7 @@
    ],
    [
     "Long lining",
-    "6 lb mono on every rod. 4 lb runs deeper, 10 to 12 lb runs shallower."
+    "6 lb fluorocarbon on every rod. 4 lb runs deeper, 10 lb runs shallower."
    ],
    [
     "Crankbaits",
@@ -1095,7 +1135,7 @@
    ]
   ],
   "steps": [
-   "Start with 6 lb mono for casting and long lining.",
+   "Start with 6 lb mono for casting and 6 lb fluorocarbon for long lining.",
    "Go to 4 lb in clear water or when fish are picky.",
    "Step up to 8 to 12 lb in thick brush.",
    "Use the same line on every trolling rod so depths match.",
@@ -1122,7 +1162,7 @@
   "faq": [
    [
     "Mono, braid or fluoro for crappie?",
-    "Mono for most things. Braid for crankbaits. Fluoro for clear water or vertical fishing."
+    "Mono for most things. Fluoro for long lining, clear water and vertical fishing. Braid for crankbaits."
    ],
    [
     "Why use light line for crappie?",
@@ -1133,7 +1173,7 @@
     "6 lb mono is right in the pocket."
    ]
   ],
-  "data": "In weekly fishing reports, 6 lb line was named about twice as often as any other size.",
+  "data": "Most people say 6 lb line.",
   "jig": "Moonshine",
   "jig_why": "Shad gray and pearl is the natural look you want on light line in clear water."
  },
@@ -1175,8 +1215,8 @@
    "Match your line. 4 to 6 lb for light jigs."
   ],
   "boat": [
-   "Long lining: 1/32 oz at 1 to 1.2 mph runs shallow. Two 1/16s at 1.2 mph run about 9 to 12 ft.",
-   "Two-jig rig: a 1/16 oz about 10 to 12 in above a 1/32 oz."
+   "Long lining: two 1/32s run about 3 to 5 ft at 1.2 mph. Two 1/16s run about 7 to 9 ft.",
+   "Two-jig rig: a 1/16 oz about 10 to 12 inches above a 1/32 oz."
   ],
   "bank": [
    "Casting brush in 10 ft or less: 1/16 or 1/32 oz is all you need.",
@@ -1206,7 +1246,7 @@
     "Sometimes. A 1/8 oz can trigger spawners on cover, but start smaller when they're picky."
    ]
   ],
-  "data": "In weekly fishing reports, 1/16 oz was the most named jig size, with 1/32 oz a close second.",
+  "data": "Most people say 1/16 oz, with 1/32 oz a close second.",
   "jig": "D's Sweet Tea",
   "jig_why": "Brown and yellow comes in all three sizes and fits most water."
  },
@@ -1250,7 +1290,7 @@
   "when": [
    "Active fish and spring: jigs.",
    "Hot summer or a tough bite: minnows, or downsize your jig.",
-   "Clear, picky fish: tail-hook a minnow and keep the weight 18 to 20 in away."
+   "Clear, picky fish: tail-hook a minnow and keep the weight 18 to 20 inches away."
   ],
   "mistakes": [
    "Tipping every long line jig with a minnow.",
@@ -1271,7 +1311,7 @@
     "Change their water slowly, a few degrees at a time, and keep it cool and aerated."
    ]
   ],
-  "data": "In weekly fishing reports, jigs and minnows both caught crappie on every kind of lake. The fish decide.",
+  "data": "Most people say jigs and minnows both catch them. The fish decide.",
   "jig": "Cotton Candy",
   "jig_why": "Pink and light blue gives a soft, natural look when fish are too picky for a big bait."
  },
@@ -1307,7 +1347,7 @@
   ],
   "boat": [
    "Spider rig slow, 0.5 mph or less, with rods at different depths.",
-   "Long line 1/32 oz jigs at 1.2 mph in 5 to 6 ft of water to find shallow fish.",
+   "Long line two 1/32 oz jigs at 1.2 mph in 5 to 6 ft of water to find shallow fish.",
    "Tight bait balls on your graph mean feeding fish. Check under them for crappie."
   ],
   "bank": [
@@ -1338,7 +1378,7 @@
     "Idle near channel bends and points with side imaging. Mark every pile so you can fish it later."
    ]
   ],
-  "data": "In weekly fishing reports, catching crappie with no forward-facing sonar came up again and again, usually by spider rigging or long lining.",
+  "data": "Most folks catching crappie without forward-facing sonar are spider rigging or long lining.",
   "jig": "Blueberry Cobbler",
   "jig_why": "Chartreuse and blue is a strong search color when you're still finding fish."
  }

@@ -505,7 +505,7 @@ ${more(c)}`;
 }
 
 /* ---------- 4f. crappie fishing guide: rigs (boat + bank) and know-how pages from tools/seo/guide.json, plus the /crappie/ hub (Dec 12 2026)
-   Each row: slug, kind (rig|topic), who, title, q, desc, short, gear [[k,v]], steps, ways [{h, lead, gear, steps, tips}] (optional), boat, bank, when, mistakes, faq [[q,a]], data, jig, jig_why. */
+   Each row: slug, kind (rig|topic), who, title, q, desc, short, gear [[k,v]], steps, ways [{h, lead, gear, steps, tips}] (optional), chart {h, note, cols, rows, tips} (optional), boat, bank, when, mistakes, faq [[q,a]], data, jig, jig_why. */
 {
   const byName = Object.fromEntries(recipes.map(x => [x.name, x]));
   const G_CSS = `<style>.cd-throw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px;margin:10px 0 22px}
@@ -513,6 +513,7 @@ ${more(c)}`;
 .cd-steps{padding-left:1.2em;font-size:18px}.cd-steps li{margin:6px 0}.cd-data{border-left:5px solid var(--chart);padding:6px 0 6px 14px;font-size:17px;color:var(--quiet)}
 .cd-more{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.cd-more a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)}
 .gear{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;font-size:18px;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:14px 16px;margin:8px 0 18px}.gear dt{font-weight:700}.gear dd{margin:0}
+.ldc{overflow-x:auto;margin:8px 0 6px}.ldc table{width:100%;border-collapse:collapse;font-size:18px;background:var(--card);border:2px solid var(--ink);border-radius:14px;overflow:hidden}.ldc th,.ldc td{padding:10px 8px;border-bottom:1px solid #0002;text-align:left}.ldc thead th{background:var(--chart);font-weight:800}.ldc tbody th{font-weight:700;white-space:nowrap}
 .way{border-top:3px solid var(--ink);margin-top:26px;padding-top:4px}.way h3{font-size:20px;margin:16px 0 4px}
 .who{display:inline-block;font-weight:700;font-size:15px;border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;margin:0 6px 8px 0;background:var(--card)}
 @media(max-width:760px){.cd-throw{grid-template-columns:1fr;gap:12px}.gear{grid-template-columns:1fr;gap:2px 0}.gear dd{margin-bottom:8px}}</style>`;
@@ -536,6 +537,7 @@ ${more(c)}`;
 <p class="lead">${esc(g.short)}</p>
 ${g.gear && g.gear.length ? `<h2>What you need</h2><dl class="gear">${g.gear.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
 <h2>How to do it</h2><ol class="cd-steps">${g.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+${g.chart ? `<h2>${esc(g.chart.h)}</h2><div class="ldc"><table><thead><tr>${g.chart.cols.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${g.chart.rows.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="small">${esc(g.chart.note)}</p>${LIST("Reading the chart", g.chart.tips)}` : ""}
 ${(g.ways || []).map(w => `<section class="way"><h2>${esc(w.h)}</h2><p>${esc(w.lead)}</p>
 ${w.gear && w.gear.length ? `<dl class="gear">${w.gear.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
 <h3>Step by step</h3><ol class="cd-steps">${w.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
