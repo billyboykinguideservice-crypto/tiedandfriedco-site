@@ -349,7 +349,6 @@ ${chips("time", "Time of day", [["day", "Daytime"], ["low", "Early, late or nigh
 ${sheet}
 <h2>By season</h2>
 <ul class="cg-seas">${SEASON.map(([n, t, c]) => `<li><b>${n}</b><div class="cg-dots">${c.map(x => `<i style="background:${x}"></i>`).join("")}</div><p>${esc(t)}</p></li>`).join("")}</ul>
-<p class="small">Built from four years of weekly fishing reports, matched to the weather that week.</p>
 <h2>Questions</h2>
 <div class="cg-faq">${FAQS.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">See all our recipes</a><a class="link" href="/#build">Build your own</a></div>
@@ -559,7 +558,7 @@ ${g.faq && g.faq.length ? `<h2>Questions folks ask</h2><dl class="faq">${g.faq.m
   const sec = (h, p, arr) => `<h2>${h}</h2><p>${p}</p><ul class="cd-more">${arr.map(x => `<li><a href="/crappie/${x.slug}/">${esc(x.title)}</a></li>`).join("")}</ul>`;
   const body = `${G_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Crappie guide</nav>
 <h1>Crappie fishing guide</h1>
-<p class="lead">How to find and catch crappie, from the boat or the bank. Rigs, weather, water and what to throw. Built from four years of weekly fishing reports.</p>
+<p class="lead">How to find and catch crappie, from the boat or the bank. Rigs, weather, water and what to throw.</p>
 ${sec("Rigs", "How to set up and fish each one.", RIGS)}
 ${sec("What to throw, day by day", "Muddy water, a cold front, a rising lake and more.", CONDS)}
 ${sec("Know-how", "Wind, pressure, water temperature, line, jig size and more.", TOPICS)}
