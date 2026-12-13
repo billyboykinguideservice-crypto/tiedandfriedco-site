@@ -884,7 +884,7 @@
    ],
    [
     "Jig",
-    "1/16 oz for most casting. 1/32 or 1/24 oz for a slower fall. 1/8 oz for deep or wind."
+    "1/16 oz for most casting. 1/32 or 1/24 oz for a slower fall. 1/8 oz for deep or wind. Go up in jig weight, not an egg sinker."
    ],
    [
     "Two-jig rig",
@@ -901,6 +901,8 @@
   ],
   "boat": [
    "Want some action? Give the rod 3 firm taps with the pointer finger of the hand holding it, instead of popping the tip. Crappie jigs are small and only need a little vibration. Crappie hate a bait that drops after they turn up to look at it.",
+   "Let the jig fall on a slack line with the bail open. That's the best way to get the same fall rate every cast.",
+   "Jig weight matters more than color when casting. Get the fall right first, then worry about color.",
    "Stay downwind and keep your shadow off the fish.",
    "Pull a hooked fish away from the school fast.",
    "Fish quit after a few casts? Go to the next pile and come back later."
@@ -922,8 +924,12 @@
     "Put the heavier jig on top and the lighter one about 10 to 12 inches below. Keep the top jig's loop short."
    ],
    [
+    "What matters more when casting, jig weight or color?",
+    "Jig weight, most of the time. Get the fall rate right first, then change colors."
+   ],
+   [
     "What if fish follow but won't bite?",
-    "Change speed first. Try a steady retrieve, then a short pause or a smaller jig."
+    "Your color or reeling speed is off. Change speed first, then color. Keep the rod tip up. Crappie like to chase a bait up and away."
    ],
    [
     "What colors for murky water?",
@@ -955,9 +961,10 @@
     ],
     "tips": [
      "On a drop-off, go a count deeper each cast till you find them, then stay there.",
+     "Need it deeper or fighting wind? Go up in jig weight. Don't add an egg sinker.",
      "Work a dock from the outside in, a few casts from each spot.",
      "Watch your line. A jump or slack line is a bite, so set the hook even without a tap.",
-     "Wind bowing your line? Hold the rod tip low while it falls, then raise it and take up slack.",
+     "Wind bowing your line? Let it fall with the bail open, then take up slack.",
      "Fish won't chase? Put a cork on it and hold it at their depth.",
      "Nothing after a few casts? Go to the next pile and come back later."
     ]
@@ -972,7 +979,7 @@
      ],
      [
       "Weight",
-      "Deep fish or wind? A 1/2 oz egg sinker 14 to 18 inches above the jig gets it down and makes it easy to see."
+      "No egg sinker. Go up in jig weight for deep fish or wind, and let it fall on a slack line with the bail open."
      ],
      [
       "Screen",
@@ -989,7 +996,9 @@
      "Fish rushes it or the jig disappears? Set the hook. Don't wait to feel it."
     ],
     "tips": [
-     "Fish following? Keep the jig moving above it. Slow down if it loses interest, speed up if it chases.",
+     "Dropping the jig on a fish's head and getting no reaction? Your jig weight is probably wrong. Change it before you change color.",
+     "Fish reacts and follows but won't bite? Your color or reeling speed is wrong.",
+     "Keep your rod tip up the whole time. Crappie like to chase a bait up and away.",
      "Fish looks but won't eat? Stop the jig just above it and give the rod 3 firm finger taps.",
      "Crappie usually show up as a still, football-shaped mark. A fish swimming flat with a big tail wag usually isn't one.",
      "No bites after 3 or 4 casts? Leave that school and come back in about 20 minutes.",
@@ -1018,7 +1027,7 @@
    ],
    [
     "Jig",
-    "1/16 oz with no extra weight. Go lighter in shallow water, or use a weedless head around brush."
+    "1/16 oz with no extra weight. Need it deeper? Go up in jig weight. Go lighter in shallow water, or use a weedless head around brush."
    ]
   ],
   "steps": [
@@ -1032,6 +1041,8 @@
   "boat": [],
   "bank": [
    "Want some action? Give the rod 3 firm taps with the pointer finger of the hand holding it, instead of popping the tip. Crappie jigs are small and only need a little vibration. Crappie hate a bait that drops after they turn up to look at it.",
+   "Let the jig fall on a slack line with the bail open. That's the best way to get the same fall rate every cast.",
+   "Jig weight matters more than color when casting. Get the fall right first, then worry about color.",
    "Spring spawners: cast right to the bank, let the jig sink and slow-roll it back.",
    "Fish won't chase? Slow down, go to a smaller jig or put a cork on it.",
    "Steady retrieve quit working? Bring it over the fish and let it fall on them.",
