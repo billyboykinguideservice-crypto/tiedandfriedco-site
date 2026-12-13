@@ -870,7 +870,7 @@ main.wrap:has(> #view-home:not([hidden])){padding-bottom:0}
 .fry .hero .wrap{position:relative;z-index:2;display:flex;flex-direction:column;padding-top:0;padding-bottom:40px}
 .fry .hero .ticket{margin-top:-24px}
 .fry .ticket{display:inline-block;align-self:flex-start;background:var(--paper);color:var(--ink);border:3px solid var(--ink);padding:6px 14px;font:700 26px/1 Caveat,cursive;transform:rotate(-3deg);box-shadow:var(--shadow);margin-bottom:18px}
-.fry .hero h1{font-size:clamp(54px,14vw,128px)}
+.fry .hero h1{font-size:min(clamp(54px,14vw,128px),calc((100vw - 40px)/5.4))} /* Billy Dec 13: tagline always on 2 lines */
 .fry .hero h1 span{color:var(--lime);display:block}
 .fry .hero p{font-size:20px;max-width:560px;margin:18px 0 26px;color:#F4EFE4}
 .fry .hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
@@ -968,7 +968,7 @@ main.wrap:has(> #view-home:not([hidden])){padding-bottom:0}
 .fry .hpic{position:relative;height:auto;grid-column:2;grid-row:1;border-left:3px solid var(--ink);border-bottom:0}
 .fry .hero .ticket{margin-top:0}
 .fry .hero .wrap{grid-column:1;grid-row:1;max-width:none;margin:0;padding-left:max(40px,calc((100vw - 1200px)/2 + 40px));padding-right:48px;justify-content:center}
-.fry .hero h1{font-size:clamp(64px,7.4vw,112px)}
+.fry .hero h1{font-size:clamp(64px,7.4vw,96px)}
 .fry .items{grid-template-columns:1fr 1fr;column-gap:56px}
 .fry .item:nth-last-child(2):nth-child(odd){border-bottom:0}
 .fry .board{padding:18px 40px 26px}
