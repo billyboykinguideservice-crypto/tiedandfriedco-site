@@ -245,7 +245,12 @@
      "Fluorocarbon sinks, so it runs a touch deeper than mono at the same speed."
     ]
    }
-  ]
+  ],
+  "fig": {
+   "svg": "long-line-rig.svg",
+   "file": "/crappie/img/long-line-rig.svg",
+   "cap": "How the boat and rig are set up. Tap the picture to open it full size."
+  }
  },
  {
   "slug": "pulling-crankbaits-for-crappie",
@@ -388,6 +393,11 @@
     "Zeroing the counter with the bait at the reel works out. The line from the reel to the rod tip about makes up for the line between the tip and the water.",
     "Fill your spool. A half-empty reel makes the counter read wrong."
    ]
+  },
+  "fig": {
+   "svg": "crankbait-rig.svg",
+   "file": "/crappie/img/crankbait-rig.svg",
+   "cap": "How the boat and rig are set up. Tap the picture to open it full size."
   }
  },
  {
