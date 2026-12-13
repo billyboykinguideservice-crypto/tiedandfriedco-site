@@ -330,6 +330,10 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
   .top .tfq .orderbtn{padding:0 12px;margin-left:0}
 }
 @media (max-width:350px){.top .brand .bt{font-size:21px}.top .brand svg{width:34px}.top .tfq .orderbtn{padding:0 9px;gap:5px}}
+
+/* Dec 12 2026: Bring home a mess in the top bar on computers (hidden first when space runs short) */
+@media (max-width:1140px){.tfq .tfq-x{display:none}}
+@media (max-width:1000px){.tfq .tfq-m{display:none}}
 </style>
 <style id="fry-shack">
 /* Fry Shack club page (Dec 11 2026): owner wants business first. Food hook up top, then the pitch, free recipe at the bottom. */
@@ -385,7 +389,7 @@ section#jig .box{margin-top:22px}
         <p class="tfm-h">Shop jigs</p>
         <a href="/#build" data-nav="build">Build your own</a>
         <a href="/#recipes" data-nav="recipes">Our recipes</a>
-        <a href="/#box" data-nav="box">Jig packs</a>
+        <a href="/#box" data-nav="box">Bring home a mess</a>
         <a href="/recipe-of-the-month/" aria-current="page">Recipe of the Month <em>New</em></a>
         <p class="tfm-h">Crappie fishing help</p>
         <a href="/crappie/">Crappie fishing guide</a>
@@ -452,6 +456,7 @@ window.addEventListener("hashchange",x)})();</script>
     <nav class="tfq" aria-label="Quick links">
       <a class="tfq-l" href="/#build" data-nav="build">Build your own</a>
       <a class="tfq-l" href="/#recipes" data-nav="recipes">Our recipes</a>
+      <a class="tfq-l tfq-m" href="/#box" data-nav="box">Bring home a mess</a>
       <a class="tfq-l tfq-x" href="/recipe-of-the-month/" aria-current="page">Recipe of the Month</a>
       <a class="orderbtn" href="/#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a>
     </nav>
