@@ -415,11 +415,11 @@
    ],
    [
     "Line",
-    "8 to 12 lb fluorocarbon. Heavier helps pull fish out of brush. Mono below 40°F."
+    "6 lb fluorocarbon most days. 10 to 12 lb in heavy brush. Mono below 40°F."
    ],
    [
     "Jig",
-    "1/16 oz is the go-to. 1/24 or 1/32 oz for a slow fall over picky fish."
+    "1/16 oz is the go-to. Go lighter for picky fish, heavier when it's deep or windy."
    ],
    [
     "Weight",
@@ -431,22 +431,23 @@
    ]
   ],
   "steps": [
-   "Ease up to the brush pile or the fish. Your rod length is your reach, so get within a rod length.",
-   "Drop the jig and stop it 1 to 2 ft above the brush.",
-   "Hold it still. A tiny pop of the rod tip now and then is plenty.",
-   "If you can see the fish, put the jig just above its nose. Don't bonk it on the head.",
-   "Fish lunges or the jig disappears on screen? Set the hook, even if you felt nothing.",
+   "Find fish. On brush, stumps and timber with sonar or a map, or roaming fish on LiveScope.",
+   "Ease in quiet and get within a rod length.",
+   "Drop the jig straight down and stop it just above the brush or the fish.",
+   "Hold it still. A tiny pop now and then is plenty.",
+   "Set the hook on a tick, slack line, or a fish lunging on the screen.",
    "Lift the fish up and away from the brush fast so you don't spook the rest."
   ],
   "boat": [
    "Face into the wind and hold with the trolling motor or spot lock.",
-   "Fish hitting the weight instead of the jig? Move the weight up to 18 to 24 inches.",
-   "Work the whole pile slowly. Fish sit on different sides and depths."
+   "Fish hitting the weight instead of the jig? Move the weight farther up.",
+   "Work the whole pile slowly. Fish sit on different sides and depths.",
+   "Fish suspended in open water and no LiveScope? Troll or spider rig instead."
   ],
   "bank": [],
   "when": [
-   "Best when fish are tight to brush, stumps and timber, and in cold water.",
-   "Summer brush piles: get right over the brush and drop straight down when fish are picky.",
+   "Fish on brush, stumps and timber. Works with or without LiveScope.",
+   "Roaming fish in open water. Most people chase those with LiveScope.",
    "Calm days: skip the extra weight and let a light jig fall natural."
   ],
   "mistakes": [
