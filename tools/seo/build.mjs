@@ -545,7 +545,7 @@ ${(g.ways || []).map(w => `<section class="way"><h2>${esc(w.h)}</h2><p>${esc(w.l
 ${w.gear && w.gear.length ? `<dl class="gear">${w.gear.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
 <h3>Step by step</h3><ol class="cd-steps">${w.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
 ${w.tips && w.tips.length ? `<h3>Tips</h3><ul class="cd-steps">${w.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</section>`).join("\n")}
-${LIST("From a boat", g.boat)}
+${LIST(g.who === "boat" ? "More tips" : "From a boat", g.boat)}
 ${LIST("From the bank", g.bank)}
 ${LIST("When it works best", g.when)}
 ${LIST("Mistakes to skip", g.mistakes)}
