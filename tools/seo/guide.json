@@ -249,6 +249,10 @@
    "svg": "long-line-rig.svg",
    "file": "/crappie/img/long-line-rig.svg",
    "cap": "How the boat and rig are set up. Tap the picture to open it full size."
+  },
+  "widget": {
+   "h": "Long line depth chart",
+   "file": "long-line-depth.html"
   }
  },
  {
@@ -394,6 +398,10 @@
    "svg": "crankbait-rig.svg",
    "file": "/crappie/img/crankbait-rig.svg",
    "cap": "How the boat and rig are set up. Tap the picture to open it full size."
+  },
+  "widget": {
+   "h": "Crankbait depth chart",
+   "file": "crankbait-depth.html"
   }
  },
  {

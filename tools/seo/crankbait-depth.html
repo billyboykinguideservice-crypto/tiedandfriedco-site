@@ -1,0 +1,59 @@
+<div class="dw"><p class="small">15 lb braid, about 1.5 mph. Zero the line counter with the bait at the reel.</p>
+<div class="dc"><svg id="pic" viewBox="0 0 1200 760" role="img" aria-label="Side view of the boat with the line and jigs at depth"></svg>
+<div class="out" aria-live="polite"><b id="res"></b><span id="res2"></span></div></div>
+<div class="ctl">
+<div><div class="row"><label for="lo">Line out (on the counter)</label><span id="lov"></span></div>
+<input id="lo" type="range" min="0" max="8" step="1" value="2"><div class="ticks"><span>20 ft</span><span>150 ft</span></div></div>
+<label class="chk"><input id="big" type="checkbox" checked> 300 size (uncheck for 200 size)</label>
+</div>
+<p class="small">Starting points, built from a 10 lb mono chart plus about 20% for braid. Speed barely changes it at normal pulling speeds. Check your graph. Not to scale front to back.</p>
+</div>
+<style>
+.dw .dc{background:#fff;border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin:8px 0 0}
+.dw .dc svg{display:block;width:100%;height:auto}
+.dw .out{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 16px;border-top:2px solid var(--ink);background:var(--chart)}
+.dw .out b{font:800 30px/1.1 var(--display)}
+.dw .ctl{display:grid;gap:16px;margin-top:18px}
+.dw label{font-weight:700;display:block}
+.dw .row{display:flex;justify-content:space-between;align-items:baseline}
+.dw .row span{font-weight:700;font-size:20px}
+.dw input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.dw .chk{display:flex;align-items:center;gap:12px;min-height:44px}
+.dw .chk input{width:28px;height:28px;accent-color:var(--ink)}
+.dw .ticks{display:flex;justify-content:space-between;font-size:15px;color:var(--quiet);margin-top:-6px}
+.dw-tbl summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+</style>
+<script>
+{
+const L=[20,30,40,50,60,80,100,125,150];
+const C={200:[7,9,10,11.5,12,14.5,15,16,17],300:[8.5,11,12.5,14,15,17.5,18.5,20.5,21]};
+const pic=document.getElementById('pic'),lo=document.getElementById('lo'),big=document.getElementById('big');
+const SY=150,PX=25,D=f=>SY+f*PX;
+const crank=(x,y)=>`<path d="M${x-34},${y} C${x-30},${y-16} ${x+20},${y-16} ${x+30},${y-2} C${x+20},${y+12} ${x-30},${y+14} ${x-34},${y} Z" fill="#fff" stroke-width="3.5"/><path d="M${x+30},${y-2} l26,14 l-6,6 Z" fill="#fff" stroke-width="3"/><circle cx="${x+16}" cy="${y-3}" r="3.5" fill="#1A1A1A" stroke="none"/><path d="M${x-8},${y+11} l0,10 m-6,0 a6,6 0 0 0 12,0 M${x-30},${y+3} l-10,6 m0,0 a5,5 0 0 0 0,10" stroke-width="2.5"/>`;
+function draw(){
+  const i=+lo.value,sz=big.checked?300:200,d=C[sz][i];
+  let o='';
+  for(let f=2;f<=22;f+=2)o+=`<line x1="250" y1="${D(f)}" x2="1110" y2="${D(f)}" stroke="#ccc" stroke-width="1.5" stroke-dasharray="6 8"/><text x="1128" y="${D(f)+8}" font-size="24" font-weight="700" fill="#1A1A1A" stroke="none">${f} ft</text>`;
+  o+=`<line x1="1112" y1="${SY}" x2="1112" y2="${D(22)}" stroke-width="3"/>`;
+  o+=`<path d="M20,${SY} ${Array(20).fill('q15,-8 30,0 t30,0').join(' ')}" stroke-width="3"/>`;
+  o+=`<path d="M20,${D(23)} q80,-14 160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0 t160,0" stroke-width="4"/>`;
+  const bx=40;
+  o+=`<path d="M${bx},${SY-46} L${bx+200},${SY-46} L${bx+196},${SY+10} L${bx+40},${SY+10} Z" fill="#fff" stroke-width="5"/><rect x="${bx+200}" y="${SY-70}" width="18" height="62" rx="5" fill="#fff" stroke-width="4"/><line x1="${bx+209}" y1="${SY-8}" x2="${bx+209}" y2="${SY+30}" stroke-width="4"/>`;
+  const hx=bx+150;
+  o+=`<circle cx="${hx}" cy="${SY-128}" r="13" fill="#fff" stroke-width="3.5"/><path d="M${hx},${SY-115} L${hx-2},${SY-80} L${hx+26},${SY-80} L${hx+28},${SY-50} M${hx},${SY-104} L${hx+22},${SY-92} M${hx-2},${SY-80} L${hx-2},${SY-48}" stroke-width="3.5"/>`;
+  const tx=bx+300,ty=SY-46;
+  o+=`<line x1="${hx+34}" y1="${SY-72}" x2="${tx}" y2="${ty}" stroke-width="5"/>`;
+  o+=`<path d="M${bx+20},${SY-90} l-60,0 m14,-12 l-14,12 l14,12" stroke-width="4" transform="translate(40,0)"/><text x="${bx+30}" y="${SY-110}" font-size="22" font-weight="700" fill="#1A1A1A" stroke="none">1.5 mph</text>`;
+  const jx=560+L[i]/150*420,jy=D(d);
+  o+=`<rect x="${jx-52}" y="${jy-26}" width="116" height="52" rx="12" fill="#B6E51E" stroke="none" opacity=".55"/>`;
+  o+=`<path d="M${tx},${ty} Q${tx+60},${SY-4} ${tx+110},${SY} Q${tx+110+0.65*(jx-30-tx-110)},${SY+(jy-SY)*0.2} ${jx-30},${jy-2}" stroke-width="2.5"/>`;
+  o+=`<g transform="translate(${2*jx},0) scale(-1,1)">${crank(jx,jy)}</g>`;
+  o+=`<text x="${jx+66}" y="${jy+10}" font-size="26" font-weight="700" fill="#1A1A1A" stroke="none">${sz} size</text>`;
+  pic.innerHTML=`<g fill="none" stroke="#1A1A1A" stroke-linecap="round" stroke-linejoin="round" font-family="Barlow, Arial, sans-serif">${o}</g>`;
+  document.getElementById('lov').textContent=L[i]+' ft';
+  document.getElementById('res').textContent=`About ${d} ft deep`;
+  document.getElementById('res2').textContent=`${sz} size with ${L[i]} ft of line out`;
+}
+[lo,big].forEach(e=>e.addEventListener('input',draw));draw();
+}
+</script>
