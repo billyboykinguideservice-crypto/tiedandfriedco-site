@@ -258,7 +258,7 @@ ${BEST_FOR[x.name] ? `<p class="small"><b>Best for:</b> ${esc(BEST_FOR[x.name])}
 ${faqHTML}`;
   write(`jigs/${x.slug}/index.html`, shell({ url, title, desc, image: img, ld, body, type: "product" }));
 }
-function SHOP_LINE(){ return `Pick ${S.minPerDesign} or more of a recipe, ${S.minOrder} jigs per order. Ships in ${S.shipPromise}. ${money(S.shippingCents)} shipping, free over ${money(S.freeShipCents)}.`; }
+function SHOP_LINE(){ return `${S.minOrder > S.minPerDesign ? `Pick ${S.minPerDesign} or more of a recipe, ${S.minOrder} jigs per order.` : `Orders start at ${S.minPerDesign} jigs of a recipe.`} Ships in ${S.shipPromise}. ${money(S.shippingCents)} shipping, free over ${money(S.freeShipCents)}.`; }
 
 { // all recipes
   const url = `${SITE}/jigs/`;
@@ -405,7 +405,7 @@ const GTITLE = Object.fromEntries([...CONDS, ...GUIDE].map(x => [x.slug, x.title
   const items = recipes.map(x => ({
     id: "TF-" + x.slug, title: `${x.name} hand-tied crappie jig`, url: `${SITE}/jigs/${x.slug}/`, img: `${SITE}/img/jigs/${x.slug}-share.jpg`,
     desc: `Hand-tied crappie hair jig. ${cap(x.w.head)} head, ${x.w.eye}, ${x.w.body} body, ${x.w.tail} tail. Comes in ${SIZES}.` +
-      (best(x.name) ? ` Best for: ${best(x.name)}` : "") + ` ${cap(priceLine)}.`
+      (best(x.name) ? ` Best for: ${best(x.name)}` : "") + ` ${cap(priceLine)}. Orders start at ${Math.max(S.minOrder, S.minPerDesign)} jigs.`
   }));
   // ChatGPT: JSONL, OpenAI product feed schema (stable), discovery fields only
   write("feeds/chatgpt-products.jsonl", items.map(i => JSON.stringify({ item_id: i.id, title: i.title, description: i.desc, url: i.url,
@@ -440,7 +440,7 @@ ${items.map(i => `<item>
   const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
   write("llms.txt", `# ${BRAND}
 
-> Hand-tied crappie hair jigs. ${recipes.length} recipes named like Sunday supper, or build your own colors. Every jig comes in ${SIZES}. ${cap(priceLine)}. Flat $${(S.shippingCents / 100).toFixed(2)} tracked shipping in the US.
+> Hand-tied crappie hair jigs. ${recipes.length} recipes named like Sunday supper, or build your own colors. Every jig comes in ${SIZES}. ${cap(priceLine)}. Orders start at ${Math.max(S.minOrder, S.minPerDesign)} jigs. Flat $${(S.shippingCents / 100).toFixed(2)} tracked shipping in the US.
 
 Dennis, a retired crappie fisherman from Eagle Lake, ties every jig by hand. Billy, a crappie fishing guide, runs the shop.
 
