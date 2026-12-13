@@ -2379,7 +2379,7 @@ function renderHome(){
 
     '<section class="menu" id="menu"><div class="wrap"><div class="kick">Today\'s menu</div><h2 class="h2">House recipes</h2>' +
       '<p class="lede">' + PRESETS.length + ' jigs we fish ourselves, named after the food we eat. Every one comes in any size.</p>' +
-      '<div class="board"><div class="board-head"><h3>Jigs, by the each</h3><small>' + money(tiers[0].cents) + ' each · less by the dozen</small></div><div class="items">' +
+      '<div class="board"><div class="board-head"><h3>Jigs, by the piece</h3><small>' + money(tiers[0].cents) + ' each · less by the dozen</small></div><div class="items">' +
       PRESETS.map(function(ps, i){
         var sl = fryslug(ps.name), ok = recipeOK(recipeWith(i));
         return '<a class="item" href="/jigs/' + sl + '/">' + jigIMG(ps.r) + '<div><div class="row"><h4>' + esc(ps.name) +
