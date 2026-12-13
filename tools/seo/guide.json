@@ -98,8 +98,8 @@
   "who": "boat",
   "title": "Long line trolling for crappie",
   "q": "How do you long line troll jigs for crappie?",
-  "desc": "Long line trolling for crappie: one or two jigs per line on 6 lb fluorocarbon, 60 to 80 ft back at about 1.2 mph, plus a jig depth chart.",
-  "short": "Long lining gets your jigs way out away from the boat and running just above suspended fish. Run one or two jigs per line, 60 to 80 ft back on 6 lb fluorocarbon, at about 1.2 mph. Depth comes from jig weight, speed, line size and how much line is out.",
+  "desc": "Long line trolling for crappie: one or two jigs per line on 6 lb fluorocarbon, 60 to 80 ft back at 1.0 to 1.5 mph, plus a jig depth chart.",
+  "short": "Long lining gets your jigs way out away from the boat and running just above suspended fish. Run one or two jigs per line, 60 to 80 ft back on 6 lb fluorocarbon, at 1.0 to 1.5 mph. Depth comes from jig weight, speed, line size and how much line is out.",
   "gear": [
    [
     "Rods",
@@ -119,7 +119,7 @@
    ],
    [
     "Speed",
-    "About 1.2 mph to start. A GPS speed readout is a must."
+    "Usually 1.0 to 1.5 mph. There's no one set speed, so let the fish tell you. A GPS speed readout is a must."
    ]
   ],
   "steps": [
@@ -127,19 +127,18 @@
    "Pick a jig weight and one or two jigs per line off the chart below so they run just above the fish. Crappie feed up.",
    "Cast each jig 60 to 80 ft back. Make every cast the same length so you can repeat what works.",
    "Set rods in holders. If they're different lengths, put the longest on the outside.",
-   "Pull at 1.2 mph and hold that speed.",
+   "Pull between 1.0 and 1.5 mph. Once they bite, hold that speed.",
    "Make slow S turns. Outside rods speed up and rise, inside rods slow and drop. See which side gets bit.",
    "When a rod gets bit, copy its jig, length and side on the other rods."
   ],
   "boat": [
-   "Too shallow? Slow down, go a jig size heavier or use thinner line. Too deep? Speed up or go lighter.",
+   "Jigs running wrong? Change speed first, before you cut jigs off. Too shallow, slow down. Too deep, speed up. Still off? Then go a jig size heavier or lighter.",
    "In wind, make big wide turns. If it pushes you off line, reel up and start a new pass."
   ],
   "bank": [],
   "when": [
    "Best when fish are suspended or scattered in open water, especially spring and fall.",
-   "Works best above about 45°F. In colder water fish get slow and won't chase.",
-   "Fish not hitting hard? Slow to 0.8 or 0.9 mph. Below about 0.8 mph the jigs sag."
+   "Works best above about 45°F. In colder water fish get slow and won't chase."
   ],
   "mistakes": [
    "Tipping long line jigs with minnows. They spin and twist your line.",
@@ -149,7 +148,7 @@
   "faq": [
    [
     "What speed do you long line for crappie?",
-    "Start at 1.2 mph. Slow toward 0.8 or 0.9 if they're not hitting hard. Faster than 1.5 mph is mostly for crankbaits."
+    "Usually 1.0 to 1.5 mph. Most days it's 1.2 to 1.3 mph or a little faster, rarely slower. Faster than 1.5 mph is mostly for crankbaits."
    ],
    [
     "Should I run one jig or two when long lining?",
@@ -168,7 +167,7 @@
     "6 lb fluorocarbon on every rod. Go 4 lb to run deeper or 10 lb to keep jigs higher."
    ]
   ],
-  "data": "Most people say start at 1.2 mph and adjust from there.",
+  "data": "Most people say 1.2 to 1.3 mph or a little faster.",
   "jig": "Pink Lemonade",
   "jig_why": "Pink and chartreuse is a proven trolling color and easy for roaming fish to spot.",
   "chart": [
@@ -1651,7 +1650,7 @@
   ],
   "boat": [
    "Spider rig slow, 0.5 mph or less, with rods at different depths.",
-   "Long line two 1/32 oz jigs at 1.2 mph in 5 to 6 ft of water to find shallow fish.",
+   "Long line two 1/32 oz jigs at 1.0 to 1.5 mph in 5 to 6 ft of water to find shallow fish.",
    "Tight bait balls on your graph mean feeding fish. Check under them for crappie."
   ],
   "bank": [
