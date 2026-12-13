@@ -190,6 +190,10 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
   .top .tfq .orderbtn{padding:0 12px;margin-left:0}
 }
 @media (max-width:350px){.top .brand .bt{font-size:21px}.top .brand svg{width:34px}.top .tfq .orderbtn{padding:0 9px;gap:5px}}
+
+/* Dec 12 2026: Bring home a mess in the top bar on computers (hidden first when space runs short) */
+@media (max-width:1140px){.tfq .tfq-x{display:none}}
+@media (max-width:1000px){.tfq .tfq-m{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tiedandfriedco.com/#org","name":"tied & fried co.","url":"https://tiedandfriedco.com/","logo":"https://tiedandfriedco.com/favicon.png","email":"hello@tiedandfriedco.com","sameAs":["https://www.facebook.com/profile.php?id=61597254127661","https://www.instagram.com/tiedandfriedco/","https://www.youtube.com/@tiedandfriedco","https://www.tiktok.com/@tiedandfriedco"]},{"@type":"FAQPage","@id":"https://tiedandfriedco.com/crappie/spring-crappie/#faq","mainEntity":[{"@type":"Question","name":"When and where do crappie spawn in the spring?","acceptedAnswer":{"@type":"Answer","text":"Crappie spawn when the water hits about 55 to 65 degrees. Before that, in the upper 40s and low 50s, they stage on drops near the spawning spots. Then they move up shallow on stumps, brush and hard bottom. Our pick: the Sweet Potato Pie crappie jig."}},{"@type":"Question","name":"How deep do crappie spawn?","acceptedAnswer":{"@type":"Answer","text":"It depends on water clarity and cover. Muddy water often means shallow fish, while clear lakes can hold spawners well off the bank."}},{"@type":"Question","name":"Do all crappie spawn at the same time?","acceptedAnswer":{"@type":"Answer","text":"No. Fish move in and out in waves, so keep checking productive areas and different depths through the spring."}},{"@type":"Question","name":"Where should I look before crappie move shallow?","acceptedAnswer":{"@type":"Answer","text":"Check creek mouths, channel ledges and drops near spawning areas. Around a steady 50°F, staging fish may start showing up there."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiedandfriedco.com/"},{"@type":"ListItem","position":2,"name":"Crappie guide","item":"https://tiedandfriedco.com/crappie/"},{"@type":"ListItem","position":3,"name":"Spring crappie","item":"https://tiedandfriedco.com/crappie/spring-crappie/"}]}]}</script>
 <!-- Cloudflare Web Analytics --><script>(function(){try{if(localStorage.getItem('tf_me'))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "e43ca5ca48354ad9935adc6833a29f79"}');document.head.appendChild(s)})();</script>
@@ -205,7 +209,7 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
         <p class="tfm-h">Shop jigs</p>
         <a href="/#build" data-nav="build">Build your own</a>
         <a href="/#recipes" data-nav="recipes">Our recipes</a>
-        <a href="/#box" data-nav="box">Jig packs</a>
+        <a href="/#box" data-nav="box">Bring home a mess</a>
         <a href="/recipe-of-the-month/">Recipe of the Month <em>New</em></a>
         <p class="tfm-h">Crappie fishing help</p>
         <a href="/crappie/">Crappie fishing guide</a>
@@ -272,6 +276,7 @@ window.addEventListener("hashchange",x)})();</script>
     <nav class="tfq" aria-label="Quick links">
       <a class="tfq-l" href="/#build" data-nav="build">Build your own</a>
       <a class="tfq-l" href="/#recipes" data-nav="recipes">Our recipes</a>
+      <a class="tfq-l tfq-m" href="/#box" data-nav="box">Bring home a mess</a>
       <a class="tfq-l tfq-x" href="/recipe-of-the-month/">Recipe of the Month</a>
       <a class="orderbtn" href="/#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a>
     </nav>

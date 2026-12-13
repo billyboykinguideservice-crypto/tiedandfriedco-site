@@ -190,6 +190,10 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
   .top .tfq .orderbtn{padding:0 12px;margin-left:0}
 }
 @media (max-width:350px){.top .brand .bt{font-size:21px}.top .brand svg{width:34px}.top .tfq .orderbtn{padding:0 9px;gap:5px}}
+
+/* Dec 12 2026: Bring home a mess in the top bar on computers (hidden first when space runs short) */
+@media (max-width:1140px){.tfq .tfq-x{display:none}}
+@media (max-width:1000px){.tfq .tfq-m{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tiedandfriedco.com/#org","name":"tied & fried co.","url":"https://tiedandfriedco.com/","logo":"https://tiedandfriedco.com/favicon.png","email":"hello@tiedandfriedco.com","sameAs":["https://www.facebook.com/profile.php?id=61597254127661","https://www.instagram.com/tiedandfriedco/","https://www.youtube.com/@tiedandfriedco","https://www.tiktok.com/@tiedandfriedco"]},{"@type":"FAQPage","@id":"https://tiedandfriedco.com/crappie/winter-crappie/#faq","mainEntity":[{"@type":"Question","name":"How do you catch crappie in the winter?","acceptedAnswer":{"@type":"Answer","text":"Find them deep and fish slow. Winter crappie bunch up tight on deep brush and channel edges, often 20 feet or more in big lakes. A few warm days will pull them shallow again. Our pick: the Buttermilk crappie jig."}},{"@type":"Question","name":"Do crappie always go deep in winter?","acceptedAnswer":{"@type":"Answer","text":"No. Check deep brush and channel edges, but look shallow too. Fish can hold high in the water or in a creek."}},{"@type":"Question","name":"How slow should I fish for winter crappie?","acceptedAnswer":{"@type":"Answer","text":"Hold the jig nearly still in front of the fish. If they do not bite, wait, then add a small shake."}},{"@type":"Question","name":"Can I catch winter crappie from the bank?","acceptedAnswer":{"@type":"Answer","text":"Yes. Try bridges, creek access and dam eddies, and fish a slip cork toward deeper water."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiedandfriedco.com/"},{"@type":"ListItem","position":2,"name":"Crappie guide","item":"https://tiedandfriedco.com/crappie/"},{"@type":"ListItem","position":3,"name":"Winter crappie","item":"https://tiedandfriedco.com/crappie/winter-crappie/"}]}]}</script>
 <!-- Cloudflare Web Analytics --><script>(function(){try{if(localStorage.getItem('tf_me'))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "e43ca5ca48354ad9935adc6833a29f79"}');document.head.appendChild(s)})();</script>
@@ -205,7 +209,7 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
         <p class="tfm-h">Shop jigs</p>
         <a href="/#build" data-nav="build">Build your own</a>
         <a href="/#recipes" data-nav="recipes">Our recipes</a>
-        <a href="/#box" data-nav="box">Jig packs</a>
+        <a href="/#box" data-nav="box">Bring home a mess</a>
         <a href="/recipe-of-the-month/">Recipe of the Month <em>New</em></a>
         <p class="tfm-h">Crappie fishing help</p>
         <a href="/crappie/">Crappie fishing guide</a>
@@ -272,6 +276,7 @@ window.addEventListener("hashchange",x)})();</script>
     <nav class="tfq" aria-label="Quick links">
       <a class="tfq-l" href="/#build" data-nav="build">Build your own</a>
       <a class="tfq-l" href="/#recipes" data-nav="recipes">Our recipes</a>
+      <a class="tfq-l tfq-m" href="/#box" data-nav="box">Bring home a mess</a>
       <a class="tfq-l tfq-x" href="/recipe-of-the-month/">Recipe of the Month</a>
       <a class="orderbtn" href="/#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a>
     </nav>

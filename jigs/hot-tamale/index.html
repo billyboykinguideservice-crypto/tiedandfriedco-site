@@ -190,6 +190,10 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
   .top .tfq .orderbtn{padding:0 12px;margin-left:0}
 }
 @media (max-width:350px){.top .brand .bt{font-size:21px}.top .brand svg{width:34px}.top .tfq .orderbtn{padding:0 9px;gap:5px}}
+
+/* Dec 12 2026: Bring home a mess in the top bar on computers (hidden first when space runs short) */
+@media (max-width:1140px){.tfq .tfq-x{display:none}}
+@media (max-width:1000px){.tfq .tfq-m{display:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tiedandfriedco.com/#org","name":"tied & fried co.","url":"https://tiedandfriedco.com/","logo":"https://tiedandfriedco.com/favicon.png","email":"hello@tiedandfriedco.com","sameAs":["https://www.facebook.com/profile.php?id=61597254127661","https://www.instagram.com/tiedandfriedco/","https://www.youtube.com/@tiedandfriedco","https://www.tiktok.com/@tiedandfriedco"]},{"@type":"Product","@id":"https://tiedandfriedco.com/jigs/hot-tamale/#product","name":"Hot Tamale crappie jig","url":"https://tiedandfriedco.com/jigs/hot-tamale/","image":["https://tiedandfriedco.com/img/jigs/hot-tamale-share.jpg","https://tiedandfriedco.com/img/jigs/hot-tamale.webp"],"description":"Hand-tied crappie hair jig. Disco red head, chartreuse 3-D eye, orange pearl chenille body, red over yellow marabou tail. Comes in 1/32, 1/16 or 1/8 oz.","sku":"TF-hot-tamale","brand":{"@type":"Brand","name":"tied & fried co."},"category":"Fishing Lures > Jigs","offers":{"@type":"Offer","url":"https://tiedandfriedco.com/jigs/hot-tamale/","priceCurrency":"USD","price":"4.00","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@id":"https://tiedandfriedco.com/#org"},"priceSpecification":[{"@type":"UnitPriceSpecification","price":"4.00","priceCurrency":"USD","eligibleQuantity":{"@type":"QuantitativeValue","minValue":1,"unitCode":"C62"}},{"@type":"UnitPriceSpecification","price":"3.75","priceCurrency":"USD","eligibleQuantity":{"@type":"QuantitativeValue","minValue":12,"unitCode":"C62"}},{"@type":"UnitPriceSpecification","price":"3.50","priceCurrency":"USD","eligibleQuantity":{"@type":"QuantitativeValue","minValue":24,"unitCode":"C62"}}],"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"6.95","currency":"USD"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"US"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":7,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":2,"maxValue":5,"unitCode":"DAY"}}}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiedandfriedco.com/"},{"@type":"ListItem","position":2,"name":"Jig recipes","item":"https://tiedandfriedco.com/jigs/"},{"@type":"ListItem","position":3,"name":"Hot Tamale","item":"https://tiedandfriedco.com/jigs/hot-tamale/"}]}]}</script>
 <!-- Cloudflare Web Analytics --><script>(function(){try{if(localStorage.getItem('tf_me'))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "e43ca5ca48354ad9935adc6833a29f79"}');document.head.appendChild(s)})();</script>
@@ -205,7 +209,7 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
         <p class="tfm-h">Shop jigs</p>
         <a href="/#build" data-nav="build">Build your own</a>
         <a href="/#recipes" data-nav="recipes">Our recipes</a>
-        <a href="/#box" data-nav="box">Jig packs</a>
+        <a href="/#box" data-nav="box">Bring home a mess</a>
         <a href="/recipe-of-the-month/">Recipe of the Month <em>New</em></a>
         <p class="tfm-h">Crappie fishing help</p>
         <a href="/crappie/">Crappie fishing guide</a>
@@ -272,6 +276,7 @@ window.addEventListener("hashchange",x)})();</script>
     <nav class="tfq" aria-label="Quick links">
       <a class="tfq-l" href="/#build" data-nav="build">Build your own</a>
       <a class="tfq-l" href="/#recipes" data-nav="recipes">Our recipes</a>
+      <a class="tfq-l tfq-m" href="/#box" data-nav="box">Bring home a mess</a>
       <a class="tfq-l tfq-x" href="/recipe-of-the-month/">Recipe of the Month</a>
       <a class="orderbtn" href="/#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a>
     </nav>
