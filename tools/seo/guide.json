@@ -98,12 +98,12 @@
   "who": "boat",
   "title": "Long line trolling for crappie",
   "q": "How do you long line troll jigs for crappie?",
-  "desc": "Long line trolling for crappie: two jigs per line on 6 lb fluorocarbon, 60 to 80 ft back at about 1.2 mph, plus a jig depth chart.",
-  "short": "Run two jigs per line, 60 to 80 ft behind the boat on 6 lb fluorocarbon, and pull them at about 1.2 mph. Depth comes from jig weight, speed, line size and how much line is out.",
+  "desc": "Long line trolling for crappie: one or two jigs per line on 6 lb fluorocarbon, 60 to 80 ft back at about 1.2 mph, plus a jig depth chart.",
+  "short": "Long lining gets your jigs way out away from the boat and running just above suspended fish. Run one or two jigs per line, 60 to 80 ft back on 6 lb fluorocarbon, at about 1.2 mph. Depth comes from jig weight, speed, line size and how much line is out.",
   "gear": [
    [
     "Rods",
-    "Staggered lengths so lines don't cross, like 8, 12, 16 and 20 ft."
+    "Same length or mixed lengths both work. Mixed lengths, like 8, 12, 16 and 20 ft, spread the jigs out so lines don't cross."
    ],
    [
     "Line",
@@ -111,11 +111,11 @@
    ],
    [
     "Jigs",
-    "Two jigs per line. Two 1/32s for shallow fish, two 1/16s or 1/8s to run deeper."
+    "One or two jigs per line. Two jigs run deeper than one of the same weight. 1/32s for shallow fish, 1/16s or 1/8s to run deeper."
    ],
    [
     "Double rig",
-    "Bottom jig on a 1 inch loop, top jig on a 3 to 4 inch loop so it rides clear."
+    "Running two? Bottom jig on a 1 inch loop, top jig on a 3 to 4 inch loop so it rides clear."
    ],
    [
     "Speed",
@@ -124,9 +124,9 @@
   ],
   "steps": [
    "Find fish on your graph and note how deep they are.",
-   "Pick your jig weight for that depth off the chart below.",
+   "Pick a jig weight and one or two jigs per line off the chart below so they run just above the fish. Crappie feed up.",
    "Cast each jig 60 to 80 ft back. Make every cast the same length so you can repeat what works.",
-   "Set rods in holders, longest on the outside.",
+   "Set rods in holders. If they're different lengths, put the longest on the outside.",
    "Pull at 1.2 mph and hold that speed.",
    "Make slow S turns. Outside rods speed up and rise, inside rods slow and drop. See which side gets bit.",
    "When a rod gets bit, copy its jig, length and side on the other rods."
@@ -150,6 +150,10 @@
    [
     "What speed do you long line for crappie?",
     "Start at 1.2 mph. Slow toward 0.8 or 0.9 if they're not hitting hard. Faster than 1.5 mph is mostly for crankbaits."
+   ],
+   [
+    "Should I run one jig or two when long lining?",
+    "Either works. Two jigs run deeper and cover more of the water column. One jig runs higher and tangles less."
    ],
    [
     "How deep are you long lining in October?",
