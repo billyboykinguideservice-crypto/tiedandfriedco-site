@@ -241,7 +241,6 @@
     ],
     "tips": [
      "Every 0.2 mph faster raises your jigs about 1 to 2 ft. Slower drops them.",
-     "On a turn, outside rods speed up and rise. Inside rods slow down and drop.",
      "Fluorocarbon sinks, so it runs a touch deeper than mono at the same speed."
     ]
    }
@@ -292,7 +291,6 @@
    "Use two colors of high-vis line on alternating rods so tangles are easy to sort."
   ],
   "boat": [
-   "Need to go shallower or deeper? Change the line out, not the bait.",
    "Pushing cranks off the front? Put a 2 to 3 oz weight about 2 to 3 ft above the bait.",
    "If the bite is slow, run baits 3 to 5 ft above the fish. Crappie look up."
   ],
@@ -304,9 +302,7 @@
   ],
   "mistakes": [
    "Guessing at line out. Without a counter you can't repeat what worked.",
-   "Dragging bottom. Crappie sit above the bottom more often than on it.",
-   "Mono when braid would dive deeper with less line.",
-   "Running a mix of crankbait sizes. One size and a line counter keep it simple."
+   "Dragging bottom. Crappie sit above the bottom more often than on it."
   ],
   "faq": [
    [
@@ -434,23 +430,20 @@
    "Find fish. On brush, stumps and timber with sonar or a map, or roaming fish on LiveScope.",
    "Ease in quiet and get within a rod length.",
    "Drop the jig straight down and stop it just above the brush or the fish.",
-   "Hold it still. For action, tap the rod with your finger instead of popping the tip.",
+   "Hold it still. For action, give the rod 3 firm taps with your pointer finger instead of popping the tip. Crappie hate a bait that drops after they look up at it.",
    "Set the hook on a tick, slack line, or a fish lunging on the screen.",
    "Lift the fish up and away from the brush fast so you don't spook the rest."
   ],
   "boat": [
-   "Want some action? Give the rod 3 firm taps with the pointer finger of the hand holding it, instead of popping the tip. Crappie jigs are small and only need a little vibration. Crappie hate a bait that drops after they turn up to look at it.",
    "Face into the wind and hold with the trolling motor or spot lock.",
    "Fish hitting the weight instead of the jig? Move the weight farther up.",
    "Work the whole pile slowly. Fish sit on different sides and depths.",
-   "Fish suspended in open water and no LiveScope? Troll or spider rig instead.",
    "Keep your shadow off the fish."
   ],
   "bank": [],
   "when": [
    "Fish on brush, stumps and timber. Works with or without LiveScope.",
-   "Roaming fish in open water. Most people chase those with LiveScope.",
-   "Calm days: skip the extra weight and let a light jig fall natural."
+   "Roaming fish in open water. Most people chase those with LiveScope."
   ],
   "mistakes": [
    "Jigging up and down like you're bass fishing. Crappie want it still.",
@@ -468,7 +461,7 @@
    ],
    [
     "Where do I put the sinker?",
-    "About 12 to 20 inches above the jig, pinned with 2 or 3 bobber stops on each side. If fish hit the weight, move it farther up. Without LiveScope, skip the weight or use one split shot so you can feel the bite."
+    "About 14 to 18 inches above the jig, pinned with 2 or 3 bobber stops on each side. If fish hit the weight, move it farther up. Without LiveScope, skip the weight or use one split shot so you can feel the bite."
    ],
    [
     "What did everyone do before LiveScope?",
@@ -575,7 +568,7 @@
    ],
    [
     "Line",
-    "6 to 8 lb fluorocarbon. 10 lb around heavy brush. Mono below 40°F."
+    "6 lb fluorocarbon. 10 to 12 lb around heavy brush. Mono below 40°F."
    ],
    [
     "Jig",
@@ -643,7 +636,7 @@
    ],
    [
     "Line",
-    "6 lb high-vis line. Easier to shoot than braid and you can see bites."
+    "6 lb high-vis fluorocarbon. Shoots smoother than braid and you can see bites."
    ],
    [
     "Jig",
@@ -828,7 +821,7 @@
   "steps": [
    "Rig it: bobber stop cinched tight, bead, cork, then a weighted swivel and a 12 inch leader.",
    "Pick a spot with deeper water close: bridge pillars, creek holes, piers, dams and banks by a channel.",
-   "Set the stop at the fish's depth or a little above. Not sure? Try 2 ft on spring banks, 5 to 6 ft at bridges before the spawn and deeper in winter creek holes.",
+   "Set the stop at the fish's depth or a little above. Not sure? Try 1 1/2 to 2 ft on spring banks, 5 to 6 ft at bridges before the spawn and deeper in winter creek holes.",
    "Cast past the cover and bring the cork back across it. Around pillars, walk it back with slow, steady pops.",
    "Watch the cork. It may pop, sit still, then go under, or just lay flat. Reel up slack and set the hook.",
    "No bites? Go a foot deeper or a foot shallower before you move."
@@ -850,8 +843,7 @@
   ],
   "mistakes": [
    "A bobber stop that slips. Cinch it tight.",
-   "Setting the bait below the fish. Crappie look up.",
-   "Walking right up on shallow fish in clear water."
+   "Setting the bait below the fish. Crappie look up."
   ],
   "faq": [
    [
@@ -886,7 +878,7 @@
    ],
    [
     "Line",
-    "6 lb. Go heavier around rough brush."
+    "6 lb fluorocarbon. Go heavier around rough brush. Mono below 40°F."
    ],
    [
     "Jig",
@@ -899,7 +891,7 @@
   ],
   "steps": [
    "Stay 25 to 40 ft back from the brush or the fish.",
-   "Cast 5 to 10 ft past them.",
+   "Cast past the brush or the fish.",
    "Count it down. A 1/16 oz jig falls about a foot a second.",
    "Start reeling when it's just above the fish or the top of the brush.",
    "Swim it back slow and level over the cover.",
@@ -967,7 +959,6 @@
     ],
     "tips": [
      "On a drop-off, go a count deeper each cast till you find them, then stay there.",
-     "Need it deeper or fighting wind? Go up in jig weight. Don't add an egg sinker.",
      "Work a dock from the outside in, a few casts from each spot.",
      "Watch your line. A jump or slack line is a bite, so set the hook even without a tap.",
      "Wind bowing your line? Let it fall with the bail open, then take up slack.",
@@ -985,7 +976,7 @@
      ],
      [
       "Weight",
-      "No egg sinker. Go up in jig weight for deep fish or wind, and let it fall on a slack line with the bail open."
+      "No egg sinker. Go up in jig weight for deep fish or wind."
      ],
      [
       "Screen",
@@ -1052,7 +1043,6 @@
    "Jig weight and color matter equally when casting. Get both the fall and the color right.",
    "Spring spawners: cast right to the bank, let the jig sink and slow-roll it back.",
    "Fish won't chase? Slow down, go to a smaller jig or put a cork on it.",
-   "Steady retrieve quit working? Bring it over the fish and let it fall on them.",
    "Below a running dam, cast as far as you can to the eddies, about 10 to 12 ft deep.",
    "Fish along docks and piers, and behind docks in clear water.",
    "Keep your shadow off the fish."
@@ -1237,7 +1227,7 @@
    "Above 80°F: summer pattern. Crankbaits and night fishing. Fish above the thermocline."
   ],
   "boat": [
-   "Around 43°F, pull jigs slow, about 0.5 mph, with tiny 1/64 oz jigs.",
+   "Around 43°F, spider rig slow, about 0.5 mph or less, with tiny 1/64 oz jigs.",
    "In the 60s in fall, crappie feed hard on shad. Fish the edges of the bait schools."
   ],
   "bank": [
@@ -1356,7 +1346,7 @@
    ],
    [
     "Minnow rig",
-    "Slip bobber, split shot, gold hook and a live minnow."
+    "Slip cork, weighted swivel, 12 inch mono leader, gold hook and a live minnow."
    ]
   ],
   "steps": [
@@ -1429,7 +1419,7 @@
    ],
    [
     "Corks",
-    "6 lb fluorocarbon. Mono below 40°F."
+    "10 lb braid main line with a 12 inch, 12 lb mono leader. Stops cinch tighter on braid."
    ]
   ],
   "steps": [
@@ -1460,7 +1450,7 @@
   "faq": [
    [
     "Mono, braid or fluoro for crappie?",
-    "Fluoro for almost everything. 15 lb braid for pulling crankbaits. Mono when it's below 40°F."
+    "Fluoro for almost everything. 15 lb braid for pulling crankbaits, 10 lb braid on a slip cork. Mono when it's below 40°F."
    ],
    [
     "Why fluorocarbon over mono?",
@@ -1532,7 +1522,7 @@
   "mistakes": [
    "Too heavy in shallow water. It hangs up and falls too fast.",
    "Too light in wind. You can't tell where it is.",
-   "Never changing size when fish follow and won't eat."
+   "Never changing size when fish ignore it. Wrong jig weight is often why."
   ],
   "faq": [
    [
@@ -1567,7 +1557,7 @@
    ],
    [
     "Minnow rig",
-    "Slip bobber, split shot, gold hook and a live minnow on 6 lb line."
+    "Slip cork, weighted swivel, 12 inch mono leader, gold hook and a live minnow."
    ],
    [
     "Minnow hook",
@@ -1576,7 +1566,7 @@
   ],
   "steps": [
    "Start with a jig when fish are biting. You cover more water and don't have to rebait.",
-   "If they follow but won't eat, change the size, color or speed.",
+   "If they follow but won't eat, change color or speed. No reaction at all? Change jig weight.",
    "Still nothing? Try a minnow.",
    "If they won't chase, hold a minnow still under a slip cork.",
    "If the school won't eat either, move on."
