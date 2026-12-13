@@ -69,9 +69,15 @@ const shop = await page.evaluate(async () => {
     // share picture: 1200x630, top of the render (the jig), no stretching
     const s = document.createElement("canvas"); s.width = 1200; s.height = 630;
     const sh = c.width * 630 / 1200; s.getContext("2d").drawImage(c, 0, 0, c.width, sh, 0, 0, 1200, 630);
+    // feed picture (Billy, Dec 13 2026): 1000x1000 square, whole jig + logo, photo edges faded into the stone color
+    const f = document.createElement("canvas"); f.width = f.height = 1000; const g = f.getContext("2d"), BG = "rgb(229,224,220)";
+    g.fillStyle = BG; g.fillRect(0, 0, 1000, 1000);
+    const cw = c.width * 0.97, dh = Math.round(c.height * 1000 / cw), y0 = Math.round((1000 - dh) / 2);
+    g.drawImage(c, 0, 0, cw, c.height, 0, y0, 1000, dh);
+    for (const [ya, yb] of [[y0, y0 + 70], [y0 + dh, y0 + dh - 70]]){ const gr = g.createLinearGradient(0, ya, 0, yb); gr.addColorStop(0, BG); gr.addColorStop(1, "rgba(229,224,220,0)"); g.fillStyle = gr; g.fillRect(0, Math.min(ya, yb), 1000, 70); }
     const pick = o => o && { name: o.name, brand: o.brand, mat: o.mat, fin: o.fin, label: o.label, hook: o.hook };
     out.push({ name: ps.name, note: ps.note || "", r: ps.r, p: { w: pick(q.w), head: pick(q.head), eye: pick(q.eye), body: pick(q.body), top: pick(q.top), bottom: pick(q.bottom) },
-      webp: a.toDataURL("image/webp", 0.82), share: s.toDataURL("image/jpeg", 0.82), iw: w, ih: h });
+      webp: a.toDataURL("image/webp", 0.82), share: s.toDataURL("image/jpeg", 0.82), feed: f.toDataURL("image/jpeg", 0.86), iw: w, ih: h });
   }
   return { recipes: out, faq: __seo.F, shop: JSON.parse(JSON.stringify(__seo.S)) };
 });
@@ -221,6 +227,7 @@ fs.rmSync(path.join(ROOT, "jigs"), { recursive: true, force: true });
 for (const x of recipes){
   write(`img/jigs/${x.slug}.webp`, Buffer.from(x.webp.split(",")[1], "base64"));
   write(`img/jigs/${x.slug}-share.jpg`, Buffer.from(x.share.split(",")[1], "base64"));
+  write(`img/jigs/${x.slug}-square.jpg`, Buffer.from(x.feed.split(",")[1], "base64"));
   const url = `${SITE}/jigs/${x.slug}/`, img = `${SITE}/img/jigs/${x.slug}-share.jpg`;
   const title = `${x.name} Crappie Jig | ${BRAND}`;
   const desc = `${x.name} crappie jig: ${x.w.head} head, ${x.w.tailShort} tail. Hand-tied in ${SIZES}. From ${money(low)} a jig.`;
@@ -403,7 +410,7 @@ const GTITLE = Object.fromEntries([...CONDS, ...GUIDE].map(x => [x.slug, x.title
   const best = n => BEST_FOR[n] ? BEST_FOR[n].split(/(?<=\.) /)[0] : "";   // first sentence only (rest uses our color names)
   const hd = s => s.replace(/^candy (.*) candy$/, "$1 candy");
   const items = recipes.map(x => ({
-    id: "TF-" + x.slug, title: `${x.name} hand-tied crappie jigs, ${PACK_N}-pack`, url: `${SITE}/jigs/${x.slug}/`, img: `${SITE}/img/jigs/${x.slug}-share.jpg`,
+    id: "TF-" + x.slug, title: `${x.name} hand-tied crappie jigs, ${PACK_N}-pack`, url: `${SITE}/jigs/${x.slug}/`, img: `${SITE}/img/jigs/${x.slug}-square.jpg`,
     desc: `Hand-tied crappie hair jig. ${cap(x.w.head)} head, ${x.w.eye}, ${x.w.body} body, ${x.w.tail} tail. Comes in ${SIZES}.` +
       (best(x.name) ? ` Best for: ${best(x.name)}` : "") + ` Pack of ${PACK_N} jigs, same color, pick your size.`
   }));
