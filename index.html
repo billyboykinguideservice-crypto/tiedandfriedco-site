@@ -2392,7 +2392,7 @@ function renderHome(){
 
     '<section id="packs"><div class="wrap"><div class="kick">Pick your plate</div><h2 class="h2">The more you buy, the better the price</h2><div class="plates">' +
       tiers.map(function(t, k){
-        return '<a class="plate' + (k === tiers.length - 1 ? ' best' : '') + '" href="#box" data-boxsize="' + Math.max(t.min, 6) + '"><div class="lbl">' + lbl[k] + '</div><h3>' + esc(t.pack) + '</h3><div class="n">' + rng(k) + '</div><div class="p">' + money(t.cents) + '<small>a jig</small></div><span class="go">Fill a box &rarr;</span></a>';
+        return '<a class="plate' + (k === tiers.length - 1 ? ' best' : '') + '" href="#box" data-boxsize="' + Math.max(t.min, SHOP.minOrder) + '"><div class="lbl">' + lbl[k] + '</div><h3>' + esc(t.pack) + '</h3><div class="n">' + rng(k) + '</div><div class="p">' + money(t.cents) + '<small>a jig</small></div><span class="go">Fill a box &rarr;</span></a>';
       }).join("") +
       '</div><p class="fine">Free shipping when your jigs come to ' + dollars(SHOP.freeShipCents) + ' or more. Otherwise it\'s ' + money(SHOP.shippingCents) + ' tracked.</p></div></section>' +
 
@@ -3137,7 +3137,7 @@ function boxBrand(r){   // the logo on the grey backdrop wears the picked row's 
   return '<div class="bx-brand" aria-hidden="true"><div class="lg">' + (li ? '<img src="' + li.src + '" alt="">' : '') + '</div><div class="wm">tied &amp; fried co.<small>we tie \'em. you fry \'em.</small></div></div>';
 }
 function boxName(r){ return !r ? "Empty" : (recipeName(r) || "Your custom jig"); }
-function boxPackName(){ return BOX.size > 24 ? "Family Reunion" : BOX.size >= 24 ? "Fryer Filler" : BOX.size >= 12 ? "Second Helping" : "Taste Test"; }
+function boxPackName(){ return BOX.size > 24 ? "Family Reunion" : BOX.size >= 24 ? "Fryer Filler" : BOX.size >= 12 ? "Second Helping" : BOX.size >= 6 ? "Taste Test" : "First Bite"; }
 function boxOpen(){ return BOX.groups.filter(function(g){ return !g.r; }).length; }
 var GHOST = null;
 function ghostJigs(){ if (!GHOST && ASSET){ var x = boxJig(PRESETS[0].r); GHOST = x.replace('<img ', '<img class="gh" '); } return GHOST ? GHOST + GHOST + GHOST : ""; }
@@ -3177,6 +3177,7 @@ function renderBox(){
       (BOX.empty ? 'Your box starts empty. Tap a row, build your jig, and we tie 3 of it. The box fills up as you go.'
                  : 'We filled it with our recipes, 3 of each. Keep it as is, or tap any row of 3 to swap it out or change the colors.') + '</p></div>' +
     '<div class="bx-sizes" role="group" aria-label="Box size">' +
+      '<button type="button" data-box="size:3" aria-pressed="' + (n === 3) + '">First Bite &middot; 3 jigs</button>' +   // Billy, Dec 13 2026: 3 jigs is an order
       '<button type="button" data-box="size:6" aria-pressed="' + (n === 6) + '">Taste Test &middot; 6 jigs</button>' +
       '<button type="button" data-box="size:12" aria-pressed="' + (n === 12) + '">Second Helping &middot; 12 jigs</button>' +
       '<button type="button" data-box="size:24" aria-pressed="' + (n === 24) + '">Fryer Filler &middot; 24 jigs</button>' +
