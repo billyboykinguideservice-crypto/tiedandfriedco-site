@@ -98,6 +98,7 @@ const S = shop.shop;
 const tiers = S.priceTiers.slice().sort((a, b) => a.min - b.min);         // 1, 12, 24
 const low = Math.min(...tiers.map(t => t.cents)), high = Math.max(...tiers.map(t => t.cents));
 const priceLine = tiers.map((t, i) => i === 0 ? money(t.cents) + " a jig" : money(t.cents) + " at " + t.min + "+").join(", ");
+const PACK_N = Math.max(S.minOrder, S.minPerDesign);   // smallest order you can check out (3 jigs, Dec 13 2026)
 const SIZES = "1/32, 1/16 or 1/8 oz";
 const today = new Date().toISOString().slice(0, 10);
 /* Dec 11 2026 (owner): every visible color word is our brand name + the material, never plain or Barlow's color words */
@@ -228,8 +229,7 @@ for (const x of recipes){
     { "@type": "Product", "@id": url + "#product", name: `${x.name} crappie jig`, url, image: [img, `${SITE}/img/jigs/${x.slug}.webp`],
       description: `Hand-tied crappie hair jig. ${cap(x.w.head)} head, ${x.w.eye}, ${x.w.body} body, ${x.w.tail} tail. Comes in ${SIZES}.`,
       sku: "TF-" + x.slug, brand: { "@type": "Brand", name: BRAND }, category: "Fishing Lures > Jigs",
-      offers: { "@type": "Offer", url, priceCurrency: "USD", price: (high / 100).toFixed(2), availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": SITE + "/#org" },
-        priceSpecification: tiers.map(t => ({ "@type": "UnitPriceSpecification", price: (t.cents / 100).toFixed(2), priceCurrency: "USD", eligibleQuantity: { "@type": "QuantitativeValue", minValue: t.min, unitCode: "C62" } })),
+      offers: { "@type": "Offer", url, priceCurrency: "USD", price: (PACK_N * high / 100).toFixed(2), eligibleQuantity: { "@type": "QuantitativeValue", value: PACK_N, unitCode: "C62" }, availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": SITE + "/#org" },
         shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: (S.shippingCents / 100).toFixed(2), currency: "USD" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
           deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 7, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" } } } } },
     crumbsLD([["Home", SITE + "/"], ["Jig recipes", SITE + "/jigs/"], [x.name, url]])];
@@ -240,8 +240,8 @@ for (const x of recipes){
 <h1>${esc(x.name)}</h1>
 <p class="lead">${esc(x.b.head)} head, ${esc(x.b.body)} body and a ${esc(x.b.tail)} tail. Tied by hand.</p>
 ${BEST_FOR[x.name] ? `<p class="small"><b>Best for:</b> ${esc(BEST_FOR[x.name])} <a href="/crappie-jig-colors/">How we pick colors</a></p>` : ""}
-<p class="price">${priceLine}</p>
-<p class="small">${SHOP_LINE()}</p>
+<p class="price">${PACK_N} jigs for ${money(PACK_N * high)}</p>
+<p class="small">${cap(priceLine)}. ${SHOP_LINE()}</p>
 <div class="btns"><a class="bigbtn" href="/#recipes">Order ${esc(x.name)}</a><a class="link" href="/#build">Change the colors</a></div>
 <dl class="spec">
 <dt>Head</dt><dd>${esc(x.b.head)}</dd>
@@ -399,13 +399,13 @@ const GTITLE = Object.fromEntries([...CONDS, ...GUIDE].map(x => [x.slug, x.title
 
 /* ---------- 4d. product feeds for ChatGPT (Business Hub) and Google Merchant Center, plus llms.txt (Dec 12 2026) ---------- */
 {
-  const one = (high / 100).toFixed(2);
+  const one = (PACK_N * high / 100).toFixed(2);   // Billy, Dec 13 2026: list a 3-pack at $12, the smallest order you can check out
   const best = n => BEST_FOR[n] ? BEST_FOR[n].split(/(?<=\.) /)[0] : "";   // first sentence only (rest uses our color names)
   const hd = s => s.replace(/^candy (.*) candy$/, "$1 candy");
   const items = recipes.map(x => ({
-    id: "TF-" + x.slug, title: `${x.name} hand-tied crappie jig`, url: `${SITE}/jigs/${x.slug}/`, img: `${SITE}/img/jigs/${x.slug}-share.jpg`,
+    id: "TF-" + x.slug, title: `${x.name} hand-tied crappie jigs, ${PACK_N}-pack`, url: `${SITE}/jigs/${x.slug}/`, img: `${SITE}/img/jigs/${x.slug}-share.jpg`,
     desc: `Hand-tied crappie hair jig. ${cap(x.w.head)} head, ${x.w.eye}, ${x.w.body} body, ${x.w.tail} tail. Comes in ${SIZES}.` +
-      (best(x.name) ? ` Best for: ${best(x.name)}` : "") + ` ${cap(priceLine)}. Orders start at ${Math.max(S.minOrder, S.minPerDesign)} jigs.`
+      (best(x.name) ? ` Best for: ${best(x.name)}` : "") + ` Pack of ${PACK_N} jigs, same color, pick your size.`
   }));
   // ChatGPT: JSONL, OpenAI product feed schema (stable), discovery fields only
   write("feeds/chatgpt-products.jsonl", items.map(i => JSON.stringify({ item_id: i.id, title: i.title, description: i.desc, url: i.url,
@@ -426,6 +426,7 @@ ${items.map(i => `<item>
 <g:image_link>${esc(i.img)}</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:price>${one} USD</g:price>
+<g:multipack>${PACK_N}</g:multipack>
 <g:brand>${esc(BRAND)}</g:brand>
 <g:condition>new</g:condition>
 <g:identifier_exists>no</g:identifier_exists>
