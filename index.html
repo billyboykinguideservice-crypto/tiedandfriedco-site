@@ -1278,7 +1278,7 @@ var SHOP = {
   leadTimeDays: 7,
   shipPromise: "3-7 days",   // what customers are told (owner 2026-12-04)
   minPerDesign: 3,          // fewest jigs of one recipe
-  minOrder: 6,              // fewest jigs in an order
+  minOrder: 3,              // fewest jigs in an order (Billy, Dec 12 2026: 3, was 6)
   shippingCents: 695,       // flat tracked shipping
   freeShipCents: 10000,     // orders with $100+ of jigs ship free (owner, 2026-11-20 8:30 pm)
   priceTiers: [             // price per jig by total jigs in the order (owner 2026-11-20 8:30 pm, Dennis at $1.00 a jig; see 07 Products\tied-and-fried-co_Pricing-Model.xlsx)
@@ -2330,6 +2330,7 @@ var FAQ = [
   ["How long until my jigs ship?", "Every jig is tied by hand after you order. Most orders ship in 3-7 days, and we email you a tracking number."],
   ["What sizes do you tie?", "1/32 oz (#6 hook), 1/16 oz (#4 hook) and 1/8 oz (#2 hook). Every recipe and every custom jig comes in any of the three sizes; just pick one."],
   ["How do I pay?", "On a secure checkout page: card, Apple Pay, Google Pay or Cash App. We never see your card number."],
+  ["Is there a minimum order?", "Just 3 jigs of one recipe. Mix and match as many recipes as you want, 3 of each."],
   ["Where do you ship?", "Anywhere in the US except Maine, Massachusetts and New Hampshire, which don't allow small lead jigs."],
   ["What if something's wrong with my order?", "Email us within 14 days with a photo and we'll re-tie them or refund you, your pick."]
 ];
@@ -2386,12 +2387,12 @@ function renderHome(){
           (FAVS[sl] ? ' <span class="tag">' + FAVS[sl] + '</span>' : '') + (ok ? '' : ' <span class="tag">Sold out</span>') +
           '</h4><span class="dots"></span><span class="price">' + money(tiers[0].cents).replace(".00", "") + '</span></div><p>' + esc(fryColors(ps)) + '</p></div></a>';
       }).join("") +
-      '</div><div class="board-foot"><p>Mix and match. Order at least ' + SHOP.minPerDesign + ' of a recipe and ' + SHOP.minOrder + ' jigs total.</p><a class="btn lime" href="#recipes">Order up</a></div><p class="board-help">Not sure what to throw? <a href="/crappie-jig-colors/">Tell us what it\'s like out there</a> and we\'ll pick one.</p></div>' +
+      '</div><div class="board-foot"><p>Mix and match. ' + (SHOP.minOrder > SHOP.minPerDesign ? 'Order at least ' + SHOP.minPerDesign + ' of a recipe and ' + SHOP.minOrder + ' jigs total.' : 'Orders start at ' + SHOP.minPerDesign + ' jigs of a recipe.') + '</p><a class="btn lime" href="#recipes">Order up</a></div><p class="board-help">Not sure what to throw? <a href="/crappie-jig-colors/">Tell us what it\'s like out there</a> and we\'ll pick one.</p></div>' +
     '</div></section>' +
 
     '<section id="packs"><div class="wrap"><div class="kick">Pick your plate</div><h2 class="h2">The more you buy, the better the price</h2><div class="plates">' +
       tiers.map(function(t, k){
-        return '<a class="plate' + (k === tiers.length - 1 ? ' best' : '') + '" href="#box" data-boxsize="' + Math.max(t.min, SHOP.minOrder) + '"><div class="lbl">' + lbl[k] + '</div><h3>' + esc(t.pack) + '</h3><div class="n">' + rng(k) + '</div><div class="p">' + money(t.cents) + '<small>a jig</small></div><span class="go">Fill a box &rarr;</span></a>';
+        return '<a class="plate' + (k === tiers.length - 1 ? ' best' : '') + '" href="#box" data-boxsize="' + Math.max(t.min, 6) + '"><div class="lbl">' + lbl[k] + '</div><h3>' + esc(t.pack) + '</h3><div class="n">' + rng(k) + '</div><div class="p">' + money(t.cents) + '<small>a jig</small></div><span class="go">Fill a box &rarr;</span></a>';
       }).join("") +
       '</div><p class="fine">Free shipping when your jigs come to ' + dollars(SHOP.freeShipCents) + ' or more. Otherwise it\'s ' + money(SHOP.shippingCents) + ' tracked.</p></div></section>' +
 
@@ -2424,7 +2425,7 @@ function renderRecipes(){
   var el = $("#view-recipes");
   el.innerHTML =
     '<section class="hm sec rpage"><h1 class="h2 xl">Our favorite recipes</h1>' +
-      '<p class="sub big">Pick a size and how many, then tap <b>Add to cart</b>. At least ' + SHOP.minPerDesign + ' of a recipe; orders start at ' + SHOP.minOrder + ' jigs, so mix and match.</p>' +
+      '<p class="sub big">Pick a size and how many, then tap <b>Add to cart</b>. ' + (SHOP.minOrder > SHOP.minPerDesign ? 'At least ' + SHOP.minPerDesign + ' of a recipe; orders start at ' + SHOP.minOrder + ' jigs, so mix and match.' : 'Orders start at ' + SHOP.minPerDesign + ' jigs of a recipe. Mix and match all you want.') + '</p>' +
       '<div class="rgrid2">' + (state.rOrder || shuffled(PRESETS.length)).map(function(i){ var ps = PRESETS[i]; return ps && recipeOK(recipeWith(i)) ? homeRecipeCard(ps, i) : ""; }).join("") + '</div>' +
       '<div class="rown"><p class="big">Rather pick every color yourself?</p><a class="bigbtn xl alt" href="#build">Build your own jig</a></div>' +
     '</section>';
