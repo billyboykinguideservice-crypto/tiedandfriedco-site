@@ -2279,6 +2279,8 @@ function randomRecipeIndex(){
 }
 
 /* ============================ home (v5) ============================ */
+/* owner, Dec 12 2026: crew favorites, shown as tags on the home menu board */
+var FAVS = { "ds-sweet-tea": "Dennis's pick", "pickled-pigs-feet": "Billy's favorite", "cotton-candy": "Taylor's favorite", "strawberry-shortcake": "Betty's favorite" };
 var HOME_ANCHORS = ["menu", "club", "how", "lines", "packs", "about", "crew", "reviews", "faq"];
 /* owner, Dec 10 2026: reviews. Add real reviews only, newest first. connection: "" or e.g. "Friend of the shop" (FTC: insiders disclose). Post every genuine review, good or bad. */
 var REVIEW_URL = "https://www.facebook.com/profile.php?id=61597254127661&sk=reviews";
@@ -2373,7 +2375,7 @@ function renderHome(){
       PRESETS.map(function(ps, i){
         var sl = fryslug(ps.name), ok = recipeOK(recipeWith(i));
         return '<a class="item" href="/jigs/' + sl + '/">' + jigIMG(ps.r) + '<div><div class="row"><h4>' + esc(ps.name) +
-          (sl === "ds-sweet-tea" ? ' <span class="tag">Dennis\'s pick</span>' : '') + (ok ? '' : ' <span class="tag">Sold out</span>') +
+          (FAVS[sl] ? ' <span class="tag">' + FAVS[sl] + '</span>' : '') + (ok ? '' : ' <span class="tag">Sold out</span>') +
           '</h4><span class="dots"></span><span class="price">' + money(tiers[0].cents).replace(".00", "") + '</span></div><p>' + esc(fryColors(ps)) + '</p></div></a>';
       }).join("") +
       '</div><div class="board-foot"><p>Mix and match. Order at least ' + SHOP.minPerDesign + ' of a recipe and ' + SHOP.minOrder + ' jigs total.</p><a class="btn lime" href="#recipes">Order up</a></div><p class="board-help">Not sure what to throw? <a href="/crappie-jig-colors/">Tell us what it\'s like out there</a> and we\'ll pick one.</p></div>' +
