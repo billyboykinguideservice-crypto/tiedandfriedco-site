@@ -7,7 +7,7 @@
 <div><div class="row"><label for="wt">Jig weight</label><span id="wtv"></span></div>
 <input id="wt" type="range" min="0" max="6" step="1" value="2"><div class="ticks"><span>1/32 oz</span><span>1/16</span><span>1/8</span><span>1/4 oz</span></div></div>
 <label class="chk"><input id="two" type="checkbox" checked> Two jigs on the line</label>
-<p class="small" id="mixn">With two jigs, the in-between steps mix weights, like a 1/16 on top and a 1/8 on the bottom.</p>
+<p class="small" id="mixn">With two jigs, the in-between steps mix weights, like a 1/8 on top and a 1/16 on the bottom. The heavier jig goes on top.</p>
 </div>
 <p class="small">Starting points, not promises. Current, wind and how much line is out change it, so check your graph. Not to scale front to back.</p>
 </div>
@@ -37,7 +37,7 @@ const SY=150,PX=25,D=f=>SY+f*PX;
 const h=v=>Math.round(v*2)/2, SH=["1/32","1/16","1/8","1/4"];
 const pair=w=>[Math.floor(w/2),Math.ceil(w/2)];
 const rng=(dbl,w,s)=>{if(!dbl)return ONE[w][s];const [l,u]=pair(w);return l===u?TWO[l][s]:[h((TWO[l][s][0]+TWO[u][s][0])/2),h((TWO[l][s][1]+TWO[u][s][1])/2)];};
-const wname=(dbl,w)=>{if(!dbl)return W[w];const [l,u]=pair(w);return l===u?W[l]:SH[l]+" top, "+SH[u]+" bottom";};
+const wname=(dbl,w)=>{if(!dbl)return W[w];const [l,u]=pair(w);return l===u?W[l]:SH[u]+" top, "+SH[l]+" bottom";};
 const ft=v=>Number.isInteger(v)?v:v.toFixed(1);
 const jig=(x,y,k,hollow)=>`<circle cx="${x}" cy="${y}" r="${9*k}" fill="${hollow?'#fff':'#1A1A1A'}" stroke-width="3"/><path d="M${x+7*k},${y-2} q${20*k},-4 ${38*k},6 M${x+7*k},${y+2} q${20*k},4 ${38*k},9 M${x+7*k},${y} l${34*k},8" stroke-width="3"/>`;
 function draw(){
@@ -58,12 +58,12 @@ function draw(){
   o+=`<path d="M${bx+20},${SY-90} l-60,0 m14,-12 l-14,12 l14,12" stroke-width="4" transform="translate(40,0)"/><text x="${bx+30}" y="${SY-110}" font-size="22" font-weight="700" fill="#1A1A1A" stroke="none">${S[s].toFixed(1)} mph</text>`;
   // range box + line + jigs
   const jx=900,jy=D(m);
-  o+=`<rect x="${jx-46}" y="${D(a)-14}" width="96" height="${Math.max((b-a)*PX,0)+28}" rx="12" fill="#B6E51E" stroke="none" opacity=".55"/>`;
   const ex=dbl?jx-58:jx-4,ey=dbl?jy-36:jy;
+  {const y0=Math.min(D(a),ey-6)-14,y1=Math.max(D(b),jy+12)+14,x0=dbl?ex-26:jx-46;o+=`<rect x="${x0}" y="${y0}" width="${jx+50-x0}" height="${y1-y0}" rx="12" fill="#B6E51E" stroke="none" opacity=".55"/>`;}
   o+=`<path d="M${tx},${ty} Q${tx+60},${SY-4} ${tx+110},${SY} Q${(tx+110+ex)/2},${SY+(ey-SY)*0.35} ${ex},${ey}" stroke-width="2.5"/>`;
   if(dbl)o+=`<line x1="${ex}" y1="${ey}" x2="${jx-8}" y2="${jy+2}" stroke-width="2.5"/>`+jig(ex+6,ey+6,.85)+jig(jx,jy+6,.95);
   else o+=jig(jx,jy,.95);
-  o+=`<text x="${jx+60}" y="${jy+10}" font-size="26" font-weight="700" fill="#1A1A1A" stroke="none">${dbl&&w%2?SH[pair(w)[0]]+" + "+SH[pair(w)[1]]:wname(dbl,w)}</text>`;
+  o+=`<text x="${jx+60}" y="${jy+10}" font-size="26" font-weight="700" fill="#1A1A1A" stroke="none">${dbl&&w%2?SH[pair(w)[1]]+" + "+SH[pair(w)[0]]:wname(dbl,w)}</text>`;
   pic.innerHTML=`<g fill="none" stroke="#1A1A1A" stroke-linecap="round" stroke-linejoin="round" font-family="Barlow, Arial, sans-serif">${o}</g>`;
   document.getElementById('spdv').textContent=S[s].toFixed(1)+' mph';
   document.getElementById('wtv').textContent=wname(dbl,w);
