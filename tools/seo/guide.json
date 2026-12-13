@@ -694,52 +694,66 @@
   "who": "boat",
   "title": "Slip cork for crappie from a boat",
   "q": "How do you fish a slip cork for crappie from a boat?",
-  "desc": "Slip cork for crappie from a boat: set the stop at the fish's depth, match the cork to your jig and let it sit still in front of them.",
-  "short": "Set a bobber stop at the fish's depth, cast past them and let the jig or minnow sit right in front of them. It's the best way to hold a bait still for slow fish.",
+  "desc": "Slip cork for crappie from a boat: braid, a 1/4 oz weighted swivel and a 12 inch leader. Set it just over the brush and cast past it.",
+  "short": "Set the stop so your bait rides just above the brush, cast past it, then let it sit or pop it back across. Braid, a weighted swivel and a short leader make it easy to fish deep.",
   "gear": [
    [
-    "Line",
-    "6 lb fluorocarbon. Mono below 40°F."
+    "Rod",
+    "An 8 ft rod. Long enough to cast and set the hook, short enough to handle."
    ],
    [
-    "Cork",
-    "Match it to your jig. A 1/16 oz cork for a 1/16 oz jig."
+    "Main line",
+    "10 lb braid. Bobber stops cinch down tighter on braid, and it slides through the bead and cork easier."
+   ],
+   [
+    "Leader",
+    "About 12 inches of 12 lb fluorocarbon. Hang up in brush and it breaks at the leader, so you keep the rest of the rig."
+   ],
+   [
+    "Weight",
+    "A 1/4 oz weighted barrel swivel, or two small split shot just above a plain swivel. Keep weight away from the hook so a minnow swims free."
    ],
    [
     "Stop and bead",
-    "A bobber stop and a small bead above the cork so you can change depth."
+    "A threaded bobber stop, then a small bead, then the cork."
    ],
    [
-    "Jig",
-    "1/16 oz for most, 1/32 oz for fish 4 to 5 ft or shallower."
+    "Cork",
+    "Big enough to float your weight. Too big and it won't show light bites."
    ],
    [
-    "Minnow",
-    "Sitting still: hook it near the tail. Moving it often: hook it near the front."
+    "Bait",
+    "A live minnow or a 1/16 oz jig. Bigger minnows often catch bigger fish."
    ]
   ],
   "steps": [
-   "Find the depth the fish are holding.",
-   "Slide the stop so your bait sits right at that depth or a little above.",
-   "Stay 20 to 30 ft away and cast past the fish.",
-   "Let it settle and sit. Give them time.",
-   "Watch the cork. It may ease under, lie flat, tip over or rise. Any of that is a bite.",
-   "Reel up slack, then set with steady pressure."
+   "Slide on the bobber stop, pull both ends of the thread till it cinches tight, then trim the tags close.",
+   "Add the bead, then run your line through the small top hole of the cork first.",
+   "Tie on the weighted swivel, then a 12 inch leader and your hook or jig.",
+   "Find brush with your graph and drop a marker buoy. Mark a couple of spots close together.",
+   "Set the stop so the bait rides just over the brush. Brush topping out at 16 ft in 20 ft of water? Fish about 15 1/2 ft.",
+   "Cast about 5 ft past the brush. Let it settle, or pop the cork back across the top like a jig.",
+   "Watch the cork. It may pop, sit still a second, then go under. It may also lay flat or swim off sideways. Reel up slack and set the hook."
   ],
   "boat": [
-   "In water deeper than about 7 ft, a slip cork beats a fixed cork. It casts easy and still gets down.",
-   "Use a 1/16 size cork for 6 to 10 ft and a 1/8 size for 12 to 20 ft."
+   "Use your rod to measure depth. With an 8 ft rod, two rod lengths of line is about 15 ft.",
+   "Quit getting bit? Go a foot deeper first. As the day heats up, fish usually sit deeper.",
+   "Fish the sides of the pile too, a little deeper than the top.",
+   "Double jig rig: two 1/16 oz jigs about a foot apart fish two depths and two colors at once. One split shot is plenty.",
+   "Your buoy is a best guess. Cast around it till you find the brush.",
+   "Pile quit? Go to the next one and come back in 10 minutes."
   ],
   "bank": [],
   "when": [
-   "Best when fish are cold, picky or won't chase a moving bait.",
-   "Great in spring around shallow cover and in winter at bridges and creek mouths.",
-   "Muddy water: hold the bait close and still so they can find it."
+   "Year round. It really shines over deep brush in summer and fall.",
+   "Spring around shallow cover, and winter at bridges and creek channels.",
+   "When fish won't chase a moving bait."
   ],
   "mistakes": [
-   "A cork too big for your jig. It won't stand up or show light bites.",
+   "A bobber stop that slips. Cinch it tight or your depth changes on you.",
+   "Weight down by the hook. The minnow can't swim.",
    "Setting the bait below the fish. Crappie look up.",
-   "Walking right up on shallow fish in clear water."
+   "A long leader. Keep it about a foot."
   ],
   "faq": [
    [
@@ -747,15 +761,19 @@
     "It sits between the bobber stop and the cork so the stop can't slip through the cork's hole."
    ],
    [
-    "Why do my sinkers slide down over my bobber stops?",
-    "Use a bead above the cork and a snug stop. Put split shot 1 to 1 1/2 inches above the hook or use two small ones."
+    "Why braid on a slip cork?",
+    "Stops cinch tighter on braid and it slides through the cork easier. A short leader breaks first when you hang up, so you don't lose the whole rig."
    ],
    [
-    "How deep do I set a slip cork for crappie?",
-    "At the fish's depth or a little above. Spawners in mud might be 1 1/2 ft. Winter fish might be 10 ft or more."
+    "How deep do I set a slip cork over brush?",
+    "Just above the top of the brush. If it comes up to 16 ft in 20 ft of water, fish about 15 1/2 ft."
+   ],
+   [
+    "Should I move a slip cork or let it sit?",
+    "Both work. Let it sit for slow fish. Pop it back across the brush like a jig to cover more water and draw reaction bites."
    ]
   ],
-  "data": "Most people say set the cork so the jig sits at or just above the fish.",
+  "data": "Most people say set the bait just above the brush or the fish.",
   "jig": "Ambrosia",
   "jig_why": "Hot pink and chartreuse is easy for slow fish to find while it sits still."
  },
@@ -765,58 +783,58 @@
   "who": "bank",
   "title": "Slip cork for crappie from the bank",
   "q": "How do you fish a slip cork for crappie from the bank?",
-  "desc": "Slip cork for crappie from the bank: set the stop at the fish's depth, cast a jig or minnow to cover and let it sit. Simple and it works.",
-  "short": "Set a bobber stop at the fish's depth, cast a jig or minnow out by the cover and let it sit still. A slip cork lets you fish deep water from the bank and still cast easy.",
+  "desc": "Slip cork for crappie from the bank: braid, a weighted swivel and a short leader. Fish bridges, creek holes and banks at the fish's depth.",
+  "short": "Set the stop at the fish's depth, cast past the cover and let it sit or walk it back slow. A slip cork lets you fish deep water from the bank and still cast easy.",
   "gear": [
    [
     "Rod",
-    "A 7 ft light spinning rod casts a cork a long way."
+    "A 7 or 8 ft rod. It casts a cork a long way."
    ],
    [
-    "Line",
-    "6 lb fluorocarbon. Mono below 40°F."
+    "Main line",
+    "10 lb braid. Bobber stops cinch down tighter on braid."
    ],
    [
-    "Cork",
-    "Match it to your jig. A 1/16 oz cork for a 1/16 oz jig."
+    "Leader",
+    "About 12 inches of 12 lb fluorocarbon, so a snag only costs you the leader."
+   ],
+   [
+    "Weight",
+    "A 1/4 oz weighted swivel for deep water. Go lighter in shallow creeks. Two 1/16 oz jigs only need one split shot."
    ],
    [
     "Stop and bead",
-    "A bobber stop and a small bead above the cork so you can change depth."
+    "A threaded bobber stop, then a small bead, then the cork."
    ],
    [
-    "Jig",
-    "1/16 oz for most, 1/32 oz for fish 4 to 5 ft or shallower."
-   ],
-   [
-    "Minnow",
-    "Sitting still: hook it near the tail. Moving it often: hook it near the front."
+    "Bait",
+    "A 1/16 oz jig or a live minnow. Jigs are easier to carry when you walk."
    ]
   ],
   "steps": [
-   "Pick a spot with deeper water close: a pier, bridge, creek mouth, dam or a bank by a channel.",
-   "Slide the stop so the bait sits at the fish's depth or a little above. Not sure? Try 2 ft in spring and 10 ft or so off piers and bridges in winter.",
-   "Cast past the cover and let the cork settle next to it.",
-   "Let it sit. Give the fish time to settle after the splash.",
-   "Watch the cork. It may go under, lie flat or rise. Reel up slack and set with steady pressure.",
-   "No bites? Change the depth a foot at a time, then move."
+   "Rig it: bobber stop cinched tight, bead, cork, then a weighted swivel and a 12 inch leader.",
+   "Pick a spot with deeper water close: bridge pillars, creek holes, piers, dams and banks by a channel.",
+   "Set the stop at the fish's depth or a little above. Not sure? Try 2 ft on spring banks, 5 to 6 ft at bridges before the spawn and deeper in winter creek holes.",
+   "Cast past the cover and bring the cork back across it. Around pillars, walk it back with slow, steady pops.",
+   "Watch the cork. It may pop, sit still, then go under, or just lay flat. Reel up slack and set the hook.",
+   "No bites? Go a foot deeper or a foot shallower before you move."
   ],
   "boat": [],
   "bank": [
-   "Run two rods at different depths till one gets bit, if your state allows it.",
+   "Double jig rig: two 1/16 oz jigs about a foot apart test two depths and two colors at once.",
+   "Fish want it crossing their face? Cast past and bring it through. Don't just drop it on them.",
+   "Spot went cold? Give it 10 minutes and come back.",
    "Spring: laydowns, stickups, small brush and gravel banks. Set it 1 1/2 to 2 ft deep in muddy water.",
-   "Fish only 6 to 8 inches deep? Set the cork 6 to 8 inches.",
-   "Clear, shallow water: cast from way back. Don't walk up on them.",
    "Below a running dam, cast to the eddies and set it 10 to 12 ft deep.",
-   "Bank's dead? Cast farther out each time toward the drop or creek channel."
+   "Clear, shallow water: cast from way back. Don't walk up on them."
   ],
   "when": [
-   "Best in spring, when crappie spawn on the bank.",
-   "Winter at bridges, piers and creek mouths with deep water close.",
-   "Calm afternoons, when fish rise up in the water."
+   "Spring, when crappie stage at bridges and move to the bank.",
+   "Fall and winter in deep creek holes and at bridges.",
+   "Early morning and evening, when fish feed closer to the bank."
   ],
   "mistakes": [
-   "A cork too big for your jig. It won't stand up or show light bites.",
+   "A bobber stop that slips. Cinch it tight.",
    "Setting the bait below the fish. Crappie look up.",
    "Walking right up on shallow fish in clear water."
   ],
@@ -827,14 +845,14 @@
    ],
    [
     "How deep do I set a slip cork from the bank?",
-    "Spring spawners might be 1 1/2 to 2 ft. Off a pier or bridge in winter, start around 10 ft and adjust."
+    "Spring spawners might be 1 1/2 to 2 ft. Bridges before the spawn, about 5 to 6 ft. Deep creek holes in winter can be 14 ft or more."
    ],
    [
     "Jig or minnow under a cork from the bank?",
     "Both work. Jigs are easier to carry when you walk the bank. Minnows need a bucket and fresh water."
    ]
   ],
-  "data": "Most people say set the cork so the bait sits at or just above the fish.",
+  "data": "Most people say keep the bait at or just above the fish.",
   "jig": "Ambrosia",
   "jig_why": "Hot pink and chartreuse is easy for slow fish to find while it sits still."
  },
