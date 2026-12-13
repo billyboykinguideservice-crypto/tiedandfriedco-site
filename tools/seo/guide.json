@@ -267,7 +267,7 @@
    ],
    [
     "Line",
-    "Thin braid. It dives baits deeper with less line out and shows fouled baits on the rod tip."
+    "15 lb braid. It dives baits deeper with less line out and shows fouled baits on the rod tip."
    ],
    [
     "Rods",
@@ -323,19 +323,19 @@
    ],
    [
     "Braid or mono for crankbaits?",
-    "Thin braid. It gets baits deeper with less line and shows you when a bait's fouled."
+    "15 lb braid. It gets baits deeper with less line and shows you when a bait's fouled."
    ],
    [
     "How do I know how deep my crankbait runs?",
-    "Use a line counter reel and the dive chart on this page. On thin braid, a 300 size with 20 ft of line out runs about 8.5 ft deep."
+    "Use a line counter reel and the dive chart on this page. On 15 lb braid, a 300 size with 20 ft of line out runs about 8.5 ft deep."
    ]
   ],
-  "data": "Most people say 1.5 to 1.8 mph on thin braid.",
+  "data": "Most people say 1.5 to 1.8 mph on braid.",
   "jig": "Pepper Jelly",
   "jig_why": "When the crankbait bite slows, orange and chartreuse on a long line keeps you catching.",
   "chart": {
    "h": "Crankbait dive chart",
-   "note": "Thin braid, line in the water, about 1.5 mph. Built from a 10 lb mono chart plus about 20% for braid. Mono runs shallower. Check it against your graph.",
+   "note": "15 lb braid, line in the water, about 1.5 mph. Built from a 10 lb mono chart plus about 20% for braid. Mono runs shallower. Check it against your graph.",
    "cols": [
     "Line out",
     "200 size",
@@ -1409,7 +1409,7 @@
   "title": "Best line for crappie",
   "q": "What line is best for crappie?",
   "desc": "Best line for crappie: 6 lb fluorocarbon for most fishing, braid for pulling crankbaits, mono below 40°F, 10 to 12 lb in heavy brush.",
-  "short": "6 lb fluorocarbon does most of it. Use thin braid for pulling crankbaits and mono when it's below 40°F. Go 4 lb in clear water and 10 to 12 lb around heavy brush.",
+  "short": "6 lb fluorocarbon does most of it. Use 15 lb braid for pulling crankbaits and mono when it's below 40°F. Go 4 lb in clear water and 10 to 12 lb around heavy brush.",
   "gear": [
    [
     "Casting",
@@ -1421,7 +1421,7 @@
    ],
    [
     "Crankbaits",
-    "Thin braid. Gets baits deeper with less line out."
+    "15 lb braid. Gets baits deeper with less line out."
    ],
    [
     "Vertical in brush",
@@ -1460,7 +1460,7 @@
   "faq": [
    [
     "Mono, braid or fluoro for crappie?",
-    "Fluoro for almost everything. Thin braid for pulling crankbaits. Mono when it's below 40°F."
+    "Fluoro for almost everything. 15 lb braid for pulling crankbaits. Mono when it's below 40°F."
    ],
    [
     "Why fluorocarbon over mono?",
