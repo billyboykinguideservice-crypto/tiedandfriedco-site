@@ -15,6 +15,7 @@ import path from "node:path";
 import http from "node:http";
 import { execSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
+import { handBuilt } from "./handbuilt.mjs";
 
 const ROOT = path.resolve(process.argv[2] || ".");
 const SITE = "https://tiedandfriedco.com";
@@ -565,18 +566,25 @@ ${g.faq && g.faq.length ? `<h2>Questions folks ask</h2><dl class="faq">${g.faq.m
   const ld = [ORG, { "@type": "CollectionPage", "@id": url, name: "Crappie fishing guide", url,
       hasPart: all.map(x => ({ "@type": "WebPage", name: x.title, url: `${SITE}/crappie/${x.slug}/` })) },
     crumbsLD([["Home", SITE + "/"], ["Crappie guide", url]])];
+  // hub order (Billy Dec 12 2026): rod and reel rigs first, trolling rigs last
+  const TROLL = ["spider-rigging-for-crappie", "long-line-trolling-for-crappie", "pulling-crankbaits-for-crappie"];
+  const HUB_RIGS = [...RIGS.filter(x => !TROLL.includes(x.slug)), ...RIGS.filter(x => TROLL.includes(x.slug))];
+  const HUB = Object.fromEntries([...CONDS.map(x => [`/crappie/${x.slug}/`, { short: esc(x.short || ""), who: [] }]),
+    ...GUIDE.map(x => [`/crappie/${x.slug}/`, { short: esc(x.short || ""), who: WHO[x.who || "both"] }])]);
+  const HUB_PHOTO = { src: "/img/home/hero-dennis.jpg", w: 2160, h: 1660, alt: "Dennis holding a big crappie on the boat", cap: "Dennis with a good one" };
   const sec = (h, p, arr) => `<h2>${h}</h2><p>${p}</p><ul class="cd-more">${arr.map(x => `<li><a href="/crappie/${x.slug}/">${esc(x.title)}</a></li>`).join("")}</ul>`;
   const body = `${G_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Crappie guide</nav>
 <h1>Crappie fishing guide</h1>
 <p class="lead">How to find and catch crappie, from the boat or the bank. Rigs, weather, water and what to throw.</p>
-${sec("Rigs", "How to set up and fish each one.", RIGS)}
+${sec("Rigs", "How to set up and fish each one.", HUB_RIGS)}
 ${sec("What to throw, day by day", "Muddy water, a cold front, a rising lake and more.", CONDS)}
 ${sec("Know-how", "Wind, pressure, water temperature, line, jig size and more.", TOPICS)}
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/#build">Build your own</a></div>
 <p class="small"><a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Quick answers</a></p>`;
-  write("crappie/index.html", shell({ url, title: `Crappie Fishing Guide: Rigs, Weather, Water | ${BRAND}`,
+  // hand-built look (Billy OK'd the hub only, Dec 12 2026): tools/seo/handbuilt.mjs
+  write("crappie/index.html", handBuilt(shell({ url, title: `Crappie Fishing Guide: Rigs, Weather, Water | ${BRAND}`,
     desc: "How to catch crappie from a boat or the bank: spider rigging, long lining, slip corks, dock shooting, wind, pressure, water temperature and more.",
-    image: `${SITE}/og.png`, ld, body, type: "website" }));
+    image: `${SITE}/og.png`, ld, body, type: "website" }), "/crappie/", { hub: HUB, photo: HUB_PHOTO }));
 }
 
 /* ---------- 5. sitemap + robots: every indexable page, found on its own ---------- */
