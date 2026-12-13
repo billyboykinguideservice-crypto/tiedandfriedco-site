@@ -376,21 +376,21 @@ const GTITLE = Object.fromEntries([...CONDS, ...GUIDE].map(x => [x.slug, x.title
   const QA = [
     ["What size jig is best for crappie?", "A 1/16 oz jig does most of the work. Go 1/32 oz for shallow water, cold water or picky fish. Go 1/8 oz in wind, deep water or current."],
     ["Hair jig or plastic?", "Plastic is cheap and easy to swap. A hair jig breathes when it sits still, and that's when crappie eat it best, especially in cold water. Keep both in the boat."],
-    ["How do you fish a hair jig for crappie?", "Slow. Hang it under a cork by brush or docks, or drop it straight down beside a brush pile. Lift it a few inches and let it sit. Most bites come while it's sitting still."],
-    ["What line should I use?", "4 to 6 lb line. Light line lets the jig fall natural and you'll feel the tap."],
+    ["How do you fish a hair jig for crappie?", "Slow. Hang it under a cork over brush, hold it still just above the brush, or cast and swim it back steady. For action, give the rod 3 firm taps with your finger. Don't pop it up and let it drop."],
+    ["What line should I use?", "6 lb fluorocarbon for most crappie fishing. Mono below 40°F. 15 lb braid for pulling crankbaits."],
     ["What color jig should I throw?", "Clear water, go natural or silver. Stained water, go bright like chartreuse. Muddy water or cloudy days, go dark. Our color picker will tell you which one."],
     ["Where do crappie hang out?", "Brush piles, stumps, docks and bridges. Shallow in the spring, deeper in summer and winter. Find one and there's usually a bunch."],
-    ["How hard do I set the hook?", "Easy. Just lift and reel. Crappie have soft mouths and a hard hookset tears right out."]
+    ["How hard do I set the hook?", "Not hard. A quick lift and steady pressure. Crappie have soft mouths and a big hookset tears right out."]
   ];
+  const QL = [["/crappie/what-size-jig-for-crappie/", "More on jig size"], null, ["/crappie/", "Every rig, step by step"], ["/crappie/best-line-for-crappie/", "More on line"], ["/crappie-jig-colors/", "Pick a color"], ["/crappie/finding-crappie-without-livescope/", "How to find them"], null];
   const ld = [ORG,
     { "@type": "FAQPage", "@id": url + "#faq", mainEntity: QA.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     crumbsLD([["Home", SITE + "/"], ["Crappie jig basics", url]])];
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Crappie jig basics</nav>
 <h1>Crappie jig basics</h1>
-<p class="lead">Straight answers to what folks ask us most. Dennis ties every one of our jigs, and this is what he'd tell you at the ramp.</p>
-<dl class="faq">${QA.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}${/color/i.test(q) ? ' <a href="/crappie-jig-colors/">Pick a color</a>' : ""}</dd>`).join("")}</dl>
-<h2>What to throw, day by day</h2><ul class="cd-more" style="display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none">${CONDS.map(c => `<li><a style="display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)" href="/crappie/${c.slug}/">${esc(c.title)}</a></li>`).join("")}</ul>
-<p><a href="/crappie/">See the full crappie fishing guide</a>: rigs for boat and bank, wind, pressure, water temperature and more.</p>
+<p class="lead">The short answers. For the full how-to, see our <a href="/crappie/">crappie fishing guide</a>.</p>
+<dl class="faq">${QA.map(([q, a], i) => `<dt>${esc(q)}</dt><dd>${esc(a)}${QL[i] ? ` <a href="${QL[i][0]}">${QL[i][1]}</a>` : ""}</dd>`).join("")}</dl>
+<p><a href="/crappie/">See the full crappie fishing guide</a>: every rig for boat and bank, what to throw day by day, wind, pressure and water temperature.</p>
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">See our jigs</a><a class="link" href="/#build">Build your own</a></div>`;
   write("crappie-jig-basics/index.html", shell({ url, title: `Crappie Jig Basics: Size, Color, How to Fish | ${BRAND}`,
     desc: "What size crappie jig to use, hair jig or plastic, how to fish it, what line and what color. Short, straight answers.", image: `${SITE}/og.png`, ld, body, type: "article" }));
@@ -572,7 +572,8 @@ ${g.faq && g.faq.length ? `<h2>Questions folks ask</h2><dl class="faq">${g.faq.m
 ${sec("Rigs", "How to set up and fish each one.", RIGS)}
 ${sec("What to throw, day by day", "Muddy water, a cold front, a rising lake and more.", CONDS)}
 ${sec("Know-how", "Wind, pressure, water temperature, line, jig size and more.", TOPICS)}
-<p class="small"><a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Jig basics</a> · <a href="/jigs/">Our jigs</a></p>`;
+<div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/#build">Build your own</a></div>
+<p class="small"><a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Quick answers</a></p>`;
   write("crappie/index.html", shell({ url, title: `Crappie Fishing Guide: Rigs, Weather, Water | ${BRAND}`,
     desc: "How to catch crappie from a boat or the bank: spider rigging, long lining, slip corks, dock shooting, wind, pressure, water temperature and more.",
     image: `${SITE}/og.png`, ld, body, type: "website" }));
