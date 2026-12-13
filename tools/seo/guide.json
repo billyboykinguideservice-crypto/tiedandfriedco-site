@@ -404,9 +404,9 @@
   "slug": "vertical-jigging-crappie",
   "kind": "rig",
   "who": "boat",
-  "title": "Vertical jigging crappie",
-  "q": "How do you vertical jig crappie in brush and over fish?",
-  "desc": "Vertical jigging crappie with and without LiveScope: hold a still jig just over brush, or drop it right in front of a fish on screen.",
+  "title": "Vertical jigging crappie from a boat",
+  "q": "How do you vertical jig crappie from a boat?",
+  "desc": "Vertical jigging crappie from a boat, with and without LiveScope: hold a still jig over brush, or drop it in front of a fish on screen.",
   "short": "Drop your jig straight down and stop it just above the brush or the fish. Then hold it still. Most bites come on a still jig, not a hopping one.",
   "gear": [
    [
@@ -443,9 +443,7 @@
    "Fish hitting the weight instead of the jig? Move the weight up to 18 to 24 inches.",
    "Work the whole pile slowly. Fish sit on different sides and depths."
   ],
-  "bank": [
-   "You can vertical jig from a pier, bridge or dock. Drop straight down along pilings and hold still."
-  ],
+  "bank": [],
   "when": [
    "Best when fish are tight to brush, stumps and timber, and in cold water.",
    "Summer brush piles: stay 25 to 35 ft back and drop straight down when fish are picky.",
@@ -554,6 +552,72 @@
   ]
  },
  {
+  "slug": "vertical-jigging-crappie-from-the-bank",
+  "kind": "rig",
+  "who": "bank",
+  "title": "Vertical jigging crappie from the bank",
+  "q": "How do you vertical jig crappie from the bank or a pier?",
+  "desc": "Vertical jigging crappie from the bank or a pier: reach out with a long pole, drop a jig beside pilings, brush and bushes and hold it still.",
+  "short": "Use a long pole to reach out and drop a 1/16 oz jig straight down beside pilings, brush and bushes. Stop it just above the fish and hold it still.",
+  "gear": [
+   [
+    "Rod",
+    "A 10 to 14 ft jig pole to reach over cover. A shorter jig pole is easier on a pier."
+   ],
+   [
+    "Line",
+    "6 to 8 lb fluorocarbon. 10 lb around heavy brush. Mono below 40°F."
+   ],
+   [
+    "Jig",
+    "1/16 oz. Go lighter in shallow water so it falls slow."
+   ],
+   [
+    "Weight",
+    "None in shallow water. Keep it simple."
+   ]
+  ],
+  "steps": [
+   "Find cover you can reach: piers, bridges, docks, laydowns, bushes and stumps along the bank.",
+   "Ease up quiet. In clear water, stay back from the edge.",
+   "Reach out with the pole and lower the jig straight down beside the cover.",
+   "Stop it just above the fish or the top of the brush and hold it still.",
+   "No bite in a minute or so? Try the next piling or bush.",
+   "Lift a hooked fish straight up and away from the cover."
+  ],
+  "boat": [],
+  "bank": [
+   "Find the depth with the pole. On a 14 ft pole, let out about 7 ft of line, lower it in and see where the line goes slack.",
+   "Muddy water: crappie spawn shallower. Walk the bank and dip a jig into bushes and cattails.",
+   "Spawners in 6 to 12 inches of water? Dip right to them with a long pole. No cork needed.",
+   "Docks: work the shady slips and the gaps between boats and pilings.",
+   "Winter piers and bridges: fish the side closest to the creek channel or deep water."
+  ],
+  "when": [
+   "Best in spring, when crappie move up to bank cover to spawn.",
+   "Winter, around piers and bridges with deep water close by.",
+   "Windy days. A pier or dock holds steadier than a boat."
+  ],
+  "mistakes": [
+   "Hopping the jig. Hold it still.",
+   "Walking right up to the edge in clear, shallow water.",
+   "Staying on one spot too long. Keep moving."
+  ],
+  "faq": [
+   [
+    "Can you vertical jig for crappie from the bank?",
+    "Yes. Use a long jig pole to reach out over cover, or fish straight down from a pier, dock or bridge."
+   ],
+   [
+    "What size pole for jigging from the bank?",
+    "10 to 14 ft reaches bushes and brush off the bank. A shorter pole is easier to handle on a pier."
+   ]
+  ],
+  "data": "Most people say hold the jig still right beside the cover.",
+  "jig": "Strawberry Shortcake",
+  "jig_why": "The glow head shows up in the shade under docks and piers."
+ },
+ {
   "slug": "dock-shooting-crappie",
   "kind": "rig",
   "who": "both",
@@ -627,10 +691,10 @@
  {
   "slug": "slip-cork-for-crappie",
   "kind": "rig",
-  "who": "both",
-  "title": "Slip cork for crappie",
-  "q": "How do you fish a jig or minnow under a slip cork for crappie?",
-  "desc": "Slip cork for crappie: set the stop at the fish's depth, match the cork to your 1/16 oz jig, and let it sit still in front of them.",
+  "who": "boat",
+  "title": "Slip cork for crappie from a boat",
+  "q": "How do you fish a slip cork for crappie from a boat?",
+  "desc": "Slip cork for crappie from a boat: set the stop at the fish's depth, match the cork to your jig and let it sit still in front of them.",
   "short": "Set a bobber stop at the fish's depth, cast past them and let the jig or minnow sit right in front of them. It's the best way to hold a bait still for slow fish.",
   "gear": [
    [
@@ -666,11 +730,7 @@
    "In water deeper than about 7 ft, a slip cork beats a fixed cork. It casts easy and still gets down.",
    "Use a 1/16 size cork for 6 to 10 ft and a 1/8 size for 12 to 20 ft."
   ],
-  "bank": [
-   "Spawning fish on the bank? Set it just 1 1/2 to 2 ft deep around laydowns and brush.",
-   "Fish only 6 to 8 inches deep? Set the cork 6 to 8 inches so the bait rides just over them.",
-   "Bank's dead? Cast farther out each time toward the drop or creek channel."
-  ],
+  "bank": [],
   "when": [
    "Best when fish are cold, picky or won't chase a moving bait.",
    "Great in spring around shallow cover and in winter at bridges and creek mouths.",
@@ -700,12 +760,91 @@
   "jig_why": "Hot pink and chartreuse is easy for slow fish to find while it sits still."
  },
  {
+  "slug": "slip-cork-for-crappie-from-the-bank",
+  "kind": "rig",
+  "who": "bank",
+  "title": "Slip cork for crappie from the bank",
+  "q": "How do you fish a slip cork for crappie from the bank?",
+  "desc": "Slip cork for crappie from the bank: set the stop at the fish's depth, cast a jig or minnow to cover and let it sit. Simple and it works.",
+  "short": "Set a bobber stop at the fish's depth, cast a jig or minnow out by the cover and let it sit still. A slip cork lets you fish deep water from the bank and still cast easy.",
+  "gear": [
+   [
+    "Rod",
+    "A 7 ft light spinning rod casts a cork a long way."
+   ],
+   [
+    "Line",
+    "6 lb fluorocarbon. Mono below 40°F."
+   ],
+   [
+    "Cork",
+    "Match it to your jig. A 1/16 oz cork for a 1/16 oz jig."
+   ],
+   [
+    "Stop and bead",
+    "A bobber stop and a small bead above the cork so you can change depth."
+   ],
+   [
+    "Jig",
+    "1/16 oz for most, 1/32 oz for fish 4 to 5 ft or shallower."
+   ],
+   [
+    "Minnow",
+    "Sitting still: hook it near the tail. Moving it often: hook it near the front."
+   ]
+  ],
+  "steps": [
+   "Pick a spot with deeper water close: a pier, bridge, creek mouth, dam or a bank by a channel.",
+   "Slide the stop so the bait sits at the fish's depth or a little above. Not sure? Try 2 ft in spring and 10 ft or so off piers and bridges in winter.",
+   "Cast past the cover and let the cork settle next to it.",
+   "Let it sit. Give the fish time to settle after the splash.",
+   "Watch the cork. It may go under, lie flat or rise. Reel up slack and set with steady pressure.",
+   "No bites? Change the depth a foot at a time, then move."
+  ],
+  "boat": [],
+  "bank": [
+   "Run two rods at different depths till one gets bit, if your state allows it.",
+   "Spring: laydowns, stickups, small brush and gravel banks. Set it 1 1/2 to 2 ft deep in muddy water.",
+   "Fish only 6 to 8 inches deep? Set the cork 6 to 8 inches.",
+   "Clear, shallow water: cast from way back. Don't walk up on them.",
+   "Below a running dam, cast to the eddies and set it 10 to 12 ft deep.",
+   "Bank's dead? Cast farther out each time toward the drop or creek channel."
+  ],
+  "when": [
+   "Best in spring, when crappie spawn on the bank.",
+   "Winter at bridges, piers and creek mouths with deep water close.",
+   "Calm afternoons, when fish rise up in the water."
+  ],
+  "mistakes": [
+   "A cork too big for your jig. It won't stand up or show light bites.",
+   "Setting the bait below the fish. Crappie look up.",
+   "Walking right up on shallow fish in clear water."
+  ],
+  "faq": [
+   [
+    "What's the bead for on a slip cork?",
+    "It sits between the bobber stop and the cork so the stop can't slip through the cork's hole."
+   ],
+   [
+    "How deep do I set a slip cork from the bank?",
+    "Spring spawners might be 1 1/2 to 2 ft. Off a pier or bridge in winter, start around 10 ft and adjust."
+   ],
+   [
+    "Jig or minnow under a cork from the bank?",
+    "Both work. Jigs are easier to carry when you walk the bank. Minnows need a bucket and fresh water."
+   ]
+  ],
+  "data": "Most people say set the cork so the bait sits at or just above the fish.",
+  "jig": "Ambrosia",
+  "jig_why": "Hot pink and chartreuse is easy for slow fish to find while it sits still."
+ },
+ {
   "slug": "casting-jigs-for-crappie",
   "kind": "rig",
-  "who": "both",
-  "title": "Casting jigs for crappie",
-  "q": "How do you cast and swim a jig for crappie?",
-  "desc": "Casting jigs for crappie with and without LiveScope: count a 1/16 oz jig down over brush, or aim it at one fish on screen.",
+  "who": "boat",
+  "title": "Casting jigs for crappie from a boat",
+  "q": "How do you cast and swim a jig for crappie from a boat?",
+  "desc": "Casting jigs for crappie from a boat, with and without LiveScope: count a 1/16 oz jig down over brush, or aim it at one fish on screen.",
   "short": "Stay back, cast past the fish, let the jig fall to just above them, then swim it back slow and steady. Count it down so you can hit the same depth again.",
   "gear": [
    [
@@ -738,11 +877,7 @@
    "Pull a hooked fish away from the school fast.",
    "Fish quit after a few casts? Go to the next pile and come back later."
   ],
-  "bank": [
-   "Cast parallel to the bank to keep your jig in the strike zone longer.",
-   "Walk and cast. Hit laydowns, stickups and rocky banks till you find them.",
-   "Shallow fish won't chase? Add a cork and let it sit."
-  ],
+  "bank": [],
   "when": [
    "Best when fish are active, like spring around spawning cover.",
    "Brush piles in 10 ft or less: 1/16 or 1/32 oz is all you need.",
@@ -837,74 +972,66 @@
   ]
  },
  {
-  "slug": "tight-line-minnows-for-crappie",
+  "slug": "casting-jigs-for-crappie-from-the-bank",
   "kind": "rig",
-  "who": "both",
-  "title": "Tight lining minnows",
-  "q": "How do you tight line minnows for crappie?",
-  "desc": "Tight lining minnows for crappie: a 1/2 oz sinker, hooks above it near bottom, size 1/0 hooks and a slow push or a still bank rod.",
-  "short": "Put a sinker on the bottom of your line with one or two hooked minnows above it. Keep it tight and straight down so you feel every bite.",
+  "who": "bank",
+  "title": "Casting jigs for crappie from the bank",
+  "q": "How do you cast jigs for crappie from the bank?",
+  "desc": "Casting jigs for crappie from the bank: cast a 1/16 oz jig parallel to the bank, count it down and swim it back slow. Keep walking.",
+  "short": "Cast a 1/16 oz jig parallel to the bank, let it fall to just above the fish and swim it back slow and steady. Keep walking till you find them.",
   "gear": [
    [
-    "Sinker",
-    "1/2 oz to start. Go heavier past 15 ft or 20 to 25 ft deep."
-   ],
-   [
-    "Hooks",
-    "Size 1/0 J hooks. Not circle hooks."
+    "Rod",
+    "A 6 to 8 ft light spinning rod. About 7 ft is the sweet spot."
    ],
    [
     "Line",
-    "6 to 12 lb fluorocarbon. Mono below 40°F."
+    "6 lb fluorocarbon. Mono below 40°F."
    ],
    [
-    "Hooking",
-    "Up through the chin into the nostril, or through the eye sockets."
+    "Jig",
+    "1/16 oz with no extra weight. Go lighter in shallow water, or use a weedless head around brush."
    ]
   ],
   "steps": [
-   "Tie the sinker on the bottom and hooks above it.",
-   "For fish on bottom, keep the hooks close to the sinker.",
-   "For suspended fish, put the weight in the middle with a hook above and below.",
-   "Drop it straight down to the fish's depth.",
-   "Keep the line tight. Watch the rod tip.",
-   "When the tip loads up, lift and reel. No big hookset needed."
+   "Cast parallel to the bank, not straight out. Your jig stays near the fish longer.",
+   "Count it down. A 1/16 oz jig falls about a foot a second.",
+   "Start reeling just above the fish or the cover. Swim it back slow and steady.",
+   "Once it's past the cover, reel in and cast again. Don't fish dead water.",
+   "Watch your line for a tick or slack and set the hook.",
+   "No bites after a few casts? Walk to the next laydown, dock or rocky stretch."
   ],
-  "boat": [
-   "Push slow, 0.5 mph or less, in 8 to 12 ft with a 1/2 oz rig.",
-   "Followers that won't eat? Kill the motor and let the baits swing, then move again."
-  ],
+  "boat": [],
   "bank": [
-   "From the bank, a slip bobber, split shot, gold hook and a live minnow on 6 lb line is all you need.",
-   "Fish bridges, piers and dam eddies where deep water is close."
+   "Spring spawners: cast right to the bank, let the jig sink and slow-roll it back.",
+   "Fish won't chase? Slow down, go to a smaller jig or put a cork on it.",
+   "Steady retrieve quit working? Bring it over the fish and let it fall on them.",
+   "Below a running dam, cast as far as you can to the eddies, about 10 to 12 ft deep.",
+   "Fish along docks and piers, and behind docks in clear water."
   ],
   "when": [
-   "Best when fish are near bottom or won't hit a jig.",
-   "Hot summer: try a dead minnow too. Some days it beats a live one.",
-   "Move minnows from cold bait tank water to warm lake water slow, a few degrees at a time."
+   "Best in spring, when crappie are shallow and active.",
+   "Clear water: stay back and go to a smaller jig.",
+   "Rocky banks near dams."
   ],
   "mistakes": [
-   "Circle hooks. Stick with a standard J hook for crappie minnows.",
-   "Slack line. You'll miss bites.",
-   "Too light a sinker in deep water. The rig won't stay straight down."
+   "Casting straight out every time.",
+   "Reeling before the jig gets down.",
+   "Dragging it on the bottom. Go lighter or reel a little faster."
   ],
   "faq": [
    [
-    "How heavy should my egg sinker be?",
-    "About 1/2 oz in most water. Go heavier past 15 to 20 ft so the line stays straight down."
+    "What jig is best for casting from the bank?",
+    "A 1/16 oz jig on 6 lb line. Go lighter for shallow spawning fish."
    ],
    [
-    "Live or dead minnows?",
-    "Live is the standard, but in summer a dead minnow can work as well or better."
-   ],
-   [
-    "Minnows or jigs?",
-    "Both catch fish. Minnows shine when fish are slow and won't chase."
+    "Jigs or minnows from the bank?",
+    "Jigs are easier when you walk and cast. No bucket to carry and no bait to keep alive."
    ]
   ],
-  "data": "Most people say start with a 1/2 oz sinker on a minnow rig.",
-  "jig": "Muscadine",
-  "jig_why": "Purple and chartreuse is a strong color to pair with a minnow rig."
+  "data": "Most people say cast parallel to the bank and keep moving.",
+  "jig": "Buttermilk",
+  "jig_why": "White and chartreuse with a silver head is a can't-miss casting color."
  },
  {
   "slug": "crappie-fishing-in-wind",
