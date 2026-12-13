@@ -411,7 +411,7 @@
   "gear": [
    [
     "Rod",
-    "A 10 to 13 ft jig pole for brush. A shorter rod works for fish you can see on sonar."
+    "A 10 to 18 ft jig pole. 10 to 14 ft without LiveScope, 14 to 18 ft with it."
    ],
    [
     "Line",
@@ -423,7 +423,7 @@
    ],
    [
     "Weight",
-    "For deep or windy days, a 1/2 oz sinker 12 to 20 inches above a light jig."
+    "With LiveScope, a 1/4 to 1 oz weight above the jig. Go heavier when it's deeper or windier. Without it, no weight or one split shot so you can feel bites."
    ],
    [
     "In heavy brush",
@@ -431,7 +431,7 @@
    ]
   ],
   "steps": [
-   "Sit 25 to 35 ft off the brush pile or over fish you see on sonar.",
+   "Ease up to the brush pile or the fish. Your rod length is your reach, so get within a rod length.",
    "Drop the jig and stop it 1 to 2 ft above the brush.",
    "Hold it still. A tiny pop of the rod tip now and then is plenty.",
    "If you can see the fish, put the jig just above its nose. Don't bonk it on the head.",
@@ -446,7 +446,7 @@
   "bank": [],
   "when": [
    "Best when fish are tight to brush, stumps and timber, and in cold water.",
-   "Summer brush piles: stay 25 to 35 ft back and drop straight down when fish are picky.",
+   "Summer brush piles: get right over the brush and drop straight down when fish are picky.",
    "Calm days: skip the extra weight and let a light jig fall natural."
   ],
   "mistakes": [
@@ -465,7 +465,7 @@
    ],
    [
     "Where do I put the sinker?",
-    "About 12 to 20 inches above the jig. If fish hit the weight, move it farther up."
+    "About 12 to 20 inches above the jig, pinned with 2 or 3 bobber stops on each side. If fish hit the weight, move it farther up. Without LiveScope, skip the weight or use one split shot so you can feel the bite."
    ],
    [
     "What did everyone do before LiveScope?",
@@ -473,7 +473,7 @@
    ],
    [
     "How do you vertical jig crappie on LiveScope?",
-    "Set up about 20 ft off a fish, lower the jig to just over its head and hold it still. Set the hook when the fish moves on it."
+    "Ease within a rod length of a fish, lower the jig to just over its head and hold it still. Set the hook when the fish moves on it."
    ]
   ],
   "data": "Most people say hold the jig still, just above the fish or the brush.",
@@ -486,7 +486,11 @@
     "gear": [
      [
       "Rod",
-      "A 10 to 16 ft jig pole. 11 to 13 ft weaves through timber best. 16 to 18 ft for spooky fish."
+      "A 10 to 14 ft jig pole. 11 to 13 ft weaves through timber best."
+     ],
+     [
+      "Weight",
+      "None, or one split shot above the jig. You need to feel the bite."
      ],
      [
       "Line",
@@ -508,7 +512,7 @@
     "tips": [
      "Watch your line for a twitch or slack. A lot of bites just feel like weight.",
      "Wind: shorten your line and hold the rod with both hands to soak up the bounce. Sticking the rod tip in the water helps too.",
-     "Deep fish: a 3/8 to 1/2 oz weight 18 to 20 inches above a 1/32 or 1/16 oz jig.",
+     "Deep fish: go to a 1/8 oz jig or add one split shot. A big weight kills your feel, and feel is how you catch them without a screen.",
      "Heavy timber: one weedless jig so you don't hang up.",
      "Muddy water: fish let the boat get closer, so vertical often beats casting.",
      "Caught a couple and it quit? Move to the next spot."
@@ -520,11 +524,11 @@
     "gear": [
      [
       "Rod",
-      "One long rod, 12 to 16 ft. Longer keeps you back from shallow fish."
+      "One long rod, 14 to 18 ft. Longer keeps you back from shallow fish."
      ],
      [
       "Weight",
-      "1/2 oz, 14 to 18 inches above a 1/16 or 1/24 oz jig. 3/4 to 1 oz when it's deep or windy."
+      "1/4 to 1 oz, 14 to 18 inches above a 1/16 or 1/24 oz jig. Pin it with 2 or 3 bobber stops on each side. Go heavier when it's deeper or windier."
      ],
      [
       "Reel",
@@ -533,13 +537,14 @@
     ],
     "steps": [
      "Scan 50 to 60 ft out. Slow down when you find fish or a good tree.",
-     "Ease in and zoom in. Set up about 20 ft off, line up with the wind and let the boat settle.",
+     "Ease in and zoom in. Get within a rod length of the fish, line up with the wind and let the boat settle.",
      "Lower the jig out in front of you, in the beam, with no splash.",
      "Stop it 1 1/2 to 2 ft above the fish and line it up. Then ease it down to a few inches over its head.",
      "Hold it still and let the fish come to it. Keep it a few inches off. Don't bump the fish.",
      "Fish lunges, flashes or the jig disappears? Set the hook."
     ],
     "tips": [
+     "The weight kills your feel. Watch for the bite on the screen, not the rod.",
      "Drop on the side the fish is facing.",
      "Don't drop below a fish and lift up into it.",
      "Fish looks but won't bite? Raise the jig a hair with a little quiver.",
@@ -574,7 +579,7 @@
    ],
    [
     "Weight",
-    "None in shallow water. Keep it simple."
+    "None, or one split shot. You want to feel the bite."
    ]
   ],
   "steps": [
