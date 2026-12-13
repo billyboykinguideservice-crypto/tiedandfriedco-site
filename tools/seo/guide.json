@@ -483,7 +483,7 @@
   "ways": [
    {
     "h": "Vertical jigging without LiveScope",
-    "lead": "You fish the cover, not a fish you can see. Find it, sit over it and keep the jig still.",
+    "lead": "You fish the cover, not a fish you can see. Find brush, get within a rod length and keep the jig still.",
     "gear": [
      [
       "Rod",
@@ -495,7 +495,7 @@
      ],
      [
       "Line",
-      "6 lb most days. 10 to 12 lb in heavy brush."
+      "6 lb fluorocarbon most days. 10 to 12 lb in heavy brush."
      ],
      [
       "Jig",
@@ -516,12 +516,13 @@
      "Deep fish: go to a 1/8 oz jig or add one split shot. A big weight kills your feel, and feel is how you catch them without a screen.",
      "Heavy timber: one weedless jig so you don't hang up.",
      "Muddy water: fish let the boat get closer, so vertical often beats casting.",
-     "Caught a couple and it quit? Move to the next spot."
+     "Caught a couple and it quit? Move to the next spot.",
+     "Fish suspended in open water? Without a screen, troll or spider rig instead."
     ]
    },
    {
     "h": "Vertical jigging with LiveScope",
-    "lead": "You pick out a fish, ease up next to it and drop right in front of its face.",
+    "lead": "You pick out a fish, on brush or roaming, get within a rod length and drop right in front of its face.",
     "gear": [
      [
       "Rod",
