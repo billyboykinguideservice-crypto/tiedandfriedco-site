@@ -589,7 +589,8 @@ ${sec("Rigs", "How to set up and fish each one.", HUB_RIGS)}
 ${sec("What to throw, day by day", "Muddy water, a cold front, a rising lake and more.", CONDS)}
 ${sec("Know-how", "Wind, pressure, water temperature, line, jig size and more.", TOPICS)}
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/#build">Build your own</a></div>
-<p class="small"><a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Quick answers</a> · <a href="/crappie/lake-levels/">Lake levels and weather</a></p>`;
+<p class="small"><a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Quick answers</a></p>
+<p class="small"><a href="/crappie/lake-levels/">Lake levels and weather</a></p>`;
   // hand-built look (Billy OK'd the hub only, Dec 12 2026): tools/seo/handbuilt.mjs
   write("crappie/index.html", handBuilt(shell({ url, title: `Crappie Fishing Guide: Rigs, Weather, Water | ${BRAND}`,
     desc: "How to catch crappie from a boat or the bank: spider rigging, long lining, slip corks, dock shooting, wind, pressure, water temperature and more.",
@@ -658,7 +659,7 @@ ${sec("Know-how", "Wind, pressure, water temperature, line, jig size and more.",
 <ul class="cd-more">${GROUPS.filter(([h, sts]) => LAKES.some(L => sts.includes(L.st))).map(([h, sts], i) => `<li><a href="#lh-g${i}">${sts.filter(s => LAKES.some(L => L.st === s)).join(", ").replace(/, ([^,]+)$/, " & $1")}</a></li>`).join("")}</ul>
 ${GROUPS.filter(([h, sts]) => LAKES.some(L => sts.includes(L.st))).map(([h, sts], i) => { const ls = LAKES.filter(L => sts.includes(L.st)); return ls.length ? `<section class="lh-group" id="lh-g${i}"><h2>${esc(h)}</h2><ul class="lh-list">${ls.map(L => `<li><a class="lh" id="lh-${L.slug}" href="/crappie/lake-levels/${L.slug}/"><b>${esc(L.name)}</b><span class="lh-town">${esc(L.town)}</span><span class="lh-lv">${L.level ? "Checking the level..." : L.tva ? "Level on TVA's site" : "No level gauge"}</span><span class="lh-w">Checking the wind...</span><span class="lh-go">See the full forecast</span></a></li>`).join("")}</ul></section>` : ""; }).join("\n")}
 <p class="small" style="margin-top:22px">Lake levels from the U.S. Army Corps of Engineers, U.S. Geological Survey and National Weather Service. Wind and weather from the National Weather Service. Don't see your lake? Email us at <a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a> and we'll add it.</p>
-<p class="small"><a href="/crappie/crappie-when-the-lake-is-rising/">Fishing a rising lake</a> · <a href="/crappie/crappie-when-the-lake-is-falling/">Fishing a falling lake</a> · <a href="/crappie/crappie-fishing-in-wind/">Fishing in wind</a></p>
+<h2>Reading the conditions</h2><ul class="cd-more"><li><a href="/crappie/crappie-when-the-lake-is-rising/">Fishing a rising lake</a></li><li><a href="/crappie/crappie-when-the-lake-is-falling/">Fishing a falling lake</a></li><li><a href="/crappie/crappie-fishing-in-wind/">Fishing in wind</a></li></ul>
 <script>window.LAKES=${js(LAKES.map(pub))}</script><script src="/crappie/lake-levels/live.js?v=${V}" defer></script>`;
     write("crappie/lake-levels/index.html", shell({ url: hubURL, title: `Crappie Lake Levels, Wind and Weather | ${BRAND}`,
       desc: `Live lake levels, wind and weather for ${LAKES.length} top crappie lakes: Grenada, Sardis, Ross Barnett, Kentucky Lake, Weiss, Logan Martin, Lake Fork and more. All in one spot.`,
