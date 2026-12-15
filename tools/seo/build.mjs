@@ -465,6 +465,7 @@ ${CONDS.map(c => `- [${c.title}](${SITE}/crappie/${c.slug}/): ${c.q}`).join("\n"
 ## Crappie fishing guide
 - [Crappie fishing guide](${SITE}/crappie/): every page in one place
 ${GUIDE.map(g => `- [${g.title}](${SITE}/crappie/${g.slug}/): ${g.q}`).join("\n")}
+- [Crappie lake levels and weather](${SITE}/crappie/lake-levels/): live lake level, wind, pressure and forecast for top crappie lakes
 
 ## Recipes
 ${recipes.map(x => `- [${x.name}](${SITE}/jigs/${x.slug}/): ${hd(x.w.head)} head, ${x.w.tailShort} tail${best(x.name) ? ". Best for " + lc(best(x.name)) : ""}`).join("\n")}
@@ -588,11 +589,81 @@ ${sec("Rigs", "How to set up and fish each one.", HUB_RIGS)}
 ${sec("What to throw, day by day", "Muddy water, a cold front, a rising lake and more.", CONDS)}
 ${sec("Know-how", "Wind, pressure, water temperature, line, jig size and more.", TOPICS)}
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/#build">Build your own</a></div>
-<p class="small"><a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Quick answers</a></p>`;
+<p class="small"><a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Quick answers</a> · <a href="/crappie/lake-levels/">Lake levels and weather</a></p>`;
   // hand-built look (Billy OK'd the hub only, Dec 12 2026): tools/seo/handbuilt.mjs
   write("crappie/index.html", handBuilt(shell({ url, title: `Crappie Fishing Guide: Rigs, Weather, Water | ${BRAND}`,
     desc: "How to catch crappie from a boat or the bank: spider rigging, long lining, slip corks, dock shooting, wind, pressure, water temperature and more.",
     image: `${SITE}/og.png`, ld, body, type: "website" }), "/crappie/", { hub: HUB, photo: HUB_PHOTO }));
+}
+
+/* ---------- 4g. crappie lake levels + weather: /crappie/lake-levels/ hub + one page per lake (Dec 15 2026)
+   Lakes live in tools/seo/lakes.json (slug, name, short, state, st, town, lat, lon, tz, grid (NWS office/x,y), obs (NWS station), level {src cwms|usgs|nwps, ...} or null).
+   The numbers load live in the visitor's browser from tools/seo/lake-live.js (Corps of Engineers, USGS, National Weather Service). */
+{
+  const LAKES = fs.existsSync(path.join(ROOT, "tools/seo/lakes.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/lakes.json"), "utf8")) : [];
+  if (LAKES.length){
+    write("crappie/lake-levels/live.js", fs.readFileSync(path.join(ROOT, "tools/seo/lake-live.js")));
+    const V = fs.statSync(path.join(ROOT, "tools/seo/lake-live.js")).size.toString(36);
+    const LK_CSS = `<style>.cd-more{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.cd-more a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)}
+.lk-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0 10px}.lk-card{background:var(--card);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:16px 18px;min-width:0}.lk-wide{grid-column:1/-1}
+.lk-card h2{font-size:24px;margin:0 0 6px}.lk-card h3{font-size:19px;margin:16px 0 8px}.lk-big{font:800 clamp(40px,7vw,56px)/1 var(--display);margin:6px 0 8px}.lk-big small{font-size:.45em}.lk-na{font-size:32px}
+.lk-tag{display:inline-block;font-weight:700;font-size:18px;border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;margin:0 0 8px;background:#F4EFE4}.lk-rising{background:#B6E51E}.lk-falling{background:#E9B949}
+.lk-sub{font-size:18px;margin:4px 0}.lk-src{font-size:16px;color:var(--quiet);margin:10px 0 0}.lk-err,.lk-load{font-size:18px;color:var(--quiet)}
+.lk-svg{display:block;width:100%;height:auto;margin:14px 0 4px;background:#FCFBF8;border:1.5px solid #DEDAD0;border-radius:12px}.lk-axis{display:flex;justify-content:space-between;gap:8px;font-size:16px;color:var(--quiet)}
+.lk-key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:16px;margin:8px 0 0}.lk-key i{display:inline-block;width:22px;height:0;border-top:4px solid #34505F;vertical-align:middle;margin-right:6px}.lk-key i.k2{border-top-style:dotted}.lk-key i.k3{border-top:3px dashed #C8321F}
+.lk-arr{width:22px;height:22px;display:inline-block;vertical-align:middle;color:var(--lake)}
+.lk-hours{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:0;margin:0;list-style:none}.lk-hours li{text-align:center;border:1.5px solid #DEDAD0;border-radius:12px;padding:8px 4px;font-size:17px;display:flex;flex-direction:column;align-items:center;gap:2px}.lk-hours b{font-size:16px}.lk-hours i{font-style:normal;color:var(--quiet);font-size:16px}
+.lk-days{list-style:none;padding:0;margin:0}.lk-days li{display:grid;grid-template-columns:150px 110px 1fr 170px 90px;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #DEDAD0;font-size:18px}.lk-days li:last-child{border-bottom:0}.lk-t{font-weight:800;font-size:20px}.lk-t em{font-style:normal;color:var(--quiet);font-weight:600}
+.lk-tips{list-style:none;padding:0;margin:0;font-size:18px}.lk-tips li{padding:10px 0 10px 30px;border-bottom:1px solid #DEDAD0;position:relative}.lk-tips li:last-child{border-bottom:0}.lk-tips li:before{content:"";position:absolute;left:4px;top:17px;width:12px;height:12px;background:var(--chart);border:2px solid var(--ink);transform:rotate(45deg)}.lk-tips a{font-weight:700}
+.lh-group h2{margin-top:1.2em}.lh-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:0;margin:0;list-style:none}.lh{display:flex;flex-direction:column;gap:6px;height:100%;text-decoration:none;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;font-size:18px}
+.lh>b{font:800 23px/1.1 var(--display)}.lh-town{color:var(--quiet);font-size:16px}.lh-lv,.lh-w{min-height:30px}.lh .lk-tag{font-size:16px;padding:2px 10px;margin:0 0 0 4px}.lh-go{margin-top:auto;font-weight:700;text-decoration:underline}
+@media(max-width:760px){.lk-grid{grid-template-columns:1fr;gap:16px}.lk-days li{grid-template-columns:1fr auto;gap:2px 10px}.lk-days li>span:nth-child(n+3){grid-column:1/-1;font-size:17px}.lh-list{grid-template-columns:1fr}.lk-hours{grid-template-columns:repeat(4,1fr)}}</style>`;
+    const GROUPS = [["Mississippi", ["MS"]], ["Kentucky and Tennessee", ["KY", "TN"]], ["Alabama and Georgia", ["AL", "GA"]], ["Missouri and Oklahoma", ["MO", "OK"]], ["Texas and Louisiana", ["TX", "LA"]], ["The Carolinas, Virginia and Florida", ["SC", "VA", "NC", "FL"]]];
+    const nm = L => L.short || L.name;
+    const pub = L => ({ slug: L.slug, name: L.name, tz: L.tz, grid: L.grid, obs: L.obs, level: L.level });
+    const js = o => JSON.stringify(o).replace(/</g, "\\u" + "003c");
+    const SRC = { cwms: "U.S. Army Corps of Engineers", usgs: "U.S. Geological Survey", nwps: "National Weather Service" };
+    const hubURL = `${SITE}/crappie/lake-levels/`;
+    for (const L of LAKES){
+      const url = `${SITE}/crappie/lake-levels/${L.slug}/`;
+      const ld = [ORG, { "@type": "WebPage", "@id": url, name: `${L.name} level, wind and weather`, url,
+          about: { "@type": "LakeBodyOfWater", name: L.name, geo: { "@type": "GeoCoordinates", latitude: L.lat, longitude: L.lon } } },
+        crumbsLD([["Home", SITE + "/"], ["Crappie guide", SITE + "/crappie/"], ["Lake levels", hubURL], [L.name, url]])];
+      const same = LAKES.filter(x => x !== L && x.st === L.st), others = same.length ? same : LAKES.filter(x => x !== L && GROUPS.find(g => g[1].includes(L.st))[1].includes(x.st));
+      const body = `${LK_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › <a href="/crappie/lake-levels/">Lake levels</a> › ${esc(L.name)}</nav>
+<h1>${esc(L.name)} level, wind and weather</h1>
+<p class="lead">Live lake level, wind and weather for ${esc(L.name)} near ${esc(L.town)}. Check it before you head out.</p>
+<div id="lk-live" class="lk-grid">
+<section class="lk-card lk-wide"><h2>Lake level</h2><div id="lk-level"><p class="lk-load">Checking the lake...</p></div></section>
+<section class="lk-card"><h2>Wind right now</h2><div id="lk-wind"><p class="lk-load">Checking the wind...</p></div></section>
+<section class="lk-card"><h2>Barometric pressure</h2><div id="lk-pr"><p class="lk-load">Checking the pressure...</p></div></section>
+<section class="lk-card lk-wide"><h2>What it means for crappie</h2><div id="lk-tips"><p class="lk-load">Reading the numbers...</p></div></section>
+<section class="lk-card lk-wide"><h2>Next 7 days</h2><div id="lk-days"><p class="lk-load">Getting the forecast...</p></div></section>
+</div>
+<noscript><p class="lead">Turn on JavaScript to see the live numbers.</p></noscript>
+<p class="small">${L.level ? `Lake level from the ${SRC[L.level.src]}. ` : ""}Wind, weather and pressure from the National Weather Service. Numbers can lag or have gaps, so use your own eyes on the water.</p>
+<h2>More lakes nearby</h2><ul class="cd-more">${others.map(x => `<li><a href="/crappie/lake-levels/${x.slug}/">${esc(nm(x))}</a></li>`).join("")}<li><a href="/crappie/lake-levels/">All lakes</a></li></ul>
+<div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/crappie/">Crappie fishing guide</a></div>
+<script>window.LAKE=${js(pub(L))}</script><script src="/crappie/lake-levels/live.js?v=${V}" defer></script>`;
+      write(`crappie/lake-levels/${L.slug}/index.html`, shell({ url, title: `${nm(L)} Level, Wind and Weather | ${BRAND}`,
+        desc: `Live ${L.name} level, wind, barometric pressure and 7-day forecast near ${L.town}. Crappie fishing conditions in one spot.`,
+        image: `${SITE}/og.png`, ld, body, type: "website" }));
+    }
+    const ld = [ORG, { "@type": "CollectionPage", "@id": hubURL, name: "Crappie lake levels and weather", url: hubURL,
+        hasPart: LAKES.map(L => ({ "@type": "WebPage", name: `${L.name} level, wind and weather`, url: `${SITE}/crappie/lake-levels/${L.slug}/` })) },
+      crumbsLD([["Home", SITE + "/"], ["Crappie guide", SITE + "/crappie/"], ["Lake levels", hubURL]])];
+    const body = `${LK_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › Lake levels</nav>
+<h1>Crappie lake levels and weather</h1>
+<p class="lead">Lake levels, wind and weather for the big crappie lakes, all in one spot. Tap a lake for pressure and the 7-day forecast.</p>
+<ul class="cd-more">${GROUPS.filter(([h, sts]) => LAKES.some(L => sts.includes(L.st))).map(([h, sts], i) => `<li><a href="#lh-g${i}">${sts.filter(s => LAKES.some(L => L.st === s)).join(", ").replace(/, ([^,]+)$/, " & $1")}</a></li>`).join("")}</ul>
+${GROUPS.filter(([h, sts]) => LAKES.some(L => sts.includes(L.st))).map(([h, sts], i) => { const ls = LAKES.filter(L => sts.includes(L.st)); return ls.length ? `<section class="lh-group" id="lh-g${i}"><h2>${esc(h)}</h2><ul class="lh-list">${ls.map(L => `<li><a class="lh" id="lh-${L.slug}" href="/crappie/lake-levels/${L.slug}/"><b>${esc(L.name)}</b><span class="lh-town">${esc(L.town)}</span><span class="lh-lv">${L.level ? "Checking the level..." : "No level gauge"}</span><span class="lh-w">Checking the wind...</span><span class="lh-go">See the full forecast</span></a></li>`).join("")}</ul></section>` : ""; }).join("\n")}
+<p class="small" style="margin-top:22px">Lake levels from the U.S. Army Corps of Engineers, U.S. Geological Survey and National Weather Service. Wind and weather from the National Weather Service. Don't see your lake? Email us at <a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a> and we'll add it.</p>
+<p class="small"><a href="/crappie/crappie-when-the-lake-is-rising/">Fishing a rising lake</a> · <a href="/crappie/crappie-when-the-lake-is-falling/">Fishing a falling lake</a> · <a href="/crappie/crappie-fishing-in-wind/">Fishing in wind</a></p>
+<script>window.LAKES=${js(LAKES.map(pub))}</script><script src="/crappie/lake-levels/live.js?v=${V}" defer></script>`;
+    write("crappie/lake-levels/index.html", shell({ url: hubURL, title: `Crappie Lake Levels, Wind and Weather | ${BRAND}`,
+      desc: `Live lake levels, wind and weather for ${LAKES.length} top crappie lakes: Grenada, Sardis, Kentucky Lake, Weiss, Truman, Lake Fork and more. All in one spot.`,
+      image: `${SITE}/og.png`, ld, body, type: "website" }));
+  }
 }
 
 /* ---------- 5. sitemap + robots: every indexable page, found on its own ---------- */
