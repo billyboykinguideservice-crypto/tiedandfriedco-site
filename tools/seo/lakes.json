@@ -1,55 +1,978 @@
 [
- {"slug": "grenada-lake", "name": "Grenada Lake", "state": "Mississippi", "st": "MS", "town": "Grenada, MS", "lat": 33.83, "lon": -89.72, "tz": "America/Chicago", "grid": "JAN/90,131", "obs": "KGWO", "level": {"src": "cwms", "office": "MVK", "ts": "Grenada Lake.Elev.Inst.1Hour.0.DCP-rev", "guide": "Grenada Lake.Elev.Inst.1Hour.0.Guide Curve", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "sardis-lake", "name": "Sardis Lake", "state": "Mississippi", "st": "MS", "town": "Batesville, MS", "lat": 34.43, "lon": -89.73, "tz": "America/Chicago", "grid": "MEG/55,35", "obs": "KPMU", "level": {"src": "cwms", "office": "MVK", "ts": "Sardis Lake.Elev.Inst.1Hour.0.DCP-rev", "guide": "Sardis Lake.Elev.Inst.1Hour.0.Guide Curve", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "enid-lake", "name": "Enid Lake", "state": "Mississippi", "st": "MS", "town": "Oakland, MS", "lat": 34.15, "lon": -89.85, "tz": "America/Chicago", "grid": "MEG/51,23", "obs": "KPMU", "level": {"src": "cwms", "office": "MVK", "ts": "Enid Lake.Elev.Inst.1Hour.0.DCP-rev", "guide": "Enid Lake.Elev.Inst.1Hour.0.Guide Curve", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "arkabutla-lake", "name": "Arkabutla Lake", "state": "Mississippi", "st": "MS", "town": "Arkabutla, MS", "lat": 34.76, "lon": -90.1, "tz": "America/Chicago", "grid": "MEG/41,50", "obs": "KUTA", "level": {"src": "cwms", "office": "MVK", "ts": "Arkabutla Lake.Elev.Inst.1Hour.0.DCP-rev", "guide": "Arkabutla Lake.Elev.Inst.1Hour.0.Guide Curve", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "ross-barnett-reservoir", "name": "Ross Barnett Reservoir", "state": "Mississippi", "st": "MS", "town": "Madison, MS", "lat": 32.45, "lon": -89.98, "tz": "America/Chicago", "grid": "JAN/83,69", "obs": "KJAN", "level": {"src": "usgs", "id": "USGS-02485600", "p": "00065", "by": "U.S. Geological Survey"}},
- {"slug": "lake-washington-mississippi", "name": "Lake Washington", "state": "Mississippi", "st": "MS", "town": "Glen Allan, MS", "lat": 33.05, "lon": -91.04, "tz": "America/Chicago", "grid": "JAN/43,95", "obs": "KGLH", "level": null},
- {"slug": "kentucky-lake", "name": "Kentucky Lake", "state": "Kentucky and Tennessee", "st": "KY", "town": "Kentucky Dam, KY", "lat": 36.75, "lon": -88.1, "tz": "America/Chicago", "grid": "PAH/150,41", "obs": "KPAH", "level": {"src": "nwps", "lid": "KYDK2", "by": "National Weather Service"}},
- {"slug": "lake-barkley", "name": "Lake Barkley", "state": "Kentucky and Tennessee", "st": "KY", "town": "Cadiz, KY", "lat": 36.85, "lon": -87.97, "tz": "America/Chicago", "grid": "PAH/155,46", "obs": "KHOP", "level": {"src": "nwps", "lid": "BAHK2", "by": "National Weather Service"}},
- {"slug": "reelfoot-lake", "name": "Reelfoot Lake", "state": "Tennessee", "st": "TN", "town": "Samburg, TN", "lat": 36.4, "lon": -89.4, "tz": "America/Chicago", "grid": "MEG/63,124", "obs": "KUCY", "level": null},
- {"slug": "weiss-lake", "name": "Weiss Lake", "state": "Alabama", "st": "AL", "town": "Cedar Bluff, AL", "lat": 34.2, "lon": -85.6, "tz": "America/Chicago", "grid": "BMX/102,117", "obs": "K4A9", "level": {"src": "nwps", "lid": "CREA1", "by": "National Weather Service"}},
- {"slug": "lake-eufaula-alabama", "name": "Lake Eufaula (Alabama and Georgia)", "short": "Lake Eufaula, AL", "state": "Alabama and Georgia", "st": "AL", "town": "Eufaula, AL", "lat": 31.9, "lon": -85.1, "tz": "America/Chicago", "grid": "TAE/48,148", "obs": "KEUF", "level": {"src": "usgs", "id": "USGS-0234296910", "p": "62614", "by": "U.S. Geological Survey"}},
- {"slug": "west-point-lake", "name": "West Point Lake", "state": "Georgia and Alabama", "st": "GA", "town": "LaGrange, GA", "lat": 33.0, "lon": -85.15, "tz": "America/New_York", "grid": "FFC/25,52", "obs": "KLGC", "level": {"src": "usgs", "id": "USGS-02339400", "p": "00062", "by": "U.S. Geological Survey"}},
- {"slug": "truman-lake", "name": "Truman Lake", "state": "Missouri", "st": "MO", "town": "Warsaw, MO", "lat": 38.2, "lon": -93.45, "tz": "America/Chicago", "grid": "SGF/61,79", "obs": "KAIZ", "level": {"src": "nwps", "lid": "TKZM7", "by": "National Weather Service"}},
- {"slug": "lake-of-the-ozarks", "name": "Lake of the Ozarks", "state": "Missouri", "st": "MO", "town": "Lake Ozark, MO", "lat": 38.15, "lon": -92.75, "tz": "America/Chicago", "grid": "SGF/86,78", "obs": "KAIZ", "level": {"src": "nwps", "lid": "LKSM7", "by": "National Weather Service"}},
- {"slug": "grand-lake-oklahoma", "name": "Grand Lake", "state": "Oklahoma", "st": "OK", "town": "Grove, OK", "lat": 36.6, "lon": -94.85, "tz": "America/Chicago", "grid": "TSA/82,124", "obs": "KGMJ", "level": {"src": "nwps", "lid": "PENO2", "by": "National Weather Service"}},
- {"slug": "lake-eufaula-oklahoma", "name": "Lake Eufaula (Oklahoma)", "short": "Lake Eufaula, OK", "state": "Oklahoma", "st": "OK", "town": "Eufaula, OK", "lat": 35.3, "lon": -95.5, "tz": "America/Chicago", "grid": "TSA/59,66", "obs": "KMKO", "level": {"src": "nwps", "lid": "EUFO2", "by": "National Weather Service"}},
- {"slug": "lake-fork", "name": "Lake Fork", "state": "Texas", "st": "TX", "town": "Alba, TX", "lat": 32.85, "lon": -95.6, "tz": "America/Chicago", "grid": "SHV/5,83", "obs": "KJDD", "level": {"src": "usgs", "id": "USGS-08018800", "p": "62614", "by": "U.S. Geological Survey"}},
- {"slug": "sam-rayburn-reservoir", "name": "Sam Rayburn Reservoir", "state": "Texas", "st": "TX", "town": "Jasper, TX", "lat": 31.15, "lon": -94.15, "tz": "America/Chicago", "grid": "SHV/59,8", "obs": "KJAS", "level": {"src": "usgs", "id": "USGS-08039300", "p": "62614", "by": "U.S. Geological Survey"}},
- {"slug": "toledo-bend-reservoir", "name": "Toledo Bend Reservoir", "state": "Texas and Louisiana", "st": "TX", "town": "Milam, TX", "lat": 31.4, "lon": -93.7, "tz": "America/Chicago", "grid": "SHV/76,19", "obs": "KF17", "level": {"src": "usgs", "id": "USGS-08025350", "p": "62614", "by": "U.S. Geological Survey"}},
- {"slug": "lake-darbonne", "name": "Lake D'Arbonne", "state": "Louisiana", "st": "LA", "town": "Farmerville, LA", "lat": 32.78, "lon": -92.45, "tz": "America/Chicago", "grid": "SHV/122,80", "obs": "KRSN", "level": {"src": "usgs", "id": "USGS-07366364", "p": "62614", "by": "U.S. Geological Survey"}},
- {"slug": "santee-cooper-lake-marion", "name": "Santee Cooper (Lake Marion)", "short": "Santee Cooper", "state": "South Carolina", "st": "SC", "town": "Santee, SC", "lat": 33.5, "lon": -80.3, "tz": "America/New_York", "grid": "CAE/94,42", "obs": "KOGB", "level": {"src": "usgs", "id": "USGS-02171000", "p": "00062", "by": "U.S. Geological Survey"}},
- {"slug": "kerr-lake", "name": "Kerr Lake (Buggs Island)", "short": "Kerr Lake", "state": "Virginia and North Carolina", "st": "VA", "town": "Boydton, VA", "lat": 36.6, "lon": -78.4, "tz": "America/New_York", "grid": "AKQ/17,31", "obs": "KHNZ", "level": {"src": "usgs", "id": "USGS-02079490", "p": "62614", "by": "U.S. Geological Survey"}},
- {"slug": "lake-okeechobee", "name": "Lake Okeechobee", "state": "Florida", "st": "FL", "town": "Okeechobee, FL", "lat": 26.95, "lon": -80.83, "tz": "America/New_York", "grid": "MLB/53,13", "obs": "KOBE", "level": {"src": "cwms", "office": "SAJ", "ts": "Okeechobee-8Station.Elev.Ave.~1Hour.1Hour.DCP-Computed", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "columbus-lake", "name": "Columbus Lake", "state": "Mississippi", "st": "MS", "town": "Columbus, MS", "lat": 33.55, "lon": -88.48, "tz": "America/Chicago", "grid": "JAN/137,120", "obs": "KGTR", "level": {"src": "cwms", "office": "SAM", "ts": "Stennis.Elev.Inst.15Minutes.0.Raw-CCP", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "aberdeen-lake", "name": "Aberdeen Lake", "state": "Mississippi", "st": "MS", "town": "Aberdeen, MS", "lat": 33.83, "lon": -88.53, "tz": "America/Chicago", "grid": "MEG/100,11", "obs": "KGTR", "level": {"src": "cwms", "office": "SAM", "ts": "Aberdeen.Elev.Inst.15Minutes.0.Raw-CCP", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "bay-springs-lake", "name": "Bay Springs Lake", "state": "Mississippi", "st": "MS", "town": "Dennis, MS", "lat": 34.53, "lon": -88.33, "tz": "America/Chicago", "grid": "MEG/106,42", "obs": "KTUP", "level": {"src": "cwms", "office": "SAM", "ts": "Whitten.Elev.Inst.15Minutes.0.Raw-LRIT", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "okatibbee-lake", "name": "Okatibbee Lake", "state": "Mississippi", "st": "MS", "town": "Collinsville, MS", "lat": 32.47, "lon": -88.8, "tz": "America/Chicago", "grid": "JAN/127,72", "obs": "KMEI", "level": {"src": "cwms", "office": "SAM", "ts": "Okatibbee.Elev.Inst.15Minutes.0.Raw-LRIT", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "lake-ferguson", "name": "Lake Ferguson", "state": "Mississippi", "st": "MS", "town": "Greenville, MS", "lat": 33.4, "lon": -91.05, "tz": "America/Chicago", "grid": "JAN/42,110", "obs": "KGLH", "level": {"src": "nwps", "lid": "GEEM6", "by": "National Weather Service", "river": "Mississippi River near Greenville"}},
- {"slug": "lake-chotard", "name": "Lake Chotard", "state": "Mississippi", "st": "MS", "town": "Eagle Bend, MS", "lat": 32.55, "lon": -90.95, "tz": "America/Chicago", "grid": "JAN/47,73", "obs": "KTVR", "level": {"src": "nwps", "lid": "VCKM6", "by": "National Weather Service", "river": "Mississippi River at Vicksburg"}},
- {"slug": "tunica-cutoff", "name": "Tunica Cutoff", "state": "Mississippi", "st": "MS", "town": "Tunica, MS", "lat": 34.68, "lon": -90.38, "tz": "America/Chicago", "grid": "MEG/31,46", "obs": "KUTA", "level": {"src": "nwps", "lid": "MHOM6", "by": "National Weather Service", "river": "Mississippi River at Mhoon Landing"}},
- {"slug": "eagle-lake-mississippi", "name": "Eagle Lake", "short": "Eagle Lake (MS)", "state": "Mississippi", "st": "MS", "town": "Vicksburg, MS", "lat": 32.52, "lon": -90.98, "tz": "America/Chicago", "grid": "JAN/46,71", "obs": "KTVR", "level": null},
- {"slug": "wolf-lake-mississippi", "name": "Wolf Lake", "short": "Wolf Lake (MS)", "state": "Mississippi", "st": "MS", "town": "Yazoo City, MS", "lat": 32.95, "lon": -90.48, "tz": "America/Chicago", "grid": "JAN/64,91", "obs": "KGWO", "level": null},
- {"slug": "moon-lake", "name": "Moon Lake", "state": "Mississippi", "st": "MS", "town": "Lula, MS", "lat": 34.45, "lon": -90.49, "tz": "America/Chicago", "grid": "MEG/27,35", "obs": "KCKM", "level": null},
- {"slug": "pickwick-lake", "name": "Pickwick Lake", "state": "Mississippi", "st": "MS", "town": "Iuka, MS", "lat": 34.95, "lon": -88.15, "tz": "America/Chicago", "grid": "HUN/6,49", "obs": "K15M", "level": null, "tva": true},
- {"slug": "logan-martin-lake", "name": "Logan Martin Lake", "short": "Logan Martin", "state": "Alabama", "st": "AL", "town": "Pell City, AL", "lat": 33.43, "lon": -86.33, "tz": "America/Chicago", "grid": "BMX/77,82", "obs": "KPLR", "level": {"src": "cwms", "office": "SAM", "ts": "LoganMartin.Elev.Inst.1Hour.0.Raw-APCO", "by": "Alabama Power, through the U.S. Army Corps of Engineers"}},
- {"slug": "neely-henry-lake", "name": "Neely Henry Lake", "short": "Neely Henry", "state": "Alabama", "st": "AL", "town": "Gadsden, AL", "lat": 33.98, "lon": -86.02, "tz": "America/Chicago", "grid": "BMX/87,107", "obs": "KASN", "level": {"src": "cwms", "office": "SAM", "ts": "HNHenry.Elev.Inst.1Hour.0.Raw-APCO", "by": "Alabama Power, through the U.S. Army Corps of Engineers"}},
- {"slug": "lake-martin", "name": "Lake Martin", "state": "Alabama", "st": "AL", "town": "Alexander City, AL", "lat": 32.68, "lon": -85.92, "tz": "America/Chicago", "grid": "BMX/94,49", "obs": "KALX", "level": {"src": "cwms", "office": "SAM", "ts": "Martin.Elev.Inst.1Hour.0.Raw-APCO", "by": "Alabama Power, through the U.S. Army Corps of Engineers"}},
- {"slug": "lay-lake", "name": "Lay Lake", "state": "Alabama", "st": "AL", "town": "Shelby, AL", "lat": 33.1, "lon": -86.5, "tz": "America/Chicago", "grid": "BMX/72,67", "obs": "KEET", "level": {"src": "cwms", "office": "SAM", "ts": "Lay.Elev.Inst.1Hour.0.Raw-APCO", "by": "Alabama Power, through the U.S. Army Corps of Engineers"}},
- {"slug": "lake-jordan-alabama", "name": "Lake Jordan", "short": "Lake Jordan (AL)", "state": "Alabama", "st": "AL", "town": "Wetumpka, AL", "lat": 32.62, "lon": -86.25, "tz": "America/Chicago", "grid": "BMX/82,46", "obs": "KMGM", "level": {"src": "cwms", "office": "SAM", "ts": "Jordan.Elev.Inst.1Hour.0.Raw-APCO", "by": "Alabama Power, through the U.S. Army Corps of Engineers"}},
- {"slug": "millers-ferry", "name": "Millers Ferry (Alabama River)", "short": "Millers Ferry", "state": "Alabama", "st": "AL", "town": "Camden, AL", "lat": 32.1, "lon": -87.38, "tz": "America/Chicago", "grid": "MOB/74,131", "obs": "KPRN", "level": {"src": "cwms", "office": "SAM", "ts": "MillersFerry.Elev.Inst.15Minutes.0.Raw-USGS", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "bankhead-lake", "name": "Bankhead Lake", "state": "Alabama", "st": "AL", "town": "Tuscaloosa, AL", "lat": 33.46, "lon": -87.35, "tz": "America/Chicago", "grid": "BMX/39,81", "obs": "KTCL", "level": {"src": "cwms", "office": "SAM", "ts": "Bankhead.Elev.Inst.1Hour.0.Raw-APCO", "by": "Alabama Power, through the U.S. Army Corps of Engineers"}},
- {"slug": "lake-guntersville", "name": "Lake Guntersville", "state": "Alabama", "st": "AL", "town": "Guntersville, AL", "lat": 34.36, "lon": -86.29, "tz": "America/Chicago", "grid": "HUN/75,27", "obs": "KBFZ", "level": null, "tva": true},
- {"slug": "wheeler-lake", "name": "Wheeler Lake", "state": "Alabama", "st": "AL", "town": "Decatur, AL", "lat": 34.62, "lon": -86.98, "tz": "America/Chicago", "grid": "HUN/49,37", "obs": "KDCU", "level": null, "tva": true},
- {"slug": "lake-ouachita", "name": "Lake Ouachita", "state": "Arkansas", "st": "AR", "town": "Mountain Pine, AR", "lat": 34.6, "lon": -93.2, "tz": "America/Chicago", "grid": "LZK/49,66", "obs": "KHOT", "level": {"src": "cwms", "office": "MVK", "ts": "Blakely.Elev.Inst.1Hour.0.DCP-rev", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "degray-lake", "name": "DeGray Lake", "state": "Arkansas", "st": "AR", "town": "Arkadelphia, AR", "lat": 34.22, "lon": -93.11, "tz": "America/Chicago", "grid": "LZK/52,49", "obs": "KADF", "level": {"src": "cwms", "office": "MVK", "ts": "Degray Lake.Elev.Inst.1Hour.0.DCP-rev", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "millwood-lake", "name": "Millwood Lake", "state": "Arkansas", "st": "AR", "town": "Ashdown, AR", "lat": 33.7, "lon": -93.98, "tz": "America/Chicago", "grid": "SHV/65,120", "obs": "KTXK", "level": {"src": "cwms", "office": "SWL", "ts": "Millwood_Dam-Headwater.Elev.Inst.1Hour.0.Decodes-rev", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "greers-ferry-lake", "name": "Greers Ferry Lake", "state": "Arkansas", "st": "AR", "town": "Heber Springs, AR", "lat": 35.52, "lon": -92.02, "tz": "America/Chicago", "grid": "LZK/91,107", "obs": "KCCA", "level": {"src": "cwms", "office": "SWL", "ts": "GreersFerry_Dam-Headwater.Elev.Inst.1Hour.0.Decodes-rev", "by": "U.S. Army Corps of Engineers"}},
- {"slug": "lake-chicot", "name": "Lake Chicot", "state": "Arkansas", "st": "AR", "town": "Lake Village, AR", "lat": 33.33, "lon": -91.28, "tz": "America/Chicago", "grid": "JAN/34,107", "obs": "KGLH", "level": null},
- {"slug": "lake-bistineau", "name": "Lake Bistineau", "state": "Louisiana", "st": "LA", "town": "Doyline, LA", "lat": 32.45, "lon": -93.38, "tz": "America/Chicago", "grid": "SHV/87,65", "obs": "KMNE", "level": {"src": "usgs", "id": "USGS-07349250", "p": "62614", "by": "U.S. Geological Survey"}},
- {"slug": "lake-claiborne", "name": "Lake Claiborne", "state": "Louisiana", "st": "LA", "town": "Homer, LA", "lat": 32.73, "lon": -92.92, "tz": "America/Chicago", "grid": "SHV/104,78", "obs": "KMNE", "level": {"src": "usgs", "id": "USGS-07364840", "p": "62614", "by": "U.S. Geological Survey"}},
- {"slug": "cross-lake", "name": "Cross Lake", "state": "Louisiana", "st": "LA", "town": "Shreveport, LA", "lat": 32.5, "lon": -93.85, "tz": "America/Chicago", "grid": "SHV/70,67", "obs": "KSHV", "level": {"src": "usgs", "id": "USGS-07344480", "p": "00065", "by": "U.S. Geological Survey"}},
- {"slug": "caney-lake", "name": "Caney Lake", "state": "Louisiana", "st": "LA", "town": "Chatham, LA", "lat": 32.3, "lon": -92.44, "tz": "America/Chicago", "grid": "SHV/123,59", "obs": "KRSN", "level": null},
- {"slug": "lake-bruin", "name": "Lake Bruin", "state": "Louisiana", "st": "LA", "town": "St. Joseph, LA", "lat": 31.96, "lon": -91.2, "tz": "America/Chicago", "grid": "JAN/38,46", "obs": "KHEZ", "level": null}
+ {
+  "slug": "grenada-lake",
+  "name": "Grenada Lake",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Grenada, MS",
+  "lat": 33.83,
+  "lon": -89.72,
+  "tz": "America/Chicago",
+  "grid": "JAN/90,131",
+  "obs": "KGWO",
+  "level": {
+   "src": "cwms",
+   "office": "MVK",
+   "ts": "Grenada Lake.Elev.Inst.1Hour.0.DCP-rev",
+   "guide": "Grenada Lake.Elev.Inst.1Hour.0.Guide Curve",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "sardis-lake",
+  "name": "Sardis Lake",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Batesville, MS",
+  "lat": 34.43,
+  "lon": -89.73,
+  "tz": "America/Chicago",
+  "grid": "MEG/55,35",
+  "obs": "KPMU",
+  "level": {
+   "src": "cwms",
+   "office": "MVK",
+   "ts": "Sardis Lake.Elev.Inst.1Hour.0.DCP-rev",
+   "guide": "Sardis Lake.Elev.Inst.1Hour.0.Guide Curve",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "enid-lake",
+  "name": "Enid Lake",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Oakland, MS",
+  "lat": 34.15,
+  "lon": -89.85,
+  "tz": "America/Chicago",
+  "grid": "MEG/51,23",
+  "obs": "KPMU",
+  "level": {
+   "src": "cwms",
+   "office": "MVK",
+   "ts": "Enid Lake.Elev.Inst.1Hour.0.DCP-rev",
+   "guide": "Enid Lake.Elev.Inst.1Hour.0.Guide Curve",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "arkabutla-lake",
+  "name": "Arkabutla Lake",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Arkabutla, MS",
+  "lat": 34.76,
+  "lon": -90.1,
+  "tz": "America/Chicago",
+  "grid": "MEG/41,50",
+  "obs": "KUTA",
+  "level": {
+   "src": "cwms",
+   "office": "MVK",
+   "ts": "Arkabutla Lake.Elev.Inst.1Hour.0.DCP-rev",
+   "guide": "Arkabutla Lake.Elev.Inst.1Hour.0.Guide Curve",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "ross-barnett-reservoir",
+  "name": "Ross Barnett Reservoir",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Madison, MS",
+  "lat": 32.45,
+  "lon": -89.98,
+  "tz": "America/Chicago",
+  "grid": "JAN/83,69",
+  "obs": "KJAN",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-02485600",
+   "p": "00065",
+   "by": "U.S. Geological Survey"
+  },
+  "osm": [
+   "Ross Barnett Reservoir"
+  ]
+ },
+ {
+  "slug": "lake-washington-mississippi",
+  "name": "Lake Washington",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Glen Allan, MS",
+  "lat": 33.05,
+  "lon": -91.04,
+  "tz": "America/Chicago",
+  "grid": "JAN/43,95",
+  "obs": "KGLH",
+  "level": null,
+  "osm": [
+   "Lake Washington"
+  ]
+ },
+ {
+  "slug": "kentucky-lake",
+  "name": "Kentucky Lake",
+  "state": "Kentucky and Tennessee",
+  "st": "KY",
+  "town": "Kentucky Dam, KY",
+  "lat": 36.75,
+  "lon": -88.1,
+  "tz": "America/Chicago",
+  "grid": "PAH/150,41",
+  "obs": "KPAH",
+  "level": {
+   "src": "nwps",
+   "lid": "KYDK2",
+   "by": "National Weather Service"
+  }
+ },
+ {
+  "slug": "lake-barkley",
+  "name": "Lake Barkley",
+  "state": "Kentucky and Tennessee",
+  "st": "KY",
+  "town": "Cadiz, KY",
+  "lat": 36.85,
+  "lon": -87.97,
+  "tz": "America/Chicago",
+  "grid": "PAH/155,46",
+  "obs": "KHOP",
+  "level": {
+   "src": "nwps",
+   "lid": "BAHK2",
+   "by": "National Weather Service"
+  }
+ },
+ {
+  "slug": "reelfoot-lake",
+  "name": "Reelfoot Lake",
+  "state": "Tennessee",
+  "st": "TN",
+  "town": "Samburg, TN",
+  "lat": 36.4,
+  "lon": -89.4,
+  "tz": "America/Chicago",
+  "grid": "MEG/63,124",
+  "obs": "KUCY",
+  "level": null
+ },
+ {
+  "slug": "weiss-lake",
+  "name": "Weiss Lake",
+  "state": "Alabama",
+  "st": "AL",
+  "town": "Cedar Bluff, AL",
+  "lat": 34.2,
+  "lon": -85.6,
+  "tz": "America/Chicago",
+  "grid": "BMX/102,117",
+  "obs": "K4A9",
+  "level": {
+   "src": "nwps",
+   "lid": "CREA1",
+   "by": "National Weather Service"
+  }
+ },
+ {
+  "slug": "lake-eufaula-alabama",
+  "name": "Lake Eufaula (Alabama and Georgia)",
+  "short": "Lake Eufaula, AL",
+  "state": "Alabama and Georgia",
+  "st": "AL",
+  "town": "Eufaula, AL",
+  "lat": 31.9,
+  "lon": -85.1,
+  "tz": "America/Chicago",
+  "grid": "TAE/48,148",
+  "obs": "KEUF",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-0234296910",
+   "p": "62614",
+   "by": "U.S. Geological Survey"
+  },
+  "osm": [
+   "Walter F. George Lake",
+   "Lake Eufaula"
+  ]
+ },
+ {
+  "slug": "west-point-lake",
+  "name": "West Point Lake",
+  "state": "Georgia and Alabama",
+  "st": "GA",
+  "town": "LaGrange, GA",
+  "lat": 33.0,
+  "lon": -85.15,
+  "tz": "America/New_York",
+  "grid": "FFC/25,52",
+  "obs": "KLGC",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-02339400",
+   "p": "00062",
+   "by": "U.S. Geological Survey"
+  }
+ },
+ {
+  "slug": "truman-lake",
+  "name": "Truman Lake",
+  "state": "Missouri",
+  "st": "MO",
+  "town": "Warsaw, MO",
+  "lat": 38.2,
+  "lon": -93.45,
+  "tz": "America/Chicago",
+  "grid": "SGF/61,79",
+  "obs": "KAIZ",
+  "level": {
+   "src": "nwps",
+   "lid": "TKZM7",
+   "by": "National Weather Service"
+  },
+  "osm": [
+   "Truman Lake",
+   "Harry S. Truman Reservoir"
+  ]
+ },
+ {
+  "slug": "lake-of-the-ozarks",
+  "name": "Lake of the Ozarks",
+  "state": "Missouri",
+  "st": "MO",
+  "town": "Lake Ozark, MO",
+  "lat": 38.15,
+  "lon": -92.75,
+  "tz": "America/Chicago",
+  "grid": "SGF/86,78",
+  "obs": "KAIZ",
+  "level": {
+   "src": "nwps",
+   "lid": "LKSM7",
+   "by": "National Weather Service"
+  }
+ },
+ {
+  "slug": "grand-lake-oklahoma",
+  "name": "Grand Lake",
+  "state": "Oklahoma",
+  "st": "OK",
+  "town": "Grove, OK",
+  "lat": 36.6,
+  "lon": -94.85,
+  "tz": "America/Chicago",
+  "grid": "TSA/82,124",
+  "obs": "KGMJ",
+  "level": {
+   "src": "nwps",
+   "lid": "PENO2",
+   "by": "National Weather Service"
+  },
+  "osm": [
+   "Grand Lake o' the Cherokees",
+   "Grand Lake"
+  ]
+ },
+ {
+  "slug": "lake-eufaula-oklahoma",
+  "name": "Lake Eufaula (Oklahoma)",
+  "short": "Lake Eufaula, OK",
+  "state": "Oklahoma",
+  "st": "OK",
+  "town": "Eufaula, OK",
+  "lat": 35.3,
+  "lon": -95.5,
+  "tz": "America/Chicago",
+  "grid": "TSA/59,66",
+  "obs": "KMKO",
+  "level": {
+   "src": "nwps",
+   "lid": "EUFO2",
+   "by": "National Weather Service"
+  },
+  "osm": [
+   "Eufaula Lake",
+   "Lake Eufaula"
+  ]
+ },
+ {
+  "slug": "lake-fork",
+  "name": "Lake Fork",
+  "state": "Texas",
+  "st": "TX",
+  "town": "Alba, TX",
+  "lat": 32.85,
+  "lon": -95.6,
+  "tz": "America/Chicago",
+  "grid": "SHV/5,83",
+  "obs": "KJDD",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-08018800",
+   "p": "62614",
+   "by": "U.S. Geological Survey"
+  },
+  "osm": [
+   "Lake Fork Reservoir",
+   "Lake Fork"
+  ]
+ },
+ {
+  "slug": "sam-rayburn-reservoir",
+  "name": "Sam Rayburn Reservoir",
+  "state": "Texas",
+  "st": "TX",
+  "town": "Jasper, TX",
+  "lat": 31.15,
+  "lon": -94.15,
+  "tz": "America/Chicago",
+  "grid": "SHV/59,8",
+  "obs": "KJAS",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-08039300",
+   "p": "62614",
+   "by": "U.S. Geological Survey"
+  }
+ },
+ {
+  "slug": "toledo-bend-reservoir",
+  "name": "Toledo Bend Reservoir",
+  "state": "Texas and Louisiana",
+  "st": "TX",
+  "town": "Milam, TX",
+  "lat": 31.4,
+  "lon": -93.7,
+  "tz": "America/Chicago",
+  "grid": "SHV/76,19",
+  "obs": "KF17",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-08025350",
+   "p": "62614",
+   "by": "U.S. Geological Survey"
+  }
+ },
+ {
+  "slug": "lake-darbonne",
+  "name": "Lake D'Arbonne",
+  "state": "Louisiana",
+  "st": "LA",
+  "town": "Farmerville, LA",
+  "lat": 32.78,
+  "lon": -92.45,
+  "tz": "America/Chicago",
+  "grid": "SHV/122,80",
+  "obs": "KRSN",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-07366364",
+   "p": "62614",
+   "by": "U.S. Geological Survey"
+  },
+  "osm": [
+   "Lake D'Arbonne",
+   "Lake DArbonne"
+  ]
+ },
+ {
+  "slug": "santee-cooper-lake-marion",
+  "name": "Santee Cooper (Lake Marion)",
+  "short": "Santee Cooper",
+  "state": "South Carolina",
+  "st": "SC",
+  "town": "Santee, SC",
+  "lat": 33.5,
+  "lon": -80.3,
+  "tz": "America/New_York",
+  "grid": "CAE/94,42",
+  "obs": "KOGB",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-02171000",
+   "p": "00062",
+   "by": "U.S. Geological Survey"
+  },
+  "osm": [
+   "Lake Marion"
+  ]
+ },
+ {
+  "slug": "kerr-lake",
+  "name": "Kerr Lake (Buggs Island)",
+  "short": "Kerr Lake",
+  "state": "Virginia and North Carolina",
+  "st": "VA",
+  "town": "Boydton, VA",
+  "lat": 36.6,
+  "lon": -78.4,
+  "tz": "America/New_York",
+  "grid": "AKQ/17,31",
+  "obs": "KHNZ",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-02079490",
+   "p": "62614",
+   "by": "U.S. Geological Survey"
+  },
+  "osm": [
+   "John H. Kerr Reservoir",
+   "Kerr Lake",
+   "Buggs Island Lake"
+  ]
+ },
+ {
+  "slug": "lake-okeechobee",
+  "name": "Lake Okeechobee",
+  "state": "Florida",
+  "st": "FL",
+  "town": "Okeechobee, FL",
+  "lat": 26.95,
+  "lon": -80.83,
+  "tz": "America/New_York",
+  "grid": "MLB/53,13",
+  "obs": "KOBE",
+  "level": {
+   "src": "cwms",
+   "office": "SAJ",
+   "ts": "Okeechobee-8Station.Elev.Ave.~1Hour.1Hour.DCP-Computed",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "columbus-lake",
+  "name": "Columbus Lake",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Columbus, MS",
+  "lat": 33.55,
+  "lon": -88.48,
+  "tz": "America/Chicago",
+  "grid": "JAN/137,120",
+  "obs": "KGTR",
+  "level": {
+   "src": "cwms",
+   "office": "SAM",
+   "ts": "Stennis.Elev.Inst.15Minutes.0.Raw-CCP",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "aberdeen-lake",
+  "name": "Aberdeen Lake",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Aberdeen, MS",
+  "lat": 33.83,
+  "lon": -88.53,
+  "tz": "America/Chicago",
+  "grid": "MEG/100,11",
+  "obs": "KGTR",
+  "level": {
+   "src": "cwms",
+   "office": "SAM",
+   "ts": "Aberdeen.Elev.Inst.15Minutes.0.Raw-CCP",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "bay-springs-lake",
+  "name": "Bay Springs Lake",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Dennis, MS",
+  "lat": 34.53,
+  "lon": -88.33,
+  "tz": "America/Chicago",
+  "grid": "MEG/106,42",
+  "obs": "KTUP",
+  "level": {
+   "src": "cwms",
+   "office": "SAM",
+   "ts": "Whitten.Elev.Inst.15Minutes.0.Raw-LRIT",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "okatibbee-lake",
+  "name": "Okatibbee Lake",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Collinsville, MS",
+  "lat": 32.47,
+  "lon": -88.8,
+  "tz": "America/Chicago",
+  "grid": "JAN/127,72",
+  "obs": "KMEI",
+  "level": {
+   "src": "cwms",
+   "office": "SAM",
+   "ts": "Okatibbee.Elev.Inst.15Minutes.0.Raw-LRIT",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "lake-ferguson",
+  "name": "Lake Ferguson",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Greenville, MS",
+  "lat": 33.4,
+  "lon": -91.05,
+  "tz": "America/Chicago",
+  "grid": "JAN/42,110",
+  "obs": "KGLH",
+  "level": {
+   "src": "nwps",
+   "lid": "GEEM6",
+   "by": "National Weather Service",
+   "river": "Mississippi River near Greenville"
+  }
+ },
+ {
+  "slug": "lake-chotard",
+  "name": "Lake Chotard",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Eagle Bend, MS",
+  "lat": 32.55,
+  "lon": -90.95,
+  "tz": "America/Chicago",
+  "grid": "JAN/47,73",
+  "obs": "KTVR",
+  "level": {
+   "src": "nwps",
+   "lid": "VCKM6",
+   "by": "National Weather Service",
+   "river": "Mississippi River at Vicksburg"
+  }
+ },
+ {
+  "slug": "tunica-cutoff",
+  "name": "Tunica Cutoff",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Tunica, MS",
+  "lat": 34.68,
+  "lon": -90.38,
+  "tz": "America/Chicago",
+  "grid": "MEG/31,46",
+  "obs": "KUTA",
+  "level": {
+   "src": "nwps",
+   "lid": "MHOM6",
+   "by": "National Weather Service",
+   "river": "Mississippi River at Mhoon Landing"
+  },
+  "osm": [
+   "Tunica Cutoff",
+   "Tunica Lake"
+  ]
+ },
+ {
+  "slug": "eagle-lake-mississippi",
+  "name": "Eagle Lake",
+  "short": "Eagle Lake (MS)",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Vicksburg, MS",
+  "lat": 32.52,
+  "lon": -90.98,
+  "tz": "America/Chicago",
+  "grid": "JAN/46,71",
+  "obs": "KTVR",
+  "level": null
+ },
+ {
+  "slug": "wolf-lake-mississippi",
+  "name": "Wolf Lake",
+  "short": "Wolf Lake (MS)",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Yazoo City, MS",
+  "lat": 32.95,
+  "lon": -90.48,
+  "tz": "America/Chicago",
+  "grid": "JAN/64,91",
+  "obs": "KGWO",
+  "level": null
+ },
+ {
+  "slug": "moon-lake",
+  "name": "Moon Lake",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Lula, MS",
+  "lat": 34.45,
+  "lon": -90.49,
+  "tz": "America/Chicago",
+  "grid": "MEG/27,35",
+  "obs": "KCKM",
+  "level": null
+ },
+ {
+  "slug": "pickwick-lake",
+  "name": "Pickwick Lake",
+  "state": "Mississippi",
+  "st": "MS",
+  "town": "Iuka, MS",
+  "lat": 34.95,
+  "lon": -88.15,
+  "tz": "America/Chicago",
+  "grid": "HUN/6,49",
+  "obs": "K15M",
+  "level": null,
+  "tva": true
+ },
+ {
+  "slug": "logan-martin-lake",
+  "name": "Logan Martin Lake",
+  "short": "Logan Martin",
+  "state": "Alabama",
+  "st": "AL",
+  "town": "Pell City, AL",
+  "lat": 33.43,
+  "lon": -86.33,
+  "tz": "America/Chicago",
+  "grid": "BMX/77,82",
+  "obs": "KPLR",
+  "level": {
+   "src": "cwms",
+   "office": "SAM",
+   "ts": "LoganMartin.Elev.Inst.1Hour.0.Raw-APCO",
+   "by": "Alabama Power, through the U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "neely-henry-lake",
+  "name": "Neely Henry Lake",
+  "short": "Neely Henry",
+  "state": "Alabama",
+  "st": "AL",
+  "town": "Gadsden, AL",
+  "lat": 33.98,
+  "lon": -86.02,
+  "tz": "America/Chicago",
+  "grid": "BMX/87,107",
+  "obs": "KASN",
+  "level": {
+   "src": "cwms",
+   "office": "SAM",
+   "ts": "HNHenry.Elev.Inst.1Hour.0.Raw-APCO",
+   "by": "Alabama Power, through the U.S. Army Corps of Engineers"
+  },
+  "osm": [
+   "Neely Henry Lake",
+   "H. Neely Henry Lake"
+  ]
+ },
+ {
+  "slug": "lake-martin",
+  "name": "Lake Martin",
+  "state": "Alabama",
+  "st": "AL",
+  "town": "Alexander City, AL",
+  "lat": 32.68,
+  "lon": -85.92,
+  "tz": "America/Chicago",
+  "grid": "BMX/94,49",
+  "obs": "KALX",
+  "level": {
+   "src": "cwms",
+   "office": "SAM",
+   "ts": "Martin.Elev.Inst.1Hour.0.Raw-APCO",
+   "by": "Alabama Power, through the U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "lay-lake",
+  "name": "Lay Lake",
+  "state": "Alabama",
+  "st": "AL",
+  "town": "Shelby, AL",
+  "lat": 33.1,
+  "lon": -86.5,
+  "tz": "America/Chicago",
+  "grid": "BMX/72,67",
+  "obs": "KEET",
+  "level": {
+   "src": "cwms",
+   "office": "SAM",
+   "ts": "Lay.Elev.Inst.1Hour.0.Raw-APCO",
+   "by": "Alabama Power, through the U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "lake-jordan-alabama",
+  "name": "Lake Jordan",
+  "short": "Lake Jordan (AL)",
+  "state": "Alabama",
+  "st": "AL",
+  "town": "Wetumpka, AL",
+  "lat": 32.62,
+  "lon": -86.25,
+  "tz": "America/Chicago",
+  "grid": "BMX/82,46",
+  "obs": "KMGM",
+  "level": {
+   "src": "cwms",
+   "office": "SAM",
+   "ts": "Jordan.Elev.Inst.1Hour.0.Raw-APCO",
+   "by": "Alabama Power, through the U.S. Army Corps of Engineers"
+  },
+  "osm": [
+   "Lake Jordan",
+   "Jordan Lake"
+  ]
+ },
+ {
+  "slug": "millers-ferry",
+  "name": "Millers Ferry (Alabama River)",
+  "short": "Millers Ferry",
+  "state": "Alabama",
+  "st": "AL",
+  "town": "Camden, AL",
+  "lat": 32.1,
+  "lon": -87.38,
+  "tz": "America/Chicago",
+  "grid": "MOB/74,131",
+  "obs": "KPRN",
+  "level": {
+   "src": "cwms",
+   "office": "SAM",
+   "ts": "MillersFerry.Elev.Inst.15Minutes.0.Raw-USGS",
+   "by": "U.S. Army Corps of Engineers"
+  },
+  "osm": [
+   "William Dannelly Reservoir",
+   "Dannelly Reservoir",
+   "Millers Ferry Lake"
+  ]
+ },
+ {
+  "slug": "bankhead-lake",
+  "name": "Bankhead Lake",
+  "state": "Alabama",
+  "st": "AL",
+  "town": "Tuscaloosa, AL",
+  "lat": 33.46,
+  "lon": -87.35,
+  "tz": "America/Chicago",
+  "grid": "BMX/39,81",
+  "obs": "KTCL",
+  "level": {
+   "src": "cwms",
+   "office": "SAM",
+   "ts": "Bankhead.Elev.Inst.1Hour.0.Raw-APCO",
+   "by": "Alabama Power, through the U.S. Army Corps of Engineers"
+  },
+  "osm": [
+   "Bankhead Lake",
+   "John Hollis Bankhead Lake"
+  ]
+ },
+ {
+  "slug": "lake-guntersville",
+  "name": "Lake Guntersville",
+  "state": "Alabama",
+  "st": "AL",
+  "town": "Guntersville, AL",
+  "lat": 34.36,
+  "lon": -86.29,
+  "tz": "America/Chicago",
+  "grid": "HUN/75,27",
+  "obs": "KBFZ",
+  "level": null,
+  "tva": true,
+  "osm": [
+   "Guntersville Lake",
+   "Lake Guntersville"
+  ]
+ },
+ {
+  "slug": "wheeler-lake",
+  "name": "Wheeler Lake",
+  "state": "Alabama",
+  "st": "AL",
+  "town": "Decatur, AL",
+  "lat": 34.62,
+  "lon": -86.98,
+  "tz": "America/Chicago",
+  "grid": "HUN/49,37",
+  "obs": "KDCU",
+  "level": null,
+  "tva": true
+ },
+ {
+  "slug": "lake-ouachita",
+  "name": "Lake Ouachita",
+  "state": "Arkansas",
+  "st": "AR",
+  "town": "Mountain Pine, AR",
+  "lat": 34.6,
+  "lon": -93.2,
+  "tz": "America/Chicago",
+  "grid": "LZK/49,66",
+  "obs": "KHOT",
+  "level": {
+   "src": "cwms",
+   "office": "MVK",
+   "ts": "Blakely.Elev.Inst.1Hour.0.DCP-rev",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "degray-lake",
+  "name": "DeGray Lake",
+  "state": "Arkansas",
+  "st": "AR",
+  "town": "Arkadelphia, AR",
+  "lat": 34.22,
+  "lon": -93.11,
+  "tz": "America/Chicago",
+  "grid": "LZK/52,49",
+  "obs": "KADF",
+  "level": {
+   "src": "cwms",
+   "office": "MVK",
+   "ts": "Degray Lake.Elev.Inst.1Hour.0.DCP-rev",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "millwood-lake",
+  "name": "Millwood Lake",
+  "state": "Arkansas",
+  "st": "AR",
+  "town": "Ashdown, AR",
+  "lat": 33.7,
+  "lon": -93.98,
+  "tz": "America/Chicago",
+  "grid": "SHV/65,120",
+  "obs": "KTXK",
+  "level": {
+   "src": "cwms",
+   "office": "SWL",
+   "ts": "Millwood_Dam-Headwater.Elev.Inst.1Hour.0.Decodes-rev",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "greers-ferry-lake",
+  "name": "Greers Ferry Lake",
+  "state": "Arkansas",
+  "st": "AR",
+  "town": "Heber Springs, AR",
+  "lat": 35.52,
+  "lon": -92.02,
+  "tz": "America/Chicago",
+  "grid": "LZK/91,107",
+  "obs": "KCCA",
+  "level": {
+   "src": "cwms",
+   "office": "SWL",
+   "ts": "GreersFerry_Dam-Headwater.Elev.Inst.1Hour.0.Decodes-rev",
+   "by": "U.S. Army Corps of Engineers"
+  }
+ },
+ {
+  "slug": "lake-chicot",
+  "name": "Lake Chicot",
+  "state": "Arkansas",
+  "st": "AR",
+  "town": "Lake Village, AR",
+  "lat": 33.33,
+  "lon": -91.28,
+  "tz": "America/Chicago",
+  "grid": "JAN/34,107",
+  "obs": "KGLH",
+  "level": null
+ },
+ {
+  "slug": "lake-bistineau",
+  "name": "Lake Bistineau",
+  "state": "Louisiana",
+  "st": "LA",
+  "town": "Doyline, LA",
+  "lat": 32.45,
+  "lon": -93.38,
+  "tz": "America/Chicago",
+  "grid": "SHV/87,65",
+  "obs": "KMNE",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-07349250",
+   "p": "62614",
+   "by": "U.S. Geological Survey"
+  }
+ },
+ {
+  "slug": "lake-claiborne",
+  "name": "Lake Claiborne",
+  "state": "Louisiana",
+  "st": "LA",
+  "town": "Homer, LA",
+  "lat": 32.73,
+  "lon": -92.92,
+  "tz": "America/Chicago",
+  "grid": "SHV/104,78",
+  "obs": "KMNE",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-07364840",
+   "p": "62614",
+   "by": "U.S. Geological Survey"
+  }
+ },
+ {
+  "slug": "cross-lake",
+  "name": "Cross Lake",
+  "state": "Louisiana",
+  "st": "LA",
+  "town": "Shreveport, LA",
+  "lat": 32.5,
+  "lon": -93.85,
+  "tz": "America/Chicago",
+  "grid": "SHV/70,67",
+  "obs": "KSHV",
+  "level": {
+   "src": "usgs",
+   "id": "USGS-07344480",
+   "p": "00065",
+   "by": "U.S. Geological Survey"
+  }
+ },
+ {
+  "slug": "caney-lake",
+  "name": "Caney Lake",
+  "state": "Louisiana",
+  "st": "LA",
+  "town": "Chatham, LA",
+  "lat": 32.3,
+  "lon": -92.44,
+  "tz": "America/Chicago",
+  "grid": "SHV/123,59",
+  "obs": "KRSN",
+  "level": null,
+  "osm": [
+   "Caney Creek Lake",
+   "Caney Lake"
+  ]
+ },
+ {
+  "slug": "lake-bruin",
+  "name": "Lake Bruin",
+  "state": "Louisiana",
+  "st": "LA",
+  "town": "St. Joseph, LA",
+  "lat": 31.96,
+  "lon": -91.2,
+  "tz": "America/Chicago",
+  "grid": "JAN/38,46",
+  "obs": "KHEZ",
+  "level": null
+ }
 ]

@@ -377,9 +377,7 @@ f.addEventListener("change",go)})();</script>`;
 
 const CONDS = fs.existsSync(path.join(ROOT, "tools/seo/tips.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/tips.json"), "utf8")) : [];
 const GUIDE = fs.existsSync(path.join(ROOT, "tools/seo/guide.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/guide.json"), "utf8")) : [];
-// Q&A articles from Billy's interviews (Dec 15 2026). Rows with "live": false only build when PREVIEW_ANSWERS=1 is set.
-const ANSWERS = (fs.existsSync(path.join(ROOT, "tools/seo/answers.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/answers.json"), "utf8")) : []).filter(a => a.live || process.env.PREVIEW_ANSWERS);
-const GTITLE = Object.fromEntries([...CONDS, ...GUIDE, ...ANSWERS].map(x => [x.slug, x.title]));
+const GTITLE = Object.fromEntries([...CONDS, ...GUIDE].map(x => [x.slug, x.title]));
 /* ---------- 4c. crappie jig basics: plain answers AI search and Google can quote (Dec 12 2026) ---------- */
 {
   const url = `${SITE}/crappie-jig-basics/`;
@@ -469,16 +467,18 @@ ${CONDS.map(c => `- [${c.title}](${SITE}/crappie/${c.slug}/): ${c.q}`).join("\n"
 ${GUIDE.map(g => `- [${g.title}](${SITE}/crappie/${g.slug}/): ${g.q}`).join("\n")}
 - [Crappie lake levels and weather](${SITE}/crappie/lake-levels/): live lake level, wind, pressure and forecast for top crappie lakes
 
-${ANSWERS.length ? `## Straight answers from a crappie guide
-${ANSWERS.map(a => `- [${a.title}](${SITE}/crappie/${a.slug}/): ${a.short.split(". ")[0]}.`).join("\n")}
-
-` : ""}## Recipes
+## Recipes
 ${recipes.map(x => `- [${x.name}](${SITE}/jigs/${x.slug}/): ${hd(x.w.head)} head, ${x.w.tailShort} tail${best(x.name) ? ". Best for " + lc(best(x.name)) : ""}`).join("\n")}
 
 ## Contact
 - Email: ${S.contactEmail}
 `);
 }
+
+/* lake outlines for the wind maps: crappie/lake-levels/<slug>/shape.json. Fetched once from OpenStreetMap (section 4g)
+   and kept from build to build, because the crappie folder gets wiped and rebuilt below. */
+const LAKE_SHAPES = {};
+try { for (const d of fs.readdirSync(path.join(ROOT, "crappie/lake-levels"))){ const f = path.join(ROOT, "crappie/lake-levels", d, "shape.json"); if (fs.existsSync(f)) LAKE_SHAPES[d] = fs.readFileSync(f, "utf8"); } } catch (e) {}
 
 /* shared bits for /crappie/ pages: boat + bank tips, FAQs, rig links */
 const LIST = (h, a, cls = "") => a && a.length ? `<h2>${h}</h2><ul class="cd-steps${cls}">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
@@ -574,45 +574,9 @@ ${g.faq && g.faq.length ? `<h2>Questions folks ask</h2><dl class="faq">${g.faq.m
 <p class="small"><a href="/crappie/">The whole crappie guide</a> · <a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Jig basics</a></p>`;
     write(`crappie/${g.slug}/index.html`, shell({ url, title: `${g.title} | ${BRAND}`, desc: g.desc, image: `${SITE}/img/jigs/${j.slug}-share.jpg`, ld, body, type: "article" }));
   }
-  /* 4g. answers from a guide: Billy's interview answers, cleaned up in his words (tools/seo/answers.json, Dec 15 2026)
-     Each row: slug, live, title, q, desc, short, date, sections [{h, steps [..] (numbered, shown first), video {file, poster, cap, name, duration} (files in tools/seo/media, copied to /crappie/img/), p [..], list [..], links [[text, href]]}], faq [[q,a]], related [slugs], jig, jig_why */
-  const BILLY = { "@type": "Person", "@id": SITE + "/#billy", name: "Billy Boykin", jobTitle: "Crappie fishing guide",
-    address: { "@type": "PostalAddress", addressLocality: "Vicksburg", addressRegion: "MS", addressCountry: "US" }, worksFor: { "@id": SITE + "/#org" } };
-  const A_CSS = `<style>.by{font-size:16px;color:var(--quiet);margin:0 0 16px}.by b{color:var(--ink)}
-.qa-short{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px;margin:8px 0 18px}.qa-short p{margin:0;font-size:19px}.qa-short .cd-k{margin-bottom:4px}
-.qa p{font-size:18px}</style>`;
-  for (const a of ANSWERS){
-    const j = byName[a.jig]; if (!j) throw new Error("answers.json: no recipe named " + a.jig);
-    const url = `${SITE}/crappie/${a.slug}/`;
-    const faqs = [[a.q, a.short], ...(a.faq || [])];
-    const ld = [ORG, BILLY,
-      { "@type": "Article", "@id": url + "#article", headline: a.title, description: a.desc, datePublished: a.date, dateModified: a.dateModified || a.date,
-        author: { "@id": SITE + "/#billy" }, publisher: { "@id": SITE + "/#org" }, mainEntityOfPage: url, image: `${SITE}/img/jigs/${j.slug}-share.jpg` },
-      { "@type": "FAQPage", "@id": url + "#faq", mainEntity: faqs.map(([q, x]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: x } })) },
-      crumbsLD([["Home", SITE + "/"], ["Crappie guide", SITE + "/crappie/"], [a.title, url]])];
-    for (const x of a.sections) if (x.video){ for (const f of [x.video.file, x.video.poster]) write("crappie/img/" + f, fs.readFileSync(path.join(ROOT, "tools/seo/media", f)));
-      ld.push({ "@type": "VideoObject", name: x.video.name || x.h, description: x.video.cap, thumbnailUrl: `${SITE}/crappie/img/${x.video.poster}`, contentUrl: `${SITE}/crappie/img/${x.video.file}`, uploadDate: a.date, duration: x.video.duration || undefined }); }
-    const rel = (a.related || []).filter(r => GTITLE[r]);
-    const d = new Date(a.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-    const body = `${G_CSS}${A_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › ${esc(a.title)}</nav>
-<article class="qa">
-<h1>${esc(a.title)}</h1>
-<p class="by">Answered by <b>Billy Boykin</b>, crappie guide in Vicksburg, Mississippi · ${d}</p>
-<div class="qa-short"><p class="cd-k">Short answer</p><p>${esc(a.short)}</p></div>
-${a.sections.map(x => `<h2 id="${slug(x.h)}">${esc(x.h)}</h2>${x.steps && x.steps.length ? `<ol class="cd-steps">${x.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}${x.video ? `<figure class="cd-fig"><video src="/crappie/img/${x.video.file}" poster="/crappie/img/${x.video.poster}" width="720" height="900" controls muted loop playsinline preload="none" style="display:block;width:100%;max-width:480px;height:auto;border:2px solid var(--ink);border-radius:14px;background:#000"></video><figcaption class="small">${esc(x.video.cap)}</figcaption></figure>` : ""}${(x.p || []).map(t => `<p>${esc(t)}</p>`).join("")}${x.list && x.list.length ? `<ul class="cd-steps">${x.list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${x.links && x.links.length ? `<ul class="cd-more">${x.links.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul>` : ""}`).join("\n")}
-</article>
-<div class="cd-throw"><a href="/jigs/${j.slug}/"><img src="/img/jigs/${j.slug}.webp" width="${j.iw}" height="${j.ih}" loading="lazy" alt="${esc(j.name)} crappie jig: ${esc(j.w.head)} head, ${esc(j.w.tailShort)} tail"></a>
-<div><p class="cd-k">Tie this on</p><p class="cd-n">${esc(j.name)}</p><p>${esc(a.jig_why || "")}</p><p class="small">${esc(brandLine(j))}. Tied by hand in ${SIZES}.</p>
-<div class="btns"><a class="bigbtn" href="/jigs/${j.slug}/">Get ${esc(j.name)}</a></div></div></div>
-${a.faq && a.faq.length ? `<h2>Questions folks ask</h2><dl class="faq">${a.faq.map(([q, x]) => `<dt>${esc(q)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>` : ""}
-${rel.length ? `<h2>Read next</h2><ul class="cd-more">${rel.map(r => `<li><a href="/crappie/${r}/">${esc(GTITLE[r])}</a></li>`).join("")}</ul>` : ""}
-<h2>More answers from a guide</h2>${pills(ANSWERS, a)}
-<p class="small"><a href="/crappie/">The whole crappie guide</a> · <a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Jig basics</a></p>`;
-    write(`crappie/${a.slug}/index.html`, shell({ url, title: `${a.title} | ${BRAND}`, desc: a.desc, image: `${SITE}/img/jigs/${j.slug}-share.jpg`, ld, body, type: "article" }));
-  }
   // hub
   const url = `${SITE}/crappie/`;
-  const all = [...CONDS, ...GUIDE, ...ANSWERS];
+  const all = [...CONDS, ...GUIDE];
   const ld = [ORG, { "@type": "CollectionPage", "@id": url, name: "Crappie fishing guide", url,
       hasPart: all.map(x => ({ "@type": "WebPage", name: x.title, url: `${SITE}/crappie/${x.slug}/` })) },
     crumbsLD([["Home", SITE + "/"], ["Crappie guide", url]])];
@@ -620,8 +584,7 @@ ${rel.length ? `<h2>Read next</h2><ul class="cd-more">${rel.map(r => `<li><a hre
   const TROLL = ["spider-rigging-for-crappie", "long-line-trolling-for-crappie", "pulling-crankbaits-for-crappie"];
   const HUB_RIGS = [...RIGS.filter(x => !TROLL.includes(x.slug)), ...RIGS.filter(x => TROLL.includes(x.slug))];
   const HUB = Object.fromEntries([...CONDS.map(x => [`/crappie/${x.slug}/`, { short: esc(x.short || ""), who: [] }]),
-    ...GUIDE.map(x => [`/crappie/${x.slug}/`, { short: esc(x.short || ""), who: WHO[x.who || "both"] }]),
-    ...ANSWERS.map(x => [`/crappie/${x.slug}/`, { short: esc(x.short || ""), who: [] }])]);
+    ...GUIDE.map(x => [`/crappie/${x.slug}/`, { short: esc(x.short || ""), who: WHO[x.who || "both"] }])]);
   const HUB_PHOTO = { src: "/img/home/hero-dennis.jpg", w: 2160, h: 1660, alt: "Dennis holding a big crappie on the boat", cap: "Dennis with a good one" };
   const sec = (h, p, arr) => `<h2>${h}</h2><p>${p}</p><ul class="cd-more">${arr.map(x => `<li><a href="/crappie/${x.slug}/">${esc(x.title)}</a></li>`).join("")}</ul>`;
   const body = `${G_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Crappie guide</nav>
@@ -630,14 +593,13 @@ ${rel.length ? `<h2>Read next</h2><ul class="cd-more">${rel.map(r => `<li><a hre
 ${sec("Rigs", "How to set up and fish each one.", HUB_RIGS)}
 ${sec("What to throw, day by day", "Muddy water, a cold front, a rising lake and more.", CONDS)}
 ${sec("Know-how", "Wind, pressure, water temperature, line, jig size and more.", TOPICS)}
-${ANSWERS.length ? sec("Straight answers from a guide", "Real questions folks ask, answered by our guide, Billy.", ANSWERS) : ""}
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/#build">Build your own</a></div>
 <p class="small"><a href="/crappie-jig-colors/">Color picker</a> · <a href="/crappie-jig-basics/">Quick answers</a></p>
 <p class="small"><a href="/crappie/lake-levels/">Lake levels and weather</a></p>`;
   // hand-built look (Billy OK'd the hub only, Dec 12 2026): tools/seo/handbuilt.mjs
   write("crappie/index.html", handBuilt(shell({ url, title: `Crappie Fishing Guide: Rigs, Weather, Water | ${BRAND}`,
     desc: "How to catch crappie from a boat or the bank: spider rigging, long lining, slip corks, dock shooting, wind, pressure, water temperature and more.",
-    image: `${SITE}/og.png`, ld, body, type: "website" }), "/crappie/", { hub: HUB, photo: HUB_PHOTO }).replace(/<section class="hub-w">(<div class="chap"><b>\d+<\/b><h2>Straight answers from a guide)/, '<section class="hub-w" id="answers">$1'));
+    image: `${SITE}/og.png`, ld, body, type: "website" }), "/crappie/", { hub: HUB, photo: HUB_PHOTO }));
 }
 
 /* ---------- 4g. crappie lake levels + weather: /crappie/lake-levels/ hub + one page per lake (Dec 15 2026)
@@ -661,7 +623,92 @@ ${ANSWERS.length ? sec("Straight answers from a guide", "Real questions folks as
 .lk-tips{list-style:none;padding:0;margin:0;font-size:18px}.lk-tips li{padding:10px 0 10px 30px;border-bottom:1px solid #DEDAD0;position:relative}.lk-tips li:last-child{border-bottom:0}.lk-tips li:before{content:"";position:absolute;left:4px;top:17px;width:12px;height:12px;background:var(--chart);border:2px solid var(--ink);transform:rotate(45deg)}.lk-tips a{font-weight:700}
 .lh-group h2{margin-top:1.2em}.lh-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:0;margin:0;list-style:none}.lh{display:flex;flex-direction:column;gap:6px;height:100%;text-decoration:none;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px 16px;font-size:18px}
 .lh>b{font:800 23px/1.1 var(--display)}.lh-town{color:var(--quiet);font-size:16px}.lh-lv,.lh-w{min-height:30px}.lh .lk-tag{font-size:16px;padding:2px 10px;margin:0 0 0 4px}.lh-go{margin-top:auto;font-weight:700;text-decoration:underline}
+#lk-live [hidden]{display:none!important}.lk7-sec{margin:20px 0}
+.lk7-dp{position:sticky;top:0;z-index:20;background:var(--paper,#FCFBF8);border-bottom:1.5px solid var(--ink);margin:14px -16px 18px;padding:10px 16px 8px}
+.lk7-dpl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}.lk7-dpl b{font-size:21px}.lk7-dpl span{font-size:16px;font-weight:700;border-radius:999px;padding:2px 12px}
+.lk7-past{background:#E3E7E9}.lk7-fut{background:#EAF6C2}.lk7-tod{background:var(--ink);color:#B6E51E}
+.lk7-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.lk7-days button{border:1.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);padding:6px 0 4px;min-height:60px;cursor:pointer;font:inherit;line-height:1.15;min-width:0}
+.lk7-days small{display:block;font-size:14px;color:var(--quiet)}.lk7-days b{display:block;font-size:18px}.lk7-days button.fc{border-style:dashed}.lk7-days button.td{box-shadow:inset 0 -4px 0 #9CC70F}
+.lk7-days button.on{background:var(--ink);color:#fff}.lk7-days button.on small{color:#ddd}.lk7-dp input{width:100%;accent-color:#34505F;height:32px;margin:4px 0 0}
+.lk7-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.lk7-c{background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:12px 14px;min-width:0}
+.lk7-c h3{margin:0;font-size:17px;color:var(--quiet);font-weight:700}.lk7-c .lk7-big{font:800 30px/1.1 var(--display);margin:4px 0 2px}.lk7-c .lk7-big small{font-size:.55em}.lk7-c p{margin:0;font-size:17px}
+.lk7-sub{color:var(--quiet);margin:0 0 10px;font-size:18px}.lk7-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:2px 0 10px}.lk7-t{font-weight:700;font-size:20px}.lk7-now b{font:800 28px/1 var(--display)}.lk7-q{color:var(--quiet);font-size:18px}
+.lk7-tag{display:inline-block;font-weight:700;border-radius:999px;padding:3px 12px;font-size:17px;border:1.5px solid var(--ink)}
+.lk7-mb{position:relative;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#EFE8D8}.lk7-mb canvas{display:block;width:100%}
+.lk-pin{position:absolute;transform:translate(-50%,-100%);pointer-events:none}.lk-pin span{display:block;background:var(--ink);color:#B6E51E;font-weight:800;font-size:15px;padding:3px 8px;border-radius:8px;white-space:nowrap}.lk-pin i{display:block;width:0;height:0;margin:0 auto;border:7px solid transparent;border-top-color:var(--ink)}
+.lk7-wb{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.92);border:1.5px solid var(--ink);border-radius:12px;padding:4px 8px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px}
+.lk7-sc{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);border-radius:8px;padding:3px 8px;font-size:15px;font-weight:600}.lk7-sc div{height:6px;border:2px solid var(--ink);border-top:0;margin-top:2px}
+.lk7-ctrl{display:flex;align-items:center;gap:10px;margin:12px 0 4px}.lk7-ctrl button{min-width:54px;min-height:48px;border:1.5px solid var(--ink);border-radius:12px;background:#B6E51E;color:var(--ink);font:800 20px system-ui;cursor:pointer}.lk7-ctrl input{flex:1;accent-color:#34505F;height:44px;min-width:0}
+.lk7-bars{display:flex;align-items:flex-end;gap:2px;height:90px;margin:8px 0 2px;cursor:pointer}.lk7-bars div{flex:1;border-radius:3px 3px 0 0;background:#C9D6DC;min-height:3px}.lk7-bars div.c5{background:#9CC70F}.lk7-bars div.fcb{opacity:.75;background-image:repeating-linear-gradient(45deg,transparent 0 3px,rgba(255,255,255,.55) 3px 5px)}.lk7-bars div.nil{background:#E6E2D8}.lk7-bars div.on{outline:2px solid var(--ink);outline-offset:1px}
+.lk7-barx{display:flex;justify-content:space-between;color:var(--quiet);font-size:15px}.lk7-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;font-size:17px}.lk7-legend span{display:inline-flex;align-items:center;gap:8px}.lk7-legend i{width:24px;height:15px;border-radius:4px;border:1px solid rgba(0,0,0,.25)}
+.lk7-tr{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lk7-tr .lk7-c h3{color:var(--ink);font-size:19px}.lk7-tr .lk7-c p{color:var(--quiet);font-size:17px;margin:2px 0 6px}.lk7-tr svg{width:100%;height:auto;display:block}
+.lk7-why{padding-left:22px;margin:8px 0 0;font-size:18px}.lk7-why li{margin:0 0 14px}.lk7-why b{display:block;font-size:19px}.lk7-why a{font-weight:700}
+@media(max-width:760px){.lk7-grid{grid-template-columns:1fr 1fr}.lk7-tr{grid-template-columns:1fr}.lk7-c .lk7-big{font-size:26px}}
 @media(max-width:760px){.lk-grid{grid-template-columns:1fr;gap:16px}.lk-days li{grid-template-columns:1fr auto;gap:2px 10px}.lk-days li>span:nth-child(n+3){grid-column:1/-1;font-size:17px}.lh-list{grid-template-columns:1fr}.lk-hours{grid-template-columns:repeat(4,1fr)}}</style>`;
+    /* lake outline from OpenStreetMap (Nominatim, 1 request a second, only for lakes we don't have yet) */
+    const OSM_UA = { "User-Agent": "tiedandfriedco-site-build/1.0 (+https://tiedandfriedco.com)", "Accept-Language": "en" };
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const kmX = (lat) => 111.32 * Math.cos(lat * Math.PI / 180);
+    function clipRing(ring, [w, s, e, n]){   // Sutherland-Hodgman against the box
+      let out = ring;
+      const edges = [[p => p[0] >= w, (a, b) => { const t = (w - a[0]) / (b[0] - a[0]); return [w, a[1] + t * (b[1] - a[1])]; }],
+        [p => p[0] <= e, (a, b) => { const t = (e - a[0]) / (b[0] - a[0]); return [e, a[1] + t * (b[1] - a[1])]; }],
+        [p => p[1] >= s, (a, b) => { const t = (s - a[1]) / (b[1] - a[1]); return [a[0] + t * (b[0] - a[0]), s]; }],
+        [p => p[1] <= n, (a, b) => { const t = (n - a[1]) / (b[1] - a[1]); return [a[0] + t * (b[0] - a[0]), n]; }]];
+      for (const [inside, cut] of edges){
+        const inp = out; out = [];
+        for (let i = 0; i < inp.length; i++){ const cur = inp[i], prev = inp[(i + inp.length - 1) % inp.length];
+          if (inside(cur)){ if (!inside(prev)) out.push(cut(prev, cur)); out.push(cur); } else if (inside(prev)) out.push(cut(prev, cur)); }
+        if (!out.length) break;
+      }
+      return out;
+    }
+    async function lakeShape(L){
+      const names = [].concat(L.osm || L.name.replace(/\s*\(.*?\)\s*/g, " ").trim());
+      let best = null, failed = false;
+      for (const q of names){
+        const u = "https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q, format: "jsonv2", polygon_geojson: "1", polygon_threshold: "0.0002", limit: "10",
+          viewbox: [L.lon - 0.5, L.lat + 0.5, L.lon + 0.5, L.lat - 0.5].join(","), bounded: "0" });
+        let a;
+        try { const r = await fetch(u, { headers: OSM_UA, signal: AbortSignal.timeout(30000) }); await sleep(1100); if (!r.ok) throw new Error(r.status); a = await r.json(); }
+        catch (e){ console.log("  lake outline: couldn't reach OpenStreetMap for " + L.slug + " (" + e.message + ")"); failed = true; continue; }
+        for (const x of a){
+          const g = x.geojson; if (!g || !/Polygon$/.test(g.type)) continue;
+          const rings = (g.type === "Polygon" ? [g.coordinates] : g.coordinates).flat();
+          let d = 1e9; for (const r of rings) for (const p of r){ const dd = Math.hypot((p[0] - L.lon) * kmX(L.lat), (p[1] - L.lat) * 110.57); if (dd < d) d = dd; }
+          const water = /water|reservoir|lake/.test((x.category || "") + " " + (x.type || "") + " " + (x.addresstype || "")) ? 0 : 1;
+          if (d < 15 && (!best || water < best.water || (water === best.water && d < best.d))) best = { rings, d, water };
+        }
+        if (best && !best.water) break;
+      }
+      if (!best) return failed ? null : { none: true };
+      let rings = best.rings, box = [1e9, 1e9, -1e9, -1e9], cut = false;
+      for (const p of rings.flat()){ box = [Math.min(box[0], p[0]), Math.min(box[1], p[1]), Math.max(box[2], p[0]), Math.max(box[3], p[1])]; }
+      const la0 = (box[1] + box[3]) / 2;
+      if ((box[2] - box[0]) * kmX(la0) > 40 || (box[3] - box[1]) * 110.57 > 40){   // big lake: a 36 km window over the part nearest the town
+        let near = null, nd = 1e9; for (const p of rings.flat()){ const dd = Math.hypot((p[0] - L.lon) * kmX(L.lat), (p[1] - L.lat) * 110.57); if (dd < nd){ nd = dd; near = p; } }
+        const close = rings.flat().filter(p => Math.hypot((p[0] - near[0]) * kmX(L.lat), (p[1] - near[1]) * 110.57) < 18);
+        const cx = close.reduce((a, p) => a + p[0], 0) / close.length, cy = close.reduce((a, p) => a + p[1], 0) / close.length;
+        const hx = 18 / kmX(cy), hy = 18 / 110.57;
+        box = [cx - hx, cy - hy, cx + hx, cy + hy]; cut = true;
+        rings = rings.map(r => clipRing(r, box)).filter(r => r.length > 2);
+      }
+      // keep the map between half as tall and a bit taller than wide
+      const wk = (box[2] - box[0]) * kmX(la0), hk = (box[3] - box[1]) * 110.57;
+      if (hk / wk > 1.1){ const add = (hk / 1.1 - wk) / 2 / kmX(la0); box[0] -= add; box[2] += add; }
+      else if (hk / wk < 0.5){ const add = (wk * 0.5 - hk) / 2 / 110.57; box[1] -= add; box[3] += add; }
+      const r4 = v => Math.round(v * 1e4) / 1e4;
+      const flat = rings.map(r => { const o = []; let lx = null, ly = null; for (const p of r){ const x = r4(p[0]), y = r4(p[1]); if (x !== lx || y !== ly){ o.push(x, y); lx = x; ly = y; } } return o; }).filter(r => r.length > 4);
+      return { b: box.map(r4), r: flat, cut };
+    }
+    let shapeNew = 0;
+    for (const L of LAKES){
+      if (LAKE_SHAPES[L.slug]){ write(`crappie/lake-levels/${L.slug}/shape.json`, LAKE_SHAPES[L.slug]); continue; }
+      if (shapeNew >= 60) continue;
+      shapeNew++;
+      const sh = await lakeShape(L);
+      if (sh){ LAKE_SHAPES[L.slug] = JSON.stringify(sh); write(`crappie/lake-levels/${L.slug}/shape.json`, LAKE_SHAPES[L.slug]); console.log("  lake outline: " + L.slug + (sh.none ? " not found" : " " + sh.r.reduce((a, r) => a + r.length / 2, 0) + " points" + (sh.cut ? " (window)" : ""))); }
+    }
     const GROUPS = [["Mississippi", ["MS"]], ["Alabama and Georgia", ["AL", "GA"]], ["Arkansas", ["AR"]], ["Louisiana and Texas", ["LA", "TX"]], ["Kentucky and Tennessee", ["KY", "TN"]], ["Missouri and Oklahoma", ["MO", "OK"]], ["The Carolinas, Virginia and Florida", ["SC", "VA", "NC", "FL"]]];
     const nm = L => L.short || L.name;
     const pub = L => ({ slug: L.slug, name: L.name, tz: L.tz, grid: L.grid, obs: L.obs, level: L.level, tva: L.tva || undefined });
@@ -676,16 +723,27 @@ ${ANSWERS.length ? sec("Straight answers from a guide", "Real questions folks as
       const dist = x => Math.hypot(x.lat - L.lat, (x.lon - L.lon) * Math.cos(L.lat * Math.PI / 180)), others = LAKES.filter(x => x !== L).sort((a, c) => dist(a) - dist(c)).slice(0, 8);
       const body = `${LK_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › <a href="/crappie/lake-levels/">Lake levels</a> › ${esc(L.name)}</nav>
 <h1>${esc(L.name)} level, wind and weather</h1>
-<p class="lead">Live lake level, wind and weather for ${esc(L.name)} near ${esc(L.town)}. Check it before you head out.</p>
-<div id="lk-live" class="lk-grid">
-<section class="lk-card lk-wide"><h2>${L.level && L.level.river ? "River level" : "Lake level"}</h2><div id="lk-level"><p class="lk-load">Checking the lake...</p></div></section>
-<section class="lk-card"><h2>Wind right now</h2><div id="lk-wind"><p class="lk-load">Checking the wind...</p></div></section>
-<section class="lk-card"><h2>Barometric pressure</h2><div id="lk-pr"><p class="lk-load">Checking the pressure...</p></div></section>
-<section class="lk-card lk-wide"><h2>What it means for crappie</h2><div id="lk-tips"><p class="lk-load">Reading the numbers...</p></div></section>
-<section class="lk-card lk-wide"><h2>Next 7 days</h2><div id="lk-days"><p class="lk-load">Getting the forecast...</p></div></section>
+<p class="lead">Live lake level, wind and weather for ${esc(L.name)} near ${esc(L.town)}. Pick a day up top: the past 3 days show what it actually did, the next 3 show what it's supposed to do.</p>
+<div id="lk-live">
+<div class="lk7-dp"><div class="lk7-dpl"><b id="lk-dl">This week</b><span id="lk-dk"></span></div><div class="lk7-days" id="lk-dz"></div><input type="range" id="lk-ds" min="0" max="6" value="3" aria-label="Pick a day"></div>
+<div class="lk7-grid" id="lk-glance"><p class="lk-load">Loading the week...</p></div>
+<div id="lk-week" hidden>
+<section class="lk-card lk7-sec"><h2>Wind on the water</h2><p class="lk7-sub" id="lk-wsub"></p>
+<div class="lk7-now"><span class="lk7-t" id="lk-when"></span><b id="lk-spd"></b><span class="lk7-q" id="lk-dir"></span><span class="lk7-tag" id="lk-wtag"></span></div>
+<div class="lk7-mb" id="lk-mb"><canvas id="lk-cv"></canvas><div class="lk7-wb"><svg width="26" height="26" viewBox="-13 -13 26 26" id="lk-arw" aria-hidden="true"><path d="M0-11 L6 7 L0 3 L-6 7Z" fill="#1A1A1A"/></svg><span id="lk-wb"></span></div><div class="lk7-sc" id="lk-sc"></div></div>
+<div class="lk7-ctrl"><button type="button" id="lk-play" aria-label="Play the day">▶</button><input type="range" id="lk-hs" min="0" max="23" value="0" aria-label="Hour of the day"></div>
+<div class="lk7-bars" id="lk-bars"></div><div class="lk7-barx"><span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>11 PM</span></div>
+<div class="lk7-legend" id="lk-legend"><span><i style="background:#B6E51E"></i>Calm, protected</span><span><i style="background:#A9CBD8"></i>Some chop</span><span><i style="background:#34505F"></i>Rough</span></div>
+<p class="lk-src" id="lk-mnote">Calm water is figured from how far the wind runs across open water before it hits a spot. It knows the shoreline and islands, not tree lines or bluffs. Bars at 5 mph or less are green. Striped bars are forecast.</p>
+</section>
+<section class="lk-card lk7-sec"><h2>What's changing</h2><div id="lk-why"></div></section>
+<section class="lk-card lk7-sec"><h2>7-day trends</h2><p class="lk7-sub">Solid line is what happened. Dashed is the forecast. The shaded band is the day you picked.</p><div class="lk7-tr" id="lk-trends"></div></section>
+</div>
+<section class="lk-card lk7-sec"><h2>${L.level && L.level.river ? "River level" : "Lake level"}</h2><div id="lk-level"><p class="lk-load">Checking the lake...</p></div></section>
+<section class="lk-card lk7-sec"><h2>Longer forecast</h2><div id="lk-days"><p class="lk-load">Getting the forecast...</p></div></section>
 </div>
 <noscript><p class="lead">Turn on JavaScript to see the live numbers.</p></noscript>
-<p class="small">${L.level ? `${L.level.river ? "River" : "Lake"} level from ${L.level.by.startsWith("Alabama Power") ? "Alabama Power through the U.S. Army Corps of Engineers" : "the " + SRC[L.level.src]}. ` : ""}Wind, weather and pressure from the National Weather Service. Numbers can lag or have gaps, so use your own eyes on the water.</p>
+<p class="small">${L.level ? `${L.level.river ? "River" : "Lake"} level from ${L.level.by.startsWith("Alabama Power") ? "Alabama Power through the U.S. Army Corps of Engineers" : "the " + SRC[L.level.src]}. ` : ""}Past wind, temperature and pressure from the nearest airport weather station. Forecast from the National Weather Service. Shoreline from OpenStreetMap. Numbers can lag or have gaps, so use your own eyes on the water.</p>
 <h2>More lakes nearby</h2><ul class="cd-more">${others.map(x => `<li><a href="/crappie/lake-levels/${x.slug}/">${esc(nm(x))}</a></li>`).join("")}<li><a href="/crappie/lake-levels/">All lakes</a></li></ul>
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/crappie/">Crappie fishing guide</a></div>
 <script>window.LAKE=${js(pub(L))}</script><script src="/crappie/lake-levels/live.js?v=${V}" defer></script>`;
@@ -706,27 +764,6 @@ ${GROUPS.filter(([h, sts]) => LAKES.some(L => sts.includes(L.st))).map(([h, sts]
 <script>window.LAKES=${js(LAKES.map(pub))}</script><script src="/crappie/lake-levels/live.js?v=${V}" defer></script>`;
     write("crappie/lake-levels/index.html", shell({ url: hubURL, title: `Crappie Lake Levels, Wind and Weather | ${BRAND}`,
       desc: `Live lake levels, wind and weather for ${LAKES.length} top crappie lakes: Grenada, Sardis, Ross Barnett, Kentucky Lake, Weiss, Logan Martin, Lake Fork and more. All in one spot.`,
-      image: `${SITE}/og.png`, ld, body, type: "website" }));
-  }
-}
-
-/* ---------- 4h. how to cook crappie: our cooking recipes, Recipe of the Month first, then the archive (tools/seo/cook.json, Dec 15 2026)
-   Each row: title, when (e.g. "January 2027 Recipe of the Month", optional), desc, url. Newest first. */
-{
-  const COOK = fs.existsSync(path.join(ROOT, "tools/seo/cook.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/cook.json"), "utf8")) : [];
-  if (COOK.length){
-    const url = `${SITE}/crappie/how-to-cook-crappie/`;
-    const ld = [ORG, { "@type": "CollectionPage", "@id": url, name: "How to cook crappie", url,
-        hasPart: COOK.map(r => ({ "@type": "WebPage", name: r.title, url: SITE + r.url })) },
-      crumbsLD([["Home", SITE + "/"], ["Crappie guide", SITE + "/crappie/"], ["How to cook crappie", url]])];
-    const body = `<style>.ck{list-style:none;padding:0;margin:14px 0 24px;display:grid;gap:16px}.ck a{display:block;text-decoration:none;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px}.ck small{display:block;font:700 22px/1 var(--hand);color:var(--lake);margin-bottom:4px}.ck b{display:block;font:800 clamp(22px,4vw,28px)/1.1 var(--display)}.ck span{display:block;margin-top:6px;font-size:18px;color:var(--quiet)}</style>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › How to cook crappie</nav>
-<h1>How to cook crappie</h1>
-<p class="lead">We tie 'em, you fry 'em. Here's how we cook ours. A new Recipe of the Month comes out every month, and every one gets saved right here.</p>
-<ul class="ck">${COOK.map(r => `<li><a href="${r.url}">${r.when ? `<small>${esc(r.when)}</small>` : ""}<b>${esc(r.title)}</b><span>${esc(r.desc)}</span></a></li>`).join("")}</ul>
-<p class="small"><a href="/crappie/how-to-clean-crappie/">How to clean crappie</a> · <a href="/crappie/">Crappie fishing guide</a> · <a href="/jigs/">Our jigs</a></p>`;
-    write("crappie/how-to-cook-crappie/index.html", shell({ url, title: `How to Cook Crappie: Our Recipes | ${BRAND}`,
-      desc: "How to cook crappie: our Recipe of the Month and every crappie recipe we've shared, from a simple hot sauce fry to crispy crappie etouffee.",
       image: `${SITE}/og.png`, ld, body, type: "website" }));
   }
 }

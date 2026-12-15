@@ -63,9 +63,9 @@ function trend(lv){
 }
 /* ---------- weather (National Weather Service) ---------- */
 function hourly(L){
-  return cached("hr:" + L.slug, function(){
+  return cached("hr2:" + L.slug, function(){
     return getJSON("https://api.weather.gov/gridpoints/" + L.grid + "/forecast/hourly").then(function(a){
-      return a.properties.periods.slice(0, 36).map(function(p){ return { t: p.startTime, temp: p.temperature, w: p.windSpeed, d: p.windDirection, s: p.shortForecast, pop: (p.probabilityOfPrecipitation || {}).value || 0 }; });
+      return a.properties.periods.slice(0, 110).map(function(p){ return { t: p.startTime, temp: p.temperature, w: p.windSpeed, d: p.windDirection, s: p.shortForecast, pop: (p.probabilityOfPrecipitation || {}).value || 0 }; });
     });
   });
 }
@@ -126,43 +126,62 @@ function chart(L, lv){
   return s + '<div class="lk-axis"><span>' + when(L, t0, { weekday: "short" }) + '</span><span>High ' + fmt(Math.max.apply(null, pts.map(function(p){ return p[1]; }))) + ' · Low ' + fmt(Math.min.apply(null, pts.map(function(p){ return p[1]; }))) + '</span><span>' + (fc.length ? when(L, t1, { weekday: "short" }) : "Now") + "</span></div>" + key;
 }
 
-/* ---------- one lake page ---------- */
+/* ---------- past weather from the airport station: [[ms, mph, dirDeg, gustMph, tempF, inHg, text]] ---------- */
+function obsHist(L, start){
+  return cached("ob:" + L.slug, function(){
+    return getJSON("https://api.weather.gov/stations/" + L.obs + "/observations?start=" + new Date(start).toISOString().replace(/\.\d+Z$/, "Z") + "&limit=500").then(function(a){
+      var v = function(q, k){ return q && q.value != null ? q.value * k : null; };
+      return a.features.map(function(f){ var p = f.properties, pr = p.barometricPressure && p.barometricPressure.value ? p.barometricPressure : p.seaLevelPressure;
+        return [Date.parse(p.timestamp), v(p.windSpeed, 0.621371), p.windDirection ? p.windDirection.value : null, v(p.windGust, 0.621371), p.temperature && p.temperature.value != null ? p.temperature.value * 1.8 + 32 : null, v(pr, 1 / 3386.389), p.textDescription || ""]; })
+        .sort(function(x, y){ return x[0] - y[0]; });
+    });
+  });
+}
+function shape(L){
+  return cached("sh:" + L.slug, function(){ return getJSON("/crappie/lake-levels/" + L.slug + "/shape.json"); });
+}
+/* local midnight in the lake's time zone */
+function tzOff(tz, t){
+  var p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }).formatToParts(new Date(t)).forEach(function(x){ p[x.type] = +x.value; });
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute) - Math.floor(t / 60000) * 60000;
+}
+function midnight(tz, t){
+  var p = {}; new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(new Date(t)).forEach(function(x){ p[x.type] = +x.value; });
+  var u = Date.UTC(p.year, p.month - 1, p.day); return u - tzOff(tz, u + 12 * 3600e3);
+}
+var D16 = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+var NORTH = /^(N|NNE|NNW|NW|WNW|NE)$/;
+function rnd(n){ return n == null ? null : Math.round(n); }
+
+/* ---------- one lake page: pick a day (3 back, today, 3 ahead), wind map, trends ---------- */
 function lakePage(L){
-  var box = $("#lk-live"); if (!box) return;
-  var lvEl = $("#lk-level"), wEl = $("#lk-wind"), dEl = $("#lk-days"), pEl = $("#lk-pr"), tEl = $("#lk-tips");
-  var got = { lv: undefined, hr: undefined, pr: undefined, dy: undefined };
-  var fail = function(el, msg){ el.innerHTML = '<p class="lk-err">' + msg + "</p>"; };
-  // level
-  if (!L.level){ lvEl.innerHTML = L.tva ? '<p class="lk-big lk-na">Check TVA</p><p>TVA posts the level for ' + esc(L.name) + ' on its <a href="https://www.tva.com/environment/lake-levels">lake levels page</a> and app, but we can\'t pull it in live here. The wind and weather below are live.</p>' : '<p class="lk-big lk-na">No live gauge</p><p>' + esc(L.name) + " doesn't have a public lake level gauge, so we can't show a live level here. The wind and weather below are live.</p>"; got.lv = null; }
-  else level(L).then(function(lv){
-    got.lv = lv; var tr = trend(lv);
-    if (!tr){ fail(lvEl, "The lake level isn't coming through right now. Check back in a bit."); return; }
+  if (!$("#lk-live")) return;
+  var NOW = Date.now(), T0 = midnight(L.tz, NOW) - 3 * DAY, TODAY = 3;
+  var safe = function(p){ return p.then(function(v){ return v; }, function(){ return null; }); };
+  var lvP = L.level ? safe(level(L)) : Promise.resolve(null);
+  levelCard(L, lvP);
+  forecastList(L);
+  Promise.all([safe(hourly(L)), safe(obsHist(L, T0 - 3600e3)), lvP, safe(shape(L))]).then(function(r){ week(L, T0, NOW, TODAY, r[0], r[1], r[2], r[3]); });
+}
+
+function levelCard(L, lvP){
+  var lvEl = $("#lk-level"); if (!lvEl) return;
+  if (!L.level){ lvEl.innerHTML = L.tva ? '<p class="lk-big lk-na">Check TVA</p><p>TVA posts the level for ' + esc(L.name) + ' on its <a href="https://www.tva.com/environment/lake-levels">lake levels page</a> and app, but we can\'t pull it in live here. The wind and weather above are live.</p>' : '<p class="lk-big lk-na">No live gauge</p><p>' + esc(L.name) + " doesn't have a public lake level gauge, so we can't show a live level here. The wind and weather above are live.</p>"; return; }
+  lvP.then(function(lv){
+    var tr = trend(lv);
+    if (!tr){ lvEl.innerHTML = '<p class="lk-err">The lake level isn\'t coming through right now. Check back in a bit.</p>'; return; }
     var guide = lv.guide != null ? '<p class="lk-sub">Corps target for today: <b>' + fmt(lv.guide) + " ft</b> (" + (Math.abs(tr.ft - lv.guide) < 0.05 ? "right on it" : Math.abs(tr.ft - lv.guide).toFixed(2) + " ft " + (tr.ft > lv.guide ? "above" : "below")) + ")</p>" : "";
     var fcl = lv.fc && lv.fc.length ? lv.fc[lv.fc.length - 1] : null;
     var fct = fcl ? '<p class="lk-sub">Forecast: <b>' + fmt(fcl[1]) + " ft</b> by " + when(L, fcl[0], { weekday: "long" }) + "</p>" : "";
     lvEl.innerHTML = '<p class="lk-big">' + fmt(tr.ft) + ' <small>ft</small></p><p class="lk-tag lk-' + (tr.word || "x").split(" ")[0].toLowerCase() + '">' + (tr.word || "Level") + (/slowly/.test(tr.word) ? ", " + sign(tr.ch7) + " this week" : tr.ch != null && tr.word !== "Holding steady" ? ", " + sign(tr.ch) + " in 24 hours" : tr.ch != null ? " the last 24 hours" : "") + "</p>" +
       (tr.ch7 != null && !/slowly/.test(tr.word) ? '<p class="lk-sub">This week: ' + (Math.abs(tr.ch7) < 0.05 ? "about the same" : sign(tr.ch7)) + "</p>" : "") + guide + fct +
       chart(L, lv) + '<p class="lk-src">' + (L.level.river ? "River stage in feet on the " + esc(L.level.river) + " gauge. This lake rises and falls with the river. " : "Feet above sea level. ") + esc(L.level.by) + ", updated " + ago(tr.t) + ".</p>";
-    tips();
-  }, function(){ got.lv = null; fail(lvEl, "The lake level isn't coming through right now. Check back in a bit."); tips(); });
-  // wind, next 12 hours
-  hourly(L).then(function(hr){
-    got.hr = hr; var n = hr[0];
-    var tiles = hr.slice(0, 12).map(function(h){ return '<li><b>' + when(L, h.t, { hour: "numeric" }) + "</b>" + (calm(h.w) ? '<span class="lk-arr"></span>' : arrow(h.d)) + "<span>" + (calm(h.w) ? "Calm" : mph(h.w) + " mph") + "</span><i>" + (calm(h.w) ? "&nbsp;" : esc(h.d)) + "</i></li>"; }).join("");
-    wEl.innerHTML = '<p class="lk-big">' + esc(windTxt(n.w)) + "</p>" + (calm(n.w) ? "" : '<p class="lk-tag">Out of the ' + esc(DNAME[n.d] || n.d) + "</p>") +
-      '<p class="lk-sub">' + n.temp + "°F, " + esc(n.s.toLowerCase()) + (n.pop ? ", " + n.pop + "% chance of rain" : "") + '</p><h3>Next 12 hours</h3><ul class="lk-hours">' + tiles + "</ul>";
-    tips();
-  }, function(){ got.hr = null; fail(wEl, "The wind forecast isn't coming through right now. Check back in a bit."); tips(); });
-  // pressure
-  pressure(L).then(function(pr){
-    got.pr = pr; var t = prTrend(pr);
-    if (!t){ fail(pEl, "No pressure reading right now."); tips(); return; }
-    pEl.innerHTML = '<p class="lk-big">' + fmt(t.inhg) + ' <small>inHg</small></p><p class="lk-tag">' + (t.word || "Now") + (t.ch != null && t.word !== "Steady" ? ", " + (t.ch > 0 ? "up " : "down ") + Math.abs(t.ch).toFixed(2) + " in 3 hours" : t.ch != null ? " the last 3 hours" : "") + '</p><p class="lk-src">From the nearest airport weather station.</p>';
-    tips();
-  }, function(){ got.pr = null; fail(pEl, "No pressure reading right now."); tips(); });
-  // 7 days
+  });
+}
+
+function forecastList(L){
+  var dEl = $("#lk-days"); if (!dEl) return;
   daily(L).then(function(dy){
-    got.dy = dy;
     var days = [], i = 0;
     while (i < dy.length && days.length < 7){
       var a = dy[i], b = dy[i + 1];
@@ -170,29 +189,303 @@ function lakePage(L){
       else { days.push({ n: a.n, hi: null, lo: a.temp, w: a.w, d: a.d, s: a.s, pop: a.pop }); i += 1; }
     }
     dEl.innerHTML = '<ul class="lk-days">' + days.map(function(d){ return "<li><b>" + esc(d.n) + "</b><span class=\"lk-t\">" + (d.hi != null ? d.hi + "°" : "") + (d.lo != null ? ' <em>' + d.lo + "°</em>" : "") + "</span><span>" + esc(d.s) + "</span><span>" + (calm(d.w) ? "Calm" : arrow(d.d) + " " + esc(d.w)) + "</span>" + (d.pop ? "<span>" + d.pop + "% rain</span>" : "") + "</li>"; }).join("") + "</ul>";
-    tips();
-  }, function(){ got.dy = null; fail(dEl, "The forecast isn't coming through right now. Check back in a bit."); tips(); });
+  }, function(){ dEl.innerHTML = '<p class="lk-err">The forecast isn\'t coming through right now. Check back in a bit.</p>'; });
+}
 
-  // what it means for crappie: only from live numbers, each one links to the full how-to
-  function tips(){
-    if (got.lv === undefined || got.hr === undefined || got.pr === undefined || got.dy === undefined) return;
-    var out = [], tr = trend(got.lv), pt = prTrend(got.pr), hr = got.hr || [];
-    if (tr && /^Rising/.test(tr.word)) out.push(['The lake is coming up.', "/crappie/crappie-when-the-lake-is-rising/", "How to fish a rising lake"]);
-    if (tr && /^Falling/.test(tr.word)) out.push(["The lake is dropping.", "/crappie/crappie-when-the-lake-is-falling/", "How to fish a falling lake"]);
-    var wmax = Math.max.apply(null, [0].concat(hr.slice(0, 12).map(function(h){ return mph(h.w); })));
-    if (wmax >= 20) out.push(["Big wind coming, up to " + wmax + " mph. Be careful out there.", "/crappie/crappie-fishing-in-wind/", "Fishing crappie in the wind"]);
-    else if (wmax >= 12) out.push(["Wind up to " + wmax + " mph the next 12 hours.", "/crappie/crappie-fishing-in-wind/", "Fishing crappie in the wind"]);
-    // cold front: tomorrow's high at least 10 degrees under today's, with a north wind most of the next day
-    var highs = (got.dy || []).filter(function(d){ return d.day; }).map(function(d){ return d.temp; });
-    var north = hr.slice(0, 24).filter(function(h){ return /^(N|NW|NNW|NNE|WNW)$/.test(h.d); }).length >= 8;
-    if (highs.length > 1 && highs[0] - highs[1] >= 10 && north) out.push(["Looks like a cold front blowing in.", "/crappie/crappie-after-a-cold-front/", "What to do after a cold front"]);
-    if (pt && pt.word && pt.word !== "Steady") out.push(["Pressure is " + pt.word.toLowerCase() + ".", "/crappie/crappie-and-barometric-pressure/", "Does pressure matter for crappie?"]);
-    var sky = hr.slice(0, 8).map(function(h){ return h.s; }).join(" ");
-    var color = /sunny|clear/i.test(sky) ? ["Bright skies today.", "/crappie/crappie-sunny-vs-cloudy-days/", "Sunny vs cloudy days"] : /cloud|overcast|rain|fog/i.test(sky) ? ["Gray skies today.", "/crappie/crappie-sunny-vs-cloudy-days/", "Sunny vs cloudy days"] : null;
-    if (color) out.push(color);
-    out.push(["Not sure what color to throw?", "/crappie-jig-colors/", "Use our color picker"]);
-    tEl.innerHTML = '<ul class="lk-tips">' + out.map(function(o){ return "<li>" + esc(o[0]) + ' <a href="' + o[1] + '">' + esc(o[2]) + "</a></li>"; }).join("") + "</ul>";
+function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
+  var glance = $("#lk-glance");
+  if (!hr && !ob){ glance.innerHTML = '<p class="lk-err">The weather isn\'t coming through right now. Check back in a bit.</p>'; $(".lk7-dp").hidden = true; return; }
+  var F = function(t, o){ return when(L, t, o); };
+  /* 168 hourly slots: station readings before now, forecast after */
+  var H = [], fcI = 0, obI = 0, lastDir = "N";
+  hr = hr || []; ob = ob || [];
+  for (var i = 0; i < 168; i++){
+    var t = T0 + i * 3600e3, x = null;
+    if (t + 3600e3 <= NOW || (t <= NOW && !hr.length)){
+      var best = null, bd = 40 * 60e3;
+      for (var k = Math.max(0, obI - 3); k < ob.length; k++){ var d = Math.abs(ob[k][0] - t); if (d <= bd){ bd = d; best = ob[k]; obI = k; } if (ob[k][0] > t + bd) break; }
+      if (best && best[1] != null){
+        var dir = best[2] != null ? D16[Math.round(best[2] / 22.5) % 16] : lastDir;
+        x = { mph: Math.round(best[1]), dir: dir, gust: rnd(best[3]), f: rnd(best[4]), inhg: best[5], sky: best[6], pop: 0, src: "obs" };
+      }
+    } else {
+      for (; fcI < hr.length; fcI++){ var ft = Date.parse(hr[fcI].t); if (ft >= t - 1800e3) break; }
+      var h = hr[fcI];
+      if (h && Math.abs(Date.parse(h.t) - t) < 1800e3) x = { mph: mph(h.w), dir: h.d || lastDir, gust: null, f: h.temp, inhg: null, sky: h.s, pop: h.pop, src: "fc" };
+    }
+    if (x){ if (!DIRS.hasOwnProperty(x.dir)) x.dir = lastDir; lastDir = x.dir; }
+    H.push(x);
   }
+  var HT = H.map(function(x, j){ return T0 + j * 3600e3; });
+  var LV = lv && lv.pts ? lv.pts.concat(lv.fc || []) : [];
+  var GUIDE = lv && lv.guide != null ? lv.guide : null;
+  var ok = function(a){ return a.filter(function(x){ return x != null; }); };
+  var max = function(a){ a = ok(a); return a.length ? Math.max.apply(null, a) : null; }, min = function(a){ a = ok(a); return a.length ? Math.min.apply(null, a) : null; };
+  /* ---------- daily numbers ---------- */
+  var ST = [0, 1, 2, 3, 4, 5, 6].map(function(i){
+    var h = H.slice(i * 24, i * 24 + 24), hs = ok(h), t = T0 + i * DAY;
+    var dc = {}; hs.forEach(function(x){ if (x.mph > 3) dc[x.dir] = (dc[x.dir] || 0) + x.mph; });
+    var sky = {}; h.slice(8, 18).forEach(function(x){ if (x && x.sky) sky[x.sky] = (sky[x.sky] || 0) + 1; });
+    var p = ok(hs.map(function(x){ return x.inhg; }));
+    var lvd = LV.filter(function(x){ return x[0] >= t && x[0] < t + DAY; });
+    var m = hs.map(function(x){ return x.mph; });
+    return { t: t, n: hs.length, hi: max(hs.map(function(x){ return x.f; })), lo: min(hs.map(function(x){ return x.f; })),
+      avg: m.length ? Math.round(m.reduce(function(a, b){ return a + b; }, 0) / m.length) : null, max: max(m), gust: max(hs.map(function(x){ return x.gust; })),
+      dir: Object.keys(dc).sort(function(a, b){ return dc[b] - dc[a]; })[0] || null, p0: p.length ? p[0] : null, p1: p.length ? p[p.length - 1] : null,
+      sky: Object.keys(sky).sort(function(a, b){ return sky[b] - sky[a]; })[0] || "", pop: max(hs.map(function(x){ return x.pop; })) || 0,
+      north: hs.filter(function(x){ return x.mph > 3 && NORTH.test(x.dir); }).length,
+      good: h.slice(6, 18).filter(function(x){ return x && x.mph <= 8; }).length,
+      lv0: lvd.length ? lvd[0][1] : null, lv1: lvd.length ? lvd[lvd.length - 1][1] : null, lvfc: lvd.length && lvd[lvd.length - 1][0] > NOW };
+  });
+  var dayName = function(i){ return i === TODAY ? "today" : i === TODAY + 1 ? "tomorrow" : i === TODAY - 1 ? "yesterday" : F(ST[i].t + 12 * 3600e3, { weekday: "long" }); };
+  var Day = function(i){ var s = dayName(i); return s.charAt(0).toUpperCase() + s.slice(1); };
+  var wk = function(i){ return F(ST[i].t + 12 * 3600e3, { weekday: "long" }); };
+
+  /* ---------- shoreline raster + wind fetch ---------- */
+  var map = null;
+  if (sh && sh.b && sh.r && sh.r.length){
+    var b = sh.b, la0 = (b[1] + b[3]) / 2, cos = Math.cos(la0 * Math.PI / 180), pd = sh.cut ? 0 : 0.03;
+    var lo1 = b[0] - (b[2] - b[0]) * pd, lo2 = b[2] + (b[2] - b[0]) * pd, la1 = b[1] - (b[3] - b[1]) * pd, la2 = b[3] + (b[3] - b[1]) * pd;
+    var KMX = (lo2 - lo1) * 111.32 * cos, KMY = (la2 - la1) * 110.57, CELL = Math.max(0.07, Math.max(KMX, KMY) / 380);
+    var GW = Math.max(10, Math.round(KMX / CELL)), GH = Math.max(10, Math.round(KMY / CELL));
+    var path = function(ctx, w, h){ ctx.beginPath(); sh.r.forEach(function(r){ for (var j = 0; j < r.length; j += 2){ var px = (r[j] - lo1) / (lo2 - lo1) * w, py = (la2 - r[j + 1]) / (la2 - la1) * h; if (j) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.closePath(); }); };
+    var oc = document.createElement("canvas"); oc.width = GW; oc.height = GH; var ox = oc.getContext("2d"); ox.fillStyle = "#000"; path(ox, GW, GH); ox.fill("evenodd");
+    var md = ox.getImageData(0, 0, GW, GH).data, W = new Uint8Array(GW * GH), nw = 0;
+    for (var q = 0; q < GW * GH; q++){ W[q] = md[q * 4 + 3] > 127 ? 1 : 0; nw += W[q]; }
+    if (nw > 30) map = { GW: GW, GH: GH, W: W, CELL: CELL, KMX: KMX, KMY: KMY, path: path, cut: sh.cut, FC: {}, MC: {} };
+  }
+  function fetchGrid(d){
+    if (map.FC[d]) return map.FC[d];
+    var a = DIRS[d] * Math.PI / 180, ux = Math.sin(a), uy = -Math.cos(a), GW = map.GW, GH = map.GH, W = map.W, Fg = new Float32Array(GW * GH);
+    for (var y = 0; y < GH; y++) for (var x = 0; x < GW; x++){
+      var k = y * GW + x; if (!W[k]) continue;
+      var s = 0, px = x + 0.5, py = y + 0.5, off = false;
+      for (;;){ px += ux; py += uy; s++; var ix = px | 0, iy = py | 0; if (px < 0 || py < 0 || ix >= GW || iy >= GH){ off = true; break; } if (!W[iy * GW + ix]) break; }
+      Fg[k] = s * map.CELL + (off && map.cut ? 5 : 0);
+    }
+    return map.FC[d] = Fg;
+  }
+  var cls = function(m, f){ var s = m <= 3 ? 0 : m * Math.sqrt(f); return s < 4 ? 0 : s < 11 ? 1 : 2; };
+  var COL = [[182, 229, 30], [169, 203, 216], [52, 80, 95]];
+  function layer(x){
+    var key = x.mph + x.dir; if (map.MC[key]) return map.MC[key];
+    var GW = map.GW, GH = map.GH, Fg = fetchGrid(x.dir), img = new ImageData(GW, GH), C = new Uint8Array(GW * GH), tot = 0, cm = 0;
+    for (var q = 0; q < GW * GH; q++){ if (!map.W[q]) continue; var c = cls(x.mph, Fg[q]); C[q] = c + 1; tot++; if (!c) cm++; var col = COL[c]; img.data[q * 4] = col[0]; img.data[q * 4 + 1] = col[1]; img.data[q * 4 + 2] = col[2]; img.data[q * 4 + 3] = 255; }
+    var lc = document.createElement("canvas"); lc.width = GW; lc.height = GH; lc.getContext("2d").putImageData(img, 0, 0);
+    var seen = new Uint8Array(GW * GH), comps = [];
+    if (x.mph > 3) for (var s = 0; s < GW * GH; s++){
+      if (C[s] !== 1 || seen[s]) continue;
+      var st = [s], n = 0, sx = 0, sy = 0, cells = []; seen[s] = 1;
+      while (st.length){ var o = st.pop(), qx = o % GW, qy = (o / GW) | 0; n++; sx += qx; sy += qy; cells.push(o);
+        if (qx > 0) chk(o - 1); if (qx < GW - 1) chk(o + 1); if (qy > 0) chk(o - GW); if (qy < GH - 1) chk(o + GW); }
+      if (n > Math.max(10, tot * 0.004)){ var mx = sx / n, my = sy / n, bk = cells[0], bd = 1e18; cells.forEach(function(c){ var dx = c % GW - mx, dy = ((c / GW) | 0) - my, dd = dx * dx + dy * dy; if (dd < bd){ bd = dd; bk = c; } }); comps.push({ n: n, x: bk % GW + 0.5, y: ((bk / GW) | 0) + 0.5 }); }
+    }
+    function chk(nk){ if (C[nk] === 1 && !seen[nk]){ seen[nk] = 1; st.push(nk); } }
+    comps.sort(function(a, c){ return c.n - a.n; });
+    var pk = []; comps.forEach(function(c){ if (pk.length < 3 && pk.every(function(p){ return Math.hypot(p.x - c.x, p.y - c.y) > GW * 0.12; })) pk.push(c); });
+    return map.MC[key] = { lc: lc, pins: pk, calm: tot ? cm / tot : 1 };
+  }
+
+  /* ---------- page parts ---------- */
+  var day = TODAY, hrSel = Math.min(23, Math.floor((NOW - T0 - 3 * DAY) / 3600e3));
+  var cv = $("#lk-cv"), mb = $("#lk-mb"), cx = cv.getContext("2d"), DW = 0, DH = 0, DPR = Math.min(2, window.devicePixelRatio || 1), PT = [], BASE = {}, still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!map){ mb.hidden = true; $("#lk-legend").hidden = true; $("#lk-mnote").textContent = "Bars at 5 mph or less are green. Striped bars are forecast. We don't have a map of this shoreline yet."; }
+  function size(){
+    if (!map) return;
+    mb.style.maxWidth = Math.round(560 * map.KMX / map.KMY) + "px"; mb.style.margin = "0 auto"; DW = mb.clientWidth; if (!DW) return; DH = Math.round(DW * map.KMY / map.KMX); cv.width = DW * DPR; cv.height = DH * DPR; cv.style.height = DH + "px"; BASE = {};
+    var mi = [1, 2, 5, 10].filter(function(m){ return m * 1.609 / map.KMX * DW <= DW * 0.3; }).pop() || 1;
+    $("#lk-sc").innerHTML = mi + " mile" + (mi > 1 ? "s" : "") + '<div style="width:' + (mi * 1.609 / map.KMX * DW) + 'px"></div>';
+    PT = []; for (var i = 0; i < Math.round(DW * DH / 2400); i++) PT.push({ x: Math.random() * DW, y: Math.random() * DH, a: Math.random() * 80 | 0 });
+  }
+  function base(x){
+    var key = x.mph + x.dir; if (BASE[key]) return BASE[key];
+    var c = document.createElement("canvas"); c.width = DW * DPR; c.height = DH * DPR; var g = c.getContext("2d"); g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    g.fillStyle = "#EFE8D8"; g.fillRect(0, 0, DW, DH); g.save(); map.path(g, DW, DH); g.clip("evenodd"); g.imageSmoothingEnabled = true; g.drawImage(layer(x).lc, 0, 0, DW, DH); g.restore();
+    map.path(g, DW, DH); g.lineWidth = 1.5; g.strokeStyle = "#1A1A1A"; g.lineJoin = "round"; g.stroke();
+    return BASE[key] = c;
+  }
+  var vis = true, raf = 0;
+  function cur(){ return H[day * 24 + hrSel]; }
+  function draw(){
+    raf = 0; if (!map || !DW) return;
+    var x = cur(); cx.setTransform(1, 0, 0, 1, 0, 0);
+    if (!x){ cx.fillStyle = "#EFE8D8"; cx.fillRect(0, 0, cv.width, cv.height); cx.setTransform(DPR, 0, 0, DPR, 0, 0); map.path(cx, DW, DH); cx.fillStyle = "#DDE3E6"; cx.fill("evenodd"); cx.strokeStyle = "#1A1A1A"; cx.stroke(); return; }
+    cx.drawImage(base(x), 0, 0); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (x.mph > 3 && !still){
+      var a = DIRS[x.dir] * Math.PI / 180, ux = -Math.sin(a), uy = Math.cos(a), sp = 0.6 + x.mph / 6, len = 6 + Math.min(x.mph, 30) * 1.6; cx.lineCap = "round";
+      PT.forEach(function(p){ p.x += ux * sp; p.y += uy * sp; p.a++;
+        if (p.a > 90 || p.x < -20 || p.y < -20 || p.x > DW + 20 || p.y > DH + 20){ p.x = Math.random() * DW; p.y = Math.random() * DH; p.a = 0; }
+        var al = Math.min(1, p.a / 15) * Math.min(1, (90 - p.a) / 15);
+        cx.strokeStyle = "rgba(255,255,255," + (0.85 * al) + ")"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - ux * len, p.y - uy * len); cx.stroke();
+        cx.strokeStyle = "rgba(26,26,26," + (0.25 * al) + ")"; cx.lineWidth = 0.8; cx.beginPath(); cx.moveTo(p.x + 1, p.y + 1); cx.lineTo(p.x + 1 - ux * len, p.y + 1 - uy * len); cx.stroke(); });
+      if (vis && !document.hidden) raf = requestAnimationFrame(draw);
+    }
+  }
+  function kick(){ if (!raf) raf = requestAnimationFrame(draw); }
+  if (map && "IntersectionObserver" in window) new IntersectionObserver(function(es){ vis = es[0].isIntersecting; if (vis) kick(); }).observe(mb);
+  document.addEventListener("visibilitychange", function(){ if (!document.hidden) kick(); });
+
+  function showHour(h){
+    hrSel = h; var x = cur(), i = day * 24 + h; $("#lk-hs").value = h;
+    $("#lk-when").textContent = F(HT[i], { weekday: "short", hour: "numeric" }) + (x && x.src === "fc" ? " (forecast)" : "");
+    var tg = $("#lk-wtag");
+    if (!x){ $("#lk-spd").textContent = "No reading"; $("#lk-dir").textContent = ""; tg.textContent = ""; tg.style.display = "none"; }
+    else {
+      $("#lk-spd").textContent = x.mph <= 3 ? "Calm" : x.mph + " mph";
+      $("#lk-dir").textContent = x.mph <= 3 ? "" : "out of the " + DNAME[x.dir] + (x.gust && x.gust > x.mph + 4 ? ", gusts " + x.gust : "");
+      tg.style.display = "";
+      if (map){ var Ly = layer(x), pc = Math.round(Ly.calm * 100);
+        if (x.mph <= 3){ tg.textContent = "Whole lake is slick"; tg.style.background = "#B6E51E"; }
+        else { tg.textContent = pc + "% of the lake is calm"; tg.style.background = pc > 50 ? "#B6E51E" : pc > 20 ? "#E9EEC9" : "#F4D9D4"; }
+      } else { tg.textContent = x.mph <= 5 ? "Light wind" : x.mph <= 12 ? "Some chop" : "Rough"; tg.style.background = x.mph <= 5 ? "#B6E51E" : x.mph <= 12 ? "#E9EEC9" : "#F4D9D4"; }
+    }
+    if (map){
+      $("#lk-arw").style.transform = x ? "rotate(" + (DIRS[x.dir] + 180) + "deg)" : ""; $("#lk-arw").style.visibility = x && x.mph > 3 ? "visible" : "hidden";
+      $("#lk-wb").textContent = !x ? "--" : x.mph <= 3 ? "Calm" : x.mph + " " + x.dir;
+      [].forEach.call(mb.querySelectorAll(".lk-pin"), function(e){ e.remove(); });
+      if (x) layer(x).pins.forEach(function(p, j){ var e = document.createElement("div"); e.className = "lk-pin"; var lx = p.x / map.GW * 100; e.style.left = lx + "%"; if (lx < 14) e.style.transform = "translate(-14px,-100%)"; if (lx > 86) e.style.transform = "translate(calc(-100% + 14px),-100%)"; e.style.top = (p.y / map.GH * 100) + "%"; e.innerHTML = "<span>" + (j ? "Calm" : "Calmest") + "</span><i></i>"; mb.appendChild(e); });
+      kick();
+    }
+    [].forEach.call(document.querySelectorAll("#lk-bars div"), function(e, j){ e.classList.toggle("on", j === h); });
+  }
+  var sg = function(v, u){ return (v > 0 ? "up " : v < 0 ? "down " : "") + Math.abs(v).toFixed(2) + " " + u; };
+  var card = function(h3, big, p){ return '<div class="lk7-c"><h3>' + h3 + '</h3><p class="lk7-big">' + big + "</p><p>" + p + "</p></div>"; };
+  function showDay(i){
+    day = i; var s = ST[i], pv = i ? ST[i - 1] : null; $("#lk-ds").value = i;
+    [].forEach.call(document.querySelectorAll("#lk-dz button"), function(e, j){ e.classList.toggle("on", j === i); e.setAttribute("aria-pressed", j === i); });
+    $("#lk-dl").textContent = F(s.t + 12 * 3600e3, { weekday: "long", month: "short", day: "numeric" });
+    var k = $("#lk-dk"); k.textContent = i < TODAY ? "What it did" : i === TODAY ? "Today" : "Forecast"; k.className = i < TODAY ? "lk7-past" : i === TODAY ? "lk7-tod" : "lk7-fut";
+    var wind = s.max == null ? card("Wind", "--", "No readings for this day") : card("Wind", s.avg + "<small> mph avg</small>", (s.max <= 3 ? "Calm all day" : "Top " + s.max + " mph" + (s.gust && s.gust > s.max + 4 ? ", gusts " + s.gust : "")) + (s.dir ? ", mostly " + DNAME[s.dir] : ""));
+    var temp = s.hi == null ? card("Temperature", "--", "No readings for this day") : card("Temperature", s.hi + "° <small>/ " + s.lo + "°</small>", (pv && pv.hi != null ? (s.hi === pv.hi ? "Same high as the day before" : "High " + Math.abs(s.hi - pv.hi) + "° " + (s.hi > pv.hi ? "warmer" : "cooler") + " than the day before") : "High and low") + (s.sky ? ", " + s.sky.toLowerCase() : "") + (i >= TODAY && s.pop >= 30 ? ", " + s.pop + "% chance of rain" : ""));
+    var pres = s.p0 != null ? card("Pressure", s.p1.toFixed(2) + " <small>inHg</small>", (Math.abs(s.p1 - s.p0) < 0.03 ? "Steady" : s.p1 > s.p0 ? "Rising, " + sg(s.p1 - s.p0, "in") : "Falling, " + sg(s.p1 - s.p0, "in")) + (i === TODAY ? " so far today" : " over the day")) : card("Pressure", "<small>Not forecast</small>", pv && pv.hi != null && s.hi != null && pv.hi - s.hi >= 10 ? "Big cool-down, so a front is likely" : "The weather service doesn't forecast pressure");
+    var lvl, lw = L.level && L.level.river ? "River level" : "Lake level";
+    if (!L.level) lvl = card(lw, "<small>" + (L.tva ? "On TVA's site" : "No gauge") + "</small>", L.tva ? "See the level card below" : "No public gauge on this lake");
+    else if (s.lv1 != null) lvl = card(lw, s.lv1.toFixed(2) + " <small>ft</small>", s.lvfc ? "Forecast for end of day" : (s.lv0 != null && i !== TODAY ? (Math.abs(s.lv1 - s.lv0) < 0.02 ? "Steady that day" : sg(s.lv1 - s.lv0, "ft") + " that day") : i === TODAY && lv ? (trend(lv) || {}).word || "Latest reading" : "") + (GUIDE != null ? ". Corps target " + GUIDE.toFixed(1) : ""));
+    else if (GUIDE != null && i > TODAY) lvl = card(lw, "<small>Target</small> " + GUIDE.toFixed(1), "The Corps target. No forecast for this day");
+    else lvl = card(lw, "--", i > TODAY ? "No forecast for this day" : "No readings for this day");
+    $("#lk-glance").innerHTML = wind + temp + pres + lvl;
+    $("#lk-wsub").textContent = (i < TODAY ? "How the wind actually blew " : "Hour by hour ") + (i === TODAY ? "today" : i === TODAY - 1 ? "yesterday" : "on " + wk(i)) + ". Drag the slider, tap a bar, or hit play." + (map ? " Green water is where the shoreline blocks the wind." : "");
+    var bars = $("#lk-bars"); bars.innerHTML = "";
+    H.slice(i * 24, i * 24 + 24).forEach(function(x, j){ var e = document.createElement("div"); e.style.height = x ? (6 + Math.min(x.mph, 25) / 25 * 80) + "px" : "3px"; e.className = (x && x.mph <= 5 ? "c5" : "") + (x && x.src === "fc" ? " fcb" : "") + (x ? "" : " nil"); e.title = F(HT[i * 24 + j], { hour: "numeric" }) + ": " + (x ? x.mph + " mph " + x.dir : "no reading"); e.onclick = function(){ stop(); showHour(j); }; bars.appendChild(e); });
+    drawTrends();
+    showHour(i === TODAY ? Math.min(23, Math.max(0, Math.floor((NOW - s.t) / 3600e3))) : 8);
+  }
+
+  /* ---------- trends ---------- */
+  function spark(ser, o){
+    var w = 460, h = 150, l = 44, r = 10, t = 12, bt = 26, vals = ok(ser.map(function(p){ return p[1]; })).concat(o.extra || []);
+    if (!vals.length) return "";
+    var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals); if (mx - mn < o.min){ var c = (mx + mn) / 2; mn = c - o.min / 2; mx = c + o.min / 2; } var pd = (mx - mn) * 0.1; mn -= pd; mx += pd;
+    var X = function(v){ return l + (v - T0) / (7 * DAY) * (w - l - r); }, Y = function(v){ return t + (1 - (v - mn) / (mx - mn)) * (h - t - bt); };
+    var s = '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + o.name + ' for the week">';
+    s += '<rect x="' + X(ST[day].t) + '" y="' + t + '" width="' + (X(ST[day].t + DAY) - X(ST[day].t)) + '" height="' + (h - t - bt) + '" fill="#1A1A1A" opacity=".08"/>';
+    for (var k = 0; k <= 7; k++){ var xx = X(T0 + k * DAY); s += '<line x1="' + xx + '" x2="' + xx + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#e2ddd2"/>'; if (k < 7) s += '<text x="' + (xx + (X(T0 + DAY) - X(T0)) / 2) + '" y="' + (h - 8) + '" font-size="13" text-anchor="middle" fill="' + (k === day ? "#1A1A1A" : "#55534D") + '" font-weight="' + (k === day ? 800 : 400) + '">' + F(T0 + k * DAY + 12 * 3600e3, { weekday: "short" }) + "</text>"; }
+    [mn + pd, mx - pd].forEach(function(v){ s += '<text x="' + (l - 6) + '" y="' + (Y(v) + 4) + '" font-size="12" text-anchor="end" fill="#55534D">' + v.toFixed(o.dp) + "</text>"; });
+    if (o.target != null) s += '<line x1="' + l + '" x2="' + (w - r) + '" y1="' + Y(o.target) + '" y2="' + Y(o.target) + '" stroke="#C8321F" stroke-dasharray="6 4" stroke-width="1.5"/><text x="' + (w - r) + '" y="' + (Y(o.target) - 5) + '" font-size="12" text-anchor="end" fill="#C8321F">Corps target</text>';
+    var past = "", fut = "", pen = false, fpen = false;
+    ser.forEach(function(p){ if (p[1] == null){ pen = false; fpen = false; return; } if (p[0] < T0 || p[0] > T0 + 7 * DAY) return; var seg = X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1);
+      if (p[0] <= NOW){ past += (pen ? "L" : "M") + seg; pen = true; } if (p[0] >= NOW - 3600e3){ fut += (fpen ? "L" : "M") + seg; fpen = true; } });
+    s += '<path d="' + past + '" fill="none" stroke="' + o.color + '" stroke-width="2.5" stroke-linejoin="round"/>'; if (fut) s += '<path d="' + fut + '" fill="none" stroke="' + o.color + '" stroke-width="2.5" stroke-dasharray="7 5"/>';
+    s += '<line x1="' + X(NOW) + '" x2="' + X(NOW) + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#9CC70F" stroke-width="2"/><text x="' + (X(NOW) + 4) + '" y="' + (t + 12) + '" font-size="12" font-weight="700" fill="#4F6B00">Now</text>';
+    return s + "</svg>";
+  }
+  var TR = null;
+  function drawTrends(){
+    if (!TR){
+      TR = [];
+      var lvp = LV.filter(function(p){ return p[0] >= T0; });
+      if (lvp.length && lv.pts && lv.pts.length){
+        var a = near(lvp, T0) != null ? near(lvp, T0) : lvp[0][1], z = trend(lv).ft, ch = z - a, wd = L.level.river ? "The river is" : "The lake is";
+        TR.push(["level", L.level.river ? "River level" : "Lake level", (Math.abs(ch) < 0.1 ? wd + " about where it was " + wk(0) + "." : (ch < 0 ? "Down " : "Up ") + Math.abs(ch).toFixed(2) + " ft since " + wk(0) + ".") + (GUIDE != null ? " " + (Math.abs(z - GUIDE) < 0.1 ? "Right at the Corps target." : Math.abs(z - GUIDE).toFixed(1) + " ft " + (z > GUIDE ? "above" : "below") + " the Corps target.") : ""),
+          { s: LV, name: "Lake level", color: "#34505F", dp: 1, min: 0.6, target: GUIDE, extra: GUIDE != null ? [GUIDE] : [] }]);
+      }
+      var lows = ST.map(function(s){ return s.lo; }), cold = lows.indexOf(min(lows)), his = ok(ST.map(function(s){ return s.hi; }));
+      if (his.length) TR.push(["temp", "Air temperature", "Coldest night: " + wk(cold) + " at " + lows[cold] + "°. Highs run " + Math.min.apply(null, his) + "° to " + Math.max.apply(null, his) + "° this week.", { s: H.map(function(x, j){ return [HT[j], x ? x.f : null]; }), name: "Air temperature", color: "#C8321F", dp: 0, min: 10 }]);
+      var ahead = [TODAY, TODAY + 1, TODAY + 2, TODAY + 3].filter(function(i){ return ST[i].max != null; });
+      if (ahead.length){
+        var cm = ahead.reduce(function(a, i){ return ST[i].good > ST[a].good || (ST[i].good === ST[a].good && ST[i].avg < ST[a].avg) ? i : a; }, ahead[0]), wy = ahead.reduce(function(a, i){ return ST[i].max > ST[a].max ? i : a; }, ahead[0]);
+        TR.push(["wind", "Wind", "Calmest day ahead: " + dayName(cm) + ". Windiest: " + dayName(wy) + ", up to " + ST[wy].max + " mph.", { s: H.map(function(x, j){ return [HT[j], x ? x.mph : null]; }), name: "Wind", color: "#1A1A1A", dp: 0, min: 10, extra: [0] }]);
+      }
+      var pr = H.map(function(x, j){ return [HT[j], x ? x.inhg : null]; }), prv = pr.filter(function(p){ return p[1] != null; });
+      if (prv.length > 6){
+        var pt = prTrend(prv), lowP = prv.reduce(function(a, p){ return p[1] < a[1] ? p : a; });
+        TR.push(["pr", "Barometric pressure", (pt.word === "Steady" ? "Steady" : pt.word) + " the last 3 hours. Low point this week: " + lowP[1].toFixed(2) + " on " + F(lowP[0], { weekday: "long" }) + ". The weather service doesn't forecast it.", { s: pr, name: "Pressure", color: "#6B4FA0", dp: 2, min: 0.2 }]);
+      }
+    }
+    $("#lk-trends").innerHTML = TR.map(function(x){ return '<div class="lk7-c"><h3>' + x[1] + "</h3><p>" + esc(x[2]) + "</p>" + spark(x[3].s, x[3]) + "</div>"; }).join("");
+  }
+
+  /* ---------- what's changing: plain words from the numbers ---------- */
+  function why(){
+    var out = [];
+    var lvp = LV.filter(function(p){ return p[0] >= T0 && p[0] <= NOW; });
+    if (lvp.length > 2){
+      var a = near(lvp, T0) != null ? near(lvp, T0) : lvp[0][1], z = lvp[lvp.length - 1][1], ch = z - a, wd = L.level.river ? "river" : "lake";
+      var fcl = lv.fc && lv.fc.length ? lv.fc.filter(function(p){ return p[0] <= T0 + 7 * DAY; }).pop() : null;
+      var fct = fcl ? " Forecast to hit " + fcl[1].toFixed(1) + " ft by " + F(fcl[0], { weekday: "long" }) + "." : "";
+      var gt = GUIDE != null && Math.abs(z - GUIDE) >= 0.3 ? " It's " + Math.abs(z - GUIDE).toFixed(1) + " ft " + (z > GUIDE ? "above" : "below") + " the Corps target, so expect it to keep " + (z > GUIDE ? "dropping." : "coming up.") : "";
+      if (ch <= -0.2) out.push(["The " + wd + " is falling", "Down " + Math.abs(ch).toFixed(2) + " ft since " + wk(0) + "." + gt + fct + " Fish slide off the bank toward deeper brush and channel edges.", "/crappie/crappie-when-the-lake-is-falling/", "How to fish a falling lake"]);
+      else if (ch >= 0.2) out.push(["The " + wd + " is coming up", "Up " + ch.toFixed(2) + " ft since " + wk(0) + "." + gt + fct + " Rising water pushes fish shallow into fresh cover.", "/crappie/crappie-when-the-lake-is-rising/", "How to fish a rising lake"]);
+      else out.push(["The " + wd + " is holding steady", "Within " + Math.max(0.01, Math.abs(ch)).toFixed(2) + " ft of where it was " + wk(0) + "." + gt + fct, "", ""]);
+    }
+    // cold front: a high 10+ degrees under the day before, with a north wind
+    var fr = null;
+    for (var i = 1; i < 7; i++){ var s = ST[i], p = ST[i - 1]; if (s.hi != null && p.hi != null && p.hi - s.hi >= 10 && s.north + p.north >= 6){ if (i <= TODAY + 1 || !fr || fr <= TODAY - 2) fr = i; } }
+    if (fr != null){
+      var past = fr <= TODAY;
+      out.push([past ? "A cold front came through " + dayName(fr) : "A cold front looks to roll in " + dayName(fr),
+        "Highs " + (past ? "dropped" : "drop") + " from " + ST[fr - 1].hi + "° to " + ST[fr].hi + "° with a north wind. The day or two after a front is often a slow bite. Downsize and slow down.",
+        "/crappie/crappie-after-a-cold-front/", "What to do after a cold front"]);
+    }
+    // pressure
+    var prv = H.slice(0, TODAY * 24 + 24).map(function(x, j){ return [HT[j], x ? x.inhg : null]; }).filter(function(p){ return p[1] != null; });
+    if (prv.length > 6){
+      var lowP = prv.reduce(function(a, p){ return p[1] < a[1] ? p : a; }), last = prv[prv.length - 1], pt = prTrend(prv);
+      if (last[1] - lowP[1] >= 0.1 && last[0] - lowP[0] >= 6 * 3600e3) out.push(["Pressure is climbing back", "It bottomed out " + F(lowP[0], { weekday: "long" }) + " at " + lowP[1].toFixed(2) + " and is up to " + last[1].toFixed(2) + " now. High, steady pressure behind a front often means bright skies and pickier fish.", "/crappie/crappie-and-barometric-pressure/", "Pressure and crappie"]);
+      else if (pt && pt.word !== "Steady") out.push(["Pressure is " + pt.word.toLowerCase(), (pt.ch > 0 ? "Up " : "Down ") + Math.abs(pt.ch).toFixed(2) + " in the last 3 hours, now " + last[1].toFixed(2) + "." + (pt.ch < 0 ? " Falling pressure ahead of weather can turn fish on for a bit." : ""), "/crappie/crappie-and-barometric-pressure/", "Pressure and crappie"]);
+    }
+    // warming or cooling ahead, frost
+    var t0 = ST[TODAY].hi, fut = [TODAY + 1, TODAY + 2, TODAY + 3].filter(function(i){ return ST[i].hi != null; });
+    var mo = new Date(NOW).getMonth(), season = mo < 2 || mo === 11 ? ["winter", "Winter crappie tips"] : mo < 5 ? ["spring", "Spring crappie tips"] : mo < 8 ? ["summer", "Summer crappie tips"] : ["fall", "Fall crappie tips"];
+    if (t0 != null && fut.length){
+      var hot = fut.reduce(function(a, i){ return ST[i].hi > ST[a].hi ? i : a; }, fut[0]), cool = fut.reduce(function(a, i){ return ST[i].hi < ST[a].hi ? i : a; }, fut[0]);
+      var frost = fut.filter(function(i){ return ST[i].lo != null && ST[i].lo <= 32; });
+      var fx = frost.length ? " Frost likely " + dayName(frost[0]) + " morning, low of " + ST[frost[0]].lo + "°." : "";
+      if (ST[hot].hi - t0 >= 8) out.push(["Warming up", "Highs climb to " + ST[hot].hi + "° by " + dayName(hot) + "." + fx + " A couple of stable, warmer days usually turns the bite back on.", "/crappie/" + season[0] + "-crappie/", season[1]]);
+      else if (t0 - ST[cool].hi >= 8 && (fr == null || fr <= TODAY)) out.push(["Cooling off", "Highs fall to " + ST[cool].hi + "° by " + dayName(cool) + "." + fx + " Fish tend to slow down and hold tighter to cover.", "/crappie/" + season[0] + "-crappie/", season[1]]);
+      else if (fx) out.push(["Frosty mornings", fx.trim() + " Give the sun a few hours to warm the shallows.", "/crappie/" + season[0] + "-crappie/", season[1]]);
+    }
+    // best and windiest day ahead
+    var ahead = [TODAY, TODAY + 1, TODAY + 2, TODAY + 3].filter(function(i){ return ST[i].max != null; });
+    if (ahead.length > 1){
+      var bd = ahead.reduce(function(a, i){ return ST[i].good > ST[a].good || (ST[i].good === ST[a].good && ST[i].avg < ST[a].avg) ? i : a; }, ahead[0]);
+      var wy = ahead.reduce(function(a, i){ return ST[i].max > ST[a].max ? i : a; }, ahead[0]);
+      out.push(["Best day to be on the water", Day(bd) + " looks best, with " + ST[bd].good + " daylight hours at 8 mph or less." + (ST[wy].max >= 15 && wy !== bd ? " " + Day(wy) + " blows up to " + ST[wy].max + " mph out of the " + DNAME[ST[wy].dir || "N"] + ", so tuck into the green pockets on the map." : ""), "/crappie/crappie-fishing-in-wind/", "Fishing crappie in the wind"]);
+    }
+    // rain
+    var wet = [TODAY, TODAY + 1, TODAY + 2, TODAY + 3].filter(function(i){ return ST[i].pop >= 60; });
+    if (wet.length) out.push(["Rain on the way", "Good chance of rain " + wet.map(dayName).join(" and ") + ". Watch for muddy water where creeks dump in.", "/crappie/crappie-in-muddy-water/", "Crappie in muddy water"]);
+    out.push(["Not sure what color to throw?", "Tell us the water and the sky and we'll point you to a jig.", "/crappie-jig-colors/", "Use our color picker"]);
+    $("#lk-why").innerHTML = '<ul class="lk7-why">' + out.map(function(x){ return "<li><b>" + esc(x[0]) + "</b>" + esc(x[1]) + (x[2] ? ' <a href="' + x[2] + '">' + esc(x[3]) + "</a>" : "") + "</li>"; }).join("") + "</ul>";
+  }
+
+  /* ---------- wire it up ---------- */
+  var dz = $("#lk-dz"); dz.innerHTML = "";
+  ST.forEach(function(s, i){
+    var bt = document.createElement("button"); bt.type = "button"; bt.className = (i > TODAY ? "fc" : "") + (i === TODAY ? " td" : "");
+    bt.innerHTML = "<small>" + (i === TODAY ? "Today" : F(s.t + 12 * 3600e3, { weekday: "short" })) + "</small><b>" + (s.hi != null ? s.hi + "°" : "--") + "</b><small>" + (s.max == null ? "--" : s.max <= 3 ? "calm" : s.max) + "</small>";
+    bt.setAttribute("aria-label", F(s.t + 12 * 3600e3, { weekday: "long" }) + (s.hi != null ? ", high " + s.hi : "") + (s.max != null ? ", wind up to " + s.max + " mph" : ""));
+    bt.onclick = function(){ stop(); showDay(i); }; dz.appendChild(bt);
+  });
+  $("#lk-ds").oninput = function(){ stop(); showDay(+this.value); };
+  $("#lk-hs").oninput = function(){ stop(); showHour(+this.value); };
+  var timer = null;
+  function stop(){ if (timer){ clearInterval(timer); timer = null; $("#lk-play").textContent = "▶"; $("#lk-play").setAttribute("aria-label", "Play the day"); } }
+  $("#lk-play").onclick = function(){ if (timer) return stop(); this.textContent = "❚❚"; this.setAttribute("aria-label", "Pause"); timer = setInterval(function(){ showHour((hrSel + 1) % 24); }, 800); };
+  $("#lk-week").hidden = false;
+  size(); why(); showDay(TODAY);
+  var rw = 0; window.addEventListener("resize", function(){ if (map && mb.clientWidth !== rw){ rw = mb.clientWidth; size(); showHour(hrSel); } });
+  window.__lk = { showDay: showDay, showHour: showHour };
 }
 
 /* ---------- hub: every lake, level + wind, loaded a few at a time as you scroll ---------- */
