@@ -294,8 +294,8 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
   function size(){
     if (!map) return;
     mb.style.maxWidth = Math.round(560 * map.KMX / map.KMY) + "px"; mb.style.margin = "0 auto"; DW = mb.clientWidth; if (!DW) return; DH = Math.round(DW * map.KMY / map.KMX); cv.width = DW * DPR; cv.height = DH * DPR; cv.style.height = DH + "px"; BASE = {};
-    var mi = [1, 2, 5, 10].filter(function(m){ return m * 1.609 / map.KMX * DW <= DW * 0.3; }).pop() || 1;
-    $("#lk-sc").innerHTML = mi + " mile" + (mi > 1 ? "s" : "") + '<div style="width:' + (mi * 1.609 / map.KMX * DW) + 'px"></div>';
+    var mi = [0.25, 0.5, 1, 2, 5, 10].filter(function(m){ return m * 1.609 / map.KMX * DW <= DW * 0.3; }).pop() || 0.25;
+    $("#lk-sc").innerHTML = (mi === 0.25 ? "¼" : mi === 0.5 ? "½" : mi) + " mile" + (mi > 1 ? "s" : "") + '<div style="width:' + Math.min(DW * 0.3, mi * 1.609 / map.KMX * DW) + 'px"></div>';
     PT = []; for (var i = 0; i < Math.round(DW * DH / 2400); i++) PT.push({ x: Math.random() * DW, y: Math.random() * DH, a: Math.random() * 80 | 0 });
   }
   function base(x){
