@@ -282,7 +282,8 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
     }
     function chk(nk){ if (C[nk] === 1 && !seen[nk]){ seen[nk] = 1; st.push(nk); } }
     comps.sort(function(a, c){ return c.n - a.n; });
-    var pk = []; comps.forEach(function(c){ if (pk.length < 3 && pk.every(function(p){ return Math.hypot(p.x - c.x, p.y - c.y) > GW * 0.12; })) pk.push(c); });
+    var pk = []; comps.forEach(function(c){ var fx = c.x / GW, fy = c.y / GH; if (fy < 0.16 || (fx > 0.62 && fy < 0.3) || (fx < 0.34 && fy > 0.78)) return; /* keep clear of the wind box and the scale */
+      if (pk.length < 2 && pk.every(function(p){ return Math.hypot((p.x - c.x) / GW, (p.y - c.y) / GH) > 0.3; })) pk.push(c); });
     return map.MC[key] = { lc: lc, pins: pk, calm: tot ? cm / tot : 1 };
   }
 
@@ -373,21 +374,21 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
 
   /* ---------- trends ---------- */
   function spark(ser, o){
-    var w = 460, h = 150, l = 44, r = 10, t = 12, bt = 26, vals = ok(ser.map(function(p){ return p[1]; })).concat(o.extra || []);
+    var w = 300, h = 160, l = 42, r = 6, t = 16, bt = 28, vals = ok(ser.map(function(p){ return p[1]; })).concat(o.extra || []);
     if (!vals.length) return "";
     var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals); if (mx - mn < o.min){ var c = (mx + mn) / 2; mn = c - o.min / 2; mx = c + o.min / 2; } var pd = (mx - mn) * 0.1; mn -= pd; mx += pd;
-    var TT = T0 + TODAY * DAY, PW = (w - l - r) * 0.4, X = function(v){ return v < TT ? l + (v - T0) / (TODAY * DAY) * PW : l + PW + (v - TT) / ((SPAN - TODAY) * DAY) * (w - l - r - PW); }, Y = function(v){ return t + (1 - (v - mn) / (mx - mn)) * (h - t - bt); };
+    var TT = T0 + TODAY * DAY, PW = (w - l - r) * 0.34, X = function(v){ return v < TT ? l + (v - T0) / (TODAY * DAY) * PW : l + PW + (v - TT) / ((SPAN - TODAY) * DAY) * (w - l - r - PW); }, Y = function(v){ return t + (1 - (v - mn) / (mx - mn)) * (h - t - bt); };
     var s = '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + o.name + ', past week and next 3 days">';
     s += '<rect x="' + X(ST[day].t) + '" y="' + t + '" width="' + (X(ST[day].t + DAY) - X(ST[day].t)) + '" height="' + (h - t - bt) + '" fill="#1A1A1A" opacity=".08"/>';
-    s += '<rect x="' + l + '" y="' + t + '" width="' + PW + '" height="' + (h - t - bt) + '" fill="#F4EFE4"/><text x="' + (l + PW / 2) + '" y="' + (h - 8) + '" font-size="13" text-anchor="middle" fill="#55534D">Past week</text>';
-    for (var k = TODAY; k <= SPAN; k++){ var xx = X(T0 + k * DAY); s += '<line x1="' + xx + '" x2="' + xx + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#e2ddd2"/>'; if (k < SPAN) s += '<text x="' + (xx + (X(T0 + (k + 1) * DAY) - xx) / 2) + '" y="' + (h - 8) + '" font-size="13" text-anchor="middle" fill="' + (k === day ? "#1A1A1A" : "#55534D") + '" font-weight="' + (k === day ? 800 : 400) + '">' + (k === TODAY ? "Today" : F(T0 + k * DAY + 12 * 3600e3, { weekday: "short" })) + "</text>"; }
-    [mn + pd, mx - pd].forEach(function(v){ s += '<text x="' + (l - 6) + '" y="' + (Y(v) + 4) + '" font-size="12" text-anchor="end" fill="#55534D">' + v.toFixed(o.dp) + "</text>"; });
-    if (o.target != null) s += '<line x1="' + l + '" x2="' + (w - r) + '" y1="' + Y(o.target) + '" y2="' + Y(o.target) + '" stroke="#C8321F" stroke-dasharray="6 4" stroke-width="1.5"/><text x="' + (w - r) + '" y="' + (Y(o.target) - 5) + '" font-size="12" text-anchor="end" fill="#C8321F">Corps target</text>';
+    s += '<rect x="' + l + '" y="' + t + '" width="' + PW + '" height="' + (h - t - bt) + '" fill="#F4EFE4"/><text x="' + (l + PW / 2) + '" y="' + (h - 8) + '" font-size="17" text-anchor="middle" fill="#55534D">Last week</text>';
+    for (var k = TODAY; k <= SPAN; k++){ var xx = X(T0 + k * DAY); s += '<line x1="' + xx + '" x2="' + xx + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#e2ddd2"/>'; if (k < SPAN) s += '<text x="' + (xx + (X(T0 + (k + 1) * DAY) - xx) / 2) + '" y="' + (h - 8) + '" font-size="17" text-anchor="middle" fill="' + (k === day ? "#1A1A1A" : "#55534D") + '" font-weight="' + (k === day ? 800 : 400) + '">' + F(T0 + k * DAY + 12 * 3600e3, { weekday: "short" }) + "</text>"; }
+    [mn + pd, mx - pd].forEach(function(v){ s += '<text x="' + (l - 6) + '" y="' + (Y(v) + 4) + '" font-size="16" text-anchor="end" fill="#55534D">' + v.toFixed(o.dp) + "</text>"; });
+    if (o.target != null) s += '<line x1="' + l + '" x2="' + (w - r) + '" y1="' + Y(o.target) + '" y2="' + Y(o.target) + '" stroke="#C8321F" stroke-dasharray="6 4" stroke-width="1.5"/><text x="' + (w - r) + '" y="' + (Y(o.target) - 5) + '" font-size="16" text-anchor="end" fill="#C8321F">Corps target</text>';
     var past = "", fut = "", pen = false, fpen = false;
     ser.forEach(function(p){ if (p[1] == null){ pen = false; fpen = false; return; } if (p[0] < T0 || p[0] > T0 + SPAN * DAY) return; var seg = X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1);
       if (p[0] <= NOW){ past += (pen ? "L" : "M") + seg; pen = true; } if (p[0] >= NOW - 3600e3){ fut += (fpen ? "L" : "M") + seg; fpen = true; } });
     s += '<path d="' + past + '" fill="none" stroke="' + o.color + '" stroke-width="2.5" stroke-linejoin="round"/>'; if (fut) s += '<path d="' + fut + '" fill="none" stroke="' + o.color + '" stroke-width="2.5" stroke-dasharray="7 5"/>';
-    s += '<line x1="' + X(NOW) + '" x2="' + X(NOW) + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#9CC70F" stroke-width="2"/><text x="' + (X(NOW) + 4) + '" y="' + (t + 12) + '" font-size="12" font-weight="700" fill="#4F6B00">Now</text>';
+    s += '<line x1="' + X(NOW) + '" x2="' + X(NOW) + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#9CC70F" stroke-width="2"/><text x="' + (X(NOW) + 4) + '" y="' + (t + 12) + '" font-size="16" font-weight="700" fill="#4F6B00">Now</text>';
     return s + "</svg>";
   }
   var TR = null;
