@@ -133,7 +133,7 @@ function lakePage(L){
   var got = { lv: undefined, hr: undefined, pr: undefined, dy: undefined };
   var fail = function(el, msg){ el.innerHTML = '<p class="lk-err">' + msg + "</p>"; };
   // level
-  if (!L.level){ lvEl.innerHTML = '<p class="lk-big lk-na">No live gauge</p><p>' + esc(L.name) + " doesn't have a public lake level gauge, so we can't show a live level here. The wind and weather below are live.</p>"; got.lv = null; }
+  if (!L.level){ lvEl.innerHTML = L.tva ? '<p class="lk-big lk-na">Check TVA</p><p>TVA posts the level for ' + esc(L.name) + ' on its <a href="https://www.tva.com/environment/lake-levels">lake levels page</a> and app, but we can\'t pull it in live here. The wind and weather below are live.</p>' : '<p class="lk-big lk-na">No live gauge</p><p>' + esc(L.name) + " doesn't have a public lake level gauge, so we can't show a live level here. The wind and weather below are live.</p>"; got.lv = null; }
   else level(L).then(function(lv){
     got.lv = lv; var tr = trend(lv);
     if (!tr){ fail(lvEl, "The lake level isn't coming through right now. Check back in a bit."); return; }
@@ -142,7 +142,7 @@ function lakePage(L){
     var fct = fcl ? '<p class="lk-sub">Forecast: <b>' + fmt(fcl[1]) + " ft</b> by " + when(L, fcl[0], { weekday: "long" }) + "</p>" : "";
     lvEl.innerHTML = '<p class="lk-big">' + fmt(tr.ft) + ' <small>ft</small></p><p class="lk-tag lk-' + (tr.word || "x").split(" ")[0].toLowerCase() + '">' + (tr.word || "Level") + (/slowly/.test(tr.word) ? ", " + sign(tr.ch7) + " this week" : tr.ch != null && tr.word !== "Holding steady" ? ", " + sign(tr.ch) + " in 24 hours" : tr.ch != null ? " the last 24 hours" : "") + "</p>" +
       (tr.ch7 != null && !/slowly/.test(tr.word) ? '<p class="lk-sub">This week: ' + (Math.abs(tr.ch7) < 0.05 ? "about the same" : sign(tr.ch7)) + "</p>" : "") + guide + fct +
-      chart(L, lv) + '<p class="lk-src">Feet above sea level. ' + esc(L.level.by) + ", updated " + ago(tr.t) + ".</p>";
+      chart(L, lv) + '<p class="lk-src">' + (L.level.river ? "River stage in feet on the " + esc(L.level.river) + " gauge. This lake rises and falls with the river. " : "Feet above sea level. ") + esc(L.level.by) + ", updated " + ago(tr.t) + ".</p>";
     tips();
   }, function(){ got.lv = null; fail(lvEl, "The lake level isn't coming through right now. Check back in a bit."); tips(); });
   // wind, next 12 hours
@@ -204,8 +204,8 @@ function hub(Ls){
     var lvS = card.querySelector(".lh-lv"), wS = card.querySelector(".lh-w");
     var a = L.level ? level(L).then(function(lv){
       var tr = trend(lv); if (!tr){ lvS.textContent = "Level not reporting"; return; }
-      lvS.innerHTML = "<b>" + fmt(tr.ft) + " ft</b> " + '<span class="lk-tag lk-' + (tr.word || "x").split(" ")[0].toLowerCase() + '">' + (tr.word === "Holding steady" ? "Steady" : tr.word) + (/^(Rising|Falling)$/.test(tr.word) ? " " + Math.abs(tr.ch).toFixed(1) + " ft today" : "") + "</span>";
-    }, function(){ lvS.textContent = "Level not reporting"; }) : Promise.resolve(lvS.textContent = "No level gauge");
+      lvS.innerHTML = (L.level.river ? "River " : "") + "<b>" + fmt(tr.ft) + " ft</b> " + '<span class="lk-tag lk-' + (tr.word || "x").split(" ")[0].toLowerCase() + '">' + (tr.word === "Holding steady" ? "Steady" : tr.word) + (/^(Rising|Falling)$/.test(tr.word) ? " " + Math.abs(tr.ch).toFixed(1) + " ft today" : "") + "</span>";
+    }, function(){ lvS.textContent = "Level not reporting"; }) : Promise.resolve(lvS.textContent = L.tva ? "Level on TVA's site" : "No level gauge");
     var b = hourly(L).then(function(hr){ var n = hr[0]; wS.innerHTML = (calm(n.w) ? "<b>Calm</b>" : arrow(n.d) + " <b>" + esc(n.w) + "</b> " + esc(n.d)) + " · " + n.temp + "°F"; }, function(){ wS.textContent = "Wind not reporting"; });
     return Promise.all([a, b]);
   }
