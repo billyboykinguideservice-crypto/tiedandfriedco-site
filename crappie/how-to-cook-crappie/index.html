@@ -287,7 +287,7 @@ window.addEventListener("hashchange",x)})();</script>
 </header>
 <main class="wrap">
 <style>.ck{list-style:none;padding:0;margin:14px 0 24px;display:grid;gap:16px}.ck a{display:block;text-decoration:none;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px}.ck small{display:block;font:700 22px/1 var(--hand);color:var(--lake);margin-bottom:4px}.ck b{display:block;font:800 clamp(22px,4vw,28px)/1.1 var(--display)}.ck span{display:block;margin-top:6px;font-size:18px;color:var(--quiet)}</style>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › How to cook crappie</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a></nav>
 <h1>How to cook crappie</h1>
 <p class="lead">We tie 'em, you fry 'em. Here's how we cook ours. A new Recipe of the Month comes out every month, and every one gets saved right here.</p>
 <ul class="ck"><li><a href="/recipe-of-the-month/#recipe"><small>January 2027 Recipe of the Month</small><b>Crispy crappie étouffée</b><span>Crispy fried crappie over a rich, homemade étouffée.</span></a></li><li><a href="/crappie/how-to-clean-crappie/#how-to-fry-crappie"><b>Billy's simple fried crappie</b><span>Douse 'em in hot sauce, roll 'em in your favorite fish fry and fry 'em up.</span></a></li></ul>
@@ -342,5 +342,38 @@ window.addEventListener("hashchange",x)})();</script>
     </nav>
   </div>
 </footer>
-</body>
+<style id="polish">
+h1,h2,h3,.fg ul.cards b,.lh b{text-wrap:balance}
+p,li,dd,summary,.lead{text-wrap:pretty}
+main h2{margin-top:44px}main h2+p,main h2+ul,main h2+ol,main h2+dl{margin-top:8px}
+.crumbs{font-size:15px}
+main p.small a{white-space:nowrap}
+/* related links: one clean list instead of a wall of pills */
+ul.cd-more:not(.jump){display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 28px;padding:0;margin:10px 0 0;list-style:none}
+ul.cd-more:not(.jump) li{margin:0}
+ul.cd-more:not(.jump) a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:8px 2px;border:0;border-bottom:1px solid var(--line,#DEDAD0);border-radius:0;background:none;box-shadow:none;font-size:18px;font-weight:600;color:var(--ink,#1A1A1A);text-decoration:none}
+ul.cd-more:not(.jump) a::after{content:"";flex:none;width:9px;height:9px;border-top:3px solid #9CC70F;border-right:3px solid #9CC70F;transform:rotate(45deg);margin-right:4px}
+ul.cd-more:not(.jump) a:hover{color:#34505F}
+/* one card style: thin line boxes for info, the hard shadow stays only on buttons and the jig card */
+.qa-short,.gear,.cd-data{box-shadow:none!important;border:1.5px solid var(--ink,#1A1A1A)!important;border-radius:14px!important;background:#F4EFE4!important}
+/* crappie guide hub: full blurbs (no "..."), simple rows on phones */
+.fg ul.cards span.d{display:block;-webkit-line-clamp:unset;overflow:visible}
+@media(max-width:760px){
+.fg ul.cards{gap:0;margin:8px 0 18px}
+.fg ul.cards a{border:0;border-bottom:1px solid var(--line,#DEDAD0);border-radius:0;box-shadow:none;background:none;padding:14px 30px 14px 0;position:relative}
+.fg ul.cards a:hover{transform:none;box-shadow:none}
+.fg ul.cards a::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border-top:3px solid #9CC70F;border-right:3px solid #9CC70F;transform:translateY(-50%) rotate(45deg)}
+.fg ul.cards b{font-size:20px;margin:0}
+.fg ul.cards span.d{display:none}
+.fg ul.cards i{font-size:15px;padding:3px 7px;margin:8px 6px 0 0}
+}
+/* lake hub: one row per lake, tap the row */
+.lh-list{gap:0!important;grid-template-columns:repeat(auto-fill,minmax(340px,1fr))!important;column-gap:28px!important}
+.lh{display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"n lv" "t w";gap:2px 12px!important;align-items:center;height:auto!important;border:0!important;border-bottom:1px solid var(--line,#DEDAD0)!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:14px 2px!important;color:var(--ink,#1A1A1A)}
+.lh b{grid-area:n;font-size:19px}.lh-town{grid-area:t}.lh-lv{grid-area:lv;text-align:right;font-size:17px}.lh-w{grid-area:w;text-align:right;min-height:0!important;font-size:16px;color:var(--quiet,#55534D)}
+.lh-lv .lk-tag{display:none}
+.lh-go{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lh:hover b{color:#34505F;text-decoration:underline}
+.lh-group h2{margin-top:36px}
+</style></body>
 </html>
