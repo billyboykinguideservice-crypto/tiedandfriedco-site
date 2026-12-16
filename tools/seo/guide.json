@@ -1127,12 +1127,14 @@
   "boat": [
    "Come at fish from downwind and ease toward them so you don't blow over them.",
    "Slow trolling too fast? Drag two 8 ft chains or a drift sock.",
-   "Long lining in wind: make big slow turns. Planer boards handle 1 to 2 ft of chop."
+   "Long lining in wind: make big slow turns. Planer boards handle 1 to 2 ft of chop.",
+   "Crappie want calm water. In wind, fish the back side of trees and brush, out of the waves. In current, fish the downstream side."
   ],
   "bank": [
    "Fish the bank the wind is blowing into. Bait piles up there.",
    "Cast with the wind for distance, or find a calm pocket.",
-   "Cork drifting off the spot? Cast upwind of it and let it drift in."
+   "Cork drifting off the spot? Cast upwind of it and let it drift in.",
+   "Fish the calm side of cover. Crappie sit where they don't have to work, waiting on bait to wash past."
   ],
   "when": [
    "A light breeze of 2 to 4 mph helps when casting brush in clear water.",
@@ -1156,6 +1158,10 @@
    [
     "Which bank should I fish when it's windy?",
     "Start on the bank the wind is blowing into. If it's too rough, find a protected cove nearby."
+   ],
+   [
+    "Which side of cover do crappie sit on in the wind?",
+    "The back side, out of the waves. Same with current: check the downstream side of trees and brush."
    ]
   ],
   "data": "Most people say get out of the wind first and find protected water.",

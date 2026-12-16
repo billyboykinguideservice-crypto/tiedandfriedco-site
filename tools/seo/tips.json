@@ -204,6 +204,7 @@
   "q": "How do you catch crappie in the winter?",
   "short": "Find them deep and fish slow. Winter crappie bunch up tight on deep brush and channel edges, often 20 feet or more in big lakes. A few warm days will pull them shallow again.",
   "steps": [
+   "In December and January, start in the deepest 25% of the lake. In shallow Mississippi lakes that's about 15 to 25 feet. Fish the bottom third of the water column.",
    "Look for channel edges and the deepest brush around. Your graph is your best friend.",
    "Fish straight down and barely move the jig. They won't chase in cold water.",
    "One side of a brush pile can be loaded while the other side's empty. Work all of it.",
@@ -215,7 +216,10 @@
   "boat": [
    "Idle channel edges, bluffs and deep flats with side and down imaging. Check open water as well as brush.",
    "Set the bait at the fish’s depth or just above it. In cold water, hold it still and give them time.",
-   "If fish are tight to brush, work the whole pile slowly. Try a slip-cork or vertical jig instead of trolling."
+   "If fish are tight to brush, work the whole pile slowly. Try a slip-cork or vertical jig instead of trolling.",
+   "Watch the shad. Tight balls of shad mean you're in the spot. Shad spread out like fuzz on the screen usually means the fish aren't eating.",
+   "Fish the edge of the bait, and fish in it or under it. Winter crappie rarely sit on top of the shad.",
+   "No sonar? Drop a 1/8 oz jig down in a deep hole. You can feel it bump through thick shad."
   ],
   "bank": [
    "Try bridges, creek mouths and dam eddies; cast a slip cork toward deeper water.",
@@ -239,6 +243,14 @@
    {
     "q": "Can I catch winter crappie from the bank?",
     "a": "Yes. Try bridges, creek access and dam eddies, and fish a slip cork toward deeper water."
+   },
+   {
+    "q": "Where do crappie sit around shad in winter?",
+    "a": "In the shad or just under it, often on the edge of the bait. Rarely on top."
+   },
+   {
+    "q": "Can winter crappie be shallow?",
+    "a": "Yes, after a warm night and a warm, foggy day. They could be 2 or 8 feet deep. Most winter days, though, they're deep and low."
    }
   ],
   "desc": "Winter crappie hold on channel edges, deep brush and sunny shallow pockets. Fish slow and hold the jig still. Throw Buttermilk.",
