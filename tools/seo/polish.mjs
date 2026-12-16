@@ -2,6 +2,8 @@
 // Billy: simpler, no lone words at line ends, one card style, tight groups, nothing cut off with "...".
 // Runs on finished HTML. Words, links, schema and sitemap are left alone.
 export const POLISH_CSS = `<style id="polish">
+/* menu drawer always above sticky page bars */
+.top:has(details[open]){z-index:1001}
 h1,h2,h3,.fg ul.cards b,.lh b{text-wrap:balance}
 p,li,dd,summary,.lead{text-wrap:pretty}
 main h2{margin-top:44px}main h2+p,main h2+ul,main h2+ol,main h2+dl{margin-top:8px}
