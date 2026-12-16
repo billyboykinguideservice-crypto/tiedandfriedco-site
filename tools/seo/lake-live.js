@@ -137,12 +137,16 @@ function chart(L, lv){
 
 /* ---------- past weather from the airport station: [[ms, mph, dirDeg, gustMph, tempF, inHg, text]] ---------- */
 function obsHist(L, start){
-  return cached("ob7:" + L.slug, function(){
-    return getJSON("https://api.weather.gov/stations/" + L.obs + "/observations?start=" + new Date(start).toISOString().replace(/\.\d+Z$/, "Z") + "&limit=500").then(function(a){
+  return cached("ob8:" + L.slug, function(){
+    /* busy airports log more than 500 readings a week, so follow the next-page links back to the start of the week */
+    var all = [];
+    function page(url, n){ return getJSON(url).then(function(a){ all = all.concat(a.features || []); var f = a.features || [], old = f.length ? Date.parse(f[f.length - 1].properties.timestamp) : 0;
+      return n < 4 && f.length >= 500 && old > start && a.pagination && a.pagination.next ? page(a.pagination.next, n + 1) : null; }); }
+    return page("https://api.weather.gov/stations/" + L.obs + "/observations?start=" + new Date(start).toISOString().replace(/\.\d+Z$/, "Z") + "&limit=500", 0).then(function(){ var a = { features: all };
       var v = function(q, k){ return q && q.value != null ? q.value * k : null; };
       return a.features.map(function(f){ var p = f.properties, pr = p.barometricPressure && p.barometricPressure.value ? p.barometricPressure : p.seaLevelPressure;
         return [Date.parse(p.timestamp), v(p.windSpeed, 0.621371), p.windDirection ? p.windDirection.value : null, v(p.windGust, 0.621371), p.temperature && p.temperature.value != null ? p.temperature.value * 1.8 + 32 : null, v(pr, 1 / 3386.389), p.textDescription || ""]; })
-        .sort(function(x, y){ return x[0] - y[0]; });
+        .sort(function(x, y){ return x[0] - y[0]; }).filter(function(x, i, arr){ return !i || x[0] !== arr[i - 1][0]; });
     });
   });
 }
