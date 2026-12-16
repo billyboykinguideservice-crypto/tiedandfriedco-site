@@ -367,6 +367,8 @@ window.addEventListener("hashchange",x)})();</script>
   </div>
 </footer>
 <style id="polish">
+/* menu drawer always above sticky page bars */
+.top:has(details[open]){z-index:1001}
 h1,h2,h3,.fg ul.cards b,.lh b{text-wrap:balance}
 p,li,dd,summary,.lead{text-wrap:pretty}
 main h2{margin-top:44px}main h2+p,main h2+ul,main h2+ol,main h2+dl{margin-top:8px}

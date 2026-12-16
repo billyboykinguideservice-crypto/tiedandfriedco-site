@@ -345,7 +345,7 @@ window.addEventListener("hashchange",x)})();</script>
 <p class="small">Lake level from the U.S. Army Corps of Engineers. Past wind, temperature and pressure from the nearest airport weather station. Forecast from the National Weather Service. Shoreline from OpenStreetMap. Numbers can lag or have gaps, so use your own eyes on the water.</p>
 <h2>More lakes nearby</h2><ul class="cd-more"><li><a href="/crappie/lake-levels/aberdeen-lake/">Aberdeen Lake</a></li><li><a href="/crappie/lake-levels/bankhead-lake/">Bankhead Lake</a></li><li><a href="/crappie/lake-levels/bay-springs-lake/">Bay Springs Lake</a></li><li><a href="/crappie/lake-levels/grenada-lake/">Grenada Lake</a></li><li><a href="/crappie/lake-levels/okatibbee-lake/">Okatibbee Lake</a></li><li><a href="/crappie/lake-levels/enid-lake/">Enid Lake</a></li><li><a href="/crappie/lake-levels/sardis-lake/">Sardis Lake</a></li><li><a href="/crappie/lake-levels/pickwick-lake/">Pickwick Lake</a></li><li><a href="/crappie/lake-levels/">All lakes</a></li></ul>
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/crappie/">Crappie fishing guide</a></div>
-<script>window.LAKE={"slug":"columbus-lake","name":"Columbus Lake","tz":"America/Chicago","grid":"JAN/137,120","obs":"KGTR","level":{"src":"cwms","office":"SAM","ts":"Stennis.Elev.Inst.15Minutes.0.Raw-CCP","by":"U.S. Army Corps of Engineers"}}</script><script src="/crappie/lake-levels/live.js?v=126n" defer></script>
+<script>window.LAKE={"slug":"columbus-lake","name":"Columbus Lake","tz":"America/Chicago","grid":"JAN/137,120","obs":"KGTR","level":{"src":"cwms","office":"SAM","ts":"Stennis.Elev.Inst.15Minutes.0.Raw-CCP","by":"U.S. Army Corps of Engineers"}}</script><script src="/crappie/lake-levels/live.js?v=12mt" defer></script>
 </main>
 <footer class="foot">
   <div class="foot-in">
@@ -397,6 +397,8 @@ window.addEventListener("hashchange",x)})();</script>
   </div>
 </footer>
 <style id="polish">
+/* menu drawer always above sticky page bars */
+.top:has(details[open]){z-index:1001}
 h1,h2,h3,.fg ul.cards b,.lh b{text-wrap:balance}
 p,li,dd,summary,.lead{text-wrap:pretty}
 main h2{margin-top:44px}main h2+p,main h2+ul,main h2+ol,main h2+dl{margin-top:8px}

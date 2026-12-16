@@ -355,7 +355,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
   var card = function(h3, big, p){ return '<div class="lk7-c"><h3>' + h3 + '</h3><p class="lk7-big">' + big + "</p><p>" + p + "</p></div>"; };
   function showDay(i){
     day = i; var s = ST[i], pv = i ? ST[i - 1] : null;
-    [].forEach.call(document.querySelectorAll("#lk-dz button"), function(e, j){ e.classList.toggle("on", j === i); e.setAttribute("aria-pressed", j === i); });
+    [].forEach.call(document.querySelectorAll("#lk-dz button"), function(e, j){ e.classList.toggle("on", j + TODAY === i); e.setAttribute("aria-pressed", j + TODAY === i); });
     var wind = s.max == null ? card("Wind", "--", "No readings for this day") : card("Wind", s.avg + "<small> mph avg</small>", (s.max <= 3 ? "Calm all day" : "Top " + s.max + " mph" + (s.gust && s.gust > s.max + 4 ? ", gusts " + s.gust : "")) + (s.dir ? ", mostly " + DNAME[s.dir] : ""));
     var temp = s.hi == null ? card("Temperature", "--", "No readings for this day") : card("Temperature", s.hi + "° <small>/ " + s.lo + "°</small>", (pv && pv.hi != null ? (s.hi === pv.hi ? "Same high as the day before" : "High " + Math.abs(s.hi - pv.hi) + "° " + (s.hi > pv.hi ? "warmer" : "cooler") + " than the day before") : "High and low") + (s.sky ? ", " + s.sky.toLowerCase() : "") + (i >= TODAY && s.pop >= 30 ? ", " + s.pop + "% chance of rain" : ""));
     var pres = s.p0 != null ? card("Pressure", s.p1.toFixed(2) + " <small>inHg</small>", (Math.abs(s.p1 - s.p0) < 0.03 ? "Steady" : s.p1 > s.p0 ? "Rising, " + sg(s.p1 - s.p0, "in") : "Falling, " + sg(s.p1 - s.p0, "in")) + (i === TODAY ? " so far today" : " over the day")) : card("Pressure", "<small>Not forecast</small>", pv && pv.hi != null && s.hi != null && pv.hi - s.hi >= 10 ? "Big cool-down, so a front is likely" : "The weather service doesn't forecast pressure");
@@ -374,7 +374,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
 
   /* ---------- trends ---------- */
   function spark(ser, o){
-    var w = 300, h = 160, l = 42, r = 6, t = 16, bt = 28, vals = ok(ser.map(function(p){ return p[1]; })).concat(o.extra || []);
+    var w = Math.max(240, Math.round(CW || 300)), h = w > 600 ? 220 : 170, l = 42, r = 6, t = 16, bt = 28, vals = ok(ser.map(function(p){ return p[1]; })).concat(o.extra || []);
     if (!vals.length) return "";
     var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals); if (mx - mn < o.min){ var c = (mx + mn) / 2; mn = c - o.min / 2; mx = c + o.min / 2; } var pd = (mx - mn) * 0.1; mn -= pd; mx += pd;
     var TT = T0 + TODAY * DAY, PW = (w - l - r) * 0.34, X = o.pastOnly ? function(v){ return l + (Math.min(v, NOW) - T0) / (NOW - T0) * (w - l - r); } : function(v){ return v < TT ? l + (v - T0) / (TODAY * DAY) * PW : l + PW + (v - TT) / ((SPAN - TODAY) * DAY) * (w - l - r - PW); }, Y = function(v){ return t + (1 - (v - mn) / (mx - mn)) * (h - t - bt); };
@@ -395,7 +395,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
     s += '<line x1="' + X(NOW) + '" x2="' + X(NOW) + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#9CC70F" stroke-width="2"/><text x="' + (o.pastOnly ? X(NOW) - 4 : X(NOW) + 4) + '" y="' + (t + 12) + '" font-size="16" font-weight="700" fill="#4F6B00"' + (o.pastOnly ? ' text-anchor="end"' : "") + '>Now</text>';
     return s + "</svg>";
   }
-  var TR = null;
+  var TR = null, CW = 0;
   function drawTrends(){
     if (!TR){
       TR = [];
@@ -403,7 +403,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
       if (lvp.length && lv.pts && lv.pts.length){
         var a = near(lvp, T0) != null ? near(lvp, T0) : lvp[0][1], z = trend(lv).ft, ch = z - a, wd = L.level.river ? "The river is" : "The lake is";
         TR.push(["level", L.level.river ? "River level" : "Lake level", (Math.abs(ch) < 0.1 ? wd + " about where it was a week ago." : (ch < 0 ? "Down " : "Up ") + Math.abs(ch).toFixed(2) + " ft over the past week.") + (GUIDE != null ? " " + (Math.abs(z - GUIDE) < 0.1 ? "Right at the Corps target." : Math.abs(z - GUIDE).toFixed(1) + " ft " + (z > GUIDE ? "above" : "below") + " the Corps target.") : ""),
-          { s: LV, name: "Lake level", color: "#34505F", dp: 1, min: 0.6, target: GUIDE, extra: GUIDE != null ? [GUIDE] : [] }]);
+          { s: LV, name: "Lake level", color: "#34505F", dp: 1, min: 0.6, target: GUIDE, extra: GUIDE != null ? [GUIDE] : [], pastOnly: true }]);
       }
       var pastD = ST.slice(0, TODAY), lows = pastD.map(function(s){ return s.lo; }), cold = lows.indexOf(min(lows)), his = ok(pastD.map(function(s){ return s.hi; }));
       if (his.length) TR.push(["temp", "Air temperature", "Last week's highs ran " + Math.min.apply(null, his) + "° to " + Math.max.apply(null, his) + "°" + (cold >= 0 && lows[cold] != null ? ", coldest night " + lows[cold] + "° on " + wk(cold) : "") + "." + (ST[TODAY + 3].hi != null ? " Highs of " + ok([TODAY, TODAY + 1, TODAY + 2, TODAY + 3].map(function(i){ return ST[i].hi; })).join("°, ") + "° the next few days." : ""), { s: H.map(function(x, j){ return [HT[j], x ? x.f : null]; }), name: "Air temperature", color: "#C8321F", dp: 0, min: 10 }]);
@@ -419,7 +419,11 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
         TR.push(["pr", "Barometric pressure", (pt.word === "Steady" ? "Steady" : pt.word) + " the last 3 hours. Low point this past week: " + lowP[1].toFixed(2) + " on " + F(lowP[0], { weekday: "long" }) + ". The weather service doesn't forecast pressure, so this shows the past week.", { s: pr, name: "Pressure", color: "#6B4FA0", dp: 2, min: 0.2, pastOnly: true }]);
       }
     }
-    $("#lk-trends").innerHTML = TR.map(function(x){ return '<div class="lk7-c"><h3>' + x[1] + "</h3><p>" + esc(x[2]) + "</p>" + spark(x[3].s, x[3]) + "</div>"; }).join("");
+    var ORD = ["level", "pr", "temp", "wind"]; TR.sort(function(a, b){ return ORD.indexOf(a[0]) - ORD.indexOf(b[0]); });
+    var tz = $("#lk-trends"); tz.style.gridTemplateColumns = "1fr"; if (tz.previousElementSibling) tz.previousElementSibling.textContent = "Solid is the past week. Dashed is the forecast for the next 3 days.";
+    tz.innerHTML = TR.map(function(x){ return '<div class="lk7-c"><h3>' + x[1] + "</h3><p>" + esc(x[2]) + "</p>" + spark(x[3].s, x[3]) + "</div>"; }).join("");
+    var sv = tz.querySelector("svg"), cw = sv ? Math.round(sv.getBoundingClientRect().width) : 0;
+    if (cw && Math.abs(cw - CW) > 2){ CW = cw; drawTrends(); }
   }
 
   /* ---------- what's changing: plain words from the numbers ---------- */
@@ -491,7 +495,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
   $("#lk-prev").onclick = function(){ step(-1); }; $("#lk-next").onclick = function(){ step(1); };
   $("#lk-week").hidden = false;
   size(); why(); showDay(TODAY);
-  var rw = 0; window.addEventListener("resize", function(){ if (map && mb.clientWidth !== rw){ rw = mb.clientWidth; size(); showHour(hrSel); } });
+  var rw = 0; window.addEventListener("resize", function(){ if (map && mb.clientWidth !== rw){ rw = mb.clientWidth; size(); showHour(hrSel); } drawTrends(); });
   window.__lk = { showDay: showDay, showHour: showHour };
 }
 
