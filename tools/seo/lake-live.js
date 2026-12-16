@@ -468,6 +468,8 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
     var ORD = ["level", "pr", "temp", "wind"]; TR.sort(function(a, b){ return ORD.indexOf(a[0]) - ORD.indexOf(b[0]); });
     var tz = $("#lk-trends"); tz.style.gridTemplateColumns = "1fr"; if (tz.previousElementSibling) tz.previousElementSibling.textContent = "Solid is the past week. Dashed is the forecast for the next 3 days.";
     tz.innerHTML = TR.map(function(x){ return '<div class="lk7-c"><h3>' + x[1] + "</h3><p>" + esc(x[2]) + "</p>" + spark(x[3].s, x[3]) + "</div>"; }).join("");
+    /* the level trend card is the one level chart, so the old level section at the bottom goes away (Billy Dec 15 2026) */
+    if (TR.some(function(x){ return x[0] === "level"; })){ var le = $("#lk-level"), ls = le && le.closest("section"); if (ls) ls.style.display = "none"; }
     var sv = tz.querySelector("svg"), cw = sv ? Math.round(sv.getBoundingClientRect().width) : 0;
     if (cw && Math.abs(cw - CW) > 2){ CW = cw; drawTrends(); }
   }
