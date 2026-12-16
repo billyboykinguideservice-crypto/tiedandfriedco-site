@@ -316,7 +316,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
 
   /* ---------- page parts ---------- */
   var day = TODAY, hrSel = Math.min(23, Math.floor((NOW - T0 - TODAY * DAY) / 3600e3));
-  var cv = $("#lk-cv"), mb = $("#lk-mb"), cx = cv.getContext("2d"), DW = 0, DH = 0, DPR = Math.min(2, window.devicePixelRatio || 1), PT = [], BASE = {}, still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cv = $("#lk-cv"), mb = $("#lk-mb"), cx = cv.getContext("2d"), DW = 0, DH = 0, DPR0 = Math.min(2, window.devicePixelRatio || 1), DPR = DPR0, ZOOM = 1, ZMAX = 4, scr = $("#lk-scr"), inr = $("#lk-in") || mb, PT = [], BASE = {}, still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var LEG = ["Calm, under 2 in. waves", "Fishable chop", "Blown out, 5 in. waves and up"];
   [].forEach.call(document.querySelectorAll("#lk-legend span"), function(sp, j){ var e = sp.querySelector("i"); if (!e || !COL[j]) return; e.style.background = "rgb(" + COL[j].join(",") + ")"; sp.lastChild.textContent = LEG[j]; });
   /* which wind headings are hard on this lake: share of open water blown out at 12 mph, from the real shoreline */
@@ -339,10 +339,14 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
   if (!map){ mb.hidden = true; $("#lk-legend").hidden = true; $("#lk-mnote").textContent = "Bars at 5 mph or less are green. Striped bars are forecast. We don't have a map of this shoreline yet."; }
   function size(){
     if (!map) return;
-    mb.style.maxWidth = Math.round(560 * map.KMX / map.KMY) + "px"; mb.style.margin = "0 auto"; DW = mb.clientWidth; if (!DW) return; DH = Math.round(DW * map.KMY / map.KMX); cv.width = DW * DPR; cv.height = DH * DPR; cv.style.height = DH + "px"; BASE = {};
-    var mi = [0.25, 0.5, 1, 2, 5, 10].filter(function(m){ return m * 1.609 / map.KMX * DW <= DW * 0.3; }).pop() || 0.25;
-    $("#lk-sc").innerHTML = (mi === 0.25 ? "¼" : mi === 0.5 ? "½" : mi) + " mile" + (mi > 1 ? "s" : "") + '<div style="width:' + Math.min(DW * 0.3, mi * 1.609 / map.KMX * DW) + 'px"></div>';
-    PT = []; for (var i = 0; i < Math.round(DW * DH / 2400); i++) PT.push({ x: Math.random() * DW, y: Math.random() * DH, a: Math.random() * 80 | 0 });
+    mb.style.maxWidth = Math.round(560 * map.KMX / map.KMY) + "px"; mb.style.margin = "0 auto"; var W0 = mb.clientWidth; if (!W0) return;
+    DW = Math.round(W0 * ZOOM); DH = Math.round(DW * map.KMY / map.KMX); DPR = Math.min(DPR0, 3600 / DW, 3600 / DH);
+    cv.width = Math.round(DW * DPR); cv.height = Math.round(DH * DPR); cv.style.width = DW + "px"; cv.style.height = DH + "px"; if (inr) inr.style.width = DW + "px"; BASE = {};
+    if (scr){ scr.style.maxHeight = Math.round(W0 * map.KMY / map.KMX + (parseFloat(getComputedStyle(scr).paddingTop) || 0)) + "px"; }
+    var mi = [0.25, 0.5, 1, 2, 5, 10].filter(function(m){ return m * 1.609 / map.KMX * DW <= W0 * 0.3; }).pop() || 0.25;
+    $("#lk-sc").innerHTML = (mi === 0.25 ? "¼" : mi === 0.5 ? "½" : mi) + " mile" + (mi > 1 ? "s" : "") + '<div style="width:' + Math.min(W0 * 0.3, mi * 1.609 / map.KMX * DW) + 'px"></div>';
+    if ($("#lk-zi")){ $("#lk-zi").disabled = ZOOM >= ZMAX; $("#lk-zo").disabled = ZOOM <= 1; }
+    PT = []; for (var i = 0; i < Math.min(700, Math.round(DW * DH / 2400)); i++) PT.push({ x: Math.random() * DW, y: Math.random() * DH, a: Math.random() * 80 | 0 });
   }
   function base(x){
     var key = Math.round(eff(x)) + "|" + Math.round(x.deg / 5) * 5; if (BASE[key]) return BASE[key];
@@ -381,7 +385,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
     if (!x){ $("#lk-spd").textContent = "No reading"; $("#lk-dir").textContent = "The weather station missed this hour."; tg.textContent = ""; tg.style.visibility = "hidden"; }
     else {
       $("#lk-spd").textContent = x.mph <= 3 ? "Calm" : x.mph + " mph";
-      $("#lk-dir").textContent = x.mph <= 3 ? "Hardly any wind" : "Out of the " + DNAME[x.dir] + " (" + x.deg + "°)" + (x.gust && x.gust > x.mph + 4 ? ", gusts to " + x.gust : "");
+      $("#lk-dir").textContent = x.mph <= 3 ? "Hardly any wind" : (scr ? x.dir + " " + x.deg + "°" : "Out of the " + DNAME[x.dir] + " (" + x.deg + "°)") + (x.gust && x.gust > x.mph + 4 ? ", gusts " + x.gust : "");
       tg.style.visibility = "";
       if (map){ var Ly = layer(x), pc = Math.round(Ly.calm * 100);
         if (x.mph <= 3){ tg.textContent = "Slick calm"; tg.style.background = "#B6E51E"; }
@@ -390,9 +394,9 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
     }
     if (map){
       $("#lk-arw").style.transform = x ? "rotate(" + (x.deg + 180) + "deg)" : ""; $("#lk-arw").style.visibility = x && x.mph > 3 ? "visible" : "hidden";
-      $("#lk-wb").textContent = !x ? "--" : x.mph <= 3 ? "Calm" : x.mph + " " + x.dir;
-      [].forEach.call(mb.querySelectorAll(".lk-pin"), function(e){ e.remove(); });
-      if (x) layer(x).pins.forEach(function(p, j){ var e = document.createElement("div"); e.className = "lk-pin"; var lx = p.x / map.GW * 100; e.style.left = lx + "%"; if (lx < 14) e.style.transform = "translate(-14px,-100%)"; if (lx > 86) e.style.transform = "translate(calc(-100% + 14px),-100%)"; e.style.top = (p.y / map.GH * 100) + "%"; e.innerHTML = "<span>" + (j ? "Calm" : "Calmest") + "</span><i></i>"; mb.appendChild(e); });
+      if ($("#lk-wb")) $("#lk-wb").textContent = !x ? "--" : x.mph <= 3 ? "Calm" : x.mph + " " + x.dir;
+      [].forEach.call(inr.querySelectorAll(".lk-pin"), function(e){ e.remove(); });
+      if (x) layer(x).pins.forEach(function(p, j){ var e = document.createElement("div"); e.className = "lk-pin"; var lx = p.x / map.GW * 100; e.style.left = lx + "%"; if (lx < 14) e.style.transform = "translate(-14px,-100%)"; if (lx > 86) e.style.transform = "translate(calc(-100% + 14px),-100%)"; e.style.top = (p.y / map.GH * 100) + "%"; e.innerHTML = "<span>" + (j ? "Calm" : "Calmest") + "</span><i></i>"; inr.appendChild(e); });
       kick();
     }
     [].forEach.call(document.querySelectorAll("#lk-bars div"), function(e, j){ e.classList.toggle("on", j === h); });
@@ -411,7 +415,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
     else if (GUIDE != null && i > TODAY) lvl = card(lw, "<small>Target</small> " + GUIDE.toFixed(1), "The Corps target. No forecast for this day");
     else lvl = card(lw, "--", i > TODAY ? "No forecast for this day" : "No readings for this day");
     $("#lk-glance").innerHTML = wind + temp + pres + lvl;
-    $("#lk-wsub").textContent = "Hour by hour " + (i === TODAY ? "today" : i === TODAY + 1 ? "tomorrow" : "on " + wk(i)) + ". Pick a time with the slider or arrows." + (map ? " Green water is out of the wind." : "");
+    if ($("#lk-wsub")) $("#lk-wsub").textContent = "Hour by hour " + (i === TODAY ? "today" : i === TODAY + 1 ? "tomorrow" : "on " + wk(i)) + ". Pick a time with the slider or arrows." + (map ? " Green water is out of the wind." : "");
     var bars = $("#lk-bars"); bars.innerHTML = "";
     H.slice(i * 24, i * 24 + 24).forEach(function(x, j){ var e = document.createElement("div"); e.style.height = x ? (6 + Math.min(x.mph, 25) / 25 * 80) + "px" : "3px"; e.className = (x && x.mph <= 5 ? "c5" : "") + (x && x.src === "fc" ? " fcb" : "") + (x ? "" : " nil"); e.title = F(HT[i * 24 + j], { hour: "numeric" }) + ": " + (x ? x.mph + " mph " + x.dir : "no reading"); e.onclick = function(){ showHour(j); }; bars.appendChild(e); });
     drawTrends();
@@ -543,6 +547,16 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
   $("#lk-prev").onclick = function(){ step(-1); }; $("#lk-next").onclick = function(){ step(1); };
   $("#lk-week").hidden = false;
   size(); why(); showDay(TODAY);
+  /* zoom: + and - buttons keep the middle of the view in place; drag with a mouse to move around (fingers scroll natively) */
+  function zoomTo(z){ if (!scr || !map) return; z = Math.max(1, Math.min(ZMAX, z)); if (z === ZOOM) return;
+    var cxr = (scr.scrollLeft + scr.clientWidth / 2) / (DW || 1), cyr = (scr.scrollTop + scr.clientHeight / 2) / (DH || 1);
+    ZOOM = z; size(); showHour(hrSel); scr.scrollLeft = cxr * DW - scr.clientWidth / 2; scr.scrollTop = cyr * DH - scr.clientHeight / 2; }
+  if (scr && map){
+    $("#lk-zi").onclick = function(){ zoomTo(ZOOM * 1.5 > 3.2 ? ZMAX : ZOOM * 1.5); }; $("#lk-zo").onclick = function(){ zoomTo(ZOOM <= 1.5 ? 1 : ZOOM / 1.5); };
+    var drag = null; scr.addEventListener("pointerdown", function(e){ if (e.pointerType !== "mouse" || ZOOM === 1) return; drag = [e.clientX, e.clientY, scr.scrollLeft, scr.scrollTop]; scr.style.cursor = "grabbing"; e.preventDefault(); });
+    window.addEventListener("pointermove", function(e){ if (!drag) return; scr.scrollLeft = drag[2] - (e.clientX - drag[0]); scr.scrollTop = drag[3] - (e.clientY - drag[1]); });
+    window.addEventListener("pointerup", function(){ if (drag){ drag = null; scr.style.cursor = ""; } });
+  } else if ($(".lk7-zm")) $(".lk7-zm").hidden = true;
   var rw = 0; window.addEventListener("resize", function(){ if (map && mb.clientWidth !== rw){ rw = mb.clientWidth; size(); showHour(hrSel); } drawTrends(); });
   window.__lk = { showDay: showDay, showHour: showHour };
 }
