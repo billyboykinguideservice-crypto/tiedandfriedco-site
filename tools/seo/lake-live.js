@@ -175,7 +175,7 @@ function levelCard(L, lvP){
     var fct = fcl ? '<p class="lk-sub">Forecast: <b>' + fmt(fcl[1]) + " ft</b> by " + when(L, fcl[0], { weekday: "long" }) + "</p>" : "";
     lvEl.innerHTML = '<p class="lk-big">' + fmt(tr.ft) + ' <small>ft</small></p><p class="lk-tag lk-' + (tr.word || "x").split(" ")[0].toLowerCase() + '">' + (tr.word || "Level") + (/slowly/.test(tr.word) ? ", " + sign(tr.ch7) + " this week" : tr.ch != null && tr.word !== "Holding steady" ? ", " + sign(tr.ch) + " in 24 hours" : tr.ch != null ? " the last 24 hours" : "") + "</p>" +
       (tr.ch7 != null && !/slowly/.test(tr.word) ? '<p class="lk-sub">This week: ' + (Math.abs(tr.ch7) < 0.05 ? "about the same" : sign(tr.ch7)) + "</p>" : "") + guide + fct +
-      chart(L, lv) + '<p class="lk-src">' + (L.level.river ? "River stage in feet on the " + esc(L.level.river) + " gauge. This lake rises and falls with the river. " : "Feet above sea level. ") + esc(L.level.by) + ", updated " + ago(tr.t) + ".</p>";
+      '<p class="lk-src">' + (L.level.river ? "River stage in feet on the " + esc(L.level.river) + " gauge. This lake rises and falls with the river. " : "Feet above sea level. ") + esc(L.level.by) + ", updated " + ago(tr.t) + ".</p>";
   });
 }
 
@@ -266,11 +266,23 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
     return map.FC[d] = Fg;
   }
   var cls = function(m, f){ var s = m <= 3 ? 0 : m * Math.sqrt(f); return s < 4 ? 0 : s < 11 ? 1 : 2; };
-  var COL = [[182, 229, 30], [169, 203, 216], [52, 80, 95]];
+  var COL = [[182, 229, 30], [174, 207, 222], [62, 108, 136]];
+  /* chop score -> color: lime up to 3, blend to light blue by 6, light blue to 9, blend to rough blue by 15 */
+  function ramp(v){ var mix = function(a, b, t){ t = Math.max(0, Math.min(1, t)); t = t * t * (3 - 2 * t); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+    return v < 6 ? mix(COL[0], COL[1], (v - 3) / 3) : mix(COL[1], COL[2], (v - 9) / 6); }
   function layer(x){
     var key = x.mph + x.dir; if (map.MC[key]) return map.MC[key];
     var GW = map.GW, GH = map.GH, Fg = fetchGrid(x.dir), img = new ImageData(GW, GH), C = new Uint8Array(GW * GH), tot = 0, cm = 0;
-    for (var q = 0; q < GW * GH; q++){ if (!map.W[q]) continue; var c = cls(x.mph, Fg[q]); C[q] = c + 1; tot++; if (!c) cm++; var col = COL[c]; img.data[q * 4] = col[0]; img.data[q * 4 + 1] = col[1]; img.data[q * 4 + 2] = col[2]; img.data[q * 4 + 3] = 255; }
+    /* smooth color ramp by chop (calm lime -> light chop blue -> rough blue), then soften the cell edges */
+    var R = new Float32Array(GW * GH), G = new Float32Array(GW * GH), B = new Float32Array(GW * GH);
+    for (var q = 0; q < GW * GH; q++){ if (!map.W[q]) continue; var c = cls(x.mph, Fg[q]); C[q] = c + 1; tot++; if (!c) cm++;
+      var col = ramp(x.mph <= 3 ? 0 : x.mph * Math.sqrt(Fg[q])); R[q] = col[0]; G[q] = col[1]; B[q] = col[2]; }
+    for (var pass = 0; pass < 2; pass++){ var R2 = R.slice(), G2 = G.slice(), B2 = B.slice();
+      for (var yy = 0; yy < GH; yy++) for (var xx = 0; xx < GW; xx++){ var k = yy * GW + xx; if (!map.W[k]) continue; var sr = 0, sg = 0, sb = 0, nn = 0;
+        for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++){ var X2 = xx + dx, Y2 = yy + dy; if (X2 < 0 || Y2 < 0 || X2 >= GW || Y2 >= GH) continue; var k2 = Y2 * GW + X2; if (!map.W[k2]) continue; sr += R[k2]; sg += G[k2]; sb += B[k2]; nn++; }
+        R2[k] = sr / nn; G2[k] = sg / nn; B2[k] = sb / nn; }
+      R = R2; G = G2; B = B2; }
+    for (q = 0; q < GW * GH; q++){ if (!map.W[q]) continue; img.data[q * 4] = R[q]; img.data[q * 4 + 1] = G[q]; img.data[q * 4 + 2] = B[q]; img.data[q * 4 + 3] = 255; }
     var lc = document.createElement("canvas"); lc.width = GW; lc.height = GH; lc.getContext("2d").putImageData(img, 0, 0);
     var seen = new Uint8Array(GW * GH), comps = [];
     if (x.mph > 3) for (var s = 0; s < GW * GH; s++){
@@ -290,6 +302,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
   /* ---------- page parts ---------- */
   var day = TODAY, hrSel = Math.min(23, Math.floor((NOW - T0 - TODAY * DAY) / 3600e3));
   var cv = $("#lk-cv"), mb = $("#lk-mb"), cx = cv.getContext("2d"), DW = 0, DH = 0, DPR = Math.min(2, window.devicePixelRatio || 1), PT = [], BASE = {}, still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  [].forEach.call(document.querySelectorAll("#lk-legend i"), function(e, j){ if (COL[j]) e.style.background = "rgb(" + COL[j].join(",") + ")"; });
   if (!map){ mb.hidden = true; $("#lk-legend").hidden = true; $("#lk-mnote").textContent = "Bars at 5 mph or less are green. Striped bars are forecast. We don't have a map of this shoreline yet."; }
   function size(){
     if (!map) return;
@@ -313,7 +326,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
     if (!x){ cx.fillStyle = "#EFE8D8"; cx.fillRect(0, 0, cv.width, cv.height); cx.setTransform(DPR, 0, 0, DPR, 0, 0); map.path(cx, DW, DH); cx.lineWidth = 3; cx.strokeStyle = "#1A1A1A"; cx.stroke(); cx.fillStyle = "#DDE3E6"; cx.fill("evenodd"); return; }
     cx.drawImage(base(x), 0, 0); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (x.mph > 3 && !still){
-      var a = DIRS[x.dir] * Math.PI / 180, ux = -Math.sin(a), uy = Math.cos(a), sp = 0.6 + x.mph / 6, len = 6 + Math.min(x.mph, 30) * 1.6; cx.lineCap = "round"; cx.save(); map.path(cx, DW, DH); cx.clip("evenodd");
+      var a = DIRS[x.dir] * Math.PI / 180, ux = -Math.sin(a), uy = Math.cos(a), wm = Math.min(x.mph, 15) / 15, sp = 0.25 + wm * 1.25, len = 8 + wm * 22; /* 15 mph and up = top speed */ cx.lineCap = "round"; cx.save(); map.path(cx, DW, DH); cx.clip("evenodd");
       PT.forEach(function(p){ p.x += ux * sp; p.y += uy * sp; p.a++;
         if (p.a > 90 || p.x < -20 || p.y < -20 || p.x > DW + 20 || p.y > DH + 20){ p.x = Math.random() * DW; p.y = Math.random() * DH; p.a = 0; }
         var al = Math.min(1, p.a / 15) * Math.min(1, (90 - p.a) / 15);
