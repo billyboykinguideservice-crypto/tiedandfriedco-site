@@ -1887,7 +1887,22 @@ function ls(key, val){
     localStorage.setItem("tfjc5." + key, JSON.stringify(val));
   } catch (e){ return null; }
 }
-function save(){ ls("recipe", state.recipe); ls("cart", state.cart); ls("orders", state.orders.slice(0, 40)); ls("mine", state.mine.slice(0, 60)); ls("entries", state.entries.slice(0, 60)); ls("contact", state.contact); if (typeof syncMine === "function") syncMine(); }
+function save(){ ls("recipe", state.recipe); cartLog(); ls("cart", state.cart); ls("orders", state.orders.slice(0, 40)); ls("mine", state.mine.slice(0, 60)); ls("entries", state.entries.slice(0, 60)); ls("contact", state.contact); if (typeof syncMine === "function") syncMine(); }
+/* add-to-cart log (Dec 16 2026): when jigs go into the cart, quietly tell the order sheet ('Cart Adds' tab). Never blocks or changes the shop. */
+var CLP = null, CLSID = null;
+function cartLog(){ try {
+  var now = {}, rec = {};
+  state.cart.forEach(function(it){ var k = JSON.stringify(it.recipe); now[k] = (now[k] || 0) + it.qty; rec[k] = it.recipe; });
+  if (CLP === null){ CLP = {}; (ls("cart") || []).forEach(function(it){ var k = JSON.stringify(it.recipe); CLP[k] = (CLP[k] || 0) + it.qty; }); }
+  var items = [];
+  Object.keys(now).forEach(function(k){ var d = now[k] - (CLP[k] || 0); if (d > 0){ var r = rec[k], nm = recipeName(r); if (!nm){ try { nm = "Custom: " + describe(r).title; } catch (e){ nm = "Custom"; } } items.push({ name: nm + (r.weight ? " (" + r.weight + ")" : ""), qty: d }); } });
+  CLP = now;
+  if (!items.length) return;
+  if (!CLSID){ try { CLSID = sessionStorage.getItem("tf_sid"); if (!CLSID){ CLSID = Math.random().toString(36).slice(2, 8); sessionStorage.setItem("tf_sid", CLSID); } } catch (e){ CLSID = "?"; } }
+  var me = false; try { me = !!localStorage.getItem("tf_me"); } catch (e){}
+  var ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e){}
+  fetch(API, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "cartAdd", sid: CLSID, items: items, cartJigs: totalJigs(), via: state.view, ref: ref, dev: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "phone" : "computer", me: me }) }).catch(function(){});
+} catch (e){} }
 /* undo: every change to the jig this visit is kept so people can step back while experimenting */
 function remember(){ state.mineMsg = ""; var last = state.hist[state.hist.length - 1], cur = JSON.stringify({ r: state.recipe, t: state.twoTone }); if (last !== cur){ state.hist.push(cur); if (state.hist.length > 80) state.hist.shift(); } state.fut = []; }
 function totalJigs(){ return state.cart.reduce(function(n, i){ return n + i.qty; }, 0); }
