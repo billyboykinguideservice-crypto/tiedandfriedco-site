@@ -223,6 +223,16 @@ const BEST_FOR = {
   "Strawberry Shortcake": "Early, late and low light. Glow head.",
   "Boudin": "Warming weeks and stained water. Pecan Pie and Pickle Juice."
 };
+const CONDS = fs.existsSync(path.join(ROOT, "tools/seo/tips.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/tips.json"), "utf8")) : [];
+const GUIDE = fs.existsSync(path.join(ROOT, "tools/seo/guide.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/guide.json"), "utf8")) : [];
+// Q&A articles from Billy's interviews (Dec 15 2026). Rows with "live": false only build when PREVIEW_ANSWERS=1 is set.
+const ANSWERS = (fs.existsSync(path.join(ROOT, "tools/seo/answers.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/answers.json"), "utf8")) : []).filter(a => a.live || process.env.PREVIEW_ANSWERS);
+const GTITLE = Object.fromEntries([...CONDS, ...GUIDE, ...ANSWERS].map(x => [x.slug, x.title]));
+// Dec 16 2026: "Updated" date shown on guide and condition pages, only for rows that carry an "updated" field (set it when the content really changes)
+const fmtD = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+const UPD = x => x.updated ? `<p class="small" style="margin:-6px 0 14px">Updated ${fmtD(x.updated)}</p>` : "";
+const PAGE_LD = (x, url) => x.updated ? [{ "@type": "WebPage", "@id": url + "#page", url, name: x.title, dateModified: x.updated, publisher: { "@id": SITE + "/#org" } }] : [];
+const ASK = (where) => `<h2>What are you seeing ${where}?</h2><p>Tell us what's biting, how deep and what color. We read every one: <a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a></p>`;
 /* ---------- 4. write the pages ---------- */
 fs.rmSync(path.join(ROOT, "jigs"), { recursive: true, force: true });
 for (const x of recipes){
@@ -261,6 +271,7 @@ ${BEST_FOR[x.name] ? `<p class="small"><b>Best for:</b> ${esc(BEST_FOR[x.name])}
 </div>
 </div>
 <p class="small">Not sure which color? <a href="/crappie/#colors">Here's how we pick</a>.</p>
+${(() => { const pg = [...CONDS, ...GUIDE, ...ANSWERS].filter(p => p.jig === x.name); return pg.length ? `<h2>Where ${esc(x.name)} shines</h2><ul class="shine">${pg.map(p => `<li><a href="/crappie/${p.slug}/">${esc(p.title)}</a></li>`).join("")}</ul><style>.shine{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.shine a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)}</style>` : `<p class="small"><a href="/crappie/">Crappie fishing guide</a>: rigs, weather and what to throw.</p>`; })()}
 <h2>More of our recipes</h2>
 <ul class="grid">${others.map(card).join("")}</ul>
 ${faqHTML}`;
@@ -372,11 +383,6 @@ f.addEventListener("change",go)})();</script></section>`;
   redirect("crappie-jig-colors/", "/crappie/#colors");
 }
 
-const CONDS = fs.existsSync(path.join(ROOT, "tools/seo/tips.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/tips.json"), "utf8")) : [];
-const GUIDE = fs.existsSync(path.join(ROOT, "tools/seo/guide.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/guide.json"), "utf8")) : [];
-// Q&A articles from Billy's interviews (Dec 15 2026). Rows with "live": false only build when PREVIEW_ANSWERS=1 is set.
-const ANSWERS = (fs.existsSync(path.join(ROOT, "tools/seo/answers.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/answers.json"), "utf8")) : []).filter(a => a.live || process.env.PREVIEW_ANSWERS);
-const GTITLE = Object.fromEntries([...CONDS, ...GUIDE, ...ANSWERS].map(x => [x.slug, x.title]));
 /* ---------- 4c. crappie jig basics: retired Dec 15 2026 (Billy: "redundant information"), forwards to the guide ---------- */
 redirect("crappie-jig-basics/", "/crappie/");
 
@@ -478,11 +484,12 @@ const GSECT = c => [LIST("From a boat", c.boat), LIST("From the bank", c.bank),
     const j = byName[c.jig]; if (!j) throw new Error("tips.json: no recipe named " + c.jig);
     const url = `${SITE}/crappie/${c.slug}/`;
     const ld = [ORG,
+      ...PAGE_LD(c, url),
       { "@type": "FAQPage", "@id": url + "#faq", mainEntity: [{ "@type": "Question", name: c.q, acceptedAnswer: { "@type": "Answer", text: c.short + " Our pick: the " + j.name + " crappie jig." } }, ...(c.faq || []).map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } }))] },
       crumbsLD([["Home", SITE + "/"], ["Crappie guide", SITE + "/crappie/"], [c.title, url]])];
     const body = `${COND_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › ${esc(c.title)}</nav>
 <h1>${esc(c.title)}</h1>
-<div class="cd-throw"><a href="/jigs/${j.slug}/"><img src="/img/jigs/${j.slug}.webp" width="${j.iw}" height="${j.ih}" fetchpriority="high" alt="${esc(j.name)} crappie jig: ${esc(j.w.head)} head, ${esc(j.w.tailShort)} tail"></a>
+${UPD(c)}<div class="cd-throw"><a href="/jigs/${j.slug}/"><img src="/img/jigs/${j.slug}.webp" width="${j.iw}" height="${j.ih}" fetchpriority="high" alt="${esc(j.name)} crappie jig: ${esc(j.w.head)} head, ${esc(j.w.tailShort)} tail"></a>
 <div><p class="cd-k">Throw this</p><p class="cd-n">${esc(j.name)}</p><p class="small">${esc(brandLine(j))}. Tied by hand in ${SIZES}.</p>
 <div class="btns"><a class="bigbtn" href="/jigs/${j.slug}/">Get ${esc(j.name)}</a></div></div></div>
 <h2>${esc(c.q)}</h2>
@@ -490,6 +497,9 @@ const GSECT = c => [LIST("From a boat", c.boat), LIST("From the bank", c.bank),
 <ol class="cd-steps">${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
 ${c.data ? `<p class="cd-data">${esc(c.data)}</p>` : ""}
 ${GSECT(c)}
+${c.topics && c.topics.length ? `<h2>Know-how for days like this</h2><ul class="cd-more">${c.topics.filter(r => GTITLE[r]).map(r => `<li><a href="/crappie/${r}/">${esc(GTITLE[r])}</a></li>`).join("")}</ul>` : ""}
+<p class="cd-data"><b>This week on your lake:</b> check the level, wind, pressure and 3-day forecast on our <a href="/crappie/lake-levels/">lake levels and weather</a> pages.</p>
+${ASK("on your lake")}
 <p class="small">Not sure what you're looking at on the water? <a href="/crappie/#colors">Use our color picker</a>.</p>
 ${more(c)}`;
     write(`crappie/${c.slug}/index.html`, shell({ url, title: `${c.title}: Best Jig and How to Fish It | ${BRAND}`.replace(/: Best Jig and How to Fish It \| /, (m) => (c.title.length > 26 ? ": What to Throw | " : m)),
@@ -520,6 +530,7 @@ ${more(c)}`;
     const url = `${SITE}/crappie/${g.slug}/`;
     const faqs = [[g.q, g.short], ...(g.faq || [])];
     const ld = [ORG,
+      ...PAGE_LD(g, url),
       { "@type": "FAQPage", "@id": url + "#faq", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
       ...(g.kind === "rig" ? [{ "@type": "HowTo", "@id": url + "#howto", name: g.title, description: g.short,
         supply: (g.gear || []).map(([k, v]) => ({ "@type": "HowToSupply", name: k + ": " + v })),
@@ -527,7 +538,7 @@ ${more(c)}`;
       crumbsLD([["Home", SITE + "/"], ["Crappie guide", SITE + "/crappie/"], [g.title, url]])];
     const body = `${G_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › ${esc(g.title)}</nav>
 <h1>${esc(g.title)}</h1>
-<p>${WHO[g.who || "both"].map(w => `<span class="who">${w}</span>`).join("")}</p>
+${UPD(g)}<p>${WHO[g.who || "both"].map(w => `<span class="who">${w}</span>`).join("")}</p>
 <h2>${esc(g.q)}</h2>
 <p class="lead">${esc(g.short)}</p>
 ${g.gear && g.gear.length ? `<h2>What you need</h2><dl class="gear">${g.gear.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : ""}
@@ -547,6 +558,8 @@ ${g.data ? `<p class="cd-data">${esc(g.data)}</p>` : ""}
 <div><p class="cd-k">Tie this on</p><p class="cd-n">${esc(j.name)}</p><p>${esc(g.jig_why || "")}</p><p class="small">${esc(brandLine(j))}. Tied by hand in ${SIZES}.</p>
 <div class="btns"><a class="bigbtn" href="/jigs/${j.slug}/">Get ${esc(j.name)}</a></div></div></div>
 ${g.faq && g.faq.length ? `<h2>Questions folks ask</h2><dl class="faq">${g.faq.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("")}</dl>` : ""}
+${(() => { const days = CONDS.filter(c => (c.rigs || []).includes(g.slug) || (c.topics || []).includes(g.slug)); return days.length ? `<h2>${g.kind === "rig" ? "Good days for this rig" : "Days this matters"}</h2><ul class="cd-more">${days.map(c => `<li><a href="/crappie/${c.slug}/">${esc(c.title)}</a></li>`).join("")}</ul>` : ""; })()}
+<p class="small"><b>This week on your lake:</b> <a href="/crappie/lake-levels/">lake levels, wind and weather</a></p>
 <h2>More rigs</h2>${pills(RIGS, g)}
 <h2>More crappie know-how</h2>${pills(TOPICS, g)}
 <p class="small"><a href="/crappie/">The whole crappie guide</a> · <a href="/crappie/#colors">Color picker</a></p>`;
@@ -613,7 +626,7 @@ ${ANSWERS.length ? sec("Straight answers from a guide", "Real questions folks as
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/#build">Build your own</a></div>
 <p class="small"><a href="/crappie/lake-levels/">Lake levels and weather</a></p>`;
   // hand-built look (Billy OK'd the hub only, Dec 12 2026): tools/seo/handbuilt.mjs
-  write("crappie/index.html", handBuilt(shell({ url, title: `Crappie Fishing Guide: Rigs, Jig Colors, Weather | ${BRAND}`,
+  write("crappie/index.html", handBuilt(shell({ url, title: `Crappie Fishing Guide and Jig Color Chart | ${BRAND}`,
     desc: "How to catch crappie from a boat or the bank, and what color jig to throw: spider rigging, slip corks, dock shooting, wind, pressure and water temperature.",
     image: `${SITE}/og.png`, ld, body, type: "website" }), "/crappie/", { hub: HUB, photo: HUB_PHOTO }).replace(/<section class="hub-w">(<div class="chap"><b>\d+<\/b><h2>Straight answers from a guide)/, '<section class="hub-w" id="answers">$1')
     // color picker goes first; the chapters after it count up from 02
@@ -764,6 +777,8 @@ ${ANSWERS.length ? sec("Straight answers from a guide", "Real questions folks as
 </div>
 <noscript><p class="lead">Turn on JavaScript to see the live numbers.</p></noscript>
 <p class="small">${L.level ? `${L.level.river ? "River" : "Lake"} level from ${L.level.by.startsWith("Alabama Power") ? "Alabama Power through the U.S. Army Corps of Engineers" : "the " + SRC[L.level.src]}. ` : ""}Past wind, temperature and pressure from the nearest airport weather station. Forecast from the National Weather Service. Shoreline from OpenStreetMap. Numbers can lag or have gaps, so use your own eyes on the water.</p>
+${ASK("on " + esc(L.name))}
+<h2>Reading the conditions</h2><ul class="cd-more"><li><a href="/crappie/crappie-when-the-lake-is-rising/">Rising lake</a></li><li><a href="/crappie/crappie-when-the-lake-is-falling/">Falling lake</a></li><li><a href="/crappie/crappie-after-a-cold-front/">After a cold front</a></li><li><a href="/crappie/crappie-and-barometric-pressure/">Pressure</a></li><li><a href="/crappie/crappie-fishing-in-wind/">Wind</a></li><li><a href="/crappie/crappie-in-muddy-water/">Muddy water</a></li><li><a href="/crappie/crappie-water-temperature-guide/">Water temperature</a></li></ul>
 <h2>More lakes nearby</h2><ul class="cd-more">${others.map(x => `<li><a href="/crappie/lake-levels/${x.slug}/">${esc(nm(x))}</a></li>`).join("")}<li><a href="/crappie/lake-levels/">All lakes</a></li></ul>
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/crappie/">Crappie fishing guide</a></div>
 <script>window.LAKE=${js(pub(L))}</script><script src="/crappie/lake-levels/live.js?v=${V}" defer></script>`;

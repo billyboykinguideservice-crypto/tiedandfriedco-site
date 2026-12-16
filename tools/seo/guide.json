@@ -3,9 +3,9 @@
   "slug": "spider-rigging-for-crappie",
   "kind": "rig",
   "who": "boat",
-  "title": "Spider rigging for crappie",
+  "title": "Spider rigging for crappie: setup and how-to",
   "q": "How do you spider rig for crappie?",
-  "desc": "Spider rigging for crappie: 14 to 16 ft rods across the front, 10 lb line, a 1/4 to 1/2 oz sinker and 0.5 mph or slower. Here's the setup.",
+  "desc": "Crappie spider rigging setup: 14 to 16 ft rods across the front, 10 lb line, a 1/4 to 1/2 oz sinker and 0.5 mph or slower. Here's how.",
   "short": "Set 4 to 8 long rods across the front of the boat, each at a different depth, and push slow, 0.5 mph or less. Once one depth gets bit, set every rod there.",
   "gear": [
    [
@@ -63,6 +63,10 @@
   ],
   "faq": [
    [
+    "What's the best crappie spider rigging setup?",
+    "4 to 8 matching 14 or 16 ft rods in holders across the front, 10 lb line, and a 3-way swivel with two jigs or a jig and a minnow. Use a 1/4 oz sinker in 5 to 14 ft and push 0.5 mph or slower."
+   ],
+   [
     "How many rods can I use spider rigging?",
     "As many as you can handle and your state allows. Check your pole limit. Four to six is plenty for most folks."
    ],
@@ -90,7 +94,8 @@
    "svg": "spider-rig.svg",
    "file": "/crappie/img/spider-rig.svg",
    "cap": "How the boat and rig are set up. Tap the picture to open it full size."
-  }
+  },
+  "updated": "2026-12-16"
  },
  {
   "slug": "long-line-trolling-for-crappie",
@@ -710,9 +715,9 @@
   "slug": "slip-cork-for-crappie",
   "kind": "rig",
   "who": "boat",
-  "title": "Slip cork for crappie from a boat",
+  "title": "Slip cork rig for crappie from a boat",
   "q": "How do you fish a slip cork for crappie from a boat?",
-  "desc": "Slip cork for crappie from a boat: braid, a 1/4 oz weighted swivel and a 12 inch leader. Set it just over the brush and cast past it.",
+  "desc": "Slip cork rig for crappie from a boat: braid, a 1/4 oz weighted swivel and a 12 inch leader. Set it just over the brush and cast past it.",
   "short": "Set the stop so your bait rides just above the brush, cast past it, then let it sit or pop it back across. Braid, a weighted swivel and a short leader make it easy to fish deep.",
   "gear": [
    [
@@ -776,6 +781,10 @@
   ],
   "faq": [
    [
+    "How do you set up a slip cork rig for crappie?",
+    "Braid main line, a bobber stop and bead, the cork, then a 1/4 oz weighted swivel and a 12 inch leader to your jig or minnow. Set the stop so the bait rides just over the brush."
+   ],
+   [
     "What's the bead for on a slip cork?",
     "It sits between the bobber stop and the cork so the stop can't slip through the cork's hole."
    ],
@@ -794,15 +803,16 @@
   ],
   "data": "Most people say set the bait just above the brush or the fish.",
   "jig": "Ambrosia",
-  "jig_why": "Hot pink and chartreuse is easy for slow fish to find while it sits still."
+  "jig_why": "Hot pink and chartreuse is easy for slow fish to find while it sits still.",
+  "updated": "2026-12-16"
  },
  {
   "slug": "slip-cork-for-crappie-from-the-bank",
   "kind": "rig",
   "who": "bank",
-  "title": "Slip cork for crappie from the bank",
+  "title": "Slip cork rig for crappie from the bank",
   "q": "How do you fish a slip cork for crappie from the bank?",
-  "desc": "Slip cork for crappie from the bank: braid, a weighted swivel and a short leader. Fish bridges, creek holes and banks at the fish's depth.",
+  "desc": "Slip cork rig for crappie from the bank: braid, a weighted swivel and a short leader. Fish bridges, creek holes and banks at the fish's depth.",
   "short": "Set the stop at the fish's depth, cast past the cover and let it sit or walk it back slow. A slip cork lets you fish deep water from the bank and still cast easy.",
   "gear": [
    [
@@ -873,7 +883,8 @@
   ],
   "data": "Most people say keep the bait at or just above the fish.",
   "jig": "Ambrosia",
-  "jig_why": "Hot pink and chartreuse is easy for slow fish to find while it sits still."
+  "jig_why": "Hot pink and chartreuse is easy for slow fish to find while it sits still.",
+  "updated": "2026-12-16"
  },
  {
   "slug": "casting-jigs-for-crappie",
@@ -1339,9 +1350,9 @@
   "slug": "crappie-fishing-from-the-bank",
   "kind": "topic",
   "who": "bank",
-  "title": "Crappie fishing from the bank",
+  "title": "How to catch crappie from the bank",
   "q": "How do you catch crappie from the bank?",
-  "desc": "Crappie fishing from the bank: a jig or minnow under a cork on 6 lb line. Fish laydowns, docks, bridges and spillways, and keep moving.",
+  "desc": "Bank fishing for crappie: the best rigs are a slip cork, a cast jig or a jig dropped off a dock. Fish laydowns, docks, bridges and spillways.",
   "short": "Keep it simple: a 1/16 oz jig or a minnow under a cork on 6 lb line. Fish laydowns, docks, bridges and spillways, and keep moving until you find them.",
   "gear": [
    [
@@ -1388,6 +1399,10 @@
   ],
   "faq": [
    [
+    "What are the best crappie rigs for bank fishing?",
+    "Three cover most of it: a slip cork with a jig or minnow, a 1/16 oz jig cast and counted down, and a jig dropped straight down off a dock or bridge."
+   ],
+   [
     "What's the best bait for crappie from the bank?",
     "A 1/16 oz jig or a live minnow under a cork. Both work. Start with what you have."
    ],
@@ -1402,7 +1417,8 @@
   ],
   "data": "Most people say a jig or minnow under a cork is the best bank setup.",
   "jig": "Pepper Jelly",
-  "jig_why": "Orange and chartreuse is bright enough to find in stained spring water near the bank."
+  "jig_why": "Orange and chartreuse is bright enough to find in stained spring water near the bank.",
+  "updated": "2026-12-16"
  },
  {
   "slug": "best-line-for-crappie",
@@ -1485,7 +1501,7 @@
   "slug": "what-size-jig-for-crappie",
   "kind": "topic",
   "who": "both",
-  "title": "What size jig for crappie",
+  "title": "What size jig for crappie: head size chart",
   "q": "What size jig should you use for crappie?",
   "desc": "What size jig for crappie: 1/16 oz for most fishing, 1/32 oz for shallow and long lining, 1/8 oz for deep water or wind.",
   "short": "1/16 oz is the all-around size. Go 1/32 oz for shallow fish and long lining. Go 1/8 oz for deeper water, wind or a faster fall.",
@@ -1548,11 +1564,16 @@
    [
     "Are bigger jigs better for big crappie?",
     "Sometimes. A 1/8 oz can trigger spawners on cover, but start smaller when they're picky."
+   ],
+   [
+    "What's a good crappie jig setup?",
+    "A 1/16 oz jig on 6 lb line and a light 6 to 7 ft rod. Cast it, count it down and swim it back slow, or hang it under a cork."
    ]
   ],
   "data": "Most people say 1/16 oz, with 1/32 oz a close second.",
   "jig": "D's Sweet Tea",
-  "jig_why": "Brown and yellow comes in all three sizes and fits most water."
+  "jig_why": "Brown and yellow comes in all three sizes and fits most water.",
+  "updated": "2026-12-16"
  },
  {
   "slug": "crappie-minnows-vs-jigs",
