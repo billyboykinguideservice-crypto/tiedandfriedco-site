@@ -377,18 +377,22 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
     var w = 300, h = 160, l = 42, r = 6, t = 16, bt = 28, vals = ok(ser.map(function(p){ return p[1]; })).concat(o.extra || []);
     if (!vals.length) return "";
     var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals); if (mx - mn < o.min){ var c = (mx + mn) / 2; mn = c - o.min / 2; mx = c + o.min / 2; } var pd = (mx - mn) * 0.1; mn -= pd; mx += pd;
-    var TT = T0 + TODAY * DAY, PW = (w - l - r) * 0.34, X = function(v){ return v < TT ? l + (v - T0) / (TODAY * DAY) * PW : l + PW + (v - TT) / ((SPAN - TODAY) * DAY) * (w - l - r - PW); }, Y = function(v){ return t + (1 - (v - mn) / (mx - mn)) * (h - t - bt); };
-    var s = '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + o.name + ', past week and next 3 days">';
+    var TT = T0 + TODAY * DAY, PW = (w - l - r) * 0.34, X = o.pastOnly ? function(v){ return l + (Math.min(v, NOW) - T0) / (NOW - T0) * (w - l - r); } : function(v){ return v < TT ? l + (v - T0) / (TODAY * DAY) * PW : l + PW + (v - TT) / ((SPAN - TODAY) * DAY) * (w - l - r - PW); }, Y = function(v){ return t + (1 - (v - mn) / (mx - mn)) * (h - t - bt); };
+    var s = '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="' + o.name + (o.pastOnly ? ', past week up to now">' : ', past week and next 3 days">');
+    if (o.pastOnly){
+      for (var q = 1; q <= TODAY; q++){ var qx = X(T0 + q * DAY); s += '<line x1="' + qx + '" x2="' + qx + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#e2ddd2"/>'; }
+      for (var q2 = TODAY - 1; q2 >= 0; q2 -= 2) s += '<text x="' + (X(T0 + q2 * DAY) + X(T0 + (q2 + 1) * DAY)) / 2 + '" y="' + (h - 8) + '" font-size="17" text-anchor="middle" fill="#55534D">' + F(T0 + q2 * DAY + 12 * 3600e3, { weekday: "short" }) + "</text>";
+    } else {
     s += '<rect x="' + X(ST[day].t) + '" y="' + t + '" width="' + (X(ST[day].t + DAY) - X(ST[day].t)) + '" height="' + (h - t - bt) + '" fill="#1A1A1A" opacity=".08"/>';
     s += '<rect x="' + l + '" y="' + t + '" width="' + PW + '" height="' + (h - t - bt) + '" fill="#F4EFE4"/><text x="' + (l + PW / 2) + '" y="' + (h - 8) + '" font-size="17" text-anchor="middle" fill="#55534D">Last week</text>';
-    for (var k = TODAY; k <= SPAN; k++){ var xx = X(T0 + k * DAY); s += '<line x1="' + xx + '" x2="' + xx + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#e2ddd2"/>'; if (k < SPAN) s += '<text x="' + (xx + (X(T0 + (k + 1) * DAY) - xx) / 2) + '" y="' + (h - 8) + '" font-size="17" text-anchor="middle" fill="' + (k === day ? "#1A1A1A" : "#55534D") + '" font-weight="' + (k === day ? 800 : 400) + '">' + F(T0 + k * DAY + 12 * 3600e3, { weekday: "short" }) + "</text>"; }
+    for (var k = TODAY; k <= SPAN; k++){ var xx = X(T0 + k * DAY); s += '<line x1="' + xx + '" x2="' + xx + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#e2ddd2"/>'; if (k < SPAN) s += '<text x="' + (xx + (X(T0 + (k + 1) * DAY) - xx) / 2) + '" y="' + (h - 8) + '" font-size="17" text-anchor="middle" fill="' + (k === day ? "#1A1A1A" : "#55534D") + '" font-weight="' + (k === day ? 800 : 400) + '">' + F(T0 + k * DAY + 12 * 3600e3, { weekday: "short" }) + "</text>"; } }
     [mn + pd, mx - pd].forEach(function(v){ s += '<text x="' + (l - 6) + '" y="' + (Y(v) + 4) + '" font-size="16" text-anchor="end" fill="#55534D">' + v.toFixed(o.dp) + "</text>"; });
     if (o.target != null) s += '<line x1="' + l + '" x2="' + (w - r) + '" y1="' + Y(o.target) + '" y2="' + Y(o.target) + '" stroke="#C8321F" stroke-dasharray="6 4" stroke-width="1.5"/><text x="' + (w - r) + '" y="' + (Y(o.target) - 5) + '" font-size="16" text-anchor="end" fill="#C8321F">Corps target</text>';
     var past = "", fut = "", pen = false, fpen = false;
-    ser.forEach(function(p){ if (p[1] == null){ pen = false; fpen = false; return; } if (p[0] < T0 || p[0] > T0 + SPAN * DAY) return; var seg = X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1);
-      if (p[0] <= NOW){ past += (pen ? "L" : "M") + seg; pen = true; } if (p[0] >= NOW - 3600e3){ fut += (fpen ? "L" : "M") + seg; fpen = true; } });
+    ser.forEach(function(p){ if (p[1] == null){ pen = false; fpen = false; return; } if (p[0] < T0 || p[0] > (o.pastOnly ? NOW : T0 + SPAN * DAY)) return; var seg = X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1);
+      if (p[0] <= NOW){ past += (pen ? "L" : "M") + seg; pen = true; } if (!o.pastOnly && p[0] >= NOW - 3600e3){ fut += (fpen ? "L" : "M") + seg; fpen = true; } });
     s += '<path d="' + past + '" fill="none" stroke="' + o.color + '" stroke-width="2.5" stroke-linejoin="round"/>'; if (fut) s += '<path d="' + fut + '" fill="none" stroke="' + o.color + '" stroke-width="2.5" stroke-dasharray="7 5"/>';
-    s += '<line x1="' + X(NOW) + '" x2="' + X(NOW) + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#9CC70F" stroke-width="2"/><text x="' + (X(NOW) + 4) + '" y="' + (t + 12) + '" font-size="16" font-weight="700" fill="#4F6B00">Now</text>';
+    s += '<line x1="' + X(NOW) + '" x2="' + X(NOW) + '" y1="' + t + '" y2="' + (h - bt) + '" stroke="#9CC70F" stroke-width="2"/><text x="' + (o.pastOnly ? X(NOW) - 4 : X(NOW) + 4) + '" y="' + (t + 12) + '" font-size="16" font-weight="700" fill="#4F6B00"' + (o.pastOnly ? ' text-anchor="end"' : "") + '>Now</text>';
     return s + "</svg>";
   }
   var TR = null;
@@ -412,7 +416,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
       var pr = H.map(function(x, j){ return [HT[j], x ? x.inhg : null]; }), prv = pr.filter(function(p){ return p[1] != null; });
       if (prv.length > 6){
         var pt = prTrend(prv), lowP = prv.reduce(function(a, p){ return p[1] < a[1] ? p : a; });
-        TR.push(["pr", "Barometric pressure", (pt.word === "Steady" ? "Steady" : pt.word) + " the last 3 hours. Low point this past week: " + lowP[1].toFixed(2) + " on " + F(lowP[0], { weekday: "long" }) + ". The weather service doesn't forecast it.", { s: pr, name: "Pressure", color: "#6B4FA0", dp: 2, min: 0.2 }]);
+        TR.push(["pr", "Barometric pressure", (pt.word === "Steady" ? "Steady" : pt.word) + " the last 3 hours. Low point this past week: " + lowP[1].toFixed(2) + " on " + F(lowP[0], { weekday: "long" }) + ". The weather service doesn't forecast pressure, so this shows the past week.", { s: pr, name: "Pressure", color: "#6B4FA0", dp: 2, min: 0.2, pastOnly: true }]);
       }
     }
     $("#lk-trends").innerHTML = TR.map(function(x){ return '<div class="lk7-c"><h3>' + x[1] + "</h3><p>" + esc(x[2]) + "</p>" + spark(x[3].s, x[3]) + "</div>"; }).join("");
