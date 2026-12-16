@@ -69,6 +69,15 @@ function hourly(L){
     });
   });
 }
+/* exact forecast wind heading in degrees (the hourly forecast only gives 16 compass points) */
+function rawWind(L){
+  return cached("gw1:" + L.slug, function(){
+    return getJSON("https://api.weather.gov/gridpoints/" + L.grid).then(function(a){
+      var sp = function(k){ return ((a.properties[k] || {}).values || []).map(function(v){ var q = v.validTime.split("/"), t0 = Date.parse(q[0]), m = /P(?:(\d+)D)?T?(?:(\d+)H)?/.exec(q[1] || "") || []; return [t0, t0 + ((+m[1] || 0) * 24 + (+m[2] || 1)) * 3600e3, v.value]; }); };
+      return { d: sp("windDirection"), g: sp("windGust") };
+    });
+  });
+}
 function daily(L){
   return cached("dy:" + L.slug, function(){
     return getJSON("https://api.weather.gov/gridpoints/" + L.grid + "/forecast").then(function(a){
@@ -161,7 +170,7 @@ function lakePage(L){
   var lvP = L.level ? safe(level(L)) : Promise.resolve(null);
   levelCard(L, lvP);
   forecastList(L);
-  Promise.all([safe(hourly(L)), safe(obsHist(L, T0 - 3600e3)), lvP, safe(shape(L))]).then(function(r){ week(L, T0, NOW, TODAY, r[0], r[1], r[2], r[3]); });
+  Promise.all([safe(hourly(L)), safe(obsHist(L, T0 - 3600e3)), lvP, safe(shape(L)), safe(rawWind(L))]).then(function(r){ week(L, T0, NOW, TODAY, r[0], r[1], r[2], r[3], r[4]); });
 }
 
 function levelCard(L, lvP){
@@ -192,7 +201,8 @@ function forecastList(L){
   }, function(){ dEl.innerHTML = '<p class="lk-err">The forecast isn\'t coming through right now. Check back in a bit.</p>'; });
 }
 
-function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
+function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
+  var at = function(arr, t){ if (!gw || !arr) return null; for (var q = 0; q < arr.length; q++) if (t >= arr[q][0] && t < arr[q][1]) return arr[q][2]; return null; };
   var glance = $("#lk-glance");
   if (!hr && !ob){ glance.innerHTML = '<p class="lk-err">The weather isn\'t coming through right now. Check back in a bit.</p>'; $(".lk7-dp").hidden = true; return; }
   var F = function(t, o){ return when(L, t, o); };
@@ -206,14 +216,14 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
       for (var k = Math.max(0, obI - 3); k < ob.length; k++){ var d = Math.abs(ob[k][0] - t); if (d <= bd){ bd = d; best = ob[k]; obI = k; } if (ob[k][0] > t + bd) break; }
       if (best && best[1] != null){
         var dir = best[2] != null ? D16[Math.round(best[2] / 22.5) % 16] : lastDir;
-        x = { mph: Math.round(best[1]), dir: dir, gust: rnd(best[3]), f: rnd(best[4]), inhg: best[5], sky: best[6], pop: 0, src: "obs" };
+        x = { mph: Math.round(best[1]), dir: dir, deg: best[2] != null ? Math.round(best[2]) : null, gust: rnd(best[3]), f: rnd(best[4]), inhg: best[5], sky: best[6], pop: 0, src: "obs" };
       }
     } else {
       for (; fcI < hr.length; fcI++){ var ft = Date.parse(hr[fcI].t); if (ft >= t - 1800e3) break; }
       var h = hr[fcI];
-      if (h && Math.abs(Date.parse(h.t) - t) < 1800e3) x = { mph: mph(h.w), dir: h.d || lastDir, gust: null, f: h.temp, inhg: null, sky: h.s, pop: h.pop, src: "fc" };
+      if (h && Math.abs(Date.parse(h.t) - t) < 1800e3) { var gd = at(gw && gw.d, t), gg = at(gw && gw.g, t); x = { mph: mph(h.w), dir: gd != null ? D16[Math.round(gd / 22.5) % 16] : h.d || lastDir, deg: gd != null ? Math.round(gd) : null, gust: gg != null ? Math.round(gg * 0.621371) : null, f: h.temp, inhg: null, sky: h.s, pop: h.pop, src: "fc" }; }
     }
-    if (x){ if (!DIRS.hasOwnProperty(x.dir)) x.dir = lastDir; lastDir = x.dir; }
+    if (x){ if (!DIRS.hasOwnProperty(x.dir)) x.dir = lastDir; lastDir = x.dir; if (x.deg == null) x.deg = DIRS[x.dir]; x.deg = ((x.deg % 360) + 360) % 360; }
     H.push(x);
   }
   var HT = H.map(function(x, j){ return T0 + j * 3600e3; });
@@ -254,9 +264,9 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
     for (var q = 0; q < GW * GH; q++){ W[q] = md[q * 4 + 3] > 127 ? 1 : 0; nw += W[q]; }
     if (nw > 30) map = { GW: GW, GH: GH, W: W, CELL: CELL, KMX: KMX, KMY: KMY, path: path, cut: sh.cut, FC: {}, MC: {} };
   }
-  function fetchGrid(d){
-    if (map.FC[d]) return map.FC[d];
-    var a = DIRS[d] * Math.PI / 180, ux = Math.sin(a), uy = -Math.cos(a), GW = map.GW, GH = map.GH, W = map.W, Fg = new Float32Array(GW * GH);
+  function fetchGrid(dg){
+    var d = Math.round(dg / 5) * 5 % 360; if (map.FC[d]) return map.FC[d];
+    var a = d * Math.PI / 180, ux = Math.sin(a), uy = -Math.cos(a), GW = map.GW, GH = map.GH, W = map.W, Fg = new Float32Array(GW * GH);
     for (var y = 0; y < GH; y++) for (var x = 0; x < GW; x++){
       var k = y * GW + x; if (!W[k]) continue;
       var s = 0, px = x + 0.5, py = y + 0.5, off = false;
@@ -265,18 +275,23 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
     }
     return map.FC[d] = Fg;
   }
-  var cls = function(m, f){ var s = m <= 3 ? 0 : m * Math.sqrt(f); return s < 4 ? 0 : s < 11 ? 1 : 2; };
+  /* wave height from wind speed and fetch (fetch-limited JONSWAP, Hs = 0.0016 U sqrt(F/g)), in feet.
+     Billy's scale: up to 5 mph is light, 5-10 is fishable with more spots blowing out near 10, 10+ blows out most open water.
+     Calm under 0.2 ft, blown out at 0.45 ft and up. Gusts add a third of their extra speed. Fetch comes from the real shoreline in km, so big lakes build and small ones don't. */
+  var wave = function(m, f){ return m <= 3 ? 0 : 0.0016 * m * 0.44704 * Math.sqrt(f * 1000 / 9.81) * 3.281; };
+  var CALM_FT = 0.2, ROUGH_FT = 0.45;
+  var eff = function(x){ return x.gust && x.gust > x.mph ? x.mph + (x.gust - x.mph) / 3 : x.mph; };
+  var cls = function(m, f){ var h = wave(m, f); return h < CALM_FT ? 0 : h < ROUGH_FT ? 1 : 2; };
   var COL = [[182, 229, 30], [174, 207, 222], [62, 108, 136]];
-  /* chop score -> color: lime up to 3, blend to light blue by 6, light blue to 9, blend to rough blue by 15 */
-  function ramp(v){ var mix = function(a, b, t){ t = Math.max(0, Math.min(1, t)); t = t * t * (3 - 2 * t); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
-    return v < 6 ? mix(COL[0], COL[1], (v - 3) / 3) : mix(COL[1], COL[2], (v - 9) / 6); }
+  function ramp(h){ var mix = function(a, b, t){ t = Math.max(0, Math.min(1, t)); t = t * t * (3 - 2 * t); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+    return h < 0.26 ? mix(COL[0], COL[1], (h - 0.15) / 0.1) : mix(COL[1], COL[2], (h - 0.36) / 0.13); }
   function layer(x){
-    var key = x.mph + x.dir; if (map.MC[key]) return map.MC[key];
-    var GW = map.GW, GH = map.GH, Fg = fetchGrid(x.dir), img = new ImageData(GW, GH), C = new Uint8Array(GW * GH), tot = 0, cm = 0;
+    var key = Math.round(eff(x)) + "|" + Math.round(x.deg / 5) * 5; if (map.MC[key]) return map.MC[key];
+    var GW = map.GW, GH = map.GH, Fg = fetchGrid(x.deg), img = new ImageData(GW, GH), C = new Uint8Array(GW * GH), tot = 0, cm = 0;
     /* smooth color ramp by chop (calm lime -> light chop blue -> rough blue), then soften the cell edges */
     var R = new Float32Array(GW * GH), G = new Float32Array(GW * GH), B = new Float32Array(GW * GH);
-    for (var q = 0; q < GW * GH; q++){ if (!map.W[q]) continue; var c = cls(x.mph, Fg[q]); C[q] = c + 1; tot++; if (!c) cm++;
-      var col = ramp(x.mph <= 3 ? 0 : x.mph * Math.sqrt(Fg[q])); R[q] = col[0]; G[q] = col[1]; B[q] = col[2]; }
+    for (var q = 0; q < GW * GH; q++){ if (!map.W[q]) continue; var c = cls(eff(x), Fg[q]); C[q] = c + 1; tot++; if (c < 2) cm++;
+      var col = ramp(wave(eff(x), Fg[q])); R[q] = col[0]; G[q] = col[1]; B[q] = col[2]; }
     for (var pass = 0; pass < 2; pass++){ var R2 = R.slice(), G2 = G.slice(), B2 = B.slice();
       for (var yy = 0; yy < GH; yy++) for (var xx = 0; xx < GW; xx++){ var k = yy * GW + xx; if (!map.W[k]) continue; var sr = 0, sg = 0, sb = 0, nn = 0;
         for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++){ var X2 = xx + dx, Y2 = yy + dy; if (X2 < 0 || Y2 < 0 || X2 >= GW || Y2 >= GH) continue; var k2 = Y2 * GW + X2; if (!map.W[k2]) continue; sr += R[k2]; sg += G[k2]; sb += B[k2]; nn++; }
@@ -302,7 +317,25 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
   /* ---------- page parts ---------- */
   var day = TODAY, hrSel = Math.min(23, Math.floor((NOW - T0 - TODAY * DAY) / 3600e3));
   var cv = $("#lk-cv"), mb = $("#lk-mb"), cx = cv.getContext("2d"), DW = 0, DH = 0, DPR = Math.min(2, window.devicePixelRatio || 1), PT = [], BASE = {}, still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  [].forEach.call(document.querySelectorAll("#lk-legend i"), function(e, j){ if (COL[j]) e.style.background = "rgb(" + COL[j].join(",") + ")"; });
+  var LEG = ["Calm, under 2 in. waves", "Fishable chop", "Blown out, 5 in. waves and up"];
+  [].forEach.call(document.querySelectorAll("#lk-legend span"), function(sp, j){ var e = sp.querySelector("i"); if (!e || !COL[j]) return; e.style.background = "rgb(" + COL[j].join(",") + ")"; sp.lastChild.textContent = LEG[j]; });
+  /* which wind headings are hard on this lake: share of open water blown out at 12 mph, from the real shoreline */
+  function toughWinds(){
+    if (!map) return "";
+    var GW = map.GW, GH = map.GH, st = Math.max(1, Math.round(Math.sqrt(GW * GH / 2500))), res = [];
+    for (var dg = 0; dg < 360; dg += 22.5){ var a = dg * Math.PI / 180, ux = Math.sin(a), uy = -Math.cos(a), n = 0, bad = 0;
+      for (var y = 0; y < GH; y += st) for (var x = 0; x < GW; x += st){ if (!map.W[y * GW + x]) continue; n++;
+        var k = 0, px = x + 0.5, py = y + 0.5, off = false; for (;;){ px += ux; py += uy; k++; var ix = px | 0, iy = py | 0; if (px < 0 || py < 0 || ix >= GW || iy >= GH){ off = true; break; } if (!map.W[iy * GW + ix]) break; }
+        if (wave(12, k * map.CELL + (off && map.cut ? 5 : 0)) >= ROUGH_FT) bad++; }
+      res.push([D16[Math.round(dg / 22.5) % 16], n ? bad / n : 0]); }
+    var srt = res.slice().sort(function(p, q){ return q[1] - p[1]; });
+    if (srt[0][1] - srt[srt.length - 1][1] < 0.08) return "At 12 mph, no wind direction is much worse than another here.";
+    var bad2 = srt.filter(function(r){ return r[1] >= srt[0][1] - 0.05; }).slice(0, 3).map(function(r){ return DNAME[r[0]]; });
+    var good = srt.slice().reverse().filter(function(r){ return r[1] <= srt[srt.length - 1][1] + 0.05; }).slice(0, 3).map(function(r){ return DNAME[r[0]]; });
+    var lst = function(a){ return a.length > 1 ? a.slice(0, -1).join(", ") + " or " + a[a.length - 1] : a[0]; };
+    return "Toughest winds on this lake: out of the " + lst(bad2) + ", where it runs the long way and builds. Easiest: out of the " + lst(good) + ".";
+  }
+  if (map) setTimeout(function(){ var tw = toughWinds(), mn = $("#lk-mnote"); if (tw && mn) mn.textContent = tw + " Fishable water is figured from wind speed and how far it runs across open water to each spot, using the real shoreline. It doesn't know tree lines or bluffs."; }, 50);
   if (!map){ mb.hidden = true; $("#lk-legend").hidden = true; $("#lk-mnote").textContent = "Bars at 5 mph or less are green. Striped bars are forecast. We don't have a map of this shoreline yet."; }
   function size(){
     if (!map) return;
@@ -312,7 +345,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
     PT = []; for (var i = 0; i < Math.round(DW * DH / 2400); i++) PT.push({ x: Math.random() * DW, y: Math.random() * DH, a: Math.random() * 80 | 0 });
   }
   function base(x){
-    var key = x.mph + x.dir; if (BASE[key]) return BASE[key];
+    var key = Math.round(eff(x)) + "|" + Math.round(x.deg / 5) * 5; if (BASE[key]) return BASE[key];
     var c = document.createElement("canvas"); c.width = DW * DPR; c.height = DH * DPR; var g = c.getContext("2d"); g.setTransform(DPR, 0, 0, DPR, 0, 0);
     g.fillStyle = "#EFE8D8"; g.fillRect(0, 0, DW, DH); map.path(g, DW, DH); g.lineWidth = 3; g.strokeStyle = "#1A1A1A"; g.lineJoin = "round"; g.stroke();
     g.save(); map.path(g, DW, DH); g.clip("evenodd"); g.imageSmoothingEnabled = true; g.drawImage(layer(x).lc, 0, 0, DW, DH); g.restore();
@@ -326,7 +359,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
     if (!x){ cx.fillStyle = "#EFE8D8"; cx.fillRect(0, 0, cv.width, cv.height); cx.setTransform(DPR, 0, 0, DPR, 0, 0); map.path(cx, DW, DH); cx.lineWidth = 3; cx.strokeStyle = "#1A1A1A"; cx.stroke(); cx.fillStyle = "#DDE3E6"; cx.fill("evenodd"); return; }
     cx.drawImage(base(x), 0, 0); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (x.mph > 3 && !still){
-      var a = DIRS[x.dir] * Math.PI / 180, ux = -Math.sin(a), uy = Math.cos(a), wm = Math.min(x.mph, 15) / 15, sp = 0.25 + wm * 1.25, len = 8 + wm * 22; /* 15 mph and up = top speed */ cx.lineCap = "round"; cx.save(); map.path(cx, DW, DH); cx.clip("evenodd");
+      var a = x.deg * Math.PI / 180, ux = -Math.sin(a), uy = Math.cos(a), wm = Math.min(x.mph, 15) / 15, sp = 0.25 + wm * 1.25, len = 8 + wm * 22; /* 15 mph and up = top speed */ cx.lineCap = "round"; cx.save(); map.path(cx, DW, DH); cx.clip("evenodd");
       PT.forEach(function(p){ p.x += ux * sp; p.y += uy * sp; p.a++;
         if (p.a > 90 || p.x < -20 || p.y < -20 || p.x > DW + 20 || p.y > DH + 20){ p.x = Math.random() * DW; p.y = Math.random() * DH; p.a = 0; }
         var al = Math.min(1, p.a / 15) * Math.min(1, (90 - p.a) / 15);
@@ -348,15 +381,15 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh){
     if (!x){ $("#lk-spd").textContent = "No reading"; $("#lk-dir").textContent = "The weather station missed this hour."; tg.textContent = ""; tg.style.visibility = "hidden"; }
     else {
       $("#lk-spd").textContent = x.mph <= 3 ? "Calm" : x.mph + " mph";
-      $("#lk-dir").textContent = x.mph <= 3 ? "Hardly any wind" : "Out of the " + DNAME[x.dir] + (x.gust && x.gust > x.mph + 4 ? ", gusts to " + x.gust : "");
+      $("#lk-dir").textContent = x.mph <= 3 ? "Hardly any wind" : "Out of the " + DNAME[x.dir] + " (" + x.deg + "°)" + (x.gust && x.gust > x.mph + 4 ? ", gusts to " + x.gust : "");
       tg.style.visibility = "";
       if (map){ var Ly = layer(x), pc = Math.round(Ly.calm * 100);
         if (x.mph <= 3){ tg.textContent = "Slick calm"; tg.style.background = "#B6E51E"; }
-        else { tg.textContent = pc + "% calm water"; tg.style.background = pc > 50 ? "#B6E51E" : pc > 20 ? "#E9EEC9" : "#F4D9D4"; }
+        else { tg.textContent = pc + "% fishable"; tg.style.background = pc > 60 ? "#B6E51E" : pc > 30 ? "#E9EEC9" : "#F4D9D4"; }
       } else { tg.textContent = x.mph <= 5 ? "Light wind" : x.mph <= 12 ? "Some chop" : "Rough"; tg.style.background = x.mph <= 5 ? "#B6E51E" : x.mph <= 12 ? "#E9EEC9" : "#F4D9D4"; }
     }
     if (map){
-      $("#lk-arw").style.transform = x ? "rotate(" + (DIRS[x.dir] + 180) + "deg)" : ""; $("#lk-arw").style.visibility = x && x.mph > 3 ? "visible" : "hidden";
+      $("#lk-arw").style.transform = x ? "rotate(" + (x.deg + 180) + "deg)" : ""; $("#lk-arw").style.visibility = x && x.mph > 3 ? "visible" : "hidden";
       $("#lk-wb").textContent = !x ? "--" : x.mph <= 3 ? "Calm" : x.mph + " " + x.dir;
       [].forEach.call(mb.querySelectorAll(".lk-pin"), function(e){ e.remove(); });
       if (x) layer(x).pins.forEach(function(p, j){ var e = document.createElement("div"); e.className = "lk-pin"; var lx = p.x / map.GW * 100; e.style.left = lx + "%"; if (lx < 14) e.style.transform = "translate(-14px,-100%)"; if (lx > 86) e.style.transform = "translate(calc(-100% + 14px),-100%)"; e.style.top = (p.y / map.GH * 100) + "%"; e.innerHTML = "<span>" + (j ? "Calm" : "Calmest") + "</span><i></i>"; mb.appendChild(e); });
