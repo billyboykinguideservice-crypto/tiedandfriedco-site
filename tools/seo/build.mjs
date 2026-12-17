@@ -161,7 +161,8 @@ dl.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;paddin
 .foot{background:var(--ink);color:var(--paper);margin-top:56px}.foot-in{padding:28px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;font-size:14.5px}.fnav{display:flex;flex-wrap:wrap;gap:8px 18px}.foot a{color:var(--paper)}`;
 const CSS_ALL = SITECSS ? CSS.split("\n").filter(l => !/^\.(top|brand|nav|foot)\b|^\.foot\{|^\.top\{/.test(l)).join("\n") + "\n" + SITECSS : CSS;
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">';
-const ORG = { "@type": "Organization", "@id": SITE + "/#org", name: BRAND, url: SITE + "/", logo: SITE + "/favicon.png", email: S.contactEmail, sameAs: SOCIAL };
+const ADDR = { "@type": "PostalAddress", streetAddress: "164 Westline Dr", addressLocality: "Madison", addressRegion: "MS", postalCode: "39110", addressCountry: "US" };
+const ORG = { "@type": "Organization", "@id": SITE + "/#org", name: BRAND, legalName: "Billy Boykin Guide Service, LLC", url: SITE + "/", logo: SITE + "/favicon.png", email: S.contactEmail, address: ADDR, sameAs: SOCIAL };
 
 function shell({ url, title, desc, image, ld, body, type = "website" }){
   return `<!DOCTYPE html>
@@ -914,6 +915,37 @@ ${GROUPS.filter(([h, sts]) => LAKES.some(L => sts.includes(L.st))).map(([h, sts]
       desc: "How to cook crappie: our Recipe of the Month and every crappie recipe we've shared, from a simple hot sauce fry to crispy crappie etouffee.",
       image: `${SITE}/og.png`, ld, body, type: "website" }));
   }
+}
+
+/* ---------- 4i. store policy + contact pages (Dec 17 2026, for Google Merchant Center): plain pages built from the POLICY text in index.html ---------- */
+{
+  const src = (INDEX.match(/var POLICY = (\{[\s\S]*?\n\});/) || [])[1];
+  if (!src) throw new Error("index.html: POLICY block not found");
+  const POLICY = new Function("return " + src)();
+  const PAGES = [["shipping", "shipping-returns", "Shipping and returns: tracked USPS, $6.95 flat or free at $100, ships in 3-7 days. Damaged or wrong jigs re-tied or refunded within 14 days."],
+    ["privacy", "privacy", "What tied & fried co. collects when you order, how we use it and who we share it with. We don't sell your information."],
+    ["terms", "terms", "Terms of sale for tied & fried co. hand-tied crappie jigs: prices, colors, stock, lead warning and Mississippi law."]];
+  for (const [k, sl, desc] of PAGES){
+    const p = POLICY[k], url = `${SITE}/${sl}/`;
+    const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${esc(p.title)}</nav>
+<h1>${esc(p.title)}</h1>
+${p.body.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join("\n")}
+<p class="small" style="margin-top:28px">Last updated December 2026. Questions: <a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a> · <a href="/contact/">Contact us</a></p>`;
+    write(`${sl}/index.html`, shell({ url, title: `${p.title} | ${BRAND}`, desc, image: `${SITE}/og.png`, ld: [ORG, { "@type": "WebPage", "@id": url, name: p.title, url }, crumbsLD([["Home", SITE + "/"], [p.title, url]])], body }));
+  }
+  const url = `${SITE}/contact/`;
+  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Contact</nav>
+<h1>Contact us</h1>
+<p class="lead">Questions about an order, a color or a custom jig? Email us and a real person writes back.</p>
+<dl class="spec" style="max-width:560px">
+<dt>Email</dt><dd><a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a></dd>
+<dt>Mail</dt><dd>tied &amp; fried co.<br>164 Westline Dr<br>Madison, MS 39110</dd>
+<dt>Business</dt><dd>Billy Boykin Guide Service, LLC, a Mississippi company</dd>
+</dl>
+<h2>Already ordered?</h2><p><a href="/#status">Check your order</a> with the email you ordered with. Every order gets a tracking number by email when it ships.</p>
+<h2>Store policies</h2><ul class="cd-more" style="display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none"><li><a href="/shipping-returns/">Shipping and returns</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms of sale</a></li><li><a href="/about/">About us</a></li></ul>`;
+  write("contact/index.html", shell({ url, title: `Contact Us | ${BRAND}`, desc: "Email tied & fried co. about an order, a color or a custom crappie jig. Mailing address in Madison, Mississippi.", image: `${SITE}/og.png`,
+    ld: [ORG, { "@type": "ContactPage", "@id": url, name: "Contact tied & fried co.", url, about: { "@id": SITE + "/#org" } }, crumbsLD([["Home", SITE + "/"], ["Contact", url]])], body }));
 }
 
 /* ---------- 5. sitemap + robots: every indexable page, found on its own ---------- */
