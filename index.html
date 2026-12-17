@@ -1088,6 +1088,27 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
 .fry .item h4{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .fry .item .tag{margin:0;vertical-align:0;white-space:nowrap;font:700 15px/1 Barlow,sans-serif;padding:5px 10px}
 </style>
+<style id="design-review">
+/* design review (Dec 17 2026, Billy "send it live") */
+/* one label style only: hero sticker + crew roles keep the script, section kickers go */
+.fry section .kick,.fry .card .kick{display:none}
+/* phone menu board: keep two across (Billy Dec 11 pick), drop the $4 repeated on every tile (price is in the board header) */
+@media(max-width:600px){body .fry .item .price{display:none}body .fry .item{padding:12px 0}}
+/* price plates: compact rows on phones, easier to compare */
+@media(max-width:759px){.fry .plates{gap:12px}
+.fry a.plate{display:grid;grid-template-columns:1fr auto;grid-template-areas:"h p" "n p" "g g";align-items:center;column-gap:12px;padding:16px 18px}
+.fry .plate h3{grid-area:h;font-size:26px;margin:0}.fry .plate .n{grid-area:n;font-size:17px}
+.fry .plate .p{grid-area:p;font-size:40px;margin:0;text-align:right}.fry .plate .p small{display:block;font-size:16px;margin:2px 0 0}
+.fry .plate .go{grid-area:g;margin-top:6px}}
+/* two button styles: lime to buy, white for everything else */
+.fry .btn.ink{background:#fff;color:#1A1A1A;box-shadow:4px 4px 0 #1A1A1A}
+/* menu board foot: everything lines up on the left */
+.fry .board-help{text-align:left}
+/* darker, bigger small print for older eyes */
+.fry .lede,.fry .fine,.fry .board-foot p,.fry .board-head small{color:#1A1A1A}
+.fry .fine,.fry .board-foot p{font-size:18px}
+.fry .item p{font-size:17px;color:#55534D}
+</style>
 </head>
 <body>
 <div class="xmas" id="xmas">🎄 <b>Want it by Christmas?</b> Order by Tue, Dec 15. <a href="#box" data-boxsize="12">Fill a box</a></div>
@@ -2409,7 +2430,7 @@ function renderHome(){
       '<div class="hpic"><img src="/img/home/hero-dennis.jpg" alt="Dennis holding a big crappie" width="1080" height="830" fetchpriority="high"></div>' +
       '<div class="wrap"><span class="ticket">Hand-tied by Dennis</span>' +
         '<h1>We tie \'em.<span>You fry \'em.</span></h1>' +
-        '<p>Crappie jigs tied by hand, one order at a time. Pick a house recipe or build your own. Ships in ' + esc(SHOP.shipPromise.replace("-", " to ")) + '.</p>' +
+        '<p>Crappie jigs tied by hand, one order at a time. Pick a house recipe or build your own.</p>' +
         '<div class="ctas"><a class="btn lime" href="#menu" data-fryjump="menu">See what\'s on the menu</a><a class="btn white" href="#build">Build your own</a></div>' +
       '</div></section>' +
     '<div class="check" aria-hidden="true"></div>' +
@@ -2429,7 +2450,7 @@ function renderHome(){
 
     '<section id="packs"><div class="wrap"><div class="kick">Pick your plate</div><h2 class="h2">The more you buy, the better the price</h2><div class="plates">' +
       tiers.map(function(t, k){
-        return '<a class="plate' + (k === tiers.length - 1 ? ' best' : '') + '" href="#box" data-boxsize="' + Math.max(t.min, SHOP.minOrder) + '"><div class="lbl">' + lbl[k] + '</div><h3>' + esc(t.pack) + '</h3><div class="n">' + rng(k) + '</div><div class="p">' + money(t.cents) + '<small>a jig</small></div><span class="go">Fill a box &rarr;</span></a>';
+        return '<a class="plate' + (k === tiers.length - 1 ? ' best' : '') + '" href="#box" data-boxsize="' + Math.max(t.min, SHOP.minOrder) + '"><h3>' + esc(t.pack) + '</h3><div class="n">' + rng(k) + '</div><div class="p">' + money(t.cents) + '<small>a jig</small></div><span class="go">Fill a box</span></a>';
       }).join("") +
       '</div><p class="fine">Free shipping when your jigs come to ' + dollars(SHOP.freeShipCents) + ' or more. Otherwise it\'s ' + money(SHOP.shippingCents) + ' tracked.</p></div></section>' +
 
@@ -2446,7 +2467,7 @@ function renderHome(){
     '<section id="how"><div class="wrap"><div class="kick">How it works</div><h2 class="h2">Order up in three steps</h2><div class="steps">' +
       '<div class="step"><b>1</b><div><h3>Pick</h3><p>A house recipe, a box, or build your own.</p></div></div>' +
       '<div class="step"><b>2</b><div><h3>Pay</h3><p>Card, Apple Pay, Google Pay or Cash App.</p></div></div>' +
-      '<div class="step"><b>3</b><div><h3>Fish</h3><p>Tied by hand and shipped in ' + esc(SHOP.shipPromise.replace("-", " to ")) + '.</p></div></div>' +
+      '<div class="step"><b>3</b><div><h3>Fish</h3><p>Tied by hand and shipped to your door.</p></div></div>' +
     '</div></div></section>' +
 
     (REVIEWS.length ? reviewsHTML() : '') +
