@@ -174,7 +174,23 @@ function lakePage(L){
   var lvP = L.level ? safe(level(L)) : Promise.resolve(null);
   levelCard(L, lvP);
   forecastList(L);
+  rampStatus(L, lvP);
   Promise.all([safe(hourly(L)), safe(obsHist(L, T0 - 3600e3)), lvP, safe(shape(L)), safe(rawWind(L))]).then(function(r){ week(L, T0, NOW, TODAY, r[0], r[1], r[2], r[3], r[4]); });
+}
+
+/* boat ramps: how many work at today's level (Corps launch ranges in L.ramps); marks each ramp on the local page */
+function rampStatus(L, lvP){
+  if (!L.ramps || !L.ramps.length || (L.level && L.level.river)) return;
+  lvP.then(function(lv){
+    var tr = trend(lv); if (!tr) return;
+    var ft = tr.ft, ok = L.ramps.filter(function(r){ return ft >= r[0] && ft <= r[1]; }).length;
+    [].forEach.call(document.querySelectorAll(".lg-r[data-lo]"), function(r){
+      var lo = +r.dataset.lo, hi = +r.dataset.hi, st = r.querySelector(".lg-st"), c, t;
+      if (ft < lo){ c = "lo"; t = "Too low now"; } else if (ft > hi){ c = "lo"; t = "Under water now"; } else if (ft < lo + 1){ c = "mid"; t = "Shallow, use care"; } else { c = "ok"; t = "Should launch"; }
+      r.classList.add(c); st.textContent = t; st.title = "Works " + lo + " to " + hi + " ft";
+    });
+    var now = $("#lg-now"); if (now){ now.hidden = false; now.textContent = "Lake is at " + fmt(ft) + " ft. " + ok + " of " + L.ramps.length + " lake ramps should work at that level."; }
+  });
 }
 
 function levelCard(L, lvP){
@@ -587,5 +603,9 @@ function hub(Ls){
   } else cards.forEach(function(c){ go(c[0], c[1]); });
 }
 if (window.LAKE) lakePage(window.LAKE);
+if (window.LAKE_LOCAL) rampStatus(window.LAKE_LOCAL, window.LAKE_LOCAL.level ? level(window.LAKE_LOCAL).then(null, function(){ return null; }) : Promise.resolve(null));
 if (window.LAKES) hub(window.LAKES);
 })();
+
+// Map links: Apple Maps on iPhone/iPad/Mac, Google Maps everywhere else
+(function(){var ua=navigator.userAgent||"";if(!/iPhone|iPad|iPod|Macintosh/.test(ua))return;document.querySelectorAll("a[data-q]").forEach(function(a){a.href="https://maps.apple.com/?q="+encodeURIComponent(a.getAttribute("data-q"));});})();
