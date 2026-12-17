@@ -1,0 +1,144 @@
+{
+ "sardis-lake": {
+  "checked": "December 2026",
+  "office": {
+   "name": "Sardis Lake Field Office (Corps of Engineers)",
+   "phone": "(662) 563-4531",
+   "note": "Open weekdays 7 AM to 3:30 PM. Call for ramp, water level and spillway questions."
+  },
+  "ramps_note": "Ramp fee is $5 a day, or $40 for a Corps annual pass. The level range is the lake level each ramp works at, from the Corps of Engineers. Call the lake office to be sure.",
+  "ramps_src": "https://www.mvk.usace.army.mil/Missions/Recreation/Sardis-Lake/Sardis-Lake-Recreation/",
+  "ramps": [
+   {
+    "name": "Engineer Point",
+    "lo": 234,
+    "hi": 275,
+    "note": "High-water and low-water ramps near the dam."
+   },
+   {
+    "name": "Pat's Bluff",
+    "lo": 234,
+    "hi": 277.4,
+    "note": "Campground on site."
+   },
+   {
+    "name": "Coles Point",
+    "lo": 234,
+    "hi": 269
+   },
+   {
+    "name": "Clear Creek",
+    "lo": 237.25,
+    "hi": 275.25,
+    "note": "South side, closest ramp from Oxford. Campground on site."
+   },
+   {
+    "name": "Teckville",
+    "lo": 238.5,
+    "hi": 282,
+    "note": "Five ramps at different depths."
+   },
+   {
+    "name": "Beach Point",
+    "lo": 239,
+    "hi": 281,
+    "note": "North end of the dam."
+   },
+   {
+    "name": "Coontown",
+    "lo": 239,
+    "hi": 269,
+    "note": "Four ramps at different depths."
+   },
+   {
+    "name": "Hurricane Landing",
+    "lo": 240,
+    "hi": 269,
+    "note": "Three ramps, including Indian Mound. Campground on site."
+   },
+   {
+    "name": "Lespedeza Point",
+    "lo": 240,
+    "hi": 269
+   },
+   {
+    "name": "Wyatt Crossing",
+    "lo": 243,
+    "hi": 270.6,
+    "note": "Four ramps at different depths."
+   },
+   {
+    "name": "Graham Lake",
+    "lo": 264.4,
+    "hi": 276.4
+   },
+   {
+    "name": "Frank Walker Landing",
+    "river": true,
+    "note": "On the Tallahatchie River above the lake. The river sits higher than the lake, so it often launches when lake ramps are too low."
+   },
+   {
+    "name": "Lower Lake",
+    "lower": true,
+    "note": "Below the dam on the 400-acre Lower Lake. Handicap-accessible dock and ramp."
+   }
+  ],
+  "shops": [
+   {
+    "name": "Sardis Lake Marina",
+    "what": "Marina on the south end of the dam. The only on-water fuel dock on the lake (ethanol-free gas), ship store, pontoon rentals and a restaurant on the water.",
+    "addr": "30117 Blackjack Rd, Sardis, MS",
+    "phone": "(662) 578-7922",
+    "web": "https://www.sardismarina.com/"
+   },
+   {
+    "name": "Nana's Bait Shop",
+    "what": "Live bait, ice, drinks and tackle.",
+    "addr": "28491 MS-35, Sardis, MS",
+    "phone": "(662) 267-1112",
+    "pid": "ChIJrfYLOMgPgIgRl0UP8fwTe3w"
+   },
+   {
+    "name": "The Dam Store",
+    "what": "Live bait, gas, ice and snacks on the way to the dam.",
+    "addr": "25472 MS-315, Sardis, MS",
+    "phone": "(662) 487-1018",
+    "pid": "ChIJ5ZGTz7UIgIgRNn7zEpU6bsI"
+   }
+  ],
+  "shops_note": "Bait shop hours change with the season. Call ahead if you need minnows early.",
+  "bank": [
+   "The spillway and the Lower Lake below the dam are the go-to spots without a boat. Fish jigs or minnows just out of the current or right along the rocks.",
+   "Best when the Corps is letting some water out, but not too much. Call the lake office for gate openings.",
+   "The Lower Lake has a handicap-accessible fishing dock."
+  ],
+  "rules": {
+   "by": "Mississippi Department of Wildlife, Fisheries, and Parks",
+   "url": "https://www.mdwfp.com/fishing-boating/lakes/sardis-reservoir",
+   "license": "https://www.mdwfp.com/licenses-permits",
+   "lines": [
+    [
+     "Crappie size",
+     "Keep 12 inches and up. Release anything shorter."
+    ],
+    [
+     "Crappie limit",
+     "10 per angler a day. Boats with 3 or more anglers: 25 a boat."
+    ],
+    [
+     "Poles",
+     "4 poles per angler, 2 hooks or lures per pole."
+    ],
+    [
+     "Cleaning fish",
+     "Only at fish cleaning stations. Not on the water or in ramp parking lots."
+    ],
+    [
+     "Spillway and Lower Lake",
+     "10 crappie a day, no size limit, no boat limit. 1 pole on the rip-rap."
+    ]
+   ],
+   "short": "Crappie: 12 inches and up, 10 a person, 25 a boat with 3 or more."
+  }
+ }
+}

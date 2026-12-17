@@ -690,6 +690,24 @@ ${ARTS.length ? `<section class="st" id="articles"><p class="st-k">Articles</p><
    The numbers load live in the visitor's browser from tools/seo/lake-live.js (Corps of Engineers, USGS, National Weather Service). */
 {
   const LAKES = fs.existsSync(path.join(ROOT, "tools/seo/lakes.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/lakes.json"), "utf8")) : [];
+  /* local guide per lake (launches, bait, bank spots, rules): tools/seo/lake-local.json keyed by slug (Dec 17 2026) */
+  const LOCAL = fs.existsSync(path.join(ROOT, "tools/seo/lake-local.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/lake-local.json"), "utf8")) : {};
+  const gmap = (q, pid) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) + (pid ? "&query_place_id=" + pid : "");
+  const telHref = p => "tel:+1" + p.replace(/\D/g, "");
+  const localHTML = (L) => { const G = LOCAL[L.slug]; if (!G) return "";
+    const ramps = (G.ramps || []).map(r => `<li class="lg-r"${r.lo != null ? ` data-lo="${r.lo}" data-hi="${r.hi}"` : ""}><div class="lg-h"><b>${esc(r.name)}</b><span class="lg-st">${r.river ? "River ramp" : r.lower ? "Lower Lake" : `Works ${r.lo}&ndash;${r.hi} ft`}</span></div>${r.note ? `<p>${esc(r.note)}</p>` : ""}<a class="lg-map" data-q="${esc(r.name + " boat ramp, " + L.name + ", " + L.st)}" href="${gmap(r.name + " boat ramp, " + L.name + ", " + L.st)}" target="_blank" rel="noopener">Map</a></li>`).join("");
+    const shops = (G.shops || []).map(x => `<li class="lg-s"><b>${esc(x.name)}</b><p>${esc(x.what)}</p><p class="lg-a">${esc(x.addr)}</p><div class="lg-btns"><a href="${telHref(x.phone)}">Call ${esc(x.phone)}</a><a data-q="${esc(x.name + ", " + x.addr)}" href="${gmap(x.name + ", " + x.addr, x.pid)}" target="_blank" rel="noopener">Directions</a>${x.web ? `<a href="${esc(x.web)}" target="_blank" rel="noopener">Website</a>` : ""}</div></li>`).join("");
+    const R = G.rules;
+    return `<div class="lg" id="local"><p class="lk7-sub">Checked ${esc(G.checked)}. Ramp status updates with the live lake level.</p>
+${ramps ? `<h3>Boat ramps</h3><p class="lg-now" id="lg-now" hidden></p><ul class="lg-list">${ramps}</ul><p class="lk-src">${esc(G.ramps_note)} <a href="${esc(G.ramps_src)}" target="_blank" rel="noopener">Corps ramp list</a></p>` : ""}
+${shops ? `<h3>Bait, gas and supplies</h3><ul class="lg-list lg-shops">${shops}</ul>${G.shops_note ? `<p class="lk-src">${esc(G.shops_note)}</p>` : ""}` : ""}
+${G.bank && G.bank.length ? `<h3>No boat? Fish from the bank</h3><ul class="lk7-why lg-bank">${G.bank.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+${R ? `<h3>Rules on ${esc(L.short || L.name)}</h3><dl class="lg-rules">${R.lines.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p class="lk-src">From the ${esc(R.by)}. Rules change, so check before you go. <a href="${esc(R.url)}" target="_blank" rel="noopener">Official ${esc(L.short || L.name)} rules</a> · <a href="${esc(R.license)}" target="_blank" rel="noopener">Buy a fishing license</a></p>` : ""}
+${G.office ? `<p class="lg-off"><b>${esc(G.office.name)}</b> <a href="${telHref(G.office.phone)}">${esc(G.office.phone)}</a><br>${esc(G.office.note)}</p>` : ""}
+<p class="lk-src">Run a shop or marina on ${esc(L.name)} and want to be listed? Email <a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a>.</p></div>`; };
+  /* short teaser on the lake page; the full list lives on /crappie/lake-levels/<slug>/local/ */
+  const localTeaser = (L) => { const G = LOCAL[L.slug]; if (!G) return ""; const R = G.rules, nr = (G.ramps || []).length, ns = (G.shops || []).length;
+    return `<section class="lk-card lk7-sec lg-t"><h2>Know before you go</h2><p class="lg-now" id="lg-now">${nr} boat ramps, ${ns} spots for bait and gas${R ? ", and the lake rules" : ""}.</p>${R && R.short ? `<p>${esc(R.short)}</p>` : ""}<div class="lg-btns"><a href="/crappie/lake-levels/${L.slug}/local/">Ramps, bait shops and rules</a></div></section>`; };
   if (LAKES.length){
     write("crappie/lake-levels/live.js", fs.readFileSync(path.join(ROOT, "tools/seo/lake-live.js")));
     const V = fs.statSync(path.join(ROOT, "tools/seo/lake-live.js")).size.toString(36);
@@ -727,6 +745,12 @@ ${ARTS.length ? `<section class="st" id="articles"><p class="st-k">Articles</p><
 .lk7-tr{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lk7-tr .lk7-c h3{color:var(--ink);font-size:19px}.lk7-tr .lk7-c p{color:var(--quiet);font-size:17px;margin:2px 0 6px}.lk7-tr svg{width:100%;height:auto;display:block}
 .lk7-why{padding-left:22px;margin:8px 0 0;font-size:18px}.lk7-why li{margin:0 0 14px}.lk7-why b{display:block;font-size:19px}.lk7-why a{font-weight:700}
 @media(max-width:760px){.lk7-grid{grid-template-columns:1fr 1fr}.lk7-tr{grid-template-columns:1fr}.lk7-c .lk7-big{font-size:26px}}
+.lg h3{font-size:22px;margin:22px 0 8px}.lg-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.lg-list li{border:1.5px solid #DEDAD0;border-radius:12px;padding:10px 12px;position:relative;font-size:17px}.lg-list p{margin:4px 0 0}
+.lg-h{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-right:56px}.lg-h b,.lg-s>b{font-size:19px}.lg-st{font-size:15px;font-weight:700;border-radius:999px;padding:2px 10px;background:#F4EFE4}
+.lg-r.ok .lg-st{background:#B6E51E}.lg-r.lo .lg-st{background:#F4D9D4}.lg-r.mid .lg-st{background:#E9EEC9}.lg-r.lo{opacity:.75}
+.lg-map{position:absolute;right:10px;top:10px;font-weight:700;font-size:16px}.lg-a{color:var(--quiet);font-size:16px}.lg-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.lg-btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:700;background:var(--card);font-size:16px}
+.lg-now{font-size:18px;font-weight:700;margin:0 0 10px}.lg-rules{margin:0;display:grid;gap:8px}.lg-rules div{display:grid;grid-template-columns:190px 1fr;gap:10px;border-bottom:1px solid #DEDAD0;padding:8px 0;font-size:18px}.lg-rules dt{font-weight:800}.lg-rules dd{margin:0}.lg-off{font-size:18px;margin:18px 0 6px}.lg-off a{font-weight:700}
+@media(max-width:760px){.lg-list{grid-template-columns:1fr}.lg-rules div{grid-template-columns:1fr;gap:2px}}
 @media(max-width:760px){.lk-grid{grid-template-columns:1fr;gap:16px}.lk-days li{grid-template-columns:1fr auto;gap:2px 10px}.lk-days li>span:nth-child(n+3){grid-column:1/-1;font-size:17px}.lh-list{grid-template-columns:1fr}.lk-hours{grid-template-columns:repeat(4,1fr)}}.lk-sp .lk-sp-big{font-size:1.4em;font-weight:800;margin:4px 0 6px}</style>`;
     /* lake outline from OpenStreetMap (Nominatim, 1 request a second, only for lakes we don't have yet) */
     const OSM_UA = { "User-Agent": "tiedandfriedco-site-build/1.0 (+https://tiedandfriedco.com)", "Accept-Language": "en" };
@@ -794,7 +818,7 @@ ${ARTS.length ? `<section class="st" id="articles"><p class="st-k">Articles</p><
     }
     const GROUPS = [["Mississippi", ["MS"]], ["Alabama and Georgia", ["AL", "GA"]], ["Arkansas", ["AR"]], ["Louisiana and Texas", ["LA", "TX"]], ["Kentucky and Tennessee", ["KY", "TN"]], ["Missouri and Oklahoma", ["MO", "OK"]], ["The Carolinas, Virginia and Florida", ["SC", "VA", "NC", "FL"]]];
     const nm = L => L.short || L.name;
-    const pub = L => ({ slug: L.slug, name: L.name, tz: L.tz, grid: L.grid, obs: L.obs, level: L.level, tva: L.tva || undefined });
+    const pub = L => ({ slug: L.slug, name: L.name, tz: L.tz, grid: L.grid, obs: L.obs, level: L.level, tva: L.tva || undefined, ramps: LOCAL[L.slug] ? (LOCAL[L.slug].ramps || []).filter(r => r.lo != null).map(r => [r.lo, r.hi]) : undefined });
     const js = o => JSON.stringify(o).replace(/</g, "\\u" + "003c");
     const SRC = { cwms: "U.S. Army Corps of Engineers", usgs: "U.S. Geological Survey", nwps: "National Weather Service" };
     const hubURL = `${SITE}/crappie/lake-levels/`;
@@ -828,6 +852,7 @@ ${ARTS.length ? `<section class="st" id="articles"><p class="st-k">Articles</p><
 </div>
 <noscript><p class="lead">Turn on JavaScript to see the live numbers.</p></noscript>
 ${L.species ? `<section class="lk-card lk7-sec lk-sp"><h2>Most common crappie here</h2><p class="lk-sp-big">${esc(L.species.label)}</p><p>${esc(L.species.note)} <a href="${esc(L.species.url)}" target="_blank" rel="noopener">Source: ${esc(L.species.by)}</a></p><p class="small">How to tell them apart: white crappie have 5 or 6 spines on the top fin and dark bars down the side. Black crappie have 7 or 8 spines and scattered speckles.</p></section>` : ""}
+${localTeaser(L)}
 <p class="small">${L.level ? `${L.level.river ? "River" : "Lake"} level from ${L.level.by.startsWith("Alabama Power") ? "Alabama Power through the U.S. Army Corps of Engineers" : "the " + SRC[L.level.src]}. ` : ""}Past wind, temperature and pressure from the nearest airport weather station. Forecast from the National Weather Service. Shoreline from OpenStreetMap. Numbers can lag or have gaps, so use your own eyes on the water.</p>
 ${ASK("on " + esc(L.name))}
 <h2>Reading the conditions</h2><ul class="cd-more"><li><a href="/crappie/crappie-when-the-lake-is-rising/">Rising lake</a></li><li><a href="/crappie/crappie-when-the-lake-is-falling/">Falling lake</a></li><li><a href="/crappie/crappie-after-a-cold-front/">After a cold front</a></li><li><a href="/crappie/crappie-and-barometric-pressure/">Pressure</a></li><li><a href="/crappie/crappie-fishing-in-wind/">Wind</a></li><li><a href="/crappie/crappie-in-muddy-water/">Muddy water</a></li><li><a href="/crappie/crappie-water-temperature-guide/">Water temperature</a></li></ul>
@@ -837,6 +862,21 @@ ${ASK("on " + esc(L.name))}
       write(`crappie/lake-levels/${L.slug}/index.html`, shell({ url, title: `${nm(L)} Level, Wind and Weather | ${BRAND}`,
         desc: `Live ${L.name} level, wind, barometric pressure and 3-day forecast near ${L.town}. Crappie fishing conditions in one spot.`,
         image: `${SITE}/og.png`, ld, body, type: "website" }));
+      if (LOCAL[L.slug]){
+        const lurl = `${SITE}/crappie/lake-levels/${L.slug}/local/`, G = LOCAL[L.slug];
+        const lld = [ORG, { "@type": "WebPage", "@id": lurl, name: `${L.name} boat ramps, bait shops and fishing rules`, url: lurl,
+            about: { "@type": "LakeBodyOfWater", name: L.name, geo: { "@type": "GeoCoordinates", latitude: L.lat, longitude: L.lon } } },
+          crumbsLD([["Home", SITE + "/"], ["Crappie guide", SITE + "/crappie/"], ["Lake levels", hubURL], [L.name, url], ["Ramps, bait and rules", lurl]])];
+        const lbody = `${LK_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › <a href="/crappie/lake-levels/">Lake levels</a> › <a href="/crappie/lake-levels/${L.slug}/">${esc(L.name)}</a> › Ramps, bait and rules</nav>
+<h1>${esc(nm(L))} boat ramps, bait shops and rules</h1>
+<p class="lead">Where to launch, where to get bait and gas, and the fishing rules on ${esc(L.name)} near ${esc(L.town)}.</p>
+${localHTML(L)}
+<div class="btns" style="margin-top:22px"><a class="bigbtn" href="/crappie/lake-levels/${L.slug}/">${esc(nm(L))} level, wind and weather</a><a class="link" href="/jigs/">Shop our jigs</a></div>
+<script>window.LAKE_LOCAL=${js(pub(L))}</script><script src="/crappie/lake-levels/live.js?v=${V}" defer></script>`;
+        write(`crappie/lake-levels/${L.slug}/local/index.html`, shell({ url: lurl, title: `${nm(L)} Boat Ramps, Bait Shops and Rules | ${BRAND}`,
+          desc: `${L.name} boat ramps that work at today's lake level, bait shops and the marina, bank fishing spots and crappie limits near ${L.town}.`,
+          image: `${SITE}/og.png`, ld: lld, body: lbody, type: "website" }));
+      }
     }
     const ld = [ORG, { "@type": "CollectionPage", "@id": hubURL, name: "Crappie lake levels and weather", url: hubURL,
         hasPart: LAKES.map(L => ({ "@type": "WebPage", name: `${L.name} level, wind and weather`, url: `${SITE}/crappie/lake-levels/${L.slug}/` })) },
