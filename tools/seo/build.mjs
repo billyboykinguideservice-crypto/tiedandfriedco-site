@@ -279,6 +279,7 @@ ${(() => { const pg = [...CONDS, ...GUIDE, ...ANSWERS].filter(p => p.jig === x.n
 <style>/* design review Dec 17 2026: spec card looks like the menu board, big order button on phones */
 .jp-hero dl.spec{background:#F4EFE4;border:3px solid #1A1A1A;border-radius:16px;box-shadow:6px 6px 0 #1A1A1A;padding:16px 18px}
 .jp-hero dl.spec dt{font-weight:800}
+.jp-hero dl.spec{margin-bottom:22px}.jp-hero p.small a{white-space:nowrap;display:inline-block}
 .allr{margin:18px 0 0}.allr a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:19px}
 @media(max-width:600px){.jp-hero .btns{flex-direction:column;align-items:stretch}.jp-hero .btns .bigbtn{width:100%;justify-content:center;text-align:center}.jp-hero .btns .link{align-self:flex-start}}</style>
 ${faqHTML}`;
