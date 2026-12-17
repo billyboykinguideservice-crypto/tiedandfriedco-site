@@ -140,5 +140,130 @@
    ],
    "short": "Crappie: 12 inches and up, 10 a person, 25 a boat with 3 or more."
   }
+ },
+ "grenada-lake": {
+  "checked": "December 2026",
+  "ramps_note": "Ramp fee is $5 a day, or $40 for a Corps annual pass. The level is the lowest lake level each ramp works at, from the Corps of Engineers. Call the lake office to be sure.",
+  "ramps_src": "https://www.mvk.usace.army.mil/Missions/Recreation/Grenada-Lake/Grenada-Lake-Recreation/",
+  "ramps": [
+   {
+    "name": "Choctaw",
+    "lo": 191.0,
+    "note": "No launch fee."
+   },
+   {
+    "name": "Grenada Landing",
+    "lo": 191.0
+   },
+   {
+    "name": "South Graysport",
+    "lo": 191.0
+   },
+   {
+    "name": "Torrance Landing",
+    "lo": 191.0,
+    "note": "No launch fee."
+   },
+   {
+    "name": "Wolf Creek",
+    "lo": 191.0,
+    "note": "No launch fee."
+   },
+   {
+    "name": "Young's Landing",
+    "lo": 191.0
+   },
+   {
+    "name": "Hugh White State Park",
+    "lo": 193.0
+   },
+   {
+    "name": "Piney Woods",
+    "lo": 204.0
+   },
+   {
+    "name": "Skuna-Turkey",
+    "lo": 205.0,
+    "note": "No launch fee."
+   },
+   {
+    "name": "Gums Crossing",
+    "lo": 206.0
+   },
+   {
+    "name": "Bryant",
+    "lo": 207.0
+   },
+   {
+    "name": "North Abutment",
+    "lo": 207.0
+   },
+   {
+    "name": "North Graysport",
+    "lo": 207.0
+   },
+   {
+    "name": "Upper Yalobusha",
+    "lo": 211.5,
+    "note": "No launch fee."
+   },
+   {
+    "name": "South Outlet",
+    "tag": "Below the dam",
+    "note": "On the outlet channel below the dam."
+   },
+   {
+    "name": "South Outlet Old River Run",
+    "tag": "Below the dam",
+    "note": "On the old river run below the dam. No launch fee."
+   }
+  ],
+  "stay": [
+   {
+    "name": "Goff Cabins",
+    "what": "10 cabins 5 to 10 minutes from the lake. Tree houses with hot tubs and new geodesic domes, $140 to $220 a night. Short or long stays.",
+    "addr": "130 Deer Ridge Rd, Grenada, MS 38901",
+    "phone": "(662) 230-3545",
+    "web": "https://goffcabinrentals.com/",
+    "pid": "ChIJhwuU5_vLgYgRrjW0RMA8rkE"
+   }
+  ],
+  "bank": [
+   "The outlet channel below the dam is the go-to spot without a boat. Fish a jig or minnow under a cork near the rocks or in the old river run.",
+   "Best when the Corps is letting some water out, but not too much. Call for gate openings."
+  ],
+  "rules": {
+   "by": "Mississippi Department of Wildlife, Fisheries, and Parks",
+   "url": "https://www.mdwfp.com/fishing-boating/lakes/grenada-reservoir",
+   "license": "https://www.mdwfp.com/licenses-permits",
+   "lines": [
+    [
+     "Crappie size",
+     "Keep 12 inches and up. Release anything shorter."
+    ],
+    [
+     "Crappie limit",
+     "10 per angler a day. Boats with 3 or more anglers: 25 a boat."
+    ],
+    [
+     "Poles",
+     "4 poles per angler, 2 hooks or lures per pole."
+    ],
+    [
+     "Cleaning fish",
+     "Only at fish cleaning stations. Not on the water or in ramp parking lots."
+    ],
+    [
+     "Spillway",
+     "10 crappie a day, no size limit, no boat limit. 1 pole on the rip-rap."
+    ]
+   ],
+   "short": "Crappie: 12 inches and up, 10 a person, 25 a boat with 3 or more."
+  },
+  "office": {
+   "name": "Grenada Lake water level and spillway line",
+   "phone": "(662) 226-5911",
+   "note": "Call for the lake level and spillway gate openings."
+  }
  }
 }

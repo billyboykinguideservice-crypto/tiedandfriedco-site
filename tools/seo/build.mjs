@@ -703,19 +703,23 @@ ${ARTS.length ? `<section class="st" id="articles"><p class="st-k">Articles</p><
   const gmap = (q, pid) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) + (pid ? "&query_place_id=" + pid : "");
   const telHref = p => "tel:+1" + p.replace(/\D/g, "");
   const localHTML = (L) => { const G = LOCAL[L.slug]; if (!G) return "";
-    const ramps = (G.ramps || []).map(r => `<li class="lg-r"${r.lo != null ? ` data-lo="${r.lo}" data-hi="${r.hi}"` : ""}><div class="lg-h"><b>${esc(r.name)}</b><span class="lg-st">${r.river ? "River ramp" : r.lower ? "Lower Lake" : `Works ${r.lo}&ndash;${r.hi} ft`}</span></div>${r.note ? `<p>${esc(r.note)}</p>` : ""}<a class="lg-map" data-q="${esc(r.name + " boat ramp, " + L.name + ", " + L.st)}" href="${gmap(r.name + " boat ramp, " + L.name + ", " + L.st)}" target="_blank" rel="noopener">Map</a></li>`).join("");
-    const shops = (G.shops || []).map(x => `<li class="lg-s"><b>${esc(x.name)}</b><p>${esc(x.what)}</p><p class="lg-a">${esc(x.addr)}</p><div class="lg-btns"><a href="${telHref(x.phone)}">Call ${esc(x.phone)}</a><a data-q="${esc(x.name + ", " + x.addr)}" href="${gmap(x.name + ", " + x.addr, x.pid)}" target="_blank" rel="noopener">Directions</a>${x.web ? `<a href="${esc(x.web)}" target="_blank" rel="noopener">Website</a>` : ""}</div></li>`).join("");
+    const ramps = (G.ramps || []).map(r => `<li class="lg-r"${r.lo != null ? ` data-lo="${r.lo}"${r.hi != null ? ` data-hi="${r.hi}"` : ""}` : ""}><div class="lg-h"><b>${esc(r.name)}</b><span class="lg-st">${r.tag ? esc(r.tag) : r.river ? "River ramp" : r.lower ? "Lower Lake" : r.hi == null ? `Works above ${r.lo} ft` : `Works ${r.lo}&ndash;${r.hi} ft`}</span></div>${r.note ? `<p>${esc(r.note)}</p>` : ""}<a class="lg-map" data-q="${esc(r.name + " boat ramp, " + L.name + ", " + L.st)}" href="${gmap(r.name + " boat ramp, " + L.name + ", " + L.st)}" target="_blank" rel="noopener">Map</a></li>`).join("");
+    const card = x => `<li class="lg-s"><b>${esc(x.name)}</b><p>${esc(x.what)}</p><p class="lg-a">${esc(x.addr)}</p><div class="lg-btns"><a href="${telHref(x.phone)}">Call ${esc(x.phone)}</a><a data-q="${esc(x.name + ", " + x.addr)}" href="${gmap(x.name + ", " + x.addr, x.pid)}" target="_blank" rel="noopener">Directions</a>${x.web ? `<a href="${esc(x.web)}" target="_blank" rel="noopener">Website</a>` : ""}</div></li>`;
+    const shops = (G.shops || []).map(card).join(""), stay = (G.stay || []).map(card).join("");
     const R = G.rules;
     return `<div class="lg" id="local"><p class="lk7-sub">Checked ${esc(G.checked)}. Ramp status updates with the live lake level.</p>
-${ramps ? `<h3>Boat ramps</h3><p class="lg-now" id="lg-now" hidden></p><ul class="lg-list">${ramps}</ul><p class="lk-src">${esc(G.ramps_note)} <a href="${esc(G.ramps_src)}" target="_blank" rel="noopener">Corps ramp list</a></p>` : ""}
+${ramps ? `<h3>Boat ramps</h3><p class="lg-now" id="lg-now" hidden></p><ul class="lg-list">${ramps}</ul><p class="lk-src">${esc(G.ramps_note)} ${G.ramps_src ? `<a href="${esc(G.ramps_src)}" target="_blank" rel="noopener">Corps ramp list</a>` : ""}</p>` : ""}
 ${shops ? `<h3>Bait, gas and supplies</h3><ul class="lg-list lg-shops">${shops}</ul>${G.shops_note ? `<p class="lk-src">${esc(G.shops_note)}</p>` : ""}` : ""}
+${stay ? `<h3>Places to stay</h3><ul class="lg-list lg-shops">${stay}</ul>` : ""}
 ${G.bank && G.bank.length ? `<h3>No boat? Fish from the bank</h3><ul class="lk7-why lg-bank">${G.bank.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
 ${R ? `<h3>Rules on ${esc(L.short || L.name)}</h3><dl class="lg-rules">${R.lines.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><p class="lk-src">From the ${esc(R.by)}. Rules change, so check before you go. <a href="${esc(R.url)}" target="_blank" rel="noopener">Official ${esc(L.short || L.name)} rules</a> · <a href="${esc(R.license)}" target="_blank" rel="noopener">Buy a fishing license</a></p>` : ""}
 ${G.office ? `<p class="lg-off"><b>${esc(G.office.name)}</b> <a href="${telHref(G.office.phone)}">${esc(G.office.phone)}</a><br>${esc(G.office.note)}</p>` : ""}
 <p class="lk-src">Run a shop or marina on ${esc(L.name)} and want to be listed? Email <a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a>.</p></div>`; };
+  const localParts = (G, cap) => { const p = [G.ramps && G.ramps.length && "boat ramps", G.shops && G.shops.length && "bait shops", G.stay && G.stay.length && "places to stay", G.rules && "rules"].filter(Boolean);
+    const t = p.length > 1 ? p.slice(0, -1).join(", ") + " and " + p[p.length - 1] : p[0] || "local guide"; return cap ? t.replace(/\b\w/g, c => c.toUpperCase()).replace(/ (And|To) /g, m => m.toLowerCase()) : t; };
   /* short teaser on the lake page; the full list lives on /crappie/lake-levels/<slug>/local/ */
   const localTeaser = (L) => { const G = LOCAL[L.slug]; if (!G) return ""; const R = G.rules, nr = (G.ramps || []).length, ns = (G.shops || []).length;
-    return `<section class="lk-card lk7-sec lg-t"><h2>Know before you go</h2><p class="lg-now" id="lg-now">${nr} boat ramps, ${ns} spots for bait and gas${R ? ", and the lake rules" : ""}.</p>${R && R.short ? `<p>${esc(R.short)}</p>` : ""}<div class="lg-btns"><a href="/crappie/lake-levels/${L.slug}/local/">Ramps, bait shops and rules</a></div></section>`; };
+    return `<section class="lk-card lk7-sec lg-t"><h2>Know before you go</h2><p class="lg-now" id="lg-now">${(q => q.slice(0, -1).join(", ") + (q.length > 1 ? " and " : "") + q[q.length - 1])([nr && nr + " boat ramps", ns && ns + (ns == 1 ? " spot" : " spots") + " for bait and gas", (G.stay || []).length && ((n => n + (n == 1 ? " place" : " places"))((G.stay || []).length)) + " to stay", R && "the lake rules"].filter(Boolean))}.</p>${R && R.short ? `<p>${esc(R.short)}</p>` : ""}<div class="lg-btns"><a href="/crappie/lake-levels/${L.slug}/local/">${(t => t[0].toUpperCase() + t.slice(1))(localParts(G))}</a></div></section>`; };
   if (LAKES.length){
     write("crappie/lake-levels/live.js", fs.readFileSync(path.join(ROOT, "tools/seo/lake-live.js")));
     const V = fs.statSync(path.join(ROOT, "tools/seo/lake-live.js")).size.toString(36);
@@ -826,7 +830,7 @@ ${G.office ? `<p class="lg-off"><b>${esc(G.office.name)}</b> <a href="${telHref(
     }
     const GROUPS = [["Mississippi", ["MS"]], ["Alabama and Georgia", ["AL", "GA"]], ["Arkansas", ["AR"]], ["Louisiana and Texas", ["LA", "TX"]], ["Kentucky and Tennessee", ["KY", "TN"]], ["Missouri and Oklahoma", ["MO", "OK"]], ["The Carolinas, Virginia and Florida", ["SC", "VA", "NC", "FL"]]];
     const nm = L => L.short || L.name;
-    const pub = L => ({ slug: L.slug, name: L.name, tz: L.tz, grid: L.grid, obs: L.obs, level: L.level, tva: L.tva || undefined, ramps: LOCAL[L.slug] ? (LOCAL[L.slug].ramps || []).filter(r => r.lo != null).map(r => [r.lo, r.hi]) : undefined });
+    const pub = L => ({ slug: L.slug, name: L.name, tz: L.tz, grid: L.grid, obs: L.obs, level: L.level, tva: L.tva || undefined, ramps: LOCAL[L.slug] ? (LOCAL[L.slug].ramps || []).filter(r => r.lo != null).map(r => [r.lo, r.hi == null ? 9999 : r.hi]) : undefined });
     const js = o => JSON.stringify(o).replace(/</g, "\\u" + "003c");
     const SRC = { cwms: "U.S. Army Corps of Engineers", usgs: "U.S. Geological Survey", nwps: "National Weather Service" };
     const hubURL = `${SITE}/crappie/lake-levels/`;
@@ -876,12 +880,12 @@ ${ASK("on " + esc(L.name))}
             about: { "@type": "LakeBodyOfWater", name: L.name, geo: { "@type": "GeoCoordinates", latitude: L.lat, longitude: L.lon } } },
           crumbsLD([["Home", SITE + "/"], ["Crappie guide", SITE + "/crappie/"], ["Lake levels", hubURL], [L.name, url], ["Ramps, bait and rules", lurl]])];
         const lbody = `${LK_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › <a href="/crappie/lake-levels/">Lake levels</a> › <a href="/crappie/lake-levels/${L.slug}/">${esc(L.name)}</a> › Ramps, bait and rules</nav>
-<h1>${esc(nm(L))} boat ramps, bait shops and rules</h1>
-<p class="lead">Where to launch, where to get bait and gas, and the fishing rules on ${esc(L.name)} near ${esc(L.town)}.</p>
+<h1>${esc(nm(L))} ${localParts(G)}</h1>
+<p class="lead">${(q => q.slice(0, -1).join(", ") + (q.length > 1 ? ", and " : "") + q[q.length - 1])([G.ramps && G.ramps.length && "Where to launch", G.shops && G.shops.length && "where to get bait and gas", G.stay && G.stay.length && "where to stay", G.rules && "the fishing rules"].filter(Boolean)).replace(/^w/, "W")} on ${esc(L.name)} near ${esc(L.town)}.</p>
 ${localHTML(L)}
 <div class="btns" style="margin-top:22px"><a class="bigbtn" href="/crappie/lake-levels/${L.slug}/">${esc(nm(L))} level, wind and weather</a><a class="link" href="/jigs/">Shop our jigs</a></div>
 <script>window.LAKE_LOCAL=${js(pub(L))}</script><script src="/crappie/lake-levels/live.js?v=${V}" defer></script>`;
-        write(`crappie/lake-levels/${L.slug}/local/index.html`, shell({ url: lurl, title: `${nm(L)} Boat Ramps, Bait Shops and Rules | ${BRAND}`,
+        write(`crappie/lake-levels/${L.slug}/local/index.html`, shell({ url: lurl, title: `${nm(L)} ${localParts(G, true)} | ${BRAND}`,
           desc: `${L.name} boat ramps that work at today's lake level, bait shops and the marina, bank fishing spots and crappie limits near ${L.town}.`,
           image: `${SITE}/og.png`, ld: lld, body: lbody, type: "website" }));
       }
