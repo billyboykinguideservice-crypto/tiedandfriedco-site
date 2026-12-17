@@ -16,6 +16,12 @@
    "ts": "Grenada Lake.Elev.Inst.1Hour.0.DCP-rev",
    "guide": "Grenada Lake.Elev.Inst.1Hour.0.Guide Curve",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "About even, black and white",
+   "note": "The 2024 state survey caught 66 white and 64 black.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2025-03/Grenada%20Reel%20Facts%202025.pdf"
   }
  },
  {
@@ -35,6 +41,12 @@
    "ts": "Sardis Lake.Elev.Inst.1Hour.0.DCP-rev",
    "guide": "Sardis Lake.Elev.Inst.1Hour.0.Guide Curve",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "The 2025 state survey caught 26 white to 2 black.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2026-02/Sardis%20Reel%20Facts%202026.pdf"
   }
  },
  {
@@ -54,6 +66,12 @@
    "ts": "Enid Lake.Elev.Inst.1Hour.0.DCP-rev",
    "guide": "Enid Lake.Elev.Inst.1Hour.0.Guide Curve",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "The state says white crappie have always been more common here.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2026-02/Enid%20Reel%20Facts%202026.pdf"
   }
  },
  {
@@ -73,6 +91,12 @@
    "ts": "Arkabutla Lake.Elev.Inst.1Hour.0.DCP-rev",
    "guide": "Arkabutla Lake.Elev.Inst.1Hour.0.Guide Curve",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "State fish reports point to white crappie as the main fish.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2026-02/Arkabutla%20Reel%20Facts%202026.pdf"
   }
  },
  {
@@ -94,7 +118,13 @@
   },
   "osm": [
    "Ross Barnett Reservoir"
-  ]
+  ],
+  "species": {
+   "label": "Both, and it swings",
+   "note": "White led the 2024 state survey (32 to 24). Black led the year before.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2025-03/Ross%20Barnett%20Reel%20Facts%202025.pdf"
+  }
  },
  {
   "slug": "lake-washington-mississippi",
@@ -127,6 +157,12 @@
    "src": "nwps",
    "lid": "KYDK2",
    "by": "National Weather Service"
+  },
+  "species": {
+   "label": "Mostly black crappie",
+   "note": "Kentucky's survey caught 844 black to 321 white.",
+   "by": "Kentucky Fish and Wildlife",
+   "url": "https://fw.ky.gov/Fish/Documents/2017lakeandtailwatersurveys.pdf"
   }
  },
  {
@@ -144,6 +180,12 @@
    "src": "nwps",
    "lid": "BAHK2",
    "by": "National Weather Service"
+  },
+  "species": {
+   "label": "Mostly black crappie",
+   "note": "Black are more common overall, but more of the keepers are white.",
+   "by": "Kentucky Fish and Wildlife",
+   "url": "https://fw.ky.gov/Fish/Documents/currentfishingforecast.pdf"
   }
  },
  {
@@ -157,7 +199,13 @@
   "tz": "America/Chicago",
   "grid": "MEG/63,124",
   "obs": "KUCY",
-  "level": null
+  "level": null,
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "White crappie make up most of the catch here.",
+   "by": "Tennessee Wildlife Resources Agency",
+   "url": "https://www.tn.gov/twra/fishing/where-to-fish/west-tennessee-r1/reelfoot-lake.html"
+  }
  },
  {
   "slug": "weiss-lake",
@@ -215,6 +263,12 @@
    "id": "USGS-02339400",
    "p": "00062",
    "by": "U.S. Geological Survey"
+  },
+  "species": {
+   "label": "Black crappie",
+   "note": "The state says the crappie here are black crappie.",
+   "by": "Alabama wildlife department",
+   "url": "https://www.outdooralabama.com/reservoirs/west-point-reservoir"
   }
  },
  {
@@ -236,7 +290,13 @@
   "osm": [
    "Truman Lake",
    "Harry S. Truman Reservoir"
-  ]
+  ],
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "White are more common, most of all in the muddier upper lake.",
+   "by": "Missouri Dept. of Conservation",
+   "url": "https://mdc.mo.gov/fishing/fishing-prospects/reports/truman-lake-prospect-report"
+  }
  },
  {
   "slug": "lake-of-the-ozarks",
@@ -253,6 +313,12 @@
    "src": "nwps",
    "lid": "LKSM7",
    "by": "National Weather Service"
+  },
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "White crappie were 70% of the fall 2025 survey.",
+   "by": "Missouri Dept. of Conservation",
+   "url": "https://mdc.mo.gov/fishing/fishing-prospects/reports/lake-ozarks-prospect-report"
   }
  },
  {
@@ -274,7 +340,13 @@
   "osm": [
    "Grand Lake o' the Cherokees",
    "Grand Lake"
-  ]
+  ],
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "Black crappie are caught only now and then here.",
+   "by": "Oklahoma wildlife department",
+   "url": "https://wildlifedepartment.com/sites/default/files/2026-09/Grand%20Lake%20SURVEY%20REPORT%202025.pdf"
+  }
  },
  {
   "slug": "lake-eufaula-oklahoma",
@@ -296,7 +368,13 @@
   "osm": [
    "Eufaula Lake",
    "Lake Eufaula"
-  ]
+  ],
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "About 96% of the crappie in the state survey were white.",
+   "by": "Oklahoma wildlife department",
+   "url": "https://wildlifedepartment.com/sites/default/files/2024-07/Eufaula%20Survey%20Report%202021,%202023%20Final.pdf"
+  }
  },
  {
   "slug": "lake-fork",
@@ -318,7 +396,13 @@
   "osm": [
    "Lake Fork Reservoir",
    "Lake Fork"
-  ]
+  ],
+  "species": {
+   "label": "Both, a little more white",
+   "note": "Recent harvest numbers ran about 126,000 white to 94,000 black.",
+   "by": "Texas Parks and Wildlife",
+   "url": "https://tpwd.texas.gov/publications/pwdpubs/media/lake_survey/pwd_rp_t3200_1293_2021.pdf"
+  }
  },
  {
   "slug": "sam-rayburn-reservoir",
@@ -336,6 +420,12 @@
    "id": "USGS-08039300",
    "p": "62614",
    "by": "U.S. Geological Survey"
+  },
+  "species": {
+   "label": "About even, black and white",
+   "note": "The latest state nets caught 14 of each.",
+   "by": "Texas Parks and Wildlife",
+   "url": "https://tpwd.texas.gov/publications/pwdpubs/lake_survey/pwd_rp_t3200_1371/"
   }
  },
  {
@@ -376,7 +466,13 @@
   "osm": [
    "Lake D'Arbonne",
    "Lake DArbonne"
-  ]
+  ],
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "The 2025 state sample had more white crappie at most sizes.",
+   "by": "Louisiana wildlife department",
+   "url": "https://www.wlf.louisiana.gov/assets/Resources/Publications/Freshwater_Inland_Fish/Inland-Waterbody-Management-Plans/DArbonne-Lake-MP-B-2026.pdf"
+  }
  },
  {
   "slug": "santee-cooper-lake-marion",
@@ -422,7 +518,13 @@
    "John H. Kerr Reservoir",
    "Kerr Lake",
    "Buggs Island Lake"
-  ]
+  ],
+  "species": {
+   "label": "Mostly black crappie",
+   "note": "Both live here, but most are black crappie.",
+   "by": "Virginia wildlife department",
+   "url": "https://dwr.virginia.gov/wp-content/uploads/media/Buggs-Island-Lake-Kerr-Reservoir-Popular-Report-2025.pdf"
+  }
  },
  {
   "slug": "lake-okeechobee",
@@ -440,6 +542,12 @@
    "office": "SAJ",
    "ts": "Okeechobee-8Station.Elev.Ave.~1Hour.1Hour.DCP-Computed",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Black crappie",
+   "note": "Florida doesn't have white crappie. Locals call them specks.",
+   "by": "Florida Fish and Wildlife",
+   "url": "https://myfwc.com/fishing/freshwater/sites-forecasts/crappie/"
   }
  },
  {
@@ -458,6 +566,12 @@
    "office": "SAM",
    "ts": "Stennis.Elev.Inst.15Minutes.0.Raw-CCP",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "The 2025 state survey caught 32 white to 4 black.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2026-05/Columbus%20Lake%20Reel%20Facts%202026.pdf"
   }
  },
  {
@@ -476,6 +590,12 @@
    "office": "SAM",
    "ts": "Aberdeen.Elev.Inst.15Minutes.0.Raw-CCP",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "The 2023 state survey caught 34 white to 2 black.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2025-03/Aberdeen%20Reel%20Facts%202025.pdf"
   }
  },
  {
@@ -512,6 +632,12 @@
    "office": "SAM",
    "ts": "Okatibbee.Elev.Inst.15Minutes.0.Raw-LRIT",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "The 2025 state survey caught 25 white to 3 black.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2026-03/Okatibbee%20Reel%20Facts%202026.pdf"
   }
  },
  {
@@ -570,7 +696,13 @@
   "osm": [
    "Tunica Cutoff",
    "Tunica Lake"
-  ]
+  ],
+  "species": {
+   "label": "Mostly black crappie",
+   "note": "The 2024 state survey caught 58 black to 14 white.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2025-03/Tunica%20Cutoff%20Reel%20Facts%202025.pdf"
+  }
  },
  {
   "slug": "eagle-lake-mississippi",
@@ -584,7 +716,13 @@
   "tz": "America/Chicago",
   "grid": "JAN/46,71",
   "obs": "KTVR",
-  "level": null
+  "level": null,
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "The latest state survey caught 81 white to 27 black.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2026-03/Eagle%20Lake%20Reel%20Facts%202026.pdf"
+  }
  },
  {
   "slug": "wolf-lake-mississippi",
@@ -598,7 +736,13 @@
   "tz": "America/Chicago",
   "grid": "JAN/64,91",
   "obs": "KGWO",
-  "level": null
+  "level": null,
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "The fall 2025 state survey caught 96 white to 3 black.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2026-03/Wolf%20Lake%20Reel%20Facts%202026_revised.pdf"
+  }
  },
  {
   "slug": "moon-lake",
@@ -611,7 +755,13 @@
   "tz": "America/Chicago",
   "grid": "MEG/27,35",
   "obs": "KCKM",
-  "level": null
+  "level": null,
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "The 2025 state survey caught 38 white and no black.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2026-02/Moon%20Lake%20Reel%20Facts%202026.pdf"
+  }
  },
  {
   "slug": "pickwick-lake",
@@ -625,7 +775,13 @@
   "grid": "HUN/6,49",
   "obs": "K15M",
   "level": null,
-  "tva": true
+  "tva": true,
+  "species": {
+   "label": "Mostly black crappie",
+   "note": "Both live here, but the 2023 state survey caught all black.",
+   "by": "Mississippi wildlife survey",
+   "url": "https://www.mdwfp.com/sites/default/files/2025-03/Pickwick%20Lake%20Reel%20Facts%202025.pdf"
+  }
  },
  {
   "slug": "logan-martin-lake",
@@ -840,6 +996,12 @@
    "office": "MVK",
    "ts": "Degray Lake.Elev.Inst.1Hour.0.DCP-rev",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Mostly black crappie",
+   "note": "95% of the crappie in the 2023 state survey were black.",
+   "by": "Arkansas Game and Fish",
+   "url": "https://www.agfc.com/education/fisheries-scientific-reports-and-management-plans/"
   }
  },
  {
@@ -943,6 +1105,12 @@
    "id": "USGS-07344480",
    "p": "00065",
    "by": "U.S. Geological Survey"
+  },
+  "species": {
+   "label": "Both, a little more black",
+   "note": "The state found about 58% black and 42% white.",
+   "by": "Louisiana wildlife department",
+   "url": "https://www.wlf.louisiana.gov/assets/Resources/Publications/Freshwater_Inland_Fish/Inland-Waterbody-Management-Plans/Cross-Lake-MP-B-2020.pdf"
   }
  },
  {
@@ -960,7 +1128,13 @@
   "osm": [
    "Caney Creek Lake",
    "Caney Lake"
-  ]
+  ],
+  "species": {
+   "label": "Black crappie",
+   "note": "The state says black crappie are the only crappie here.",
+   "by": "Louisiana wildlife department",
+   "url": "https://www.wlf.louisiana.gov/assets/Resources/Publications/Freshwater_Inland_Fish/Inland-Waterbody-Management-Plans/Caney-Creek-Reservoir-MP-B-2023.pdf"
+  }
  },
  {
   "slug": "lake-bruin",
