@@ -18,8 +18,8 @@
    "by": "U.S. Army Corps of Engineers"
   },
   "species": {
-   "label": "About even, black and white",
-   "note": "The 2024 state survey caught 66 white and 64 black.",
+   "label": "Known for white crappie",
+   "note": "One of the best big white crappie lakes in the country. You'll catch some black crappie too: the 2024 state survey netted 66 white and 64 black.",
    "by": "Mississippi wildlife survey",
    "url": "https://www.mdwfp.com/sites/default/files/2025-03/Grenada%20Reel%20Facts%202025.pdf"
   }
@@ -202,8 +202,8 @@
   "level": null,
   "species": {
    "label": "Mostly white crappie",
-   "note": "White crappie make up most of the catch here.",
-   "by": "Tennessee Wildlife Resources Agency",
+   "note": "White crappie are the most kept fish on the lake. Black crappie bite less often.",
+   "by": "Tennessee wildlife agency",
    "url": "https://www.tn.gov/twra/fishing/where-to-fish/west-tennessee-r1/reelfoot-lake.html"
   }
  },
@@ -520,10 +520,10 @@
    "Buggs Island Lake"
   ],
   "species": {
-   "label": "Mostly black crappie",
-   "note": "Both live here, but most are black crappie.",
-   "by": "Virginia wildlife department",
-   "url": "https://dwr.virginia.gov/wp-content/uploads/media/Buggs-Island-Lake-Kerr-Reservoir-Popular-Report-2025.pdf"
+   "label": "Both, about even",
+   "note": "Local guides say white crappie have moved in, and it's close to half and half now.",
+   "by": "Kerr Lake anglers group",
+   "url": "https://www.facebook.com/groups/605635253497755/posts/2169787807082484/"
   }
  },
  {
@@ -614,6 +614,12 @@
    "office": "SAM",
    "ts": "Whitten.Elev.Inst.15Minutes.0.Raw-LRIT",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "Anglers figure it runs about 70% white and 30% black.",
+   "by": "Mississippi Sportsman",
+   "url": "https://mississippisportsman.com/content/lost-in-transition-best-tactics-to-catch-bay-springs-crappie/"
   }
  },
  {
@@ -656,6 +662,12 @@
    "lid": "GEEM6",
    "by": "National Weather Service",
    "river": "Mississippi River near Greenville"
+  },
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "Most of the catch is white. A lot of the bigger fish are black crappie, which locals call specks.",
+   "by": "Mississippi Sportsman",
+   "url": "https://mississippisportsman.com/content/hedge-your-bets/"
   }
  },
  {
@@ -698,10 +710,10 @@
    "Tunica Lake"
   ],
   "species": {
-   "label": "Mostly black crappie",
-   "note": "The 2024 state survey caught 58 black to 14 white.",
+   "label": "Both, more black",
+   "note": "Guides catch a mix of both. The 2024 state survey caught 58 black to 14 white.",
    "by": "Mississippi wildlife survey",
-   "url": "https://www.mdwfp.com/sites/default/files/2025-03/Tunica%20Cutoff%20Reel%20Facts%202025.pdf"
+   "url": "https://www.mdwfp.com/sites/default/files/2026-02/Tunica%20Cutoff%20Reel%20Facts%202026.pdf"
   }
  },
  {
@@ -777,8 +789,8 @@
   "level": null,
   "tva": true,
   "species": {
-   "label": "Mostly black crappie",
-   "note": "Both live here, but the 2023 state survey caught all black.",
+   "label": "Both, black and white",
+   "note": "Guides catch both here. The 2023 state survey nets caught only black.",
    "by": "Mississippi wildlife survey",
    "url": "https://www.mdwfp.com/sites/default/files/2025-03/Pickwick%20Lake%20Reel%20Facts%202025.pdf"
   }
@@ -823,7 +835,13 @@
   "osm": [
    "Neely Henry Lake",
    "H. Neely Henry Lake"
-  ]
+  ],
+  "species": {
+   "label": "Both, black and white",
+   "note": "Both get big here. The black crappie usually move up to spawn first.",
+   "by": "Outdoor Alabama",
+   "url": "https://www.outdooralabama.com/articles/pitts-hooked-winter-crappie-fishing-coosa-reservoirs"
+  }
  },
  {
   "slug": "lake-martin",
@@ -841,6 +859,12 @@
    "office": "SAM",
    "ts": "Martin.Elev.Inst.1Hour.0.Raw-APCO",
    "by": "Alabama Power, through the U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Mostly black crappie",
+   "note": "Mostly black crappie, with a few whites mixed in.",
+   "by": "Alabama Outdoor News",
+   "url": "https://aonmag.com/fishing/lake-martin-crappie-like-taking-candy-from-a-baby/"
   }
  },
  {
@@ -906,7 +930,13 @@
    "William Dannelly Reservoir",
    "Dannelly Reservoir",
    "Millers Ferry Lake"
-  ]
+  ],
+  "species": {
+   "label": "Both, black and white",
+   "note": "Anglers catch a mix of black and white crappie off the same spots.",
+   "by": "Alabama Outdoor News",
+   "url": "https://aonmag.com/fishing/millers-ferry-crappie-keep-on-biting/"
+  }
  },
  {
   "slug": "bankhead-lake",
@@ -928,7 +958,13 @@
   "osm": [
    "Bankhead Lake",
    "John Hollis Bankhead Lake"
-  ]
+  ],
+  "species": {
+   "label": "Both, black and white",
+   "note": "Fewer crappie than some lakes, but they run big. Anglers catch both.",
+   "by": "Outdoor Alabama",
+   "url": "https://www.outdooralabama.com/reservoirs/bankhead-reservoir"
+  }
  },
  {
   "slug": "lake-guntersville",
@@ -960,7 +996,13 @@
   "grid": "HUN/49,37",
   "obs": "KDCU",
   "level": null,
-  "tva": true
+  "tva": true,
+  "species": {
+   "label": "Both, black and white",
+   "note": "Local anglers catch good black and white crappie here.",
+   "by": "Alabama Outdoor News",
+   "url": "https://aonmag.com/fishing/wheeler-lake-crappie-march/"
+  }
  },
  {
   "slug": "lake-ouachita",
@@ -1020,6 +1062,12 @@
    "office": "SWL",
    "ts": "Millwood_Dam-Headwater.Elev.Inst.1Hour.0.Decodes-rev",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "Muddy Red River water. White crappie are what anglers log most here.",
+   "by": "Fishbrain catch logs",
+   "url": "https://fishbrain.com/fishing-waters/dds1VDvb/millwood-lake"
   }
  },
  {
@@ -1038,6 +1086,12 @@
    "office": "SWL",
    "ts": "GreersFerry_Dam-Headwater.Elev.Inst.1Hour.0.Decodes-rev",
    "by": "U.S. Army Corps of Engineers"
+  },
+  "species": {
+   "label": "Mostly black crappie",
+   "note": "Clear water, mostly black crappie. An Arkansas fall sample was 83% black and 17% white.",
+   "by": "Greers Ferry anglers group",
+   "url": "https://www.facebook.com/groups/890637115414429/posts/1859746685170129/"
   }
  },
  {
@@ -1051,7 +1105,13 @@
   "tz": "America/Chicago",
   "grid": "JAN/34,107",
   "obs": "KGLH",
-  "level": null
+  "level": null,
+  "species": {
+   "label": "Mostly white crappie",
+   "note": "White crappie are what anglers log most here.",
+   "by": "Fishbrain catch logs",
+   "url": "https://fishbrain.com/fishing-waters/gzvGWj4V/lake-chicot"
+  }
  },
  {
   "slug": "lake-bistineau",
@@ -1069,6 +1129,12 @@
    "id": "USGS-07349250",
    "p": "62614",
    "by": "U.S. Geological Survey"
+  },
+  "species": {
+   "label": "Mostly black crappie",
+   "note": "Louisiana found about 90% black and 10% white. Locals call them white perch.",
+   "by": "Louisiana wildlife plan",
+   "url": "https://www.wlf.louisiana.gov/assets/Resources/Publications/Freshwater_Inland_Fish/Inland-Waterbody-Management-Plans/Lake-Bistineau-MP-B-2023.pdf"
   }
  },
  {
@@ -1087,6 +1153,12 @@
    "id": "USGS-07364840",
    "p": "62614",
    "by": "U.S. Geological Survey"
+  },
+  "species": {
+   "label": "Mostly black crappie",
+   "note": "Mostly black crappie, with only a few whites in the state's nets.",
+   "by": "Louisiana wildlife plan",
+   "url": "https://www.wlf.louisiana.gov/assets/Resources/Publications/Freshwater_Inland_Fish/Inland-Waterbody-Management-Plans/Lake-Claiborne--MP-B-2026.pdf"
   }
  },
  {
@@ -1147,6 +1219,12 @@
   "tz": "America/Chicago",
   "grid": "JAN/38,46",
   "obs": "KHEZ",
-  "level": null
+  "level": null,
+  "species": {
+   "label": "Both, black and white",
+   "note": "Both live here and both bite. Locals call them white perch.",
+   "by": "Louisiana wildlife plan",
+   "url": "https://www.wlf.louisiana.gov/assets/Resources/Publications/Freshwater_Inland_Fish/Inland-Waterbody-Management-Plans/Lake-Bruin-MP-B-2026.pdf"
+  }
  }
 ]
