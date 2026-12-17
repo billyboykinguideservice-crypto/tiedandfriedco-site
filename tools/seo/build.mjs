@@ -274,7 +274,13 @@ ${BEST_FOR[x.name] ? `<p class="small"><b>Best for:</b> ${esc(BEST_FOR[x.name])}
 <p class="small">Not sure which color? <a href="/crappie/#colors">Here's how we pick</a>.</p>
 ${(() => { const pg = [...CONDS, ...GUIDE, ...ANSWERS].filter(p => p.jig === x.name); return pg.length ? `<h2>Where ${esc(x.name)} shines</h2><ul class="shine">${pg.map(p => `<li><a href="/crappie/${p.slug}/">${esc(p.title)}</a></li>`).join("")}</ul><style>.shine{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.shine a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)}</style>` : `<p class="small"><a href="/crappie/">Crappie fishing guide</a>: rigs, weather and what to throw.</p>`; })()}
 <h2>More of our recipes</h2>
-<ul class="grid">${others.map(card).join("")}</ul>
+<ul class="grid">${others.slice(0, 6).map(card).join("")}</ul>
+<p class="allr"><a class="link" href="/jigs/">See all ${recipes.length} recipes</a></p>
+<style>/* design review Dec 17 2026: spec card looks like the menu board, big order button on phones */
+.jp-hero dl.spec{background:#F4EFE4;border:3px solid #1A1A1A;border-radius:16px;box-shadow:6px 6px 0 #1A1A1A;padding:16px 18px}
+.jp-hero dl.spec dt{font-weight:800}
+.allr{margin:18px 0 0}.allr a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;font-size:19px}
+@media(max-width:600px){.jp-hero .btns{flex-direction:column;align-items:stretch}.jp-hero .btns .bigbtn{width:100%;justify-content:center;text-align:center}.jp-hero .btns .link{align-self:flex-start}}</style>
 ${faqHTML}`;
   write(`jigs/${x.slug}/index.html`, shell({ url, title, desc, image: img, ld, body, type: "product" }));
 }

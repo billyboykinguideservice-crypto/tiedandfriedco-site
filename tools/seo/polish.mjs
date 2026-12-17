@@ -15,6 +15,11 @@ ul.cd-more:not(.jump) li{margin:0}
 ul.cd-more:not(.jump) a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:8px 2px;border:0;border-bottom:1px solid var(--line,#DEDAD0);border-radius:0;background:none;box-shadow:none;font-size:18px;font-weight:600;color:var(--ink,#1A1A1A);text-decoration:none}
 ul.cd-more:not(.jump) a::after{content:"";flex:none;width:9px;height:9px;border-top:3px solid #9CC70F;border-right:3px solid #9CC70F;transform:rotate(45deg);margin-right:4px}
 ul.cd-more:not(.jump) a:hover{color:#34505F}
+details.cd-fold>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:48px;font-weight:700;font-size:18px;color:#1A1A1A}
+details.cd-fold>summary::-webkit-details-marker{display:none}
+details.cd-fold>summary::after{content:"+";font-size:22px;line-height:1}
+details.cd-fold[open]>summary{display:none}
+details.cd-fold>ul.cd-more{margin-top:0}
 /* one card style: thin line boxes for info, the hard shadow stays only on buttons and the jig card */
 .qa-short,.gear,.cd-data{box-shadow:none!important;border:1.5px solid var(--ink,#1A1A1A)!important;border-radius:14px!important;background:#F4EFE4!important}
 /* crappie guide hub: full blurbs (no "..."), simple rows on phones */
@@ -48,5 +53,11 @@ export function polish(html){
   h = h.replace(/<ul class="cd-more">(\s*<li><a href="#lh-g)/, '<ul class="cd-more jump">$1');
   // shorter loading text on the lake hub rows
   h = h.replace(/Checking the level\.\.\./g, 'Level…').replace(/Checking the wind\.\.\./g, 'Wind…');
+  // long related-link lists: first 5 show, the rest open with "See all" (links stay in the page for Google). Design review Dec 17 2026.
+  h = h.replace(/<ul class="cd-more">([\s\S]*?)<\/ul>/g, (all, inner) => {
+    const li = inner.match(/<li>[\s\S]*?<\/li>/g) || [];
+    if (li.length <= 6) return all;
+    return '<ul class="cd-more">' + li.slice(0, 5).join('') + '</ul><details class="cd-fold"><summary>See ' + (li.length - 5) + ' more</summary><ul class="cd-more">' + li.slice(5).join('') + '</ul></details>';
+  });
   return h;
 }
