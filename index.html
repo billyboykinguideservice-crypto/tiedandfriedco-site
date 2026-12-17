@@ -1903,6 +1903,29 @@ function cartLog(){ try {
   var ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e){}
   fetch(API, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "cartAdd", sid: CLSID, items: items, cartJigs: totalJigs(), via: state.view, ref: ref, dev: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "phone" : "computer", me: me }) }).catch(function(){});
 } catch (e){} }
+/* most-clicked recipe order (Dec 16 2026): recipe taps go to the 'Recipe Clicks' tab; the backend ranks recipes by clicks + cart adds
+   (?a=popular, refreshed every 15 min) and the home board + recipes page show them in that order. Ties keep our usual order. */
+var POP = ls("pop") || null;
+function rankOrder(){ var a = PRESETS.map(function(p, i){ return i; }); if (!POP) return a;
+  return a.sort(function(x, y){ return ((POP[PRESETS[y].name] || 0) - (POP[PRESETS[x].name] || 0)) || (x - y); }); }
+function loadPopular(){ try { var before = rankOrder().join();
+  fetch(API + "?a=popular").then(function(r){ return r.json(); }).then(function(j){ if (!j || !j.scores) return; POP = j.scores; ls("pop", POP);
+    if (rankOrder().join() === before) return;
+    if (state.view === "home") renderHome(); else if (state.view === "recipes"){ state.rOrder = rankOrder(); renderRecipes(); } }).catch(function(){});
+} catch (e){} }
+function logRecipeClick(name){ try {
+  if (!CLSID){ try { CLSID = sessionStorage.getItem("tf_sid"); if (!CLSID){ CLSID = Math.random().toString(36).slice(2, 8); sessionStorage.setItem("tf_sid", CLSID); } } catch (e){ CLSID = "?"; } }
+  var me = false; try { me = !!localStorage.getItem("tf_me"); } catch (e){}
+  fetch(API, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "recipeClick", sid: CLSID, name: name, via: state.view, dev: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "phone" : "computer", me: me }) }).catch(function(){});
+} catch (e){} }
+document.addEventListener("click", function(e){ try {
+  var el = e.target && e.target.closest && e.target.closest('a[href^="/jigs/"], [data-act^="quick:"], [data-act^="start:"]'); if (!el) return;
+  var nm = "", act = el.getAttribute("data-act");
+  if (act){ var p = PRESETS[+act.split(":")[1]]; nm = p ? p.name : ""; }
+  else { var sl = (el.getAttribute("href") || "").split("/")[2] || ""; PRESETS.forEach(function(p){ if (fryslug(p.name) === sl) nm = p.name; }); }
+  if (nm) logRecipeClick(nm);
+} catch (err){} }, true);
+loadPopular();
 /* undo: every change to the jig this visit is kept so people can step back while experimenting */
 function remember(){ state.mineMsg = ""; var last = state.hist[state.hist.length - 1], cur = JSON.stringify({ r: state.recipe, t: state.twoTone }); if (last !== cur){ state.hist.push(cur); if (state.hist.length > 80) state.hist.shift(); } state.fut = []; }
 function totalJigs(){ return state.cart.reduce(function(n, i){ return n + i.qty; }, 0); }
@@ -2395,7 +2418,7 @@ function renderHome(){
     '<section class="menu" id="menu"><div class="wrap"><div class="kick">Today\'s menu</div><h2 class="h2">House recipes</h2>' +
       '<p class="lede">' + PRESETS.length + ' jigs we fish ourselves, named after the food we eat. Every one comes in any size.</p>' +
       '<div class="board"><div class="board-head"><h3>Jigs, by the piece</h3><small>' + money(tiers[0].cents) + ' each · less by the dozen</small></div><div class="items">' +
-      PRESETS.map(function(ps, i){
+      rankOrder().map(function(i){ var ps = PRESETS[i];
         var sl = fryslug(ps.name), ok = recipeOK(recipeWith(i));
         return '<a class="item" href="/jigs/' + sl + '/">' + jigIMG(ps.r) + '<div><div class="row"><h4>' + esc(ps.name) +
           (FAVS[sl] ? ' <span class="tag">' + FAVS[sl] + '</span>' : '') + (ok ? '' : ' <span class="tag">Sold out</span>') +
@@ -2440,7 +2463,7 @@ function renderRecipes(){
   el.innerHTML =
     '<section class="hm sec rpage"><h1 class="h2 xl">Our favorite recipes</h1>' +
       '<p class="sub big">Pick a size and how many, then tap <b>Add to cart</b>. ' + (SHOP.minOrder > SHOP.minPerDesign ? 'At least ' + SHOP.minPerDesign + ' of a recipe; orders start at ' + SHOP.minOrder + ' jigs, so mix and match.' : 'Orders start at ' + SHOP.minPerDesign + ' jigs of a recipe. Mix and match all you want.') + '</p>' +
-      '<div class="rgrid2">' + (state.rOrder || shuffled(PRESETS.length)).map(function(i){ var ps = PRESETS[i]; return ps && recipeOK(recipeWith(i)) ? homeRecipeCard(ps, i) : ""; }).join("") + '</div>' +
+      '<div class="rgrid2">' + (state.rOrder || rankOrder()).map(function(i){ var ps = PRESETS[i]; return ps && recipeOK(recipeWith(i)) ? homeRecipeCard(ps, i) : ""; }).join("") + '</div>' +
       '<div class="rown"><p class="big">Rather pick every color yourself?</p><a class="bigbtn xl alt" href="#build">Build your own jig</a></div>' +
     '</section>';
 }
@@ -2684,8 +2707,7 @@ function setView(v, fromHash){
   [].forEach.call(document.querySelectorAll("[data-nav]"), function(a){ if (a.getAttribute("data-nav") === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.title = { home: "tied & fried co. | Custom crappie jigs, hand-tied to your recipe", recipes: "Our recipes | tied & fried co.", box: "Bring home a mess | tied & fried co.", build: "Build your jig | tied & fried co.", checkout: "Your order | tied & fried co.", status: "Order status | tied & fried co.", account: "Your account | tied & fried co.", shipping: "Shipping & returns | tied & fried co.", privacy: "Privacy | tied & fried co.", terms: "Terms | tied & fried co." }[v] || document.title;
   if (v === "home"){ state.homePick = randomRecipeIndex(); renderHome(); }
-  if (v === "recipes"){ state.rOrder = shuffled(PRESETS.length);   // the recipe shown on the home page leads the list (owner, Dec 4 2026)
-    if (state.homePick != null && PRESETS[state.homePick]) state.rOrder = [state.homePick].concat(state.rOrder.filter(function(i){ return i !== state.homePick; }));
+  if (v === "recipes"){ state.rOrder = rankOrder();   // most-clicked recipes first, keeps updating on its own (owner, Dec 16 2026)
     renderRecipes(); }
   if (v === "status") renderStatus();
   if (v === "account"){ acct.err = acct.err || ""; renderAccount(); if (acct.session && !acct.data) acctLoad(); }
