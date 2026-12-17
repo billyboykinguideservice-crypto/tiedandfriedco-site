@@ -616,16 +616,23 @@ ${rel.length ? `<h2>Read next</h2><ul class="cd-more">${rel.map(r => `<li><a hre
     ...ANSWERS.map(x => [`/crappie/${x.slug}/`, { short: esc(x.short || ""), who: [] }])]);
   const HUB_PHOTO = { src: "/img/home/hero-dennis.jpg", w: 2160, h: 1660, alt: "Dennis holding a big crappie on the boat", cap: "Dennis with a good one" };
   // hub as steps (Billy Dec 16 2026: "make them steps... leads people logically through building their strategy"; no red 01/02 numbers)
-  const BY = Object.fromEntries(all.map(x => [x.slug, x]));
+  // Billy Dec 17 2026: our real features up front (lake levels, color picker, rig guides); the Q&A answer pages are articles in their own section, not mixed into the steps
+  const BY = Object.fromEntries([...CONDS, ...GUIDE].map(x => [x.slug, x]));
   const used = new Set();
   const pick = slugs => slugs.map(x => BY[x]).filter(Boolean).filter(x => (used.add(x.slug), true));
   const row = (href, t, d) => `<li><a href="${href}"><b>${esc(t)}</b>${d ? `<span>${esc(d)}</span>` : ""}</a></li>`;
   // first few links show; the rest fold under "See all" so the page stays short (links stay in the HTML for search)
   const list = (arr, extra = [], show = 4) => { const rows = [...extra.map(e => row(...e)), ...arr.map(x => row(`/crappie/${x.slug}/`, x.title, x.short || ""))];
     return `<ul class="st-l">${rows.slice(0, show).join("")}</ul>` + (rows.length > show ? `<details class="st-more"><summary>See all ${rows.length}</summary><ul class="st-l">${rows.slice(show).join("")}</ul></details>` : ""); };
+  const NLAKES = fs.existsSync(path.join(ROOT, "tools/seo/lakes.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/lakes.json"), "utf8")).length : 0;
   const ST_CSS = `<style>
 .st-jump{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 4px}.st-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;text-decoration:none}
-.st-new{background:#F3F7E6;border:1.5px solid var(--ink);border-radius:12px;padding:12px 16px;margin:16px 0 0;font-size:18px}
+.st-tools{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:1fr;gap:14px}
+.st-tools a{display:block;height:100%;box-sizing:border-box;background:var(--card,#FFFBF0);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 44px 16px 18px;color:var(--ink);text-decoration:none;position:relative}
+.st-tools a:after{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;border-right:3px solid var(--ink);border-top:3px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
+.st-tools .tg{display:inline-block;background:#B6E51E;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.st-tools b{display:block;font-size:22px;line-height:1.2}.st-tools span{display:block;font-size:17px;line-height:1.35;color:var(--quiet);margin-top:4px}
+@media(min-width:760px){.st-tools{grid-template-columns:repeat(3,1fr)}}
 .st{margin:46px 0 0;padding-top:4px;border-top:2px solid var(--ink)}.st-k{margin:14px 0 2px;font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--quiet)}
 .st h2{margin:0 0 6px}.st>p{margin:0 0 12px;font-size:18px}
 .st-l{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;border-top:1px solid #DEDAD0}.st-l li{border-bottom:1px solid #DEDAD0}
@@ -634,29 +641,43 @@ ${rel.length ? `<h2>Read next</h2><ul class="cd-more">${rel.map(r => `<li><a hre
 .st-l b{font-size:18px;line-height:1.25}.st-l span{display:none;color:var(--quiet);font-size:16px;line-height:1.35;margin-top:2px}
 @media(min-width:760px){.st-l{grid-template-columns:1fr 1fr;column-gap:28px}.st-l span{display:block}}
 .st-more>summary{display:flex;align-items:center;min-height:52px;font-weight:700;font-size:17px;color:var(--ink);cursor:pointer;list-style:none}.st-more>summary::-webkit-details-marker{display:none}.st-more>summary:after{content:"+";margin-left:8px;font-size:22px;line-height:1}.st-more[open]>summary:after{content:"\\2212"}.st-more[open]>summary{display:none}.st-more>.st-l{border-top:0}.st-h3{margin:22px 0 6px;font-size:22px}.st .cg-sec{margin:6px 0 18px}
+.st-feat{display:block;background:var(--ink);color:#fff;border-radius:16px;padding:16px 46px 16px 18px;margin:0 0 14px;text-decoration:none;position:relative}
+.st-feat:after{content:"";position:absolute;right:20px;top:50%;width:12px;height:12px;border-right:3px solid #B6E51E;border-top:3px solid #B6E51E;transform:translateY(-50%) rotate(45deg)}
+.st-feat b{display:block;font-size:21px;color:#B6E51E}.st-feat span{display:block;font-size:17px;margin-top:3px;color:#fff}
+.ar-l{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr;gap:14px}
+.ar-l a{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:12px;color:var(--ink);text-decoration:none;height:100%;box-sizing:border-box}
+.ar-l img{width:96px;height:96px;object-fit:cover;background:#F4F1E8;border-radius:10px}
+.ar-l b{display:block;font-size:19px;line-height:1.25}.ar-l p{margin:6px 0 0;font-size:16px;line-height:1.4;color:var(--ink)}.ar-l small{display:block;margin-top:8px;font-size:15px;color:var(--quiet)}
+@media(min-width:760px){.ar-l{grid-template-columns:1fr 1fr}}.st-more>.ar-l{margin-top:14px}
 </style>`;
   const S1 = pick(["crappie-when-the-lake-is-rising", "crappie-when-the-lake-is-falling", "crappie-fishing-in-wind", "crappie-and-barometric-pressure", "crappie-after-a-cold-front"]);
-  const S2 = pick(["winter-crappie", "spring-crappie", "when-do-crappie-spawn", "summer-crappie", "fall-crappie", "crappie-water-temperature-guide", "crappie-in-muddy-water", "crappie-in-clear-water", "crappie-sunny-vs-cloudy-days", "crappie-early-late-and-at-night", "do-crappie-bite-at-night"]);
-  const S3 = pick(["how-deep-to-fish-for-crappie", "finding-crappie-without-livescope", "how-to-catch-big-crappie", "crappie-fishing-from-the-bank"]);
-  const S4 = pick(HUB_RIGS.map(x => x.slug));
-  const S5 = pick(["what-size-jig-for-crappie", "crappie-minnows-vs-jigs", "how-to-hook-a-minnow-for-crappie", "best-line-for-crappie", "best-rod-and-reel-for-crappie"]);
-  const S6 = pick(["how-to-clean-crappie"]);
-  const BEG = BY["how-to-catch-crappie-for-beginners"]; if (BEG) used.add(BEG.slug);
-  const MORE = all.filter(x => !used.has(x.slug));   // new pages land here until they get a step
+  const S2 = pick(["winter-crappie", "spring-crappie", "summer-crappie", "fall-crappie", "crappie-water-temperature-guide", "crappie-in-muddy-water", "crappie-in-clear-water", "crappie-sunny-vs-cloudy-days", "crappie-early-late-and-at-night"]);
+  const S3 = pick([...HUB_RIGS.map(x => x.slug), "finding-crappie-without-livescope", "crappie-fishing-from-the-bank"]);
+  const S4 = pick(["what-size-jig-for-crappie", "crappie-minnows-vs-jigs", "best-line-for-crappie"]);
+  const MORE = [...CONDS, ...GUIDE].filter(x => !used.has(x.slug));   // new guide pages land here until they get a step
+  // articles: Billy's answers, newest first, beginners on top
+  const ARTS = [...ANSWERS].sort((x, y) => (x.slug === "how-to-catch-crappie-for-beginners" ? -1 : y.slug === "how-to-catch-crappie-for-beginners" ? 1 : String(y.date).localeCompare(String(x.date))));
+  const artCard = a => { const j = byName[a.jig]; const d = new Date(a.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    return `<li><a href="/crappie/${a.slug}/">${j ? `<img src="/img/jigs/${j.slug}-square.jpg" width="96" height="96" loading="lazy" alt="">` : "<span></span>"}<div><b>${esc(a.title)}</b><p>${esc(a.desc)}</p><small>Billy Boykin · ${d}</small></div></a></li>`; };
   const picker = COLOR.html.replace(/^([\s\S]*?)<section class="hub-w cg-sec" id="colors"><div class="chap"><b>\d+<\/b><h2>([^<]*)<\/h2><\/div>/, '$1<div class="cg-sec" id="colors"><h3 class="st-h3">$2</h3>').replace(/<\/section>\s*$/, "</div>");
   const step = (n, id, h, p, inner) => `<section class="st" id="${id}"><p class="st-k">Step ${n}</p><h2>${h}</h2><p>${p}</p>${inner}</section>`;
+  const tool = (href, tg, t, d) => `<li><a href="${href}"><span class="tg">${tg}</span><b>${t}</b><span>${d}</span></a></li>`;
   const body = `${G_CSS}${ST_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Crappie guide</nav>
 <h1>Crappie fishing guide</h1>
-<p class="lead">Build your plan in six steps: check the lake, know the season, find the fish, pick a rig, tie on the right jig, then fry 'em up.</p>
-<ul class="st-jump"><li><a href="#lake">The lake</a></li><li><a href="#season">Season</a></li><li><a href="#find">Find them</a></li><li><a href="#rigs">Rigs</a></li><li><a href="#jig">Jig and color</a></li><li><a href="#cook">Clean and cook</a></li></ul>
-${BEG ? `<p class="st-new">New to crappie? Start with <a href="/crappie/${BEG.slug}/">${esc(BEG.title)}</a>.</p>` : ""}
-${step(1, "lake", "Check your lake", "Is the water rising or falling, and what's the wind and weather doing?", list(S1, [["/crappie/lake-levels/", "Lake levels and weather", "Live level, wind map and the week ahead for your lake"]]))}
+<p class="lead">Build your plan in five steps: check the lake, know the season, pick a rig, tie on the right jig, then fry 'em up.</p>
+<ul class="st-tools">
+${tool("/crappie/lake-levels/", "Live", "Lake levels and wind", `Level, wind map and fishable water for ${NLAKES} lakes.`)}
+${tool("#colors", "Tool", "Jig color picker", "Pick your water and sky. It tells you what to throw.")}
+${tool("#rigs", "How-to", "Rig guides", `${RIGS.length} ways to fish, step by step, boat or bank.`)}
+</ul>
+<ul class="st-jump"><li><a href="#lake">The lake</a></li><li><a href="#season">Season</a></li><li><a href="#rigs">Rigs</a></li><li><a href="#jig">Jig and color</a></li><li><a href="#cook">Cook</a></li><li><a href="#articles">Articles</a></li></ul>
+${step(1, "lake", "Check your lake", "Is the water rising or falling, and what's the wind and weather doing?", `<a class="st-feat" href="/crappie/lake-levels/"><b>Lake levels and weather</b><span>Live level, wind map and the week ahead for ${NLAKES} lakes</span></a>` + list(S1))}
 ${step(2, "season", "Know the season and the water", "Time of year, water temperature and water color tell you where they'll be.", list(S2))}
-${step(3, "find", "Find the fish", "How deep to fish and how to find them, with or without electronics.", list(S3))}
-${step(4, "rigs", "Pick your rig", "How to set up and fish each one, from a boat or the bank.", list(S4))}
-${step(5, "jig", "Tie on the right jig", "Pick a color for today's conditions, then get the size and setup right.", picker + list(S5))}
-${step(6, "cook", "Clean and cook 'em", "The best part.", list(S6, [["/crappie/how-to-cook-crappie/", "How to cook crappie", "Our recipes, newest first"]]))}
+${step(3, "rigs", "Pick your rig", "How to set up and fish each one, from a boat or the bank.", list(S3, [], 12))}
+${step(4, "jig", "Tie on the right jig", "Pick a color for today's conditions, then get the size and setup right.", picker + list(S4))}
+${step(5, "cook", "Cook 'em", "The best part.", `<a class="st-feat" href="/crappie/how-to-cook-crappie/"><b>How to cook crappie</b><span>Our recipes, newest first</span></a>`)}
 ${MORE.length ? `<section class="st" id="more"><h2>More from the guide</h2>${list(MORE)}</section>` : ""}
+${ARTS.length ? `<section class="st" id="articles"><p class="st-k">Articles</p><h2>Straight answers from a guide</h2><p>Billy answers the questions folks ask most.</p><ul class="ar-l">${ARTS.slice(0, 4).map(artCard).join("")}</ul>${ARTS.length > 4 ? `<details class="st-more"><summary>See all ${ARTS.length} articles</summary><ul class="ar-l">${ARTS.slice(4).map(artCard).join("")}</ul></details>` : ""}</section>` : ""}
 <div class="btns" style="margin-top:28px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/#build">Build your own</a></div>`;
   // hand-built look (Billy OK'd the hub only, Dec 12 2026): tools/seo/handbuilt.mjs
   write("crappie/index.html", handBuilt(shell({ url, title: `Crappie Fishing Guide and Jig Color Chart | ${BRAND}`,
