@@ -490,7 +490,7 @@
    ]
   ],
   "data": "Most people say hold the jig still, just above the fish or the brush.",
-  "jig": "Strawberry Shortcake",
+  "jig": "Lightning Bug",
   "jig_why": "The glow head shows up deep in brush and timber where it's dark.",
   "ways": [
    {
@@ -635,7 +635,7 @@
    ]
   ],
   "data": "Most people say hold the jig still right beside the cover.",
-  "jig": "Strawberry Shortcake",
+  "jig": "Lightning Bug",
   "jig_why": "The glow head shows up in the shade under docks and piers."
  },
  {
@@ -1500,8 +1500,8 @@
    ]
   ],
   "data": "Most people say 6 lb line.",
-  "jig": "Moonshine",
-  "jig_why": "Shad gray and pearl is the natural look you want on light line in clear water."
+  "jig": "Haint Blue",
+  "jig_why": "Shad gray and pearl with a little blue flake is the natural look you want on light line in clear water."
  },
  {
   "slug": "what-size-jig-for-crappie",
@@ -1710,7 +1710,7 @@
    ]
   ],
   "data": "Most folks catching crappie without forward-facing sonar are spider rigging or long lining.",
-  "jig": "Blueberry Cobbler",
-  "jig_why": "Chartreuse and blue is a strong search color when you're still finding fish."
+  "jig": "Grits",
+  "jig_why": "Pearl with a blue kick is a strong search color when you're still finding fish."
  }
 ]
