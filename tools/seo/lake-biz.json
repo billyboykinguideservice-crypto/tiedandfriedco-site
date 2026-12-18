@@ -1,1 +1,40 @@
-{"sardis-lake":{},"grenada-lake":{}}
+{
+ "grenada-lake": {},
+ "sardis-lake": {
+  "bait": [
+   {
+    "n": "The Lake Store (Dees Oil)",
+    "t": "Batesville",
+    "a": "34443 Blackjack Rd, Batesville, MS 38606",
+    "p": "(662) 561-0045",
+    "pid": "ChIJ8-d2BZYNgIgRTY_QcJqlKW0",
+    "what": "Gas, live bait, ice and hot food 3 miles south of the dam. Ethanol-free gas.",
+    "e0": 1
+   },
+   {
+    "n": "Sardis Lake Grocery",
+    "t": "Batesville",
+    "a": "1348 Sardis Lake Dr, Batesville, MS 38606",
+    "p": "(662) 712-6161",
+    "pid": "ChIJw8N0lWENgIgRg8xxVCr2ZG4",
+    "what": "Gas, ice, food and propane at Coles Point."
+   },
+   {
+    "n": "Abbeville Marketplace",
+    "t": "Abbeville",
+    "a": "1042 MS-7, Abbeville, MS 38601",
+    "p": "(662) 234-0120",
+    "pid": "ChIJedLxxH14gIgRx3qC0gPrUvo",
+    "what": "Gas and minnows on the north side, Hwy 7."
+   },
+   {
+    "n": "Deer Creek Travel Center",
+    "t": "Batesville",
+    "a": "35916 MS-315, Batesville, MS 38606",
+    "p": "(662) 712-6006",
+    "pid": "ChIJYaqBWAARgIgR3TYGiBPpCTg",
+    "what": "Gas and hot food on Hwy 315."
+   }
+  ]
+ }
+}
