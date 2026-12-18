@@ -3566,7 +3566,7 @@ function lmWeather(L){
 }
 function lmLoadLakes(){
   if (LM.lakes) return Promise.resolve(LM.lakes);
-  return lmJSON("/tools/seo/lakes.json").then(function(a){ LM.lakes = a; return a; });
+  return lmJSON("/tools/seo/lakes.json").then(function(a){ a = a.filter(function(x){ return !x.closed; }); LM.lakes = a; return a; });   /* closed lakes (Arkabutla, Dec 18 2026) stay off the pickers */
 }
 /* the general pick: season + how the week's weather has gone near them. Sky, water and level only count once they dial in. */
 function lmGeneral(c){ return { sky: "partly", water: "stained", week: c.week, temp: c.temp, lake: "steady" }; }
@@ -3587,6 +3587,7 @@ function lmFill(){   // general box for their area (keeps a box the customer alr
 }
 function lmArea(){   // where they are: a lake they picked before, their spot if they already let us see it, else by time zone
   var q = (location.search.match(/[?&]lake=([a-z0-9-]+)/) || [])[1], s = q || ls("lake");
+  if (s && !(LM.lakes || []).some(function(x){ return x.slug === s; })) s = q = null;   // a lake we pulled (closed)
   if (q){ BOX.mine = false; BOX.empty = false; }
   if (s) return Promise.resolve(s);
   var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ""), byTz = /New_York|Detroit|Indiana|Kentucky/.test(tz) ? "west-point-lake" : /Denver|Phoenix|Los_Angeles/.test(tz) ? "lake-fork" : "ross-barnett-reservoir";
