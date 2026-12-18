@@ -1617,7 +1617,9 @@ function flashFor(bottom){
 var PRESETS = [
   { name:"Pink Lemonade", note:"", r:{ weight:"1/16", hook:"bronze", head:"hot-pink", eye:"chartreuse", body:"pc-fl-pink", tailTop:"fl-pink", tailBottom:"fl-chartreuse" } },
   { name:"Ambrosia", note:"", r:{ weight:"1/16", hook:"bronze", head:"hot-pink", eye:"white", body:"pearl", tailTop:"fl-chartreuse", tailBottom:"fl-chartreuse" } },
+  { name:"Moonshine", note:"", r:{ weight:"1/16", hook:"bronze", head:"black", eye:"white", body:"pc-pearl-gray", tailTop:"shad-gray", tailBottom:"pearl-gray" } },
   { name:"Pepper Jelly", note:"", r:{ weight:"1/16", hook:"bronze", head:"blaze-orange", eye:"white", body:"fz-light-orange", tailTop:"fl-chartreuse", tailBottom:"fl-chartreuse" } },
+  { name:"Blueberry Cobbler", note:"", r:{ weight:"1/16", hook:"bronze", head:"green-chartreuse", eye:"white", body:"fz-blue", tailTop:"fl-chartreuse", tailBottom:"blue" } },
   /* owner, Dec 5 2026: Dennis's recipe, from the owner's saved "D's Sweet Tea" */
   { name:"D's Sweet Tea", note:"", r:{ weight:"1/16", hook:"bronze", head:"hot-pink", eye:"chartreuse", body:"copper", tailTop:"rusty-brown", tailBottom:"yellow" } },
   /* owner, Dec 6 2026: from his saved builder recipes; Blue Willow removed */
@@ -1627,6 +1629,7 @@ var PRESETS = [
   { name:"JD4020", note:"", r:{ weight:"1/16", hook:"bronze", head:"candy-lime", eye:"chartreuse", body:"fz-insect-green", tailTop:"yellow", tailBottom:"light-olive" } },
   { name:"Cotton Candy", note:"", r:{ weight:"1/16", hook:"bronze", head:"robins-egg-blue", eye:"silver-holographic", body:"pc-purple", tailTop:"pink", tailBottom:"pink" } },
   /* owner, Dec 6 2026: from the owner's builder screenshot */
+  { name:"Strawberry Shortcake", note:"", r:{ weight:"1/16", hook:"bronze", head:"glow-hot-pink", eye:"chartreuse", body:"copper", tailTop:"white", tailBottom:"fl-pink" } },
   /* Dec 11 2026: condition recipes from our color study (sun, water color, weather), built from rendered parts */
   { name:"Silver Queen", note:"", r:{ weight:"1/16", hook:"bronze", head:"disco-silver", eye:"fire-red", body:"silver", tailTop:"pearl-gray", tailBottom:"white" } },
   { name:"Buttermilk", note:"", r:{ weight:"1/16", hook:"bronze", head:"disco-silver", eye:"chartreuse", body:"pc-pearl", tailTop:"white", tailBottom:"fl-chartreuse" } },
@@ -2437,12 +2440,15 @@ function fryslug(n){ return n.toLowerCase().replace(/['’]/g, "").replace(/[^a-
 var FRYCOLORS = {  /* plain color words for the menu board (owner can edit) */
   "pink-lemonade": "Pink head, pink body, pink and chartreuse tail.",
   "ambrosia": "Pink head, pearl body, chartreuse tail.",
+  "moonshine": "Black head, pearl gray body, gray tail.",
   "pepper-jelly": "Orange head, orange body, chartreuse tail.",
+  "blueberry-cobbler": "Chartreuse head, blue body, chartreuse and blue tail.",
   "ds-sweet-tea": "Pink head, copper body, brown and yellow tail.",
   "ketchup-and-fries": "Red head, pearl body, white tail.",
   "pickled-pigs-feet": "Pink head, white body, pink tail.",
   "jd4020": "Lime head, green body, yellow and olive tail.",
-  "cotton-candy": "Blue head, purple body, pink tail."
+  "cotton-candy": "Blue head, purple body, pink tail.",
+  "strawberry-shortcake": "Glow pink head, copper body, white and pink tail."
 };
 function fryColors(ps){ var t = describe(ps.r).title; return t.slice(t.indexOf(": ") + 2) + "."; }   /* Billy Dec 11: our brand names, not plain colors */
 function renderHome(){
@@ -3312,10 +3318,10 @@ var FAMN = { ch: "Chartreuse", or: "Orange and gold", si: "Silver and shad", wh:
 var FAMBASE = { ch: .21, or: .20, si: .20, wh: .18, bl: .10, dk: .08, pk: .05 };
 /* how each recipe reads to a crappie, by color family (weights add to 1) */
 var RFAM = {
-  "Pink Lemonade": { pk: .6, ch: .4 }, "Ambrosia": { wh: .4, ch: .4, pk: .2 },
-  "Pepper Jelly": { or: .6, ch: .4 }, "D's Sweet Tea": { or: .6, dk: .3, pk: .1 },
+  "Pink Lemonade": { pk: .6, ch: .4 }, "Ambrosia": { wh: .4, ch: .4, pk: .2 }, "Moonshine": { si: .7, dk: .3 },
+  "Pepper Jelly": { or: .6, ch: .4 }, "Blueberry Cobbler": { bl: .5, ch: .5 }, "D's Sweet Tea": { or: .6, dk: .3, pk: .1 },
   "Ketchup and Fries": { wh: .7, or: .3 }, "Pickled Pigs' Feet": { pk: .55, wh: .45 }, "JD4020": { ch: .7, dk: .3 },
-  "Cotton Candy": { pk: .5, bl: .3, dk: .2 },
+  "Cotton Candy": { pk: .5, bl: .3, dk: .2 }, "Strawberry Shortcake": { pk: .5, wh: .3, or: .2 },
   "Silver Queen": { si: 1 }, "Buttermilk": { wh: .6, ch: .2, si: .2 }, "Blue Plate Special": { bl: .6, si: .4 },
   "Sweet Potato Pie": { or: 1 }, "Hot Tamale": { or: .85, pk: .15 }, "Black-Eyed Peas": { dk: .5, ch: .5 },
   "Muscadine": { dk: .7, ch: .3 }, "Blackberry Jam": { dk: .7, pk: .3 }, "Boudin": { dk: .4, or: .3, ch: .3 },
