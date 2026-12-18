@@ -1,40 +1,450 @@
 {
- "grenada-lake": {},
- "sardis-lake": {
-  "bait": [
-   {
-    "n": "The Lake Store (Dees Oil)",
-    "t": "Batesville",
-    "a": "34443 Blackjack Rd, Batesville, MS 38606",
-    "p": "(662) 561-0045",
-    "pid": "ChIJ8-d2BZYNgIgRTY_QcJqlKW0",
-    "what": "Gas, live bait, ice and hot food 3 miles south of the dam. Ethanol-free gas.",
-    "e0": 1
-   },
-   {
-    "n": "Sardis Lake Grocery",
-    "t": "Batesville",
-    "a": "1348 Sardis Lake Dr, Batesville, MS 38606",
-    "p": "(662) 712-6161",
-    "pid": "ChIJw8N0lWENgIgRg8xxVCr2ZG4",
-    "what": "Gas, ice, food and propane at Coles Point."
-   },
-   {
-    "n": "Abbeville Marketplace",
-    "t": "Abbeville",
-    "a": "1042 MS-7, Abbeville, MS 38601",
-    "p": "(662) 234-0120",
-    "pid": "ChIJedLxxH14gIgRx3qC0gPrUvo",
-    "what": "Gas and minnows on the north side, Hwy 7."
-   },
-   {
-    "n": "Deer Creek Travel Center",
-    "t": "Batesville",
-    "a": "35916 MS-315, Batesville, MS 38606",
-    "p": "(662) 712-6006",
-    "pid": "ChIJYaqBWAARgIgR3TYGiBPpCTg",
-    "what": "Gas and hot food on Hwy 315."
-   }
-  ]
- }
+"grenada-lake": {
+"bait": [
+{
+"n": "Lakeway Bait Shop",
+"t": "Grenada",
+"a": "197 Scenic Loop Rd 333 Suite AA, Grenada, MS 38901",
+"p": "(662) 294-0763",
+"pid": "ChIJ-11zU8PLgYgRbLGaIRAaMDM",
+"what": "Minnows, worms and live bait on Scenic Loop 333, near the north side ramps."
+},
+{
+"n": "B's Grocery",
+"t": "Gore Springs",
+"a": "32318 MS-8, Gore Springs, MS 38929",
+"p": "(662) 226-1542",
+"pid": "ChIJvYtP93mzgYgRIo4enghGBxo",
+"what": "Minnows, gas, pizza and snacks in Gore Springs on Hwy 8."
+},
+{
+"n": "Collins Bait Shop",
+"t": "Grenada",
+"a": "988 Lakeview Dr, Grenada, MS 38901",
+"p": "(662) 226-3581",
+"pid": "ChIJx5rr_5TMgYgRYUcHrGTqZFw",
+"what": "Old-school bait shop on Lakeview Dr. Crickets and outboard motor work."
+},
+{
+"n": "Tim's Backwater Baitshop",
+"t": "Big Creek",
+"a": "5730 Old Hwy 8, Big Creek, MS 38914",
+"p": "(662) 628-1751",
+"pid": "ChIJ33QtsP9SgIgRN23Jtd0QIKI",
+"what": "Gas, cold drinks and lake supplies near the backwater on Old Hwy 8."
+},
+{
+"n": "Tally's One Stop",
+"t": "Grenada",
+"a": "800 Lakeview Dr, Grenada, MS 38901",
+"p": "(662) 226-5534",
+"pid": "ChIJ0RZbauvMgYgRlY6aqn5Pyew",
+"what": "Gas and hot food on Lakeview Dr, on the way to the dam."
+}
+]
+},
+"sardis-lake": {
+"bait": [
+{
+"n": "The Lake Store (Dees Oil)",
+"t": "Batesville",
+"a": "34443 Blackjack Rd, Batesville, MS 38606",
+"p": "(662) 561-0045",
+"pid": "ChIJ8-d2BZYNgIgRTY_QcJqlKW0",
+"what": "Gas, live bait, ice and hot food 3 miles south of the dam. Ethanol-free gas.",
+"e0": 1
+},
+{
+"n": "Sardis Lake Grocery",
+"t": "Batesville",
+"a": "1348 Sardis Lake Dr, Batesville, MS 38606",
+"p": "(662) 712-6161",
+"pid": "ChIJw8N0lWENgIgRg8xxVCr2ZG4",
+"what": "Gas, ice, food and propane at Coles Point."
+},
+{
+"n": "Abbeville Marketplace",
+"t": "Abbeville",
+"a": "1042 MS-7, Abbeville, MS 38601",
+"p": "(662) 234-0120",
+"pid": "ChIJedLxxH14gIgRx3qC0gPrUvo",
+"what": "Gas and minnows on the north side, Hwy 7."
+},
+{
+"n": "Deer Creek Travel Center",
+"t": "Batesville",
+"a": "35916 MS-315, Batesville, MS 38606",
+"p": "(662) 712-6006",
+"pid": "ChIJYaqBWAARgIgR3TYGiBPpCTg",
+"what": "Gas and hot food on Hwy 315."
+}
+]
+},
+"enid-lake": {
+"bait": [
+{
+"n": "Enid Lakeside Grocery",
+"t": "Pope",
+"a": "2570 Enid Dam Rd, Pope, MS 38658",
+"p": "(662) 710-7799",
+"pid": "ChIJW8H-4MYYgIgRoT7sa3_Ii7c",
+"what": "Gas, live bait, fishing supplies and food right by the dam."
+},
+{
+"n": "Enid One Stop",
+"t": "Oakland",
+"a": "7026 US-51, Oakland, MS 38948",
+"p": "(662) 852-5033",
+"pid": "ChIJp2cVTbAjgIgR_HdR27K_wBY",
+"what": "Gas, food and drinks on Hwy 51 in Oakland."
+}
+]
+},
+"arkabutla-lake": {
+"bait": [
+{
+"n": "Express Mart Arkabutla",
+"t": "Coldwater",
+"a": "8257 Arkabutla Rd, Coldwater, MS 38618",
+"p": "(662) 562-8440",
+"pid": "ChIJ85XOO5Ba1YcRJ8PlUV6AUDQ",
+"what": "Gas, bait, tackle and fresh cold cuts on Arkabutla Rd."
+},
+{
+"n": "Outfitters",
+"t": "Hernando",
+"a": "8995 MS-304, Hernando, MS 38632",
+"p": "(662) 429-3633",
+"pid": "ChIJl5pNDKtd1YcRf3YzjWod4Uc",
+"what": "Minnows, crickets and worms on Hwy 304."
+},
+{
+"n": "J & J One Stop",
+"t": "Hernando",
+"a": "2970 Hwy 51 S, Hernando, MS 38632",
+"p": "(662) 429-1271",
+"pid": "ChIJ57rzZ4L1f4gRGPGR2XLsZcs",
+"what": "Gas, crickets and hot food on Hwy 51 south of Hernando."
+},
+{
+"n": "Coldwater Travel Center",
+"t": "Coldwater",
+"a": "729 MS-306, Coldwater, MS 38618",
+"p": "(662) 460-2081",
+"pid": "ChIJn1na8tX3f4gR8KE3Jh6NbTs",
+"what": "Gas and a hot lunch on Hwy 306 in Coldwater."
+}
+]
+},
+"ross-barnett-reservoir": {
+"bait": [
+{
+"n": "Tommy's Trading Post",
+"t": "Brandon",
+"a": "4238 MS-43, Brandon, MS 39047",
+"p": "(601) 829-1903",
+"pid": "ChIJyTrbuIh5gogR6gM72tNV6xs",
+"what": "Bait shop, gas and biscuits on Hwy 43. Ethanol-free gas.",
+"e0": 1
+},
+{
+"n": "Pelahatchie Bay Trading Post",
+"t": "Brandon",
+"a": "2363 MS-471, Brandon, MS 39047",
+"p": "(601) 829-1703",
+"pid": "ChIJ80NPZbF_gogRL2XRtDak750",
+"what": "Crickets, worms, tackle and food at Pelahatchie Bay, boat launch out back. Ethanol-free gas.",
+"e0": 1
+},
+{
+"n": "Spillway Gas",
+"t": "Brandon",
+"a": "1937 Spillway Rd, Brandon, MS 39047",
+"p": "(769) 572-4693",
+"pid": "ChIJSUD0ox_VKYYRkH5FTZl9IhM",
+"what": "Gas and live bait on Spillway Rd. Ethanol-free gas.",
+"e0": 1
+},
+{
+"n": "One Stop Mini Mart",
+"t": "Ridgeland",
+"a": "1075 Lake Harbour Dr, Ridgeland, MS 39157",
+"p": "(601) 956-3581",
+"pid": "ChIJ2Ux_xJnTKYYRMyv6d2WDT5Y",
+"what": "Minnows, goldfish, crickets and worms on Lake Harbour Dr."
+},
+{
+"n": "Rankin Mart",
+"t": "Brandon",
+"a": "2109 MS-471, Brandon, MS 39047",
+"p": "(769) 241-9026",
+"pid": "ChIJmzQOeOZ_gogR8niJ_rtTAf0",
+"what": "Gas, bait and fried chicken on Hwy 471."
+},
+{
+"n": "Sportsman's Marina",
+"t": "Brandon",
+"a": "1200 Marine S Dr Dr, Brandon, MS 39047",
+"p": "(601) 992-8400",
+"pid": "ChIJUxC9eALVKYYR3PD9htxW7Yo",
+"what": "Marina with fuel, ice, boat storage and service.",
+"w": "https://www.sportsmans-marina.com/"
+},
+{
+"n": "Main Harbor Store",
+"t": "Ridgeland",
+"a": "3999 Harborwalk Dr, Ridgeland, MS 39157",
+"p": "(601) 853-0683",
+"pid": "ChIJdUeh4ZLTKYYRXYGtEijS4ew",
+"what": "Marina store with boat fuel, pontoon rentals and supplies.",
+"w": "https://www.mainharborstore.com/"
+}
+]
+},
+"lake-washington-mississippi": {
+"bait": [
+{
+"n": "Roy's Store",
+"t": "Chatham",
+"a": "7 Roy's Store Rd, Chatham, MS 38731",
+"p": "(662) 827-2588",
+"pid": "ChIJ324NpCX9K4YRA1909eT1Zec",
+"what": "Bait, gas, food and fishing gear right on the lake in Chatham.",
+"w": "https://royscabins.net/"
+}
+]
+},
+"columbus-lake": {
+"bait": [
+{
+"n": "Columbus Marina",
+"t": "Columbus",
+"a": "295 Marina Drive, Columbus, MS 39705",
+"p": "(662) 327-8450",
+"pid": "ChIJOUMJG87rhogRkfVBCogu_u0",
+"what": "Marina on the lake with a gas and diesel dock.",
+"w": "https://www.columbusmarina.com/"
+},
+{
+"n": "Ridgeland Superette",
+"t": "Columbus",
+"a": "1450 Jess Lyons Rd, Columbus, MS 39705",
+"p": "(662) 327-9250",
+"pid": "ChIJhcsI8OrohogRjicbuqnHNig",
+"what": "Live bait, gas, diesel and propane on Jess Lyons Rd. Ethanol-free gas.",
+"e0": 1
+},
+{
+"n": "Penny Ridge Gas & Grocery",
+"t": "Columbus",
+"a": "2003 Ridge Rd, Columbus, MS 39705",
+"p": "(662) 736-3772",
+"pid": "ChIJ4_YETkrphogRTVtfo6j6P9Y",
+"what": "Gas, fishing bait and pizza on Ridge Rd."
+},
+{
+"n": "Cornerstone Bicycle and Tackle",
+"t": "Columbus",
+"a": "3189 Hwy 45 N Ste f, Columbus, MS 39705",
+"p": "(662) 570-4391",
+"pid": "ChIJjW8g2KvphogRT05UljQfITU",
+"what": "Bait and tackle shop on Hwy 45 N.",
+"w": "https://www.cornerstonebike.com/"
+}
+]
+},
+"aberdeen-lake": {
+"bait": [
+{
+"n": "Aberdeen Marina",
+"t": "Aberdeen",
+"a": "50185 Old Hwy 25, Aberdeen, MS 39730",
+"p": "(662) 369-9803",
+"pid": "ChIJAzoP3KLZhogR9jNhlAbx7vc",
+"what": "Gas and minnows at the marina ramp on Old Hwy 25."
+},
+{
+"n": "The Catch",
+"t": "Aberdeen",
+"a": "40965 Old Hwy 45, Aberdeen, MS 39730",
+"p": "(662) 436-2376",
+"pid": "ChIJi9nMYQAfh4gR-nMIQSF0IxQ",
+"what": "Bait shop with fishing gear on Old Hwy 45."
+}
+]
+},
+"bay-springs-lake": {
+"bait": [
+{
+"n": "Bay Springs Marina",
+"t": "New Site",
+"a": "48 Co Rd 3495, New Site, MS 38859",
+"p": "(662) 728-2449",
+"pid": "ChIJ84sT1F-IfYgR4v_ylZPj6Aw",
+"what": "Marina with fuel right on the water.",
+"w": "https://bsmarina.com/"
+},
+{
+"n": "Crows Neck Bait Shop",
+"t": "Tishomingo",
+"a": "43 Dogwood Cir, Tishomingo, MS 38873",
+"p": "(662) 279-5955",
+"pid": "ChIJLezKiaSFfYgRJhVuWXDQPu0",
+"what": "Minnows, crickets, worms, ice and tackle at Crows Neck. Ethanol-free gas.",
+"e0": 1
+},
+{
+"n": "Crow's Store",
+"t": "New Site",
+"a": "1503 MS-4, New Site, MS 38859",
+"p": "(662) 720-1118",
+"pid": "ChIJM_0YkdCJfYgR45MOx_vk5Uo",
+"what": "Gas, bait, tackle and sandwiches on Hwy 4."
+},
+{
+"n": "Dennis Trading Post",
+"t": "Dennis",
+"a": "739 MS-25, Dennis, MS 38838",
+"p": "(662) 454-4029",
+"pid": "ChIJabrNmhWBfYgRY3sWJyfQ3y8",
+"what": "Country gas station with diesel and fresh food in Dennis."
+}
+]
+},
+"okatibbee-lake": {
+"bait": [
+{
+"n": "Lee's Bait And Tackle",
+"t": "Meridian",
+"a": "7367 MS-493, Meridian, MS 39305",
+"p": "(601) 479-7311",
+"pid": "ChIJR6bZufp9hIgR9jwcBPackko",
+"what": "Bait and fishing supplies on Hwy 493."
+},
+{
+"n": "Covington Fish Farm",
+"t": "Meridian",
+"a": "577 Sunshine Rd, Meridian, MS 39305",
+"p": "(601) 681-6684",
+"pid": "ChIJtXOILo5whIgRdfsapMKQHIw",
+"what": "Wholesale bait farm on Sunshine Rd."
+}
+]
+},
+"lake-ferguson": {
+"bait": [
+{
+"n": "Taylor's Bait Shop",
+"t": "Greenville",
+"a": "2817 MS-1, Greenville, MS 38701",
+"p": "(662) 379-6002",
+"pid": "ChIJr5rb0hXuK4YRwFwhswNCEAA",
+"what": "Live bait shop on Hwy 1."
+}
+]
+},
+"eagle-lake-mississippi": {
+"bait": [
+{
+"n": "Maxwell Landing",
+"t": "Vicksburg",
+"a": "5057 Eagle Lake Shore Rd, Vicksburg, MS 39183",
+"p": "(601) 279-4408",
+"pid": "ChIJp8KuznwlKYYRRX0FJI73JxE",
+"what": "Store on the lake with minnows, worms, gas, piers and a ramp."
+},
+{
+"n": "Yore Country Store",
+"t": "Vicksburg",
+"a": "15111 MS-465, Vicksburg, MS 39183",
+"p": "(601) 279-4000",
+"pid": "ChIJGz-5eJ4kKYYRHhuL_hUdvmI",
+"what": "Gas, bait and breakfast on Hwy 465. Ethanol-free gas.",
+"e0": 1
+}
+]
+},
+"lake-chotard": {
+"bait": [
+{
+"n": "Yore Country Store",
+"t": "Vicksburg",
+"a": "15111 MS-465, Vicksburg, MS 39183",
+"p": "(601) 279-4000",
+"pid": "ChIJGz-5eJ4kKYYRHhuL_hUdvmI",
+"what": "Gas, bait and breakfast on Hwy 465, on the way to the lake. Ethanol-free gas.",
+"e0": 1
+}
+]
+},
+"moon-lake": {
+"bait": [
+{
+"n": "Jordan's Kwik Stop (Citgo)",
+"t": "Dundee",
+"a": "6125 US 49, Dundee, MS 38626",
+"p": "(662) 337-4206",
+"pid": "ChIJ3ZVvj53UKoYR-Qdp5Y83Hkw",
+"what": "Gas and food on Hwy 49 in Dundee, about a mile from the lake."
+}
+]
+},
+"pickwick-lake": {
+"bait": [
+{
+"n": "Mill Creek Marina",
+"t": "Iuka",
+"a": "314 Co Rd 242, Iuka, MS 38852",
+"p": "(662) 423-9801",
+"pid": "ChIJ2WXdOMN0fYgROl16Eq864Zk",
+"what": "Marina with fuel, bait and tackle, and food near Iuka.",
+"w": "https://millcreekmarinaandcampground.com/"
+},
+{
+"n": "Aqua Yacht Marina",
+"t": "Iuka",
+"a": "3832 MS-25, Iuka, MS 38852",
+"p": "(662) 423-2222",
+"pid": "ChIJg5q82dClfYgRcmpKkkj4XdQ",
+"what": "Big marina with a fuel dock on Hwy 25 near Iuka.",
+"w": "https://safeharbor.com/locations/safe-harbor-aqua-yacht/"
+},
+{
+"n": "Grand Harbor Marina",
+"t": "Counce, Tenn.",
+"a": "325 Co Rd 380, Counce, TN 38326",
+"p": "(662) 667-5551",
+"pid": "ChIJn3YKYLaffYgRet9cpz1yqF8",
+"what": "Marina with a fuel dock and store.",
+"w": "https://grandharborresortandmarina.com/"
+},
+{
+"n": "Crossroads One Stop",
+"t": "Iuka",
+"a": "3394 MS-25, Iuka, MS 38852",
+"p": "(662) 423-6555",
+"pid": "ChIJKXldUuOjfYgRDFEPMgi12Ak",
+"what": "Gas and food near the Scruggs Bridge ramp on Hwy 25. Ethanol-free gas.",
+"e0": 1
+},
+{
+"n": "Pickwick Store",
+"t": "Counce, Tenn.",
+"a": "6630 TN-57, Counce, TN 38326",
+"p": "(731) 689-5666",
+"pid": "ChIJkc6OuxSwfYgRLyX7WQ2bT38",
+"what": "Bait, tackle, licenses and gas on Hwy 57 in Tennessee. Ethanol-free gas.",
+"e0": 1
+},
+{
+"n": "Pickwick Landing State Park Marina",
+"t": "Pickwick Dam, Tenn.",
+"a": "326 Marina Rd, Pickwick Dam, TN 38365",
+"p": "(731) 689-5175",
+"pid": "ChIJrQS_XMSofYgR2XQHAViTpg4",
+"what": "State park marina with a gas dock, Tennessee side.",
+"w": "https://tnstateparks.com/parks/marina/pickwick-landing"
+}
+]
+}
 }
