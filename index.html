@@ -163,6 +163,7 @@ img.jq{aspect-ratio:855/726;background:#EEF2F0;object-fit:cover}
 .toolrow .tr-ask{font-weight:600;font-size:14px;white-space:nowrap}
 @media (max-width:420px){.toolrow .tr-btns{gap:6px}}
 @media (max-width:420px){.toolrow{gap:6px}.toolrow .randbtn{padding:7px 11px}}
+.sharebtn{margin:14px auto 0;font-size:16px}
 .randbtn:disabled{opacity:.45;box-shadow:none;cursor:default}
 .randbtn{display:block;margin:12px auto 0;padding:10px 18px;border-radius:14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 .randbtn:hover{filter:brightness(.95)}
@@ -1292,6 +1293,7 @@ window.addEventListener("hashchange",x)})();</script>
           <div class="window vise" id="jig"></div>
           <p class="jigcard-line" id="stage-line" hidden></p>
           <div class="toolrow"><span class="tr-ask">Don't know what you want?</span><span class="tr-btns"><button type="button" class="randbtn" data-act="rand" aria-label="Randomize colors">Randomize</button><button type="button" class="randbtn" data-act="undo" id="undo-btn" disabled>&#8630; Undo</button><button type="button" class="randbtn" data-act="redo" id="redo-btn" disabled>Redo &#8631;</button></span></div>
+          <button type="button" class="randbtn sharebtn" data-act="share" id="share-btn">Send this jig to a buddy</button>
           <div class="pane" id="stage-order"></div>
         </div>
       </div>
@@ -2822,7 +2824,7 @@ function setView(v, fromHash){
   if (v === "checkout") renderCheckout();
   if (v === "shipping" || v === "privacy" || v === "terms") renderPolicy(v);
   if (v === "checkout") getQuote();
-  updateCount(); window.scrollTo(0, 0); miniJig();
+  updateCount(); window.scrollTo(0, 0); miniJig(); jigURLSync();
 }
 function refresh(changed, focusSel){
   if (changed === "") state.browse = {};   // presets, undo/redo, randomize, loads: show each pick's own class
@@ -2847,6 +2849,12 @@ document.addEventListener("click", function(ev){
     return;
   }
   var a = b.getAttribute("data-act").split(":"), it;
+  if (a[0] === "share"){
+    var surl = jigLink(state.recipe), done = function(msg){ b.textContent = msg; say(msg); setTimeout(function(){ b.textContent = "Send this jig to a buddy"; }, 2500); };
+    if (navigator.share){ navigator.share({ title: "My jig from tied & fried co.", text: "Check out this jig I built.", url: surl }).catch(function(){}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(surl).then(function(){ done("Link copied. Paste it in a text."); }).catch(function(){ window.prompt("Copy this link:", surl); }); return; }
+    window.prompt("Copy this link:", surl); return;
+  }
   if (a[0] === "tside"){ state.tailSide = a[1]; refresh(null, '[data-act="tside:' + a[1] + '"]'); say("Tap a color for the " + a[1] + " of the tail."); return; }
   if (a[0] === "step-next"){ var nn = +a[1]; stepGo(nn < 5 ? nn + 1 : 0); return; }
   if (a[0] === "step"){ var sn = +a[1], cur = state.openStep === undefined ? 1 : state.openStep; stepGo(cur === sn ? 0 : sn); return; }
@@ -3124,6 +3132,25 @@ function renderStage(){
   var pn = Math.max(totalJigs() + state.qty, 1), sp = $("#stage-price"); if (sp) sp.textContent = money(eachCents(pn)) + " each";
   var mj = $("#minijig"); if (mj) mj.innerHTML = '<div class="mj-pic">' + jigIMG(state.recipe) + '</div><div class="mj-t">' + esc(t.title) + '</div>';
   if (typeof miniJig === "function") miniJig();
+  jigURLSync();
+}
+/* shared jig links (owner, Dec 18 2026): the builder's link carries the jig, so a link sent to a buddy opens that exact jig */
+function jigCode(r){ return [String(r.weight).replace("/", "-"), r.head, r.eye, r.body, r.tailTop, r.tailBottom].join("_"); }
+function jigFromCode(s){
+  var a = String(s || "").split("_"); if (a.length !== 6) return null;
+  var r = Object.assign({}, DEFAULT, { weight: a[0].replace("-", "/"), head: a[1], eye: a[2], body: a[3], tailTop: a[4], tailBottom: a[5] });
+  var ok = function(k, id){ return FULLCAT[k].some(function(o){ return o.id === id; }); };
+  if (!ok("weights", r.weight) || !ok("heads", r.head) || !(r.eye === "none" || ok("eyes", r.eye)) || !ok("bodies", r.body) || !ok("marabou", r.tailTop) || !ok("marabou", r.tailBottom)) return null;
+  return r;
+}
+function jigLink(r){ return location.origin + "/?jig=" + jigCode(r) + "#build"; }
+function jigURLSync(){
+  try {
+    var q = (location.search || "").replace(/^\?/, "").split("&").filter(function(p){ return p && p.split("=")[0] !== "jig"; });
+    if (state.view === "build") q.unshift("jig=" + jigCode(state.recipe));
+    var u = location.origin + location.pathname + (q.length ? "?" + q.join("&") : "") + location.hash;
+    if (u !== location.href) history.replaceState(null, "", u);
+  } catch (e){}
 }
 function jrSummary(r){
   var p = parts(r), b = function(s){ return "<b>" + esc(s) + "</b>"; }, two = p.top.id !== p.bottom.id;
@@ -3197,6 +3224,8 @@ function start(data){
   loadAssets(function(){ IMGCACHE = {}; repaint(); });
   if (data && data.recipe && typeof data.recipe === "object") state.recipe = Object.assign({}, DEFAULT, data.recipe);   // live-edit reload keeps the jig
   else state.recipe = randomJig();   // every visit opens on a new random jig (owner, Dec 4 2026)
+  var sjm = /[?&]jig=([^&#]*)/.exec(location.search || ""), sjr = sjm && jigFromCode(decodeURIComponent(sjm[1]));
+  if (sjr){ state.recipe = sjr; state.sharedJig = true; }   // a jig someone sent them (owner, Dec 18 2026)
   state.twoTone = state.recipe.tailTop !== state.recipe.tailBottom;
   if (Array.isArray(c)) state.cart = c.filter(function(i){ return i && i.recipe && i.qty > 0; });
   if (Array.isArray(o)) state.orders = o.filter(function(x){ return x && x.id && x.createdAt; });
@@ -3206,6 +3235,7 @@ function start(data){
   var v = (location.hash || "").replace("#", "");
   fixRecipe(state.recipe);
   var qs = {}; (location.search || "").replace(/^\?/, "").split("&").forEach(function(p){ var kv = p.split("="); if (kv[0]) qs[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || "").replace(/\+/g, " ")); });
+  if (state.sharedJig && !qs.session && !qs.order && !qs.o && !qs.login) v = "build";
   var anchor = HOME_ANCHORS.indexOf(v) > -1 ? v : "";
   if (qs.session || qs.order === "done"){ state.paid = true; state.cart = []; save(); v = "status"; state.status = { fromPay: true };
     if (qs.session) lookupOrder({ session: qs.session }, true); }
