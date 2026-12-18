@@ -1135,6 +1135,16 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
 .fry .item p{font-size:17px;color:#55534D}
 </style>
 <style id="home-tools">
+/* Billy Dec 17: price tiers ride on top of the jig board */
+.fry .tierrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 8px}
+.fry .tier{display:flex;flex-direction:column;gap:4px;background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:12px 14px;text-decoration:none;color:var(--ink)}
+.fry .tier.best{background:var(--lime)}
+.fry .tier span{font-size:16px;font-weight:600}
+.fry .tier b{font:800 28px/1 "Bricolage Grotesque",sans-serif}
+.fry .tier b small{font:600 16px Barlow,sans-serif}
+.fry .tier-fine{font-size:16px;color:var(--muted);margin:0 0 8px}
+@media (max-width:640px){.fry .tierrow{grid-template-columns:1fr;gap:8px}.fry .tier{flex-direction:row;justify-content:space-between;align-items:baseline;padding:10px 14px}.fry .tier b{font-size:24px}}
+
 .fry .hl{background:var(--lake);color:#fff}
 .fry .hl .h2{color:#fff}.fry .hl .lede{color:#E8E4DA}.fry .hl .kick{color:var(--lime)}
 .hl-card{margin-top:26px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:var(--r,18px);box-shadow:8px 8px 0 var(--lime);padding:22px}
@@ -2419,7 +2429,7 @@ function randomRecipeIndex(){
 /* ============================ home (v5) ============================ */
 /* owner, Dec 12 2026: crew picks, shown as tags on the home menu board */
 var FAVS = { "ds-sweet-tea": "Dennis's pick", "pickled-pigs-feet": "Billy's pick", "cotton-candy": "Taylor's pick", "strawberry-shortcake": "Betty's pick" };
-var HOME_ANCHORS = ["menu", "club", "how", "lines", "packs", "about", "crew", "reviews", "faq"];
+var HOME_ANCHORS = ["menu", "club", "lines", "about", "crew", "reviews", "faq"];
 /* owner, Dec 10 2026: reviews. Add real reviews only, newest first. connection: "" or e.g. "Friend of the shop" (FTC: insiders disclose). Post every genuine review, good or bad. */
 var REVIEW_URL = "https://www.facebook.com/profile.php?id=61597254127661&sk=reviews";
 var REVIEWS = [
@@ -2516,7 +2526,9 @@ function renderHome(){
 
     '<section class="menu" id="menu"><div class="wrap"><div class="kick">Today\'s menu</div><h2 class="h2">House jigs</h2>' +
       '<p class="lede">' + PRESETS.length + ' jigs we fish ourselves, named after the food we eat. Every one comes in any size.</p>' +
-      '<div class="board folded"><div class="board-head"><h3>Jigs, by the piece</h3><small>' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + ' · less by the dozen</small></div><div class="items">' +
+      '<div class="board folded"><div class="board-head"><h3>Jigs, by the piece</h3><small>' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + '</small></div>' +
+      '<div class="tierrow">' + tiers.map(function(t, k){ return '<a class="tier' + (k === tiers.length - 1 ? ' best' : '') + '" href="#box" data-boxsize="' + Math.max(t.min, SHOP.minOrder) + '"><span>' + rng(k) + '</span><b>' + money(t.cents) + '<small> a jig</small></b></a>'; }).join("") + '</div>' +
+      '<p class="tier-fine">The more you buy, the less each jig costs. Free shipping at ' + dollars(SHOP.freeShipCents) + ' or more.</p><div class="items">' +
       rankOrder().map(function(i, n){ var ps = PRESETS[i];
         var sl = fryslug(ps.name), ok = recipeOK(recipeWith(i));
         return '<a class="item' + (n >= 6 ? ' more' : '') + '" href="/jigs/' + sl + '/">' + jigIMG(ps.r) + '<div><div class="row"><h4>' + esc(ps.name) +
@@ -2531,11 +2543,6 @@ function renderHome(){
       '<div class="gd-grid">' + homeGuide() + '</div>' +
       '<a class="btn white gd-more" href="/crappie/">See the whole guide</a></div></section>' +
 
-    '<section id="packs"><div class="wrap"><div class="kick">Pick your plate</div><h2 class="h2">The more you buy, the better the price</h2><div class="plates">' +
-      tiers.map(function(t, k){
-        return '<a class="plate' + (k === tiers.length - 1 ? ' best' : '') + '" href="#box" data-boxsize="' + Math.max(t.min, SHOP.minOrder) + '"><h3>' + esc(t.pack) + '</h3><div class="n">' + rng(k) + '</div><div class="p">' + money(t.cents) + '<small>a jig</small></div><span class="go">Fill a box</span></a>';
-      }).join("") +
-      '</div><p class="fine">Free shipping when your jigs come to ' + dollars(SHOP.freeShipCents) + ' or more. Otherwise it\'s ' + money(SHOP.shippingCents) + ' tracked.</p></div></section>' +
 
     '<section id="buildclub" style="padding-top:0"><div class="wrap"><div class="duo">' +
       '<div class="card build"><div class="pic">' + jigIMG(state.recipe) + '</div><div class="body"><div class="kick">Off the menu</div><h3>Build your own</h3><p>Pick the head, eye, body and tail. Watch it come together, and Dennis ties it just like that.</p><a class="btn lime" href="#build">Start building</a></div></div>' +
@@ -2547,11 +2554,6 @@ function renderHome(){
       CREW.map(function(c){ return '<div class="cw"><img src="/' + esc(c.img) + '" alt="' + esc(c.name) + ' holding a crappie" width="720" height="900" loading="lazy"><div><h3>' + esc(c.name) + '</h3><div class="role">' + esc(c.role) + '</div><p>' + esc(c.text) + '</p></div></div>'; }).join("") +
     '</div></div></section>' +
 
-    '<section id="how"><div class="wrap"><div class="kick">How it works</div><h2 class="h2">Order up in three steps</h2><div class="steps">' +
-      '<div class="step"><b>1</b><div><h3>Pick</h3><p>A house recipe, a box, or build your own.</p></div></div>' +
-      '<div class="step"><b>2</b><div><h3>Pay</h3><p>Card, Apple Pay, Google Pay or Cash App.</p></div></div>' +
-      '<div class="step"><b>3</b><div><h3>Fish</h3><p>Tied by hand and shipped to your door.</p></div></div>' +
-    '</div></div></section>' +
 
     (REVIEWS.length ? reviewsHTML() : '') +
     '<div class="rev"><div class="wrap" style="padding-top:48px;padding-bottom:48px"><div><h2>Fished our jigs?</h2><p>Tell folks how they did for you, good or bad. We post every real review.</p></div><a class="btn ink" href="' + REVIEW_URL + '" target="_blank" rel="noopener">Leave a review</a></div></div>' +
@@ -3400,6 +3402,10 @@ var MULT = {
   rising: { dk: 1.35, or: 1.15, pk: .5 }, falling: { pk: 1.5, wh: 1.2 }, rez: { or: 1.6, pk: .3 }
 };
 var DAMP = { sky: 1, water: 1, season: .8, week: .8, temp: .7, lake: .6, rez: .8 };
+/* Billy Dec 17: each lake gets its own lean (usual water + local favorite colors), so changing lakes changes the jigs. */
+var LKF = {"ross-barnett-reservoir":"s","grenada-lake":"m or1.3 ch1.2","sardis-lake":"m ch1.3 dk1.2","enid-lake":"m ch1.25 pk1.2","arkabutla-lake":"m ch1.3 or1.15","lake-washington-mississippi":"s ch1.2 dk1.2","kentucky-lake":"s ch1.25 bl1.25","lake-barkley":"s ch1.2 bl1.2 or1.1","reelfoot-lake":"m dk1.3 ch1.2","weiss-lake":"s ch1.2 or1.2","lake-eufaula-alabama":"s ch1.2 dk1.15","west-point-lake":"s or1.2 ch1.2","truman-lake":"s ch1.2 dk1.2","lake-of-the-ozarks":"c si1.25 bl1.2","grand-lake-oklahoma":"s ch1.2 bl1.2","lake-eufaula-oklahoma":"m ch1.25 or1.2","lake-fork":"s wh1.2 bl1.2","sam-rayburn-reservoir":"s ch1.2 wh1.15","toledo-bend-reservoir":"s ch1.2 dk1.15","lake-darbonne":"s dk1.25 ch1.2","santee-cooper-lake-marion":"s dk1.2 pk1.2","kerr-lake":"s ch1.2 or1.15","lake-okeechobee":"s dk1.3 ch1.2","columbus-lake":"s ch1.2 bl1.15","aberdeen-lake":"s ch1.2 or1.1","bay-springs-lake":"c si1.3 wh1.15","okatibbee-lake":"s dk1.2 ch1.15","lake-ferguson":"m ch1.3 wh1.15","lake-chotard":"m ch1.25 or1.15","tunica-cutoff":"m ch1.2 dk1.2","eagle-lake-mississippi":"s wh1.25 ch1.15","wolf-lake-mississippi":"s ch1.2 pk1.15","moon-lake":"s ch1.2 dk1.15","pickwick-lake":"c bl1.25 si1.2","logan-martin-lake":"s ch1.2 bl1.15","neely-henry-lake":"s or1.2 ch1.15","lake-martin":"c si1.25 wh1.2","lay-lake":"s ch1.2 dk1.15","lake-jordan-alabama":"s ch1.15 pk1.2","millers-ferry":"m ch1.25 or1.15","bankhead-lake":"s ch1.2 dk1.15","lake-guntersville":"c bl1.2 si1.2","wheeler-lake":"s bl1.2 ch1.2","lake-ouachita":"c si1.3 bl1.2","degray-lake":"c si1.25 wh1.2","millwood-lake":"m ch1.3 or1.15","greers-ferry-lake":"c si1.25 bl1.2","lake-chicot":"m ch1.25 pk1.15","lake-bistineau":"s dk1.25 ch1.2","lake-claiborne":"c wh1.2 si1.2","cross-lake":"s ch1.2 or1.15","caney-lake":"c si1.2 bl1.2","lake-bruin":"s ch1.2 wh1.15"};
+function lmLk(){ var s = LM.lake && LKF[LM.lake.slug], o = { w: "", f: {} }; if (!s) return o; s.split(" ").forEach(function(t, i){ if (!i) o.w = { c: "clear", s: "stained", m: "muddy" }[t] || ""; else o.f[t.slice(0, 2)] = parseFloat(t.slice(2)); }); return o; }
+function lmLkj(x){ if (!LM.lake) return 1; var s = LM.lake.slug + "|" + (x.cust ? x.d : x.name), h = 2166136261; for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return .6 + .8 * (h % 1000) / 1000; }
 var CONDN = { winter: "winter", spring: "spring", late: "late spring", summer: "summer", fall: "fall", clear: "clear water", stained: "stained water", muddy: "muddy water",
   sunny: "sunny skies", cloudy: "cloudy skies", front: "the cold front", warming: "the warm-up", coldair: "cold water", hot: "hot weather", rising: "a rising lake", falling: "a falling lake", rez: "the Rez" };
 function lmSeason(d){ var m = d.getMonth(); return m <= 1 || m === 11 ? "winter" : m <= 3 ? "spring" : m <= 5 ? "late" : m <= 7 ? "summer" : "fall"; }
@@ -3412,8 +3418,8 @@ function lmConds(c){   // active conditions -> [[key, damp]]
   if (LM.lake && LM.lake.slug === "ross-barnett-reservoir") a.push(["rez", DAMP.rez]);
   return a;
 }
-function lmFamMult(c){ var out = {}, cs = lmConds(c);
-  FAM.forEach(function(f){ var m = 1; cs.forEach(function(k){ var x = (MULT[k[0]] || {})[f]; if (x) m *= Math.pow(x, k[1]); }); out[f] = Math.sqrt(FAMBASE[f]) * m; });
+function lmFamMult(c){ var out = {}, cs = lmConds(c), lk = lmLk().f;
+  FAM.forEach(function(f){ var m = Math.pow(lk[f] || 1, 2); cs.forEach(function(k){ var x = (MULT[k[0]] || {})[f]; if (x) m *= Math.pow(x, k[1]); }); out[f] = Math.sqrt(FAMBASE[f]) * m; });
   return out; }
 function lmGlitter(r){ var C = (typeof FULLCAT !== "undefined") ? FULLCAT : CATALOG, h = find(C.heads, r.head), b = find(C.bodies, r.body), g = 0;
   if (h && (h.fin === "flake" || h.fin === "metal")) g += .6; if (b && b.mat === "tinsel") g += .4; else if (b && b.mat === "pearl") g += .2; return Math.min(g, 1); }
@@ -3484,7 +3490,7 @@ function lmPick(rows, c, wt, skip, custFirst, prev, rnd){   // about half custom
     if (!pool.length) pool = all.filter(function(x){ return !used[x.cust ? x.d : x.name]; }); if (!pool.length){ used = {}; pool = all.slice(); }   // big boxes: second round
     var best = null, bs = -1;
     pool.forEach(function(x){ var o = 0; FAM.forEach(function(g){ o += (x.f[g] || 0) * fm[g] / tot; });
-      var sc = ((x.f[f] || 0) * lmGfit(x, c) + .3 * o) * lmSpread(x.r, (prev || []).concat(out)) * (rnd ? .5 + Math.random() : 1); if (sc > bs){ bs = sc; best = x; } });
+      var sc = ((x.f[f] || 0) * lmGfit(x, c) + .3 * o) * lmSpread(x.r, (prev || []).concat(out)) * lmLkj(x) * (rnd ? .5 + Math.random() : 1); if (sc > bs){ bs = sc; best = x; } });
     used[best.cust ? best.d : best.name] = 1;
     out.push({ k: best.cust ? best.d : best.name, f: best.f, r: Object.assign({}, best.r, { weight: wt || best.r.weight }), w: lmWhy((best.f[f] || 0) >= .3 ? f : Object.keys(best.f).sort(function(a, b){ return best.f[b] - best.f[a]; })[0], best, c), cust: !!best.cust, d: best.d || "" });
   }
@@ -3503,6 +3509,7 @@ function lmMix(rows, c, wt, rnd){
   o.push(c.sky === "cloudy" ? "cloudy" : "sunny", c.sky === "cloudy" ? "sunny" : "cloudy");
   if (c.water === "muddy") o.splice(c.week === "steady" ? 0 : 1, 0, "muddy"); else o.push("muddy");
   o.push("stained", "clear");
+  var lw = lmLk().w, lp = o.indexOf(lw), at = c.week === "steady" ? 0 : 1; if (lw && lp > at){ o.splice(lp, 1); o.splice(at, 0, lw); }   // the lake's usual water goes first
   if (rnd){ for (var q = o.length - 1; q > 0; q--){ var z = Math.floor(Math.random() * (q + 1)), t = o[q]; o[q] = o[z]; o[z] = t; } }   // Shuffle: new mix, still one per kind of day
   var used = {}, out = [], cf0 = !!rnd && Math.random() < .5;
   for (var i = 0; i < rows; i++){
