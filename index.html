@@ -1134,6 +1134,48 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
 .fry .fine,.fry .board-foot p{font-size:18px}
 .fry .item p{font-size:17px;color:#55534D}
 </style>
+<style id="home-tools">
+.fry .hl{background:var(--lake);color:#fff}
+.fry .hl .h2{color:#fff}.fry .hl .lede{color:#E8E4DA}.fry .hl .kick{color:var(--lime)}
+.hl-card{margin-top:26px;background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:var(--r,18px);box-shadow:8px 8px 0 var(--lime);padding:22px}
+.hl-pick{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hl-pick label{font:700 20px/1.2 Barlow,sans-serif;width:100%}
+.hl-pick select{flex:1 1 260px;min-width:0;max-width:100%;width:100%;min-height:56px;font:600 20px Barlow,sans-serif;border:3px solid var(--ink);border-radius:14px;padding:0 14px;background:#fff;color:var(--ink)}
+.hl-near{min-height:56px;padding:0 18px;border:3px solid var(--ink);border-radius:999px;background:#fff;font:700 18px Barlow,sans-serif;cursor:pointer}
+.hl-say{font-size:19px;margin:18px 0 10px}
+.hl-jigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hl-j{background:#fff;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.hl-j img{display:block;width:100%;height:auto;aspect-ratio:723/405}
+.hl-j b{display:block;font:700 16px/1.2 Barlow,sans-serif;padding:8px 10px 2px}
+.hl-j small{display:block;font-size:15px;color:var(--muted);padding:0 10px 10px}
+.hl-go{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.hl-all{display:inline-block;margin-top:18px;color:#fff;font-weight:700;font-size:18px;text-decoration:underline;text-underline-offset:4px}
+.gd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.gd{display:block;background:#fff;border:3px solid var(--ink);border-radius:var(--r,18px);box-shadow:5px 5px 0 var(--ink);padding:18px 18px 16px;text-decoration:none;color:var(--ink)}
+.gd:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.gd.now{background:var(--lime)}
+.gd small{display:block;font:700 15px/1 Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ketchup);margin-bottom:8px}
+.gd.now small{color:var(--ink)}
+.gd h3{font-size:26px;line-height:1.1;margin:0 0 6px}
+.gd p{font-size:17px;margin:0}
+.gd-more{margin-top:26px}
+.fry .board.folded .item.more{display:none}
+.board-more{display:block;width:calc(100% - 36px);margin:14px auto 4px;min-height:56px;border:3px solid var(--ink);border-radius:999px;background:#fff;font:700 19px Barlow,sans-serif;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
+@media (max-width:760px){.hl-jigs{grid-template-columns:repeat(2,minmax(0,1fr))}.gd-grid{grid-template-columns:1fr}.hl-go .btn{width:100%}.hl-card{padding:18px}}
+/* tighter, to match the older sections (Billy Dec 17 7:40 PM) */
+.hl-card{padding:18px 20px;margin-top:22px}
+.hl-say{font-size:18px;margin:14px 0 10px}
+.hl-jigs{max-width:820px;gap:10px}
+.hl-j b{font-size:16px;padding:6px 8px 0}
+.hl-j small{font-size:15px;padding:0 8px 8px}
+.hl-go{margin-top:16px}
+.gd-grid{gap:14px;margin-top:24px}
+.gd{padding:14px 16px}
+.gd small{font-size:15px;margin-bottom:6px}
+.gd h3{font-size:22px}
+.gd p{font-size:16px}
+@media (max-width:760px){.gd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gd{padding:12px 12px}.gd h3{font-size:19px}.gd p{display:none}.hl-go{gap:10px}.hl-go .btn{min-height:52px;font-size:18px}.hl-pick select,.hl-near{min-height:52px}.hl-say{font-size:17px}}
+</style>
 </head>
 <body>
 <div class="xmas" id="xmas">🎄 <b>Want it by Christmas?</b> Order by Tue, Dec 15. <a href="#box" data-boxsize="12">Fill a box</a></div>
@@ -2466,17 +2508,28 @@ function renderHome(){
     '<div class="check" aria-hidden="true"></div>' +
     '<div class="promise"><div class="wrap"><ul><li>Tied to order by Dennis</li><li>1/32, 1/16 or 1/8 oz</li><li>Free shipping over ' + dollars(SHOP.freeShipCents) + '</li><li>Ships in ' + esc(SHOP.shipPromise.replace("-", " to ")) + '</li></ul></div></div>' +
 
+    '<section class="hl" id="lakes"><div class="wrap"><div class="kick">Before you go</div><h2 class="h2">How\'s your lake?</h2>' +
+      '<p class="lede">Live lake level, wind and the week\'s weather for ' + (HL_COUNT || 53) + ' crappie lakes. We\'ll pick jigs for what it\'s doing.</p>' +
+      '<div class="hl-card"><div class="hl-pick"><label for="hl-sel">Where are you fishing?</label><select id="hl-sel" aria-label="Pick your lake"><option>Loading lakes...</option></select><button type="button" class="hl-near" id="hl-near">Near me</button></div>' +
+      '<div id="hl-out"><p class="hl-say">Checking the weather...</p></div></div>' +
+      '<a class="hl-all" href="/crappie/lake-levels/">See all the lakes</a></div></section>' +
+
     '<section class="menu" id="menu"><div class="wrap"><div class="kick">Today\'s menu</div><h2 class="h2">House jigs</h2>' +
       '<p class="lede">' + PRESETS.length + ' jigs we fish ourselves, named after the food we eat. Every one comes in any size.</p>' +
-      '<div class="board"><div class="board-head"><h3>Jigs, by the piece</h3><small>' + money(tiers[0].cents) + ' each · less by the dozen</small></div><div class="items">' +
-      rankOrder().map(function(i){ var ps = PRESETS[i];
+      '<div class="board folded"><div class="board-head"><h3>Jigs, by the piece</h3><small>' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + ' · less by the dozen</small></div><div class="items">' +
+      rankOrder().map(function(i, n){ var ps = PRESETS[i];
         var sl = fryslug(ps.name), ok = recipeOK(recipeWith(i));
-        return '<a class="item" href="/jigs/' + sl + '/">' + jigIMG(ps.r) + '<div><div class="row"><h4>' + esc(ps.name) +
+        return '<a class="item' + (n >= 6 ? ' more' : '') + '" href="/jigs/' + sl + '/">' + jigIMG(ps.r) + '<div><div class="row"><h4>' + esc(ps.name) +
           (FAVS[sl] ? ' <span class="tag">' + FAVS[sl] + '</span>' : '') + (ok ? '' : ' <span class="tag">Sold out</span>') +
-          '</h4><span class="dots"></span><span class="price">' + money(tiers[0].cents).replace(".00", "") + '</span></div><p>' + esc(fryColors(ps)) + '</p></div></a>';
+          '</h4><span class="dots"></span><span class="price">' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + '</span></div><p>' + esc(fryColors(ps)) + '</p></div></a>';
       }).join("") +
-      '</div><div class="board-foot"><p>Mix and match. ' + (SHOP.minOrder > SHOP.minPerDesign ? 'Order at least ' + SHOP.minPerDesign + ' of one jig and ' + SHOP.minOrder + ' jigs total.' : 'Orders start at ' + SHOP.minPerDesign + ' jigs of a recipe.') + '</p><a class="btn lime" href="#recipes">Order up</a></div><p class="board-help">Not sure what to throw? <a href="/crappie/#colors">Tell us what it\'s like out there</a> and we\'ll pick one.</p></div>' +
+      '</div>' + (PRESETS.length > 6 ? '<button type="button" class="board-more" onclick="var b=this.closest(\'.board\');b.classList.toggle(\'folded\');this.textContent=b.classList.contains(\'folded\')?\'See all ' + PRESETS.length + ' jigs\':\'Show fewer\';">See all ' + PRESETS.length + ' jigs</button>' : '') + '<div class="board-foot"><p>Mix and match. ' + (SHOP.minOrder > SHOP.minPerDesign ? 'Order at least ' + SHOP.minPerDesign + ' of one jig and ' + SHOP.minOrder + ' jigs total.' : 'Orders start at ' + SHOP.minPerDesign + ' jigs of a recipe.') + '</p><a class="btn lime" href="#recipes">Order up</a></div><p class="board-help">Not sure what to throw? <a href="/crappie/#colors">Tell us what it\'s like out there</a> and we\'ll pick one.</p></div>' +
     '</div></section>' +
+
+    '<section id="guide"><div class="wrap"><div class="kick">Free crappie guide</div><h2 class="h2">Catch more crappie</h2>' +
+      '<p class="lede">What a guide would tell you, plain and simple. Where they are this time of year, what to throw, and how to rig it.</p>' +
+      '<div class="gd-grid">' + homeGuide() + '</div>' +
+      '<a class="btn white gd-more" href="/crappie/">See the whole guide</a></div></section>' +
 
     '<section id="packs"><div class="wrap"><div class="kick">Pick your plate</div><h2 class="h2">The more you buy, the better the price</h2><div class="plates">' +
       tiers.map(function(t, k){
@@ -2507,6 +2560,7 @@ function renderHome(){
       FAQ.map(function(q, k){ return '<details' + (k ? '' : ' open') + '><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join("") +
     '</div></div></section>' +
   '</div>';
+  hlInit();
 }
 
 function renderRecipes(){
@@ -3614,6 +3668,57 @@ document.addEventListener("click", function(e){
   var rc = lmRowC(); if (rc){ rc[a[0]] = a[1]; renderBox(); }
 });
 function lmInit(){ lmLoadLakes().then(lmArea).then(function(s){ if (s && !LM.lake) lmChoose(s, true); }, function(){}); }
+
+/* ===== Homepage lake tools + guide (Billy Dec 17 2026) ===== */
+var HL_COUNT = 53, HL = { n: 0 };
+function homeGuide(){
+  var m = new Date().getMonth(), S = m < 2 || m === 11 ? ["winter", "Winter crappie", "Find them deep and fish slow."] : m < 5 ? ["spring", "Spring crappie", "Spawn time. They move shallow when the water warms."] : m < 8 ? ["summer", "Summer crappie", "Deeper and tighter to cover. Fish early."] : ["fall", "Fall crappie", "Follow the shad, and don't skip the docks."];
+  var T = [["now", "Right now", S[1], S[2], "/crappie/" + S[0] + "-crappie/"],
+    ["", "Start here", "Crappie for beginners", "The simplest way to start catching them.", "/crappie/how-to-catch-crappie-for-beginners/"],
+    ["", "Colors", "Jig color chart", "Sunny, cloudy, clear or muddy. What to tie on.", "/crappie-jig-colors/"],
+    ["", "Rigs", "Spider rigging", "How to set up and troll a spread of poles.", "/crappie/spider-rigging-for-crappie/"],
+    ["", "Weather", "After a cold front", "Slow way down and get tight to cover.", "/crappie/crappie-after-a-cold-front/"],
+    ["", "Jig size", "What size jig?", "1/16 oz does most of it. Here's when to change.", "/crappie/what-size-jig-for-crappie/"]];
+  return T.map(function(t){ return '<a class="gd' + (t[0] ? " " + t[0] : "") + '" href="' + t[4] + '"><small>' + esc(t[1]) + '</small><h3>' + esc(t[2]) + '</h3><p>' + esc(t[3]) + '</p></a>'; }).join("");
+}
+function hlShow(slug){
+  var out = $("#hl-out"); if (!out) return;
+  var L = (LM.lakes || []).filter(function(x){ return x.slug === slug; })[0]; if (!L) return;
+  var go = '<div class="hl-go"><a class="btn lime" href="/?lake=' + L.slug + '#box">Get these jigs</a><a class="btn white" href="/crappie/lake-levels/' + L.slug + '/">Check the water</a></div>';
+  if (!LM.c || !LM.lake || LM.lake.slug !== slug){ out.innerHTML = '<p class="hl-say">Checking the weather at ' + esc(L.name) + '...</p>' + go; return; }
+  var c = LM.c, wk = c.week === "front" ? "right after a cold front" : c.week === "warming" ? "warming up" : "", sea = lmSeason(new Date());
+  var picks = lmMix(4, c, null);
+  out.innerHTML = '<p class="hl-say">It\'s ' + esc(sea === "late" ? "spring" : sea) + ' at <b>' + esc(L.name) + '</b>' + (wk ? ', ' + wk : '') + '. Here\'s what we\'d tie on for the week:</p>' +
+    '<div class="hl-jigs">' + picks.map(function(x){ return '<div class="hl-j">' + jigIMG(x.r) + '<b>' + esc(x.cust ? "Custom jig" : x.k) + '</b><small>' + esc(x.s || "") + '</small></div>'; }).join("") + '</div>' + go;
+}
+function hlWait(slug){
+  if (!HL) HL = { n: 0 };
+  var n = ++HL.n, t0 = Date.now();
+  hlShow(slug);
+  (function tick(){ if (n !== HL.n) return; if (LM.c && LM.lake && LM.lake.slug === slug && !LM.busy){ hlShow(slug); return; } if (Date.now() - t0 < 20000) setTimeout(tick, 400); else hlShow(slug); })();
+}
+function hlInit(){
+  var sel = $("#hl-sel"); if (!sel) return;
+  if (typeof LM === "undefined" || !LM || typeof lmLoadLakes !== "function"){ setTimeout(hlInit, 300); return; }
+  lmLoadLakes().then(function(a){
+    HL_COUNT = a.length; var by = {}; a.forEach(function(x){ (by[x.state] = by[x.state] || []).push(x); });
+    sel.innerHTML = Object.keys(by).map(function(st){ return '<optgroup label="' + esc(st) + '">' + by[st].map(function(x){ return '<option value="' + x.slug + '">' + esc(x.name) + '</option>'; }).join("") + '</optgroup>'; }).join("");
+    return lmArea();
+  }).then(function(slug){
+    if (!$("#hl-sel")) return;
+    slug = (LM.lake && LM.lake.slug) || slug; sel.value = slug; hlWait(slug);
+  }, function(){ var o = $("#hl-out"); if (o) o.innerHTML = '<p class="hl-say">We couldn\'t load the lakes. <a href="/crappie/lake-levels/">See them here</a>.</p>'; });
+  sel.onchange = function(){ ls("lake", sel.value); lmChoose(sel.value, true); hlWait(sel.value); };
+  var nb = $("#hl-near"); if (nb) nb.onclick = function(){
+    if (!navigator.geolocation){ return; }
+    nb.textContent = "Finding you...";
+    navigator.geolocation.getCurrentPosition(function(p){
+      var la = p.coords.latitude, lo = p.coords.longitude, best = null, bd = 1e9;
+      (LM.lakes || []).forEach(function(L){ var dy = L.lat - la, dx = (L.lon - lo) * Math.cos(la * Math.PI / 180), d = dx * dx + dy * dy; if (d < bd){ bd = d; best = L; } });
+      nb.textContent = "Near me"; if (best){ sel.value = best.slug; sel.onchange(); }
+    }, function(){ nb.textContent = "Near me"; }, { timeout: 10000, maximumAge: 600000 });
+  };
+}
 
 boxLoad();
 lmInit();
