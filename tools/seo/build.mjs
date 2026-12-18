@@ -135,7 +135,7 @@ let FOOTER = SITECSS ? unCurrent((ROTM.match(/<footer class="foot">[\s\S]*?<\/fo
 if (!HEADER || !FOOTER){
   const logo = (INDEX.match(/<a class="brand"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || "";
   const footNav = ((INDEX.match(/<nav class="fnav"[\s\S]*?<\/nav>/) || [""])[0]).replace(/href="#/g, 'href="/#');
-  HEADER = `<header class="top"><div class="top-in"><a class="brand" href="/" aria-label="tied &amp; fried co. home">${logo}</a><nav class="nav" aria-label="Main"><a href="/#build">Build your own</a><a href="/jigs/">Our recipes</a><a href="/#box">Bring home a mess</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="/#checkout">Cart</a></nav></div></header>`;
+  HEADER = `<header class="top"><div class="top-in"><a class="brand" href="/" aria-label="tied &amp; fried co. home">${logo}</a><nav class="nav" aria-label="Main"><a href="/#build">Build your own</a><a href="/jigs/">Our jigs</a><a href="/#box">Build a jig box</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="/#checkout">Cart</a></nav></div></header>`;
   FOOTER = `<footer class="foot"><div class="foot-in"><div><b>${esc(BRAND)}</b><br><small>Hand-tied crappie jigs</small></div>${footNav}</div></footer>`;
 }
 const beacon = (INDEX.match(/<!-- Cloudflare Web Analytics -->[\s\S]*?<\/script>/) || [""])[0];
@@ -251,8 +251,8 @@ for (const x of recipes){
       offers: { "@type": "Offer", url, priceCurrency: "USD", price: (PACK_N * high / 100).toFixed(2), eligibleQuantity: { "@type": "QuantitativeValue", value: PACK_N, unitCode: "C62" }, availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": SITE + "/#org" },
         shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: (S.shippingCents / 100).toFixed(2), currency: "USD" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
           deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 7, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" } } } } },
-    crumbsLD([["Home", SITE + "/"], ["Jig recipes", SITE + "/jigs/"], [x.name, url]])];
-  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jigs/">Jig recipes</a> › ${esc(x.name)}</nav>
+    crumbsLD([["Home", SITE + "/"], ["Crappie jigs", SITE + "/jigs/"], [x.name, url]])];
+  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/jigs/">Crappie jigs</a> › ${esc(x.name)}</nav>
 <div class="jp-hero">
 <div class="pic"><img src="/img/jigs/${x.slug}.webp" width="${x.iw}" height="${x.ih}" fetchpriority="high" alt="${esc(x.name)} crappie jig: ${esc(x.w.head)} head, ${esc(x.w.body)} body, ${esc(x.w.tail)} tail"></div>
 <div>
@@ -273,9 +273,9 @@ ${BEST_FOR[x.name] ? `<p class="small"><b>Best for:</b> ${esc(BEST_FOR[x.name])}
 </div>
 <p class="small">Not sure which color? <a href="/crappie/#colors">Here's how we pick</a>.</p>
 ${(() => { const pg = [...CONDS, ...GUIDE, ...ANSWERS].filter(p => p.jig === x.name); return pg.length ? `<h2>Where ${esc(x.name)} shines</h2><ul class="shine">${pg.map(p => `<li><a href="/crappie/${p.slug}/">${esc(p.title)}</a></li>`).join("")}</ul><style>.shine{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.shine a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)}</style>` : `<p class="small"><a href="/crappie/">Crappie fishing guide</a>: rigs, weather and what to throw.</p>`; })()}
-<h2>More of our recipes</h2>
+<h2>More of our jigs</h2>
 <ul class="grid">${others.slice(0, 6).map(card).join("")}</ul>
-<p class="allr"><a class="link" href="/jigs/">See all ${recipes.length} recipes</a></p>
+<p class="allr"><a class="link" href="/jigs/">See all ${recipes.length} of our jigs</a></p>
 <style>/* design review Dec 17 2026: spec card looks like the menu board, big order button on phones */
 .jp-hero dl.spec{background:#F4EFE4;border:3px solid #1A1A1A;border-radius:16px;box-shadow:6px 6px 0 #1A1A1A;padding:16px 18px}
 .jp-hero dl.spec dt{font-weight:800}
@@ -285,21 +285,21 @@ ${(() => { const pg = [...CONDS, ...GUIDE, ...ANSWERS].filter(p => p.jig === x.n
 ${faqHTML}`;
   write(`jigs/${x.slug}/index.html`, shell({ url, title, desc, image: img, ld, body, type: "product" }));
 }
-function SHOP_LINE(){ return `${S.minOrder > S.minPerDesign ? `Pick ${S.minPerDesign} or more of a recipe, ${S.minOrder} jigs per order.` : `Orders start at ${S.minPerDesign} jigs of a recipe.`} Ships in ${S.shipPromise}. ${money(S.shippingCents)} shipping, free over ${money(S.freeShipCents)}.`; }
+function SHOP_LINE(){ return `${S.minOrder > S.minPerDesign ? `Pick ${S.minPerDesign} or more of one jig, ${S.minOrder} jigs per order.` : `Orders start at ${S.minPerDesign} of one jig.`} Ships in ${S.shipPromise}. ${money(S.shippingCents)} shipping, free over ${money(S.freeShipCents)}.`; }
 
 { // all recipes
   const url = `${SITE}/jigs/`;
-  const ld = [ORG, { "@type": "CollectionPage", "@id": url, name: "Crappie jig recipes", url,
+  const ld = [ORG, { "@type": "CollectionPage", "@id": url, name: "Our crappie jigs", url,
     mainEntity: { "@type": "ItemList", itemListElement: recipes.map((x, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/jigs/${x.slug}/`, name: x.name })) } },
-    crumbsLD([["Home", SITE + "/"], ["Jig recipes", url]])];
-  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Jig recipes</nav>
-<h1>Our crappie jig recipes</h1>
+    crumbsLD([["Home", SITE + "/"], ["Crappie jigs", url]])];
+  const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Crappie jigs</nav>
+<h1>Our crappie jigs</h1>
 <p class="lead">Hand-tied hair jigs, named like Sunday supper. Every one comes in ${SIZES}. ${priceLine}.</p>
-<div class="btns"><a class="bigbtn" href="/#recipes">Order recipes</a><a class="link" href="/#build">Or build your own</a></div>
+<div class="btns"><a class="bigbtn" href="/#recipes">Order jigs</a><a class="link" href="/#build">Or build your own</a></div>
 <ul class="grid">${recipes.map(card).join("")}</ul>
 <p class="small">Not sure which color? <a href="/crappie/#colors">Here's how we pick</a>.</p>
 ${faqHTML}`;
-  write("jigs/index.html", shell({ url, title: `Crappie Jig Recipes, Hand-Tied | ${BRAND}`, desc: `Hand-tied crappie hair jigs in ${recipes.length} recipes, from Pink Lemonade to Moonshine. ${SIZES}. From ${money(low)} a jig.`, image: `${SITE}/og.png`, ld, body }));
+  write("jigs/index.html", shell({ url, title: `Crappie Jigs, Hand-Tied | ${BRAND}`, desc: `Hand-tied crappie hair jigs in ${recipes.length} colors, from Pink Lemonade to Moonshine. ${SIZES}. From ${money(low)} a jig.`, image: `${SITE}/og.png`, ld, body }));
 }
 
 // retired pages forward here (Billy Dec 15 2026). GitHub Pages has no server redirects: noindex + canonical + instant refresh keeps old links and search traffic.
@@ -438,12 +438,12 @@ ${items.map(i => `<item>
   const lc = s => s.charAt(0).toLowerCase() + s.slice(1);
   write("llms.txt", `# ${BRAND}
 
-> Hand-tied crappie hair jigs. ${recipes.length} recipes named like Sunday supper, or build your own colors. Every jig comes in ${SIZES}. ${cap(priceLine)}. Orders start at ${Math.max(S.minOrder, S.minPerDesign)} jigs. Flat $${(S.shippingCents / 100).toFixed(2)} tracked shipping in the US.
+> Hand-tied crappie hair jigs. ${recipes.length} jigs named like Sunday supper, or build your own colors. Every jig comes in ${SIZES}. ${cap(priceLine)}. Orders start at ${Math.max(S.minOrder, S.minPerDesign)} jigs. Flat $${(S.shippingCents / 100).toFixed(2)} tracked shipping in the US.
 
 Dennis, a retired crappie fisherman from Eagle Lake, ties every jig by hand. Billy, a crappie fishing guide, runs the shop.
 
 ## Shop
-- [All jig recipes](${SITE}/jigs/): every recipe with colors, sizes and price
+- [All our crappie jigs](${SITE}/jigs/): every jig with colors, sizes and price
 - [Build your own jig](${SITE}/#build): pick head, eye, body and tail colors
 - [Recipe of the Month club](${SITE}/recipe-of-the-month/): a new recipe every month
 
