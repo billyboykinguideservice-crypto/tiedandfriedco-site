@@ -763,7 +763,7 @@ ${G.office ? `<p class="lg-off"><b>${esc(G.office.name)}</b> <a href="${telHref(
 .lk7-c h3{margin:0;font-size:17px;color:var(--quiet);font-weight:700}.lk7-c .lk7-big{font:800 30px/1.1 var(--display);margin:4px 0 2px}.lk7-c .lk7-big small{font-size:.55em}.lk7-c p{margin:0;font-size:17px}
 .lk7-sub{color:var(--quiet);margin:0 0 10px;font-size:18px}.lk7-now{margin:2px 0 10px}.lk7-r1{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px}.lk7-now b{font:800 28px/1 var(--display);white-space:nowrap}.lk7-q{color:var(--quiet);font-size:18px;line-height:24px;margin:4px 0 0;min-height:48px}
 .lk7-tag{display:inline-block;font-weight:700;border-radius:999px;padding:3px 12px;font-size:17px;border:1.5px solid var(--ink);white-space:nowrap}
-.lk7-mb{position:relative;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#EFE8D8}.lk7-mb canvas{display:block;width:100%}.lk7-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.lk7-ov{position:absolute;left:0;right:0;top:0;z-index:3;display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;height:68px;box-sizing:border-box;padding:6px 10px;background:rgba(252,251,248,.94);border-bottom:1.5px solid var(--ink)}.lk7-ov #lk-arw{grid-row:1/3}.lk7-ot{display:contents}.lk7-ot b{grid-column:2;grid-row:1;font:800 24px/1.1 var(--display)}.lk7-ot span{grid-column:2/4;grid-row:2;font-size:16px;line-height:1.2;color:var(--quiet);white-space:nowrap}.lk7-ov .lk7-tag{grid-column:3;grid-row:1}.lk7-scr{padding-top:68px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}.lk7-in{position:relative;margin:0 auto}.lk7-zm{position:absolute;right:8px;bottom:8px;z-index:3;display:flex;flex-direction:column;gap:6px}.lk7-zm button{width:48px;height:48px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;font:800 26px/1 var(--body);color:var(--ink);cursor:pointer}.lk7-zm button:disabled{opacity:.4;cursor:default}.lk7-sc{z-index:3}
+.lk7-mb{position:relative;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#EFE8D8}.lk7-mb canvas{display:block;width:100%}.lk7-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.lk7-ov{position:absolute;left:0;right:0;top:0;z-index:3;display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;height:68px;box-sizing:border-box;padding:6px 10px;background:rgba(252,251,248,.94);border-bottom:1.5px solid var(--ink)}.lk7-ov #lk-arw{grid-row:1/3}.lk7-ot{display:contents}.lk7-ot b{grid-column:2;grid-row:1;font:800 24px/1.1 var(--display)}.lk7-ot span{grid-column:2/4;grid-row:2;font-size:16px;line-height:1.2;color:var(--quiet);white-space:nowrap}.lk7-ov .lk7-tag{grid-column:3;grid-row:1}.lk7-scr{padding-top:68px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y}.lk7-in{position:relative;margin:0 auto}.lk7-zm{position:absolute;right:8px;bottom:8px;z-index:3;display:flex;flex-direction:column;gap:6px}.lk7-zm button{width:48px;height:48px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;font:800 26px/1 var(--body);color:var(--ink);cursor:pointer}.lk7-zm button:disabled{opacity:.4;cursor:default}.lk7-sc{z-index:3}
 .lk-pin{position:absolute;transform:translate(-50%,-100%);pointer-events:none}.lk-pin span{display:block;background:var(--ink);color:#B6E51E;font-weight:800;font-size:15px;padding:3px 8px;border-radius:8px;white-space:nowrap}.lk-pin i{display:block;width:0;height:0;margin:0 auto;border:7px solid transparent;border-top-color:var(--ink)}
 .lk7-wb{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.92);border:1.5px solid var(--ink);border-radius:12px;padding:4px 8px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px}
 .lk7-sc{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);border-radius:8px;padding:3px 8px;font-size:15px;font-weight:600}.lk7-sc div{height:6px;border:2px solid var(--ink);border-top:0;margin-top:2px}
@@ -818,32 +818,27 @@ ${G.office ? `<p class="lg-off"><b>${esc(G.office.name)}</b> <a href="${telHref(
         }
         if (best && !best.water) break;
       }
-      if (!best) return failed ? null : { none: true };
+      if (!best) return failed ? null : { none: true, v: 2 };
       let rings = best.rings, box = [1e9, 1e9, -1e9, -1e9], cut = false;
       for (const p of rings.flat()){ box = [Math.min(box[0], p[0]), Math.min(box[1], p[1]), Math.max(box[2], p[0]), Math.max(box[3], p[1])]; }
       const la0 = (box[1] + box[3]) / 2;
-      if ((box[2] - box[0]) * kmX(la0) > 40 || (box[3] - box[1]) * 110.57 > 40){   // big lake: a 36 km window over the part nearest the town
-        let near = null, nd = 1e9; for (const p of rings.flat()){ const dd = Math.hypot((p[0] - L.lon) * kmX(L.lat), (p[1] - L.lat) * 110.57); if (dd < nd){ nd = dd; near = p; } }
-        const close = rings.flat().filter(p => Math.hypot((p[0] - near[0]) * kmX(L.lat), (p[1] - near[1]) * 110.57) < 18);
-        const cx = close.reduce((a, p) => a + p[0], 0) / close.length, cy = close.reduce((a, p) => a + p[1], 0) / close.length;
-        const hx = 18 / kmX(cy), hy = 18 / 110.57;
-        box = [cx - hx, cy - hy, cx + hx, cy + hy]; cut = true;
-        rings = rings.map(r => clipRing(r, box)).filter(r => r.length > 2);
-      }
-      // keep the map between half as tall and a bit taller than wide
+      /* whole lake, every time (Billy Dec 18: the map must show the entire lake; zoom handles the detail) */
+      // keep the map between half as tall and one and a half times as tall as wide
       const wk = (box[2] - box[0]) * kmX(la0), hk = (box[3] - box[1]) * 110.57;
-      if (hk / wk > 1.1){ const add = (hk / 1.1 - wk) / 2 / kmX(la0); box[0] -= add; box[2] += add; }
+      if (hk / wk > 1.5){ const add = (hk / 1.5 - wk) / 2 / kmX(la0); box[0] -= add; box[2] += add; }
       else if (hk / wk < 0.5){ const add = (wk * 0.5 - hk) / 2 / 110.57; box[1] -= add; box[3] += add; }
       const r4 = v => Math.round(v * 1e4) / 1e4;
       const flat = rings.map(r => { const o = []; let lx = null, ly = null; for (const p of r){ const x = r4(p[0]), y = r4(p[1]); if (x !== lx || y !== ly){ o.push(x, y); lx = x; ly = y; } } return o; }).filter(r => r.length > 4);
-      return { b: box.map(r4), r: flat, cut };
+      return { b: box.map(r4), r: flat, cut, v: 2 };
     }
     let shapeNew = 0;
     for (const L of LAKES){
-      if (LAKE_SHAPES[L.slug]){ write(`crappie/lake-levels/${L.slug}/shape.json`, LAKE_SHAPES[L.slug]); continue; }
+      /* v2 = whole lake. Redo old cut-down windows and old misses once (Billy Dec 18 2026) */
+      if (LAKE_SHAPES[L.slug] && !/"cut":true|"none":true/.test(LAKE_SHAPES[L.slug]) || /"v":2/.test(LAKE_SHAPES[L.slug] || "")){ write(`crappie/lake-levels/${L.slug}/shape.json`, LAKE_SHAPES[L.slug]); continue; }
       if (shapeNew >= 60) continue;
       shapeNew++;
       const sh = await lakeShape(L);
+      if (!sh && LAKE_SHAPES[L.slug]){ write(`crappie/lake-levels/${L.slug}/shape.json`, LAKE_SHAPES[L.slug]); continue; }   // OpenStreetMap down: keep the old outline for now
       if (sh){ LAKE_SHAPES[L.slug] = JSON.stringify(sh); write(`crappie/lake-levels/${L.slug}/shape.json`, LAKE_SHAPES[L.slug]); console.log("  lake outline: " + L.slug + (sh.none ? " not found" : " " + sh.r.reduce((a, r) => a + r.length / 2, 0) + " points" + (sh.cut ? " (window)" : ""))); }
     }
     const GROUPS = [["Mississippi", ["MS"]], ["Alabama and Georgia", ["AL", "GA"]], ["Arkansas", ["AR"]], ["Louisiana and Texas", ["LA", "TX"]], ["Kentucky and Tennessee", ["KY", "TN"]], ["Missouri and Oklahoma", ["MO", "OK"]], ["The Carolinas, Virginia and Florida", ["SC", "VA", "NC", "FL"]]];
