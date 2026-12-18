@@ -206,6 +206,7 @@ const BEST_FOR = {
   "Silver Queen": "Sunny days and clear water, and the week after a cold front.",
   "Buttermilk": "Clear to lightly stained water, fall and winter. Buttermilk with a Pickle Juice kick.",
   "Blue Plate Special": "Clear water and the week after a cold front.",
+  "Moonshine": "Clear water and shad-eating fish.",
   "Ketchup and Fries": "Clear water, any season.",
   "Cotton Candy": "Clear water on bright days.",
   "Sweet Potato Pie": "Spring, stained water and a rising lake. Sweet Potato and Cornbread.",
@@ -213,12 +214,14 @@ const BEST_FOR = {
   "Pepper Jelly": "Summer and stained water. Sweet Potato and Pickle Juice.",
   "Pink Lemonade": "Clear to lightly stained water, any season.",
   "Ambrosia": "Stained water on bright days.",
+  "Blueberry Cobbler": "Stained water. Blue Plate and Pickle Juice.",
   "Black-Eyed Peas": "Cloudy days and stained water. Plain black and chartreuse, no glitter, a year-round standby.",
   "Muscadine": "Cloudy days and dingy water. Muscadine and Pickle Juice.",
   "Blackberry Jam": "Dark, cloudy days. Cast Iron body with a Pink Lemonade tail.",
   "D's Sweet Tea": "Stained water and cloudy days.",
   "JD4020": "Stained water. Lime Sherbet and Turnip Greens.",
   "Pickled Pigs' Feet": "Calm, clear days. Pink Lemonade and Grits.",
+  "Strawberry Shortcake": "Early, late and low light. Glow head.",
   "Boudin": "Warming weeks and stained water. Pecan Pie and Pickle Juice.",
   "Grits": "Clear water, winter and cold fronts. Pearl with black pepper flake and a blue kick.",
   "White Gravy": "Any water, any season. Plain white, the old standby.",
@@ -300,7 +303,7 @@ function SHOP_LINE(){ return `${S.minOrder > S.minPerDesign ? `Pick ${S.minPerDe
 <ul class="grid">${recipes.map(card).join("")}</ul>
 <p class="small">Not sure which color? <a href="/crappie/#colors">Here's how we pick</a>.</p>
 ${faqHTML}`;
-  write("jigs/index.html", shell({ url, title: `Crappie Jigs, Hand-Tied | ${BRAND}`, desc: `Hand-tied crappie hair jigs in ${recipes.length} colors, from Pink Lemonade to Grits. ${SIZES}. From ${money(low)} a jig.`, image: `${SITE}/og.png`, ld, body }));
+  write("jigs/index.html", shell({ url, title: `Crappie Jigs, Hand-Tied | ${BRAND}`, desc: `Hand-tied crappie hair jigs in ${recipes.length} colors, from Pink Lemonade to Moonshine. ${SIZES}. From ${money(low)} a jig.`, image: `${SITE}/og.png`, ld, body }));
 }
 
 // retired pages forward here (Billy Dec 15 2026). GitHub Pages has no server redirects: noindex + canonical + instant refresh keeps old links and search traffic.
@@ -310,8 +313,8 @@ const COLOR = {};   // color picker, now a section of the /crappie/ hub (Billy D
   const url = `${SITE}/crappie/`;
   const by = n => recipes.find(x => x.name.toLowerCase() === n.toLowerCase());
   const M = { sunny: { clear: "Silver Queen", stained: "Sweet Potato Pie", muddy: "Hot Tamale" },
-              cloudy: { clear: "Haint Blue", stained: "Black-Eyed Peas", muddy: "Pepper Jelly" } };
-  const T = {"sunny|clear|normal|day": "Silver Queen", "sunny|clear|normal|low": "Haint Blue", "sunny|clear|front|day": "Blue Plate Special", "sunny|clear|front|low": "Silver Queen", "sunny|clear|warm|day": "Buttermilk", "sunny|clear|warm|low": "Blue Plate Special", "sunny|clear|rise|day": "Ketchup and Fries", "sunny|clear|rise|low": "Lightning Bug", "sunny|stained|normal|day": "Sweet Potato Pie", "sunny|stained|normal|low": "Lightning Bug", "sunny|stained|front|day": "Silver Queen", "sunny|stained|front|low": "Blue Plate Special", "sunny|stained|warm|day": "Pepper Jelly", "sunny|stained|warm|low": "Black-Eyed Peas", "sunny|stained|rise|day": "Hot Tamale", "sunny|stained|rise|low": "Pepper Jelly", "sunny|muddy|normal|day": "Hot Tamale", "sunny|muddy|normal|low": "Pink Lemonade", "sunny|muddy|front|day": "Grits", "sunny|muddy|front|low": "Lightning Bug", "sunny|muddy|warm|day": "Pink Lemonade", "sunny|muddy|warm|low": "Pepper Jelly", "sunny|muddy|rise|day": "Pepper Jelly", "sunny|muddy|rise|low": "Hot Tamale", "cloudy|clear|normal|day": "Haint Blue", "cloudy|clear|normal|low": "Blackberry Jam", "cloudy|clear|front|day": "Grits", "cloudy|clear|front|low": "Lightning Bug", "cloudy|clear|warm|day": "Black-Eyed Peas", "cloudy|clear|warm|low": "Muscadine", "cloudy|clear|rise|day": "D's Sweet Tea", "cloudy|clear|rise|low": "Black-Eyed Peas", "cloudy|stained|normal|day": "Black-Eyed Peas", "cloudy|stained|normal|low": "Muscadine", "cloudy|stained|front|day": "Muscadine", "cloudy|stained|front|low": "Black-Eyed Peas", "cloudy|stained|warm|day": "JD4020", "cloudy|stained|warm|low": "Pepper Jelly", "cloudy|stained|rise|day": "Pepper Jelly", "cloudy|stained|rise|low": "Hot Tamale", "cloudy|muddy|normal|day": "Pepper Jelly", "cloudy|muddy|normal|low": "Hot Tamale", "cloudy|muddy|front|day": "Black-Eyed Peas", "cloudy|muddy|front|low": "Muscadine", "cloudy|muddy|warm|day": "Muscadine", "cloudy|muddy|warm|low": "Black-Eyed Peas", "cloudy|muddy|rise|day": "Hot Tamale", "cloudy|muddy|rise|low": "Pepper Jelly"};
+              cloudy: { clear: "Moonshine", stained: "Black-Eyed Peas", muddy: "Pepper Jelly" } };
+  const T = {"sunny|clear|normal|day": "Silver Queen", "sunny|clear|normal|low": "Moonshine", "sunny|clear|front|day": "Blue Plate Special", "sunny|clear|front|low": "Silver Queen", "sunny|clear|warm|day": "Buttermilk", "sunny|clear|warm|low": "Blue Plate Special", "sunny|clear|rise|day": "Ketchup and Fries", "sunny|clear|rise|low": "Strawberry Shortcake", "sunny|stained|normal|day": "Sweet Potato Pie", "sunny|stained|normal|low": "Strawberry Shortcake", "sunny|stained|front|day": "Silver Queen", "sunny|stained|front|low": "Blue Plate Special", "sunny|stained|warm|day": "Pepper Jelly", "sunny|stained|warm|low": "Black-Eyed Peas", "sunny|stained|rise|day": "Hot Tamale", "sunny|stained|rise|low": "Pepper Jelly", "sunny|muddy|normal|day": "Hot Tamale", "sunny|muddy|normal|low": "Pink Lemonade", "sunny|muddy|front|day": "Blueberry Cobbler", "sunny|muddy|front|low": "Strawberry Shortcake", "sunny|muddy|warm|day": "Pink Lemonade", "sunny|muddy|warm|low": "Pepper Jelly", "sunny|muddy|rise|day": "Pepper Jelly", "sunny|muddy|rise|low": "Hot Tamale", "cloudy|clear|normal|day": "Moonshine", "cloudy|clear|normal|low": "Blackberry Jam", "cloudy|clear|front|day": "Blueberry Cobbler", "cloudy|clear|front|low": "Strawberry Shortcake", "cloudy|clear|warm|day": "Black-Eyed Peas", "cloudy|clear|warm|low": "Muscadine", "cloudy|clear|rise|day": "D's Sweet Tea", "cloudy|clear|rise|low": "Black-Eyed Peas", "cloudy|stained|normal|day": "Black-Eyed Peas", "cloudy|stained|normal|low": "Muscadine", "cloudy|stained|front|day": "Muscadine", "cloudy|stained|front|low": "Black-Eyed Peas", "cloudy|stained|warm|day": "JD4020", "cloudy|stained|warm|low": "Pepper Jelly", "cloudy|stained|rise|day": "Pepper Jelly", "cloudy|stained|rise|low": "Hot Tamale", "cloudy|muddy|normal|day": "Pepper Jelly", "cloudy|muddy|normal|low": "Hot Tamale", "cloudy|muddy|front|day": "Black-Eyed Peas", "cloudy|muddy|front|low": "Muscadine", "cloudy|muddy|warm|day": "Muscadine", "cloudy|muddy|warm|low": "Black-Eyed Peas", "cloudy|muddy|rise|day": "Hot Tamale", "cloudy|muddy|rise|low": "Pepper Jelly"};
   const EXTRA = [...new Set(Object.values(T))];
   const names = [...new Set([...Object.values(M.sunny), ...Object.values(M.cloudy), ...EXTRA])];
   const J = {}; names.forEach(n => { const x = by(n); if (x) J[n] = { s: x.slug, w: x.iw, h: x.ih, d: brandLine(x) }; });
@@ -325,7 +328,7 @@ const COLOR = {};   // color picker, now a section of the /crappie/ hub (Billy D
     ["Fall", "Buttermilk and Tinfoil, with Cast Iron and Pickle Juice.", ["#FFFFFF", "#C3C7CB", "#1A1A1A"]]
   ];
   const FAQS = [
-    ["What color jig is best for crappie?", "There's no one color. Natural and shiny when it's bright and clear, darker when it's cloudy, Sweet Potato or Pickle Juice when the water's stained or muddy. Try Silver Queen, Grits or Hot Tamale."],
+    ["What color jig is best for crappie?", "There's no one color. Natural and shiny when it's bright and clear, darker when it's cloudy, Sweet Potato or Pickle Juice when the water's stained or muddy. Try Silver Queen, Moonshine or Hot Tamale."],
     ["What color crappie jig for muddy water?", "Loud colors with no glitter. Sweet Potato and Pickle Juice stand out best, like Hot Tamale or Pepper Jelly."],
     ["What color crappie jig on a cloudy day?", "Darker colors with little or no glitter, like Cast Iron and Pickle Juice. Try Black-Eyed Peas."],
     ["What color crappie jig after a cold front?", "Blue Plate, Tinfoil and shad colors, fished slow. Try Blue Plate Special."]
@@ -394,9 +397,6 @@ f.addEventListener("change",go)})();</script></section>`;
 
 /* ---------- 4c. crappie jig basics: retired Dec 15 2026 (Billy: "redundant information"), forwards to the guide ---------- */
 redirect("crappie-jig-basics/", "/crappie/");
-redirect("jigs/moonshine/", "/jigs/haint-blue/");   // Moonshine retired Dec 17 2026 (Billy)
-redirect("jigs/strawberry-shortcake/", "/jigs/lightning-bug/");   // retired Dec 17 2026 (Billy)
-redirect("jigs/blueberry-cobbler/", "/jigs/grits/");   // retired Dec 17 2026 (Billy)
 
 /* ---------- 4d. product feeds for ChatGPT (Business Hub) and Google Merchant Center, plus llms.txt (Dec 12 2026) ---------- */
 {
