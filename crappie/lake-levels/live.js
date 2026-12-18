@@ -276,7 +276,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
   if (sh && sh.b && sh.r && sh.r.length){
     var b = sh.b, la0 = (b[1] + b[3]) / 2, cos = Math.cos(la0 * Math.PI / 180), pd = sh.cut ? 0 : 0.03;
     var lo1 = b[0] - (b[2] - b[0]) * pd, lo2 = b[2] + (b[2] - b[0]) * pd, la1 = b[1] - (b[3] - b[1]) * pd, la2 = b[3] + (b[3] - b[1]) * pd;
-    var KMX = (lo2 - lo1) * 111.32 * cos, KMY = (la2 - la1) * 110.57, CELL = Math.max(0.07, Math.max(KMX, KMY) / 380);
+    var KMX = (lo2 - lo1) * 111.32 * cos, KMY = (la2 - la1) * 110.57, CELL = Math.max(0.07, Math.max(KMX, KMY) / 560);
     var GW = Math.max(10, Math.round(KMX / CELL)), GH = Math.max(10, Math.round(KMY / CELL));
     var path = function(ctx, w, h){ ctx.beginPath(); sh.r.forEach(function(r){ for (var j = 0; j < r.length; j += 2){ var px = (r[j] - lo1) / (lo2 - lo1) * w, py = (la2 - r[j + 1]) / (la2 - la1) * h; if (j) ctx.lineTo(px, py); else ctx.moveTo(px, py); } ctx.closePath(); }); };
     var oc = document.createElement("canvas"); oc.width = GW; oc.height = GH; var ox = oc.getContext("2d"); ox.fillStyle = "#000"; path(ox, GW, GH); ox.fill("evenodd");
@@ -336,7 +336,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
 
   /* ---------- page parts ---------- */
   var day = TODAY, hrSel = Math.min(23, Math.floor((NOW - T0 - TODAY * DAY) / 3600e3));
-  var cv = $("#lk-cv"), mb = $("#lk-mb"), cx = cv.getContext("2d"), DW = 0, DH = 0, DPR0 = Math.min(2, window.devicePixelRatio || 1), DPR = DPR0, ZOOM = 1, ZMAX = 4, scr = $("#lk-scr"), inr = $("#lk-in") || mb, PT = [], BASE = {}, still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cv = $("#lk-cv"), mb = $("#lk-mb"), cx = cv.getContext("2d"), DW = 0, DH = 0, DPR0 = Math.min(2, window.devicePixelRatio || 1), DPR = DPR0, ZOOM = 1, ZMAX = 4, VX = 0, VY = 0, VW = 0, VH = 0, scr = $("#lk-scr"), inr = $("#lk-in") || mb, PT = [], BASE = {}, still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var LEG = ["Calm, under 2 in. waves", "Fishable chop", "Blown out, 5 in. waves and up"];
   [].forEach.call(document.querySelectorAll("#lk-legend span"), function(sp, j){ var e = sp.querySelector("i"); if (!e || !COL[j]) return; e.style.background = "rgb(" + COL[j].join(",") + ")"; sp.lastChild.textContent = LEG[j]; });
   /* which wind headings are hard on this lake: share of open water blown out at 12 mph, from the real shoreline */
@@ -355,23 +355,37 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
     var lst = function(a){ return a.length > 1 ? a.slice(0, -1).join(", ") + " or " + a[a.length - 1] : a[0]; };
     return "Toughest winds on this lake: out of the " + lst(bad2) + ", where it runs the long way and builds. Easiest: out of the " + lst(good) + ".";
   }
-  if (map) setTimeout(function(){ var tw = toughWinds(), mn = $("#lk-mnote"); if (tw && mn) mn.textContent = tw + " Fishable water is figured from wind speed and how far it runs across open water to each spot, using the real shoreline. It doesn't know tree lines or bluffs."; }, 50);
+  if (map) setTimeout(function(){ var tw = toughWinds(), mn = $("#lk-mnote"); if (tw && mn) mn.textContent = tw + " Double-tap a spot or use + to zoom in. Fishable water is figured from wind speed and how far it runs across open water to each spot, using the real shoreline. It doesn't know tree lines or bluffs."; }, 50);
   if (!map){ mb.hidden = true; $("#lk-legend").hidden = true; $("#lk-mnote").textContent = "Bars at 5 mph or less are green. Striped bars are forecast. We don't have a map of this shoreline yet."; }
   function size(){
     if (!map) return;
     mb.style.maxWidth = Math.round(560 * map.KMX / map.KMY) + "px"; mb.style.margin = "0 auto"; var W0 = mb.clientWidth; if (!W0) return;
-    DW = Math.round(W0 * ZOOM); DH = Math.round(DW * map.KMY / map.KMX); DPR = Math.min(DPR0, 3600 / DW, 3600 / DH);
-    cv.width = Math.round(DW * DPR); cv.height = Math.round(DH * DPR); cv.style.width = DW + "px"; cv.style.height = DH + "px"; if (inr) inr.style.width = DW + "px"; BASE = {};
+    ZMAX = Math.max(4, Math.min(40, Math.round(Math.max(map.KMX, map.KMY) / 5)));   /* big lakes zoom further: at the top zoom the view is about 5 km across */
+    DW = Math.round(W0 * ZOOM); DH = Math.round(DW * map.KMY / map.KMX);
+    if (inr){ inr.style.width = DW + "px"; inr.style.height = DH + "px"; }
     if (scr){ scr.style.maxHeight = Math.round(W0 * map.KMY / map.KMX + (parseFloat(getComputedStyle(scr).paddingTop) || 0)) + "px"; }
+    view(true);
     var mi = [0.25, 0.5, 1, 2, 5, 10].filter(function(m){ return m * 1.609 / map.KMX * DW <= W0 * 0.3; }).pop() || 0.25;
     $("#lk-sc").innerHTML = (mi === 0.25 ? "¼" : mi === 0.5 ? "½" : mi) + " mile" + (mi > 1 ? "s" : "") + '<div style="width:' + Math.min(W0 * 0.3, mi * 1.609 / map.KMX * DW) + 'px"></div>';
     if ($("#lk-zi")){ $("#lk-zi").disabled = ZOOM >= ZMAX; $("#lk-zo").disabled = ZOOM <= 1; }
-    PT = []; for (var i = 0; i < Math.min(700, Math.round(DW * DH / 2400)); i++) PT.push({ x: Math.random() * DW, y: Math.random() * DH, a: Math.random() * 80 | 0 });
+  }
+  /* the canvas only covers the part of the map you can see, so a big lake can zoom way in without a giant canvas */
+  function view(force){
+    var pt = scr ? (parseFloat(getComputedStyle(scr).paddingTop) || 0) : 0;
+    var x0 = scr ? Math.max(0, Math.min(DW, scr.scrollLeft)) : 0, y0 = scr ? Math.max(0, Math.min(DH, scr.scrollTop - pt)) : 0;
+    var w = scr && scr.clientWidth ? Math.min(DW - x0, scr.clientWidth) : DW, h = scr && scr.clientHeight ? Math.min(DH - y0, scr.clientHeight - Math.max(0, pt - scr.scrollTop)) : DH;
+    w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h)); x0 = Math.round(x0); y0 = Math.round(y0);
+    if (!force && x0 === VX && y0 === VY && w === VW && h === VH) return false;
+    VX = x0; VY = y0; VW = w; VH = h; DPR = DPR0;
+    cv.width = Math.round(VW * DPR); cv.height = Math.round(VH * DPR); cv.style.width = VW + "px"; cv.style.height = VH + "px";
+    cv.style.position = "absolute"; cv.style.left = VX + "px"; cv.style.top = VY + "px"; BASE = {};
+    PT = []; for (var i = 0; i < Math.min(700, Math.round(VW * VH / 2400)); i++) PT.push({ x: VX + Math.random() * VW, y: VY + Math.random() * VH, a: Math.random() * 80 | 0 });
+    return true;
   }
   function base(x){
     var key = Math.round(eff(x)) + "|" + Math.round(x.deg / 5) * 5; if (BASE[key]) return BASE[key];
-    var c = document.createElement("canvas"); c.width = DW * DPR; c.height = DH * DPR; var g = c.getContext("2d"); g.setTransform(DPR, 0, 0, DPR, 0, 0);
-    g.fillStyle = "#EFE8D8"; g.fillRect(0, 0, DW, DH); map.path(g, DW, DH); g.lineWidth = 3; g.strokeStyle = "#1A1A1A"; g.lineJoin = "round"; g.stroke();
+    var c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; var g = c.getContext("2d"); g.setTransform(DPR, 0, 0, DPR, -VX * DPR, -VY * DPR);
+    g.fillStyle = "#EFE8D8"; g.fillRect(VX, VY, VW, VH); map.path(g, DW, DH); g.lineWidth = 3; g.strokeStyle = "#1A1A1A"; g.lineJoin = "round"; g.stroke();
     g.save(); map.path(g, DW, DH); g.clip("evenodd"); g.imageSmoothingEnabled = true; g.drawImage(layer(x).lc, 0, 0, DW, DH); g.restore();
     return BASE[key] = c;
   }
@@ -380,12 +394,12 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
   function draw(){
     raf = 0; if (!map || !DW) return;
     var x = cur(); cx.setTransform(1, 0, 0, 1, 0, 0);
-    if (!x){ cx.fillStyle = "#EFE8D8"; cx.fillRect(0, 0, cv.width, cv.height); cx.setTransform(DPR, 0, 0, DPR, 0, 0); map.path(cx, DW, DH); cx.lineWidth = 3; cx.strokeStyle = "#1A1A1A"; cx.stroke(); cx.fillStyle = "#DDE3E6"; cx.fill("evenodd"); return; }
-    cx.drawImage(base(x), 0, 0); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (!x){ cx.fillStyle = "#EFE8D8"; cx.fillRect(0, 0, cv.width, cv.height); cx.setTransform(DPR, 0, 0, DPR, -VX * DPR, -VY * DPR); map.path(cx, DW, DH); cx.lineWidth = 3; cx.strokeStyle = "#1A1A1A"; cx.stroke(); cx.fillStyle = "#DDE3E6"; cx.fill("evenodd"); return; }
+    cx.drawImage(base(x), 0, 0); cx.setTransform(DPR, 0, 0, DPR, -VX * DPR, -VY * DPR);
     if (x.mph > 3 && !still){
       var a = x.deg * Math.PI / 180, ux = -Math.sin(a), uy = Math.cos(a), wm = Math.min(x.mph, 15) / 15, sp = 0.25 + wm * 1.25, len = 8 + wm * 22; /* 15 mph and up = top speed */ cx.lineCap = "round"; cx.save(); map.path(cx, DW, DH); cx.clip("evenodd");
       PT.forEach(function(p){ p.x += ux * sp; p.y += uy * sp; p.a++;
-        if (p.a > 90 || p.x < -20 || p.y < -20 || p.x > DW + 20 || p.y > DH + 20){ p.x = Math.random() * DW; p.y = Math.random() * DH; p.a = 0; }
+        if (p.a > 90 || p.x < VX - 20 || p.y < VY - 20 || p.x > VX + VW + 20 || p.y > VY + VH + 20){ p.x = VX + Math.random() * VW; p.y = VY + Math.random() * VH; p.a = 0; }
         var al = Math.min(1, p.a / 15) * Math.min(1, (90 - p.a) / 15);
         cx.strokeStyle = "rgba(255,255,255," + (0.85 * al) + ")"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - ux * len, p.y - uy * len); cx.stroke();
         cx.strokeStyle = "rgba(26,26,26," + (0.25 * al) + ")"; cx.lineWidth = 0.8; cx.beginPath(); cx.moveTo(p.x + 1, p.y + 1); cx.lineTo(p.x + 1 - ux * len, p.y + 1 - uy * len); cx.stroke(); }); cx.restore();
@@ -570,9 +584,13 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
   /* zoom: + and - buttons keep the middle of the view in place; drag with a mouse to move around (fingers scroll natively) */
   function zoomTo(z){ if (!scr || !map) return; z = Math.max(1, Math.min(ZMAX, z)); if (z === ZOOM) return;
     var cxr = (scr.scrollLeft + scr.clientWidth / 2) / (DW || 1), cyr = (scr.scrollTop + scr.clientHeight / 2) / (DH || 1);
-    ZOOM = z; size(); showHour(hrSel); scr.scrollLeft = cxr * DW - scr.clientWidth / 2; scr.scrollTop = cyr * DH - scr.clientHeight / 2; }
+    ZOOM = z; size(); showHour(hrSel); scr.scrollLeft = cxr * DW - scr.clientWidth / 2; scr.scrollTop = cyr * DH - scr.clientHeight / 2; if (view()) kick(); }
   if (scr && map){
-    $("#lk-zi").onclick = function(){ zoomTo(ZOOM * 1.5 > 3.2 ? ZMAX : ZOOM * 1.5); }; $("#lk-zo").onclick = function(){ zoomTo(ZOOM <= 1.5 ? 1 : ZOOM / 1.5); };
+    $("#lk-zi").onclick = function(){ zoomTo(ZOOM * 1.6 > ZMAX * 0.85 ? ZMAX : ZOOM * 1.6); }; $("#lk-zo").onclick = function(){ zoomTo(ZOOM <= 1.6 ? 1 : ZOOM / 1.6); };
+    scr.addEventListener("scroll", function(){ if (view()) kick(); }, { passive: true });
+    /* double-click or double-tap a spot to zoom in on it */
+    scr.addEventListener("dblclick", function(e){ if (ZOOM >= ZMAX) return; var r = inr.getBoundingClientRect(), fx = (e.clientX - r.left) / (DW || 1), fy = (e.clientY - r.top) / (DH || 1), pt = parseFloat(getComputedStyle(scr).paddingTop) || 0;
+      ZOOM = Math.min(ZMAX, ZOOM * 2); size(); showHour(hrSel); scr.scrollLeft = fx * DW - scr.clientWidth / 2; scr.scrollTop = fy * DH + pt - (scr.clientHeight + pt) / 2; if (view()) kick(); e.preventDefault(); });
     var drag = null; scr.addEventListener("pointerdown", function(e){ if (e.pointerType !== "mouse" || ZOOM === 1) return; drag = [e.clientX, e.clientY, scr.scrollLeft, scr.scrollTop]; scr.style.cursor = "grabbing"; e.preventDefault(); });
     window.addEventListener("pointermove", function(e){ if (!drag) return; scr.scrollLeft = drag[2] - (e.clientX - drag[0]); scr.scrollTop = drag[3] - (e.clientY - drag[1]); });
     window.addEventListener("pointerup", function(){ if (drag){ drag = null; scr.style.cursor = ""; } });
