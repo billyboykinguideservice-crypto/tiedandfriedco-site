@@ -163,6 +163,10 @@ const CSS_ALL = SITECSS ? CSS.split("\n").filter(l => !/^\.(top|brand|nav|foot)\
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">';
 const ADDR = { "@type": "PostalAddress", streetAddress: "164 Westline Dr", addressLocality: "Madison", addressRegion: "MS", postalCode: "39110", addressCountry: "US" };
 const ORG = { "@type": "Organization", "@id": SITE + "/#org", name: BRAND, legalName: "Billy Boykin Guide Service, LLC", url: SITE + "/", logo: SITE + "/favicon.png", email: S.contactEmail, address: ADDR, sameAs: SOCIAL };
+// Dec 19 2026: Billy is the named author on guide, tip and answer pages (E-E-A-T for Google and AI answers)
+const BILLY = { "@type": "Person", "@id": SITE + "/#billy", name: "Billy Boykin", jobTitle: "Crappie fishing guide", url: SITE + "/about/",
+  address: { "@type": "PostalAddress", addressLocality: "Vicksburg", addressRegion: "MS", addressCountry: "US" }, worksFor: { "@id": SITE + "/#org" },
+  sameAs: ["https://www.linkedin.com/in/billy-boykin-7a431a456/"] };
 
 function shell({ url, title, desc, image, ld, body, type = "website" }){
   return `<!DOCTYPE html>
@@ -235,8 +239,8 @@ const ANSWERS = (fs.existsSync(path.join(ROOT, "tools/seo/answers.json")) ? JSON
 const GTITLE = Object.fromEntries([...CONDS, ...GUIDE, ...ANSWERS].map(x => [x.slug, x.title]));
 // Dec 16 2026: "Updated" date shown on guide and condition pages, only for rows that carry an "updated" field (set it when the content really changes)
 const fmtD = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
-const UPD = x => x.updated ? `<p class="small" style="margin:-6px 0 14px">Updated ${fmtD(x.updated)}</p>` : "";
-const PAGE_LD = (x, url) => x.updated ? [{ "@type": "WebPage", "@id": url + "#page", url, name: x.title, dateModified: x.updated, publisher: { "@id": SITE + "/#org" } }] : [];
+const UPD = x => `<p class="small" style="margin:-6px 0 14px">By <a href="/about/">Billy Boykin</a>, crappie guide${x.updated ? ` &middot; Updated ${fmtD(x.updated)}` : ""}</p>`;
+const PAGE_LD = (x, url) => [BILLY, { "@type": "WebPage", "@id": url + "#page", url, name: x.title, ...(x.updated ? { dateModified: x.updated } : {}), author: { "@id": SITE + "/#billy" }, publisher: { "@id": SITE + "/#org" } }];
 const ASK = (where) => `<h2>What are you seeing ${where}?</h2><p>Tell us what's biting, how deep and what color. We read every one: <a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a></p>`;
 /* ---------- 4. write the pages ---------- */
 fs.rmSync(path.join(ROOT, "jigs"), { recursive: true, force: true });
@@ -581,8 +585,6 @@ ${(() => { const days = CONDS.filter(c => (c.rigs || []).includes(g.slug) || (c.
   }
   /* 4g. answers from a guide: Billy's interview answers, cleaned up in his words (tools/seo/answers.json, Dec 15 2026)
      Each row: slug, live, title, q, desc, short, date, sections [{h, steps [..] (numbered, shown first), video {file, poster, cap, name, duration} (files in tools/seo/media, copied to /crappie/img/), p [..], list [..], links [[text, href]]}], faq [[q,a]], related [slugs], jig, jig_why */
-  const BILLY = { "@type": "Person", "@id": SITE + "/#billy", name: "Billy Boykin", jobTitle: "Crappie fishing guide",
-    address: { "@type": "PostalAddress", addressLocality: "Vicksburg", addressRegion: "MS", addressCountry: "US" }, worksFor: { "@id": SITE + "/#org" } };
   const A_CSS = `<style>.by{font-size:16px;color:var(--quiet);margin:0 0 16px}.by b{color:var(--ink)}
 .qa-short{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px;margin:8px 0 18px}.qa-short p{margin:0;font-size:19px}.qa-short .cd-k{margin-bottom:4px}
 .qa p{font-size:18px}</style>`;
