@@ -253,6 +253,8 @@ for (const x of recipes){
       description: `Hand-tied crappie hair jig. ${cap(x.w.head)} head, ${x.w.eye}, ${x.w.body} body, ${x.w.tail} tail. Comes in ${SIZES}.`,
       sku: "TF-" + x.slug, brand: { "@type": "Brand", name: BRAND }, category: "Fishing Lures > Jigs",
       offers: { "@type": "Offer", url, priceCurrency: "USD", price: (PACK_N * high / 100).toFixed(2), eligibleQuantity: { "@type": "QuantitativeValue", value: PACK_N, unitCode: "C62" }, availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@id": SITE + "/#org" },
+        // Dec 19 2026: return policy in the offer (Search Console "missing hasMerchantReturnPolicy"); matches /shipping-returns/: damaged or wrong jigs, 14 days, free, no change-of-mind returns
+        hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "US", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 14, returnMethod: "https://schema.org/ReturnByMail", itemDefectReturnFees: "https://schema.org/FreeReturn", refundType: "https://schema.org/FullRefund", merchantReturnLink: SITE + "/shipping-returns/" },
         shippingDetails: { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: (S.shippingCents / 100).toFixed(2), currency: "USD" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" },
           deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 7, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 2, maxValue: 5, unitCode: "DAY" } } } } },
     crumbsLD([["Home", SITE + "/"], ["Crappie jigs", SITE + "/jigs/"], [x.name, url]])];
