@@ -2460,7 +2460,7 @@ function crewHTML(){
   '</section>';
 }
 function fryReviews(){
-  return '<section id="reviews" class="frv"><div class="wrap"><div class="kick">Reviews</div><h2 class="h2">What anglers say</h2><p class="lede">Our first reviews come from fishermen who know our product and fish our jigs.</p><div class="rv-grid">' +
+  return '<section id="reviews" class="frv"><div class="wrap"><div class="kick">Reviews</div><h2 class="h2">What anglers say</h2><div class="rv-grid">' +
     REVIEWS.map(function(r){
       return '<figure class="rv">' + (r.connection ? '<span class="rv-tag">' + esc(r.connection) + '</span>' : '') +
         '<blockquote>' + esc(r.text) + '</blockquote><figcaption><b>' + esc(r.name) + '</b>' + (r.town ? ' &middot; ' + esc(r.town) : '') +
