@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://tiedandfriedco.com/">
 <meta property="og:title" content="tied &amp; fried co. | Custom crappie jigs, hand-tied to your recipe">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tiedandfriedco.com/#org", "name": "tied & fried co.", "url": "https://tiedandfriedco.com/", "logo": "https://tiedandfriedco.com/favicon.png", "email": "hello@tiedandfriedco.com", "description": "Hand-tied crappie hair jigs, made to order.", "sameAs": ["https://www.facebook.com/profile.php?id=61597254127661", "https://www.instagram.com/tiedandfriedco/", "https://www.youtube.com/@tiedandfriedco", "https://www.tiktok.com/@tiedandfriedco"]}, {"@type": "WebSite", "@id": "https://tiedandfriedco.com/#site", "name": "tied & fried co.", "url": "https://tiedandfriedco.com/", "publisher": {"@id": "https://tiedandfriedco.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://tiedandfriedco.com/#org", "name": "tied & fried co.", "url": "https://tiedandfriedco.com/", "logo": "https://tiedandfriedco.com/favicon.png", "email": "hello@tiedandfriedco.com", "description": "Hand-tied crappie hair jigs, made to order.", "review": [{"@type": "Review", "author": {"@type": "Person", "name": "Hunter C."}, "reviewBody": "Great all around great jigs great customer service.", "publisher": {"@type": "Organization", "name": "Facebook"}}, {"@type": "Review", "author": {"@type": "Person", "name": "Jessie O."}, "reviewBody": "I have had a time catching fish with hair jigs. Until Mr d dropped me a couple of those sweet tea jigs in my boat. Now the fish jump on the hook!!!", "publisher": {"@type": "Organization", "name": "Facebook"}}, {"@type": "Review", "author": {"@type": "Person", "name": "Joshua M."}, "reviewBody": "Great quality jigs that works tough and durable", "publisher": {"@type": "Organization", "name": "Facebook"}}], "sameAs": ["https://www.facebook.com/profile.php?id=61597254127661", "https://www.instagram.com/tiedandfriedco/", "https://www.youtube.com/@tiedandfriedco", "https://www.tiktok.com/@tiedandfriedco"]}, {"@type": "WebSite", "@id": "https://tiedandfriedco.com/#site", "name": "tied & fried co.", "url": "https://tiedandfriedco.com/", "publisher": {"@id": "https://tiedandfriedco.com/#org"}}]}</script>
 <meta property="og:description" content="Crappie jigs tied by hand, to your recipe. we tie 'em. you fry 'em.">
 <meta property="og:image" content="https://tiedandfriedco.com/og.png">
 <meta name="description" content="Custom hand-tied crappie hair jigs. Pick the head, body and tail colors; we tie 'em, you fry 'em.">
@@ -1135,6 +1135,7 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
 .fry .fine,.fry .board-foot p{font-size:18px}
 .fry .item p{font-size:17px;color:#55534D}
 </style>
+<style id="fry-reviews">.fry .frv{padding-bottom:56px}.fry .frv .rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:26px}.fry .frv .rv{background:#FFF;border:2px solid var(--ink);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:4px 4px 0 var(--ink)}.fry .frv blockquote{font-size:19px;line-height:1.5}.fry .frv .rv-tag{align-self:flex-start;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;background:#E6F1EC;border:1px solid var(--ink);border-radius:999px;padding:3px 10px}.fry .frv figcaption b{font-size:17px}.fry .frv .rv-src{display:block;font-size:15px;color:#55534D;margin-top:2px}</style>
 <style id="home-tools">
 /* Billy Dec 17: price tiers ride on top of the jig board */
 .fry .tierrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 8px}
@@ -2436,6 +2437,10 @@ var HOME_ANCHORS = ["menu", "club", "lines", "about", "crew", "reviews", "faq"];
 var REVIEW_URL = "https://www.facebook.com/profile.php?id=61597254127661&sk=reviews";
 var REVIEWS = [
   /* { name: "First L.", town: "Town, MS", stars: 5, date: "Dec 2026", text: "...", source: "Facebook", connection: "" } */
+  /* Dec 19 2026: copied word for word from the Facebook Page recommendations */
+  { name: "Hunter C.", date: "Dec 2026", text: "Great all around great jigs great customer service.", source: "Facebook", connection: "" },
+  { name: "Jessie O.", date: "Dec 2026", text: "I have had a time catching fish with hair jigs. Until Mr d dropped me a couple of those sweet tea jigs in my boat. Now the fish jump on the hook!!!", source: "Facebook", connection: "Got jigs from Dennis" },
+  { name: "Joshua M.", date: "Dec 2026", text: "Great quality jigs that works tough and durable", source: "Facebook", connection: "" }
 ];
 /* owner, Dec 10 2026: meet the crew. One big family, not owner and employees. */
 var CREW = [
@@ -2453,6 +2458,14 @@ function crewHTML(){
     }).join("") + '</div>' +
     '<p class="sub big">Got a question? Email us at <a href="mailto:' + SHOP.contactEmail + '">' + SHOP.contactEmail + '</a>. One of us will get back to you.</p>' +
   '</section>';
+}
+function fryReviews(){
+  return '<section id="reviews" class="frv"><div class="wrap"><div class="kick">Reviews</div><h2 class="h2">What anglers say</h2><div class="rv-grid">' +
+    REVIEWS.map(function(r){
+      return '<figure class="rv">' + (r.connection ? '<span class="rv-tag">' + esc(r.connection) + '</span>' : '') +
+        '<blockquote>' + esc(r.text) + '</blockquote><figcaption><b>' + esc(r.name) + '</b>' + (r.town ? ' &middot; ' + esc(r.town) : '') +
+        '<span class="rv-src">' + esc(r.date || "") + (r.source ? ' &middot; via ' + esc(r.source) : '') + '</span></figcaption></figure>';
+    }).join("") + '</div></div></section>';
 }
 function reviewsHTML(){
   var cards = REVIEWS.map(function(r){
@@ -2557,7 +2570,7 @@ function renderHome(){
     '</div></div></section>' +
 
 
-    (REVIEWS.length ? reviewsHTML() : '') +
+    (REVIEWS.length ? fryReviews() : '') +
     '<div class="rev"><div class="wrap" style="padding-top:48px;padding-bottom:48px"><div><h2>Fished our jigs?</h2><p>Tell folks how they did for you, good or bad. We post every real review.</p></div><a class="btn ink" href="' + REVIEW_URL + '" target="_blank" rel="noopener">Leave a review</a></div></div>' +
 
     '<section class="faq" id="faq"><div class="wrap faq-wrap"><div><div class="kick">Questions</div><h2 class="h2">Good to know</h2><p class="lede">Anything else, email <a href="mailto:' + SHOP.contactEmail + '">' + SHOP.contactEmail + '</a>.</p></div><div>' +
