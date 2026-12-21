@@ -205,8 +205,9 @@ ${FOOTER}
 `;
 }
 const crumbsLD = items => ({ "@type": "BreadcrumbList", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it[0], item: it[1] })) });
-const card = x => `<li><a class="card" href="/jigs/${x.slug}/"><img src="/img/jigs/${x.slug}.webp" width="${x.iw}" height="${x.ih}" loading="lazy" decoding="async" alt="${esc(x.name)} crappie jig: ${esc(x.w.head)} head, ${esc(x.w.tailShort)} tail"><b>${esc(x.name)}</b><span>${esc(brandLine(x))}</span></a></li>`;
+const card = x => `<li><a class="card" href="/jigs/${x.slug}/"><img src="/img/jigs/${x.slug}.webp" width="${x.iw}" height="${x.ih}" loading="lazy" decoding="async" alt="${esc(x.name)} crappie jig: ${esc(x.w.head)} head, ${esc(x.w.tailShort)} tail"><b>${esc(x.name)}</b><span>${esc(brandLine(x))}</span><span class="pl">${esc(plainShort(x))}</span></a></li>`;
 function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+const plainShort = x => cap(`${x.w.head} head, ${x.w.body} body, ${x.w.tailShort} tail.`.replace(/\bfluorescent /gi, ''));   // Dec 21 2026: plain colors beside our names
 const faqHTML = '<h2>Good to know</h2><dl class="faq">' + shop.faq.map(f => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("") + "</dl>";
 
 /* ---------- 3b. when to fish each recipe (color guide). Names not listed just skip the line. ---------- */
@@ -274,9 +275,20 @@ for (const x of recipes){
 <h1>${esc(x.name)}</h1>
 <p class="lead">${esc(x.b.head)} head, ${esc(x.b.body)} body and a ${esc(x.b.tail)} tail. Tied by hand.</p>
 ${BEST_FOR[x.name] ? `<p class="small"><b>Best for:</b> ${esc(BEST_FOR[x.name])} <a href="/crappie/#colors">How we pick colors</a></p>` : ""}
-<p class="price">${PACK_N} jigs for ${money(PACK_N * high)}</p>
+<p class="plainc">In plain colors: ${esc(plainShort(x))}</p>
+<p class="price">${PACK_N} jigs for ${money(PACK_N * high)} <span class="shipadd">+ ${money(S.shippingCents)} shipping</span></p>
 <p class="small">${cap(priceLine)}. ${SHOP_LINE()}</p>
-<div class="btns"><a class="bigbtn" href="/#recipes">Order ${esc(x.name)}</a><a class="link" href="/#build">Change the colors</a></div>
+<form class="jbuy" action="/" method="get"><input type="hidden" name="add" value="${x.slug}">
+<fieldset class="jsz"><legend>Size <small>(ounces)</small></legend>${[["1-32", "1/32"], ["1-16", "1/16"], ["1-8", "1/8"]].map(([v, l]) => `<label><input type="radio" name="w" value="${v}"${l === (x.r && x.r.weight || "1/16") ? " checked" : ""}><span>${l}</span></label>`).join("")}</fieldset>
+<div class="jq"><span class="jql">How many? <small>(${PACK_N} minimum)</small></span><span class="jst"><button type="button" data-d="-1" aria-label="One fewer">&minus;</button><input type="number" name="q" value="${PACK_N}" min="${PACK_N}" max="144" inputmode="numeric" aria-label="How many"><button type="button" data-d="1" aria-label="One more">+</button></span></div>
+<button type="submit" class="bigbtn jadd">Add <b class="jn">${PACK_N}</b> to cart <span class="jp">${money(PACK_N * high)}</span></button>
+</form>
+<div class="btns"><a class="link" href="/#build">Change the colors</a></div>
+<script>(function(){var f=document.querySelector(".jbuy");if(!f)return;var T=${JSON.stringify(tiers.map(t => [t.min, t.cents]))},q=f.q,M=${PACK_N};
+function each(n){var c=T[0][1];T.forEach(function(t){if(n>=t[0])c=t[1];});return c;}
+function up(){var n=Math.max(M,Math.min(144,parseInt(q.value,10)||M));f.querySelector(".jn").textContent=n;f.querySelector(".jp").textContent="$"+(n*each(n)/100).toFixed(2);f.querySelector('[data-d="-1"]').disabled=n<=M;}
+f.addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;q.value=Math.max(M,Math.min(144,(parseInt(q.value,10)||M)+ +b.dataset.d));up();});
+q.addEventListener("input",up);f.addEventListener("submit",function(){q.value=Math.max(M,Math.min(144,parseInt(q.value,10)||M));});up();})();</script>
 <dl class="spec">
 <dt>Head</dt><dd>${esc(x.b.head)}</dd>
 <dt>Eye</dt><dd>${esc(x.b.eye)}</dd>
@@ -291,6 +303,19 @@ ${(() => { const pg = [...CONDS, ...GUIDE, ...ANSWERS].filter(p => p.jig === x.n
 <h2>More of our jigs</h2>
 <ul class="grid">${others.slice(0, 6).map(card).join("")}</ul>
 <p class="allr"><a class="link" href="/jigs/">See all ${recipes.length} of our jigs</a></p>
+<style>/* Dec 21 2026 shopper walk-through: buy right here, plain colors, shipping up front */
+.plainc{color:var(--quiet);font-size:17px;margin:0 0 12px}.shipadd{font-size:17px;font-weight:600;color:var(--quiet)}
+.jbuy{margin:6px 0 10px}.jsz{border:0;padding:0;margin:0 0 12px}.jsz legend{font-weight:800;font-size:18px;margin-bottom:6px}.jsz legend small{font-weight:600;color:var(--quiet);font-size:16px}
+.jsz{display:flex;gap:8px;flex-wrap:wrap}.jsz label{flex:1;min-width:84px}.jsz input{position:absolute;opacity:0;pointer-events:none}
+.jsz span{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--ink);border-radius:14px;font-weight:800;font-size:18px;background:#fff;cursor:pointer}
+.jsz input:checked+span{background:var(--ink);color:#fff}.jsz input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.jq{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;flex-wrap:wrap}.jql{font-weight:800;font-size:18px}.jql small{font-weight:600;color:var(--quiet);font-size:16px}
+.jst{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:14px;background:#fff;overflow:hidden}
+.jst button{width:52px;height:52px;border:0;background:none;font-size:24px;font-weight:800;cursor:pointer;color:var(--ink)}.jst button:disabled{opacity:.3}
+.jst input{width:56px;height:52px;border:0;text-align:center;font-weight:800;font-size:20px;font-family:inherit;-moz-appearance:textfield}.jst input::-webkit-inner-spin-button{-webkit-appearance:none}
+.jadd{width:100%;font-size:20px;gap:8px;cursor:pointer}.jadd .jp{font-weight:600}
+.card span.pl{padding-top:0;font-size:15px}
+</style>
 <style>/* design review Dec 17 2026: spec card looks like the menu board, big order button on phones */
 .jp-hero dl.spec{background:#F4EFE4;border:3px solid #1A1A1A;border-radius:16px;box-shadow:6px 6px 0 #1A1A1A;padding:16px 18px}
 .jp-hero dl.spec dt{font-weight:800}
