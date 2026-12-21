@@ -234,7 +234,8 @@ const BEST_FOR = {
   "Grits": "Clear water, winter and cold fronts. Pearl with black pepper flake and a blue kick.",
   "White Gravy": "Any water, any season. Plain white, the old standby.",
   "Haint Blue": "Clear water, shad-eating fish and the week after a cold front.",
-  "Lightning Bug": "Night fishing, dock lights and dark water. Glow head."
+  "Lightning Bug": "Night fishing, dock lights and dark water. Glow head.",
+  "Banana Pudding": "Stained water and sunny days. Our giveaway winner, built by Matt Townsend. The silver tail's the spoon."
 };
 const CONDS = fs.existsSync(path.join(ROOT, "tools/seo/tips.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/tips.json"), "utf8")) : [];
 const GUIDE = fs.existsSync(path.join(ROOT, "tools/seo/guide.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/guide.json"), "utf8")) : [];
