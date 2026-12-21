@@ -207,7 +207,7 @@ ${FOOTER}
 const crumbsLD = items => ({ "@type": "BreadcrumbList", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it[0], item: it[1] })) });
 const card = x => `<li><a class="card" href="/jigs/${x.slug}/"><img src="/img/jigs/${x.slug}.webp" width="${x.iw}" height="${x.ih}" loading="lazy" decoding="async" alt="${esc(x.name)} crappie jig: ${esc(x.w.head)} head, ${esc(x.w.tailShort)} tail"><b>${esc(x.name)}</b><span>${esc(brandLine(x))}</span><span class="pl">${esc(plainShort(x))}</span></a></li>`;
 function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
-const plainShort = x => cap(`${x.w.head} head, ${x.w.body} body, ${x.w.tailShort} tail.`.replace(/\bfluorescent /gi, ''));   // Dec 21 2026: plain colors beside our names
+const plainShort = x => cap(`${x.w.head} head, ${x.w.body.replace(/ chenille$/, "").split(" ").filter((w, i, a) => a.indexOf(w) === i).join(" ")} body, ${x.w.tailShort} tail.`.replace(/\bfluorescent /gi, ''));   // Dec 21 2026: plain colors beside our names
 const faqHTML = '<h2>Good to know</h2><dl class="faq">' + shop.faq.map(f => `<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("") + "</dl>";
 
 /* ---------- 3b. when to fish each recipe (color guide). Names not listed just skip the line. ---------- */
