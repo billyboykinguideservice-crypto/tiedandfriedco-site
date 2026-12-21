@@ -634,7 +634,7 @@ ${(() => { const days = CONDS.filter(c => (c.rigs || []).includes(g.slug) || (c.
     const body = `${G_CSS}${A_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › ${esc(a.title)}</nav>
 <article class="qa">
 <h1>${esc(a.title)}</h1>
-<p class="by">Answered by <b>Billy Boykin</b>, crappie guide in Vicksburg, Mississippi · ${d}</p>
+<p class="by">${esc(a.byline || "Answered by")} <b>Billy Boykin</b>, crappie guide in Vicksburg, Mississippi · ${d}</p>
 <div class="qa-short"><p class="cd-k">Short answer</p><p>${esc(a.short)}</p></div>
 ${a.sections.map(x => `<h2 id="${slug(x.h)}">${esc(x.h)}</h2>${x.steps && x.steps.length ? `<ol class="cd-steps">${x.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}${x.video ? `<figure class="cd-fig"><video src="/crappie/img/${x.video.file}" poster="/crappie/img/${x.video.poster}" width="720" height="900" controls muted loop playsinline preload="none" style="display:block;width:100%;max-width:480px;height:auto;border:2px solid var(--ink);border-radius:14px;background:#000"></video><figcaption class="small">${esc(x.video.cap)}</figcaption></figure>` : ""}${(x.p || []).map(t => `<p>${esc(t)}</p>`).join("")}${x.list && x.list.length ? `<ul class="cd-steps">${x.list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${x.links && x.links.length ? `<ul class="cd-more">${x.links.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul>` : ""}`).join("\n")}
 </article>
