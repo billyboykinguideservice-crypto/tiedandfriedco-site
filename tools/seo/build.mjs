@@ -76,7 +76,7 @@ const shop = await page.evaluate(async () => {
     const cw = c.width * 0.97, dh = Math.round(c.height * 1000 / cw), y0 = Math.round((1000 - dh) / 2);
     g.drawImage(c, 0, 0, cw, c.height, 0, y0, 1000, dh);
     for (const [ya, yb] of [[y0, y0 + 70], [y0 + dh, y0 + dh - 70]]){ const gr = g.createLinearGradient(0, ya, 0, yb); gr.addColorStop(0, BG); gr.addColorStop(1, "rgba(229,224,220,0)"); g.fillStyle = gr; g.fillRect(0, Math.min(ya, yb), 1000, 70); }
-    const pick = o => o && { name: o.name, brand: o.brand, mat: o.mat, fin: o.fin, label: o.label, hook: o.hook };
+    const pick = o => o && { name: o.name, brand: o.brand, plain: o.plain, mat: o.mat, fin: o.fin, label: o.label, hook: o.hook };
     out.push({ name: ps.name, note: ps.note || "", r: ps.r, p: { w: pick(q.w), head: pick(q.head), eye: pick(q.eye), body: pick(q.body), top: pick(q.top), bottom: pick(q.bottom) },
       webp: a.toDataURL("image/webp", 0.82), share: s.toDataURL("image/jpeg", 0.82), feed: f.toDataURL("image/jpeg", 0.86), iw: w, ih: h });
   }
@@ -119,6 +119,10 @@ function bwords(p){
 }
 const recipes = shop.recipes.map(x => ({ ...x, slug: slug(x.name), w: words(x.p), b: bwords(x.p) }));
 /* Dec 11 2026 (owner): visible color lines use our brand names; plain words stay in alt text and meta for Google */
+/* Billy Dec 20 2026: articles (color guide, answers, guide pages) use plain color names for Google; builder + jig pages keep our brand names */
+const pn = o => (o && (o.plain || o.brand)) || "";
+const plainLine = x => { const p = x.p, two = p.top && p.bottom && p.top.brand !== p.bottom.brand;
+  return `${pn(p.head)}${FIN[p.head.fin] ? " " + FIN[p.head.fin] : ""} head, ${pn(p.body)} body, ${two ? pn(p.top) + " over " + pn(p.bottom) : pn(p.bottom)} tail`; };
 const brandLine = x => { const p = x.p, two = p.top && p.bottom && p.top.brand !== p.bottom.brand;
   return `${p.head.brand} head, ${p.body.brand} body, ${two ? p.top.brand + " over " + p.bottom.brand : p.bottom.brand} tail`; };
 
@@ -323,7 +327,7 @@ const COLOR = {};   // color picker, now a section of the /crappie/ hub (Billy D
   const T = {"sunny|clear|normal|day": "Silver Queen", "sunny|clear|normal|low": "Moonshine", "sunny|clear|front|day": "Blue Plate Special", "sunny|clear|front|low": "Silver Queen", "sunny|clear|warm|day": "Buttermilk", "sunny|clear|warm|low": "Blue Plate Special", "sunny|clear|rise|day": "Ketchup and Fries", "sunny|clear|rise|low": "Strawberry Shortcake", "sunny|stained|normal|day": "Sweet Potato Pie", "sunny|stained|normal|low": "Strawberry Shortcake", "sunny|stained|front|day": "Silver Queen", "sunny|stained|front|low": "Blue Plate Special", "sunny|stained|warm|day": "Pepper Jelly", "sunny|stained|warm|low": "Black-Eyed Peas", "sunny|stained|rise|day": "Hot Tamale", "sunny|stained|rise|low": "Pepper Jelly", "sunny|muddy|normal|day": "Hot Tamale", "sunny|muddy|normal|low": "Pink Lemonade", "sunny|muddy|front|day": "Blueberry Cobbler", "sunny|muddy|front|low": "Strawberry Shortcake", "sunny|muddy|warm|day": "Pink Lemonade", "sunny|muddy|warm|low": "Pepper Jelly", "sunny|muddy|rise|day": "Pepper Jelly", "sunny|muddy|rise|low": "Hot Tamale", "cloudy|clear|normal|day": "Moonshine", "cloudy|clear|normal|low": "Blackberry Jam", "cloudy|clear|front|day": "Blueberry Cobbler", "cloudy|clear|front|low": "Strawberry Shortcake", "cloudy|clear|warm|day": "Black-Eyed Peas", "cloudy|clear|warm|low": "Muscadine", "cloudy|clear|rise|day": "D's Sweet Tea", "cloudy|clear|rise|low": "Black-Eyed Peas", "cloudy|stained|normal|day": "Black-Eyed Peas", "cloudy|stained|normal|low": "Muscadine", "cloudy|stained|front|day": "Muscadine", "cloudy|stained|front|low": "Black-Eyed Peas", "cloudy|stained|warm|day": "JD4020", "cloudy|stained|warm|low": "Pepper Jelly", "cloudy|stained|rise|day": "Pepper Jelly", "cloudy|stained|rise|low": "Hot Tamale", "cloudy|muddy|normal|day": "Pepper Jelly", "cloudy|muddy|normal|low": "Hot Tamale", "cloudy|muddy|front|day": "Black-Eyed Peas", "cloudy|muddy|front|low": "Muscadine", "cloudy|muddy|warm|day": "Muscadine", "cloudy|muddy|warm|low": "Black-Eyed Peas", "cloudy|muddy|rise|day": "Hot Tamale", "cloudy|muddy|rise|low": "Pepper Jelly"};
   const EXTRA = [...new Set(Object.values(T))];
   const names = [...new Set([...Object.values(M.sunny), ...Object.values(M.cloudy), ...EXTRA])];
-  const J = {}; names.forEach(n => { const x = by(n); if (x) J[n] = { s: x.slug, w: x.iw, h: x.ih, d: brandLine(x) }; });
+  const J = {}; names.forEach(n => { const x = by(n); if (x) J[n] = { s: x.slug, w: x.iw, h: x.ih, d: plainLine(x) }; });
   const im = (n, cls = "") => { const x = J[n]; return x ? `<img${cls ? ` class="${cls}"` : ""} src="/img/jigs/${x.s}.webp" width="${x.w}" height="${x.h}" decoding="async" alt="${esc(n)} crappie jig">` : ""; };
   const chips = (q, label, opts) => `<fieldset class="cg-q"><legend>${label}</legend><div class="cg-chips">${opts.map(([v, t], i) =>
     `<label><input type="radio" name="${q}" value="${v}"${i ? "" : " checked"}><span>${t}</span></label>`).join("")}</div></fieldset>`;
@@ -508,7 +512,7 @@ const GSECT = c => [LIST("From a boat", c.boat), LIST("From the bank", c.bank),
     const body = `${COND_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › ${esc(c.title)}</nav>
 <h1>${esc(c.title)}</h1>
 ${UPD(c)}<div class="cd-throw"><a href="/jigs/${j.slug}/"><img src="/img/jigs/${j.slug}.webp" width="${j.iw}" height="${j.ih}" fetchpriority="high" alt="${esc(j.name)} crappie jig: ${esc(j.w.head)} head, ${esc(j.w.tailShort)} tail"></a>
-<div><p class="cd-k">Throw this</p><p class="cd-n">${esc(j.name)}</p><p class="small">${esc(brandLine(j))}. Tied by hand in ${SIZES}.</p>
+<div><p class="cd-k">Throw this</p><p class="cd-n">${esc(j.name)}</p><p class="small">${esc(plainLine(j))}. Tied by hand in ${SIZES}.</p>
 <div class="btns"><a class="bigbtn" href="/jigs/${j.slug}/">Get ${esc(j.name)}</a></div></div></div>
 <h2>${esc(c.q)}</h2>
 <p class="lead">${esc(c.short)}</p>
@@ -573,7 +577,7 @@ ${LIST("When it works best", g.when)}
 ${LIST("Mistakes to skip", g.mistakes)}
 ${g.data ? `<p class="cd-data">${esc(g.data)}</p>` : ""}
 <div class="cd-throw"><a href="/jigs/${j.slug}/"><img src="/img/jigs/${j.slug}.webp" width="${j.iw}" height="${j.ih}" loading="lazy" alt="${esc(j.name)} crappie jig: ${esc(j.w.head)} head, ${esc(j.w.tailShort)} tail"></a>
-<div><p class="cd-k">Tie this on</p><p class="cd-n">${esc(j.name)}</p><p>${esc(g.jig_why || "")}</p><p class="small">${esc(brandLine(j))}. Tied by hand in ${SIZES}.</p>
+<div><p class="cd-k">Tie this on</p><p class="cd-n">${esc(j.name)}</p><p>${esc(g.jig_why || "")}</p><p class="small">${esc(plainLine(j))}. Tied by hand in ${SIZES}.</p>
 <div class="btns"><a class="bigbtn" href="/jigs/${j.slug}/">Get ${esc(j.name)}</a></div></div></div>
 ${g.faq && g.faq.length ? `<h2>Questions folks ask</h2><dl class="faq">${g.faq.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("")}</dl>` : ""}
 ${(() => { const days = CONDS.filter(c => (c.rigs || []).includes(g.slug) || (c.topics || []).includes(g.slug)); return days.length ? `<h2>${g.kind === "rig" ? "Good days for this rig" : "Days this matters"}</h2><ul class="cd-more">${days.map(c => `<li><a href="/crappie/${c.slug}/">${esc(c.title)}</a></li>`).join("")}</ul>` : ""; })()}
@@ -609,7 +613,7 @@ ${(() => { const days = CONDS.filter(c => (c.rigs || []).includes(g.slug) || (c.
 ${a.sections.map(x => `<h2 id="${slug(x.h)}">${esc(x.h)}</h2>${x.steps && x.steps.length ? `<ol class="cd-steps">${x.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}${x.video ? `<figure class="cd-fig"><video src="/crappie/img/${x.video.file}" poster="/crappie/img/${x.video.poster}" width="720" height="900" controls muted loop playsinline preload="none" style="display:block;width:100%;max-width:480px;height:auto;border:2px solid var(--ink);border-radius:14px;background:#000"></video><figcaption class="small">${esc(x.video.cap)}</figcaption></figure>` : ""}${(x.p || []).map(t => `<p>${esc(t)}</p>`).join("")}${x.list && x.list.length ? `<ul class="cd-steps">${x.list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${x.links && x.links.length ? `<ul class="cd-more">${x.links.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul>` : ""}`).join("\n")}
 </article>
 <div class="cd-throw"><a href="/jigs/${j.slug}/"><img src="/img/jigs/${j.slug}.webp" width="${j.iw}" height="${j.ih}" loading="lazy" alt="${esc(j.name)} crappie jig: ${esc(j.w.head)} head, ${esc(j.w.tailShort)} tail"></a>
-<div><p class="cd-k">Tie this on</p><p class="cd-n">${esc(j.name)}</p><p>${esc(a.jig_why || "")}</p><p class="small">${esc(brandLine(j))}. Tied by hand in ${SIZES}.</p>
+<div><p class="cd-k">Tie this on</p><p class="cd-n">${esc(j.name)}</p><p>${esc(a.jig_why || "")}</p><p class="small">${esc(plainLine(j))}. Tied by hand in ${SIZES}.</p>
 <div class="btns"><a class="bigbtn" href="/jigs/${j.slug}/">Get ${esc(j.name)}</a></div></div></div>
 ${a.faq && a.faq.length ? `<h2>Questions folks ask</h2><dl class="faq">${a.faq.map(([q, x]) => `<dt>${esc(q)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>` : ""}
 ${rel.length ? `<h2>Read next</h2><ul class="cd-more">${rel.map(r => `<li><a href="/crappie/${r}/">${esc(GTITLE[r])}</a></li>`).join("")}</ul>` : ""}
