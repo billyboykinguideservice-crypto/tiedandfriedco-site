@@ -1188,6 +1188,14 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
 .gd p{font-size:16px}
 @media (max-width:760px){.gd-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gd{padding:12px 12px}.gd h3{font-size:19px}.gd p{display:none}.hl-go{gap:10px}.hl-go .btn{min-height:52px;font-size:18px}.hl-pick select,.hl-near{min-height:52px}.hl-say{font-size:17px}}
 </style>
+<style id="checkout-fixes-1221">
+/* Dec 21 2026 shopper walk-through fixes */
+.fry .tier{border-width:1px;border-style:solid;border-color:rgba(26,26,26,.25);box-shadow:none;cursor:default}
+.plain,.rplain{color:#55534D;font-size:16px;line-height:1.35;margin:2px 0 4px}
+.cline .s.plain{font-size:16px}
+.rship{color:#55534D;font-size:16px;margin:6px 0 0;text-align:center}
+.keepshop{display:flex;align-items:center;justify-content:center;text-align:center;margin-top:14px;min-height:52px;padding:0 16px}
+</style>
 </head>
 <body>
 <div class="xmas" id="xmas">🎄 <b>Want it by Christmas?</b> Order by Tue, Dec 15. <a href="#box" data-boxsize="12">Fill a box</a></div>
@@ -1725,7 +1733,7 @@ function parts(r){
 function code(i){ return i.code ? " (#" + i.code + ")" : ""; }
 function recipeName(r){
   for (var i = 0; i < PRESETS.length; i++){ var q = PRESETS[i].r;
-    if (q.head === r.head && q.eye === r.eye && q.body === r.body && q.tailTop === r.tailTop && q.tailBottom === r.tailBottom && q.weight === r.weight) return PRESETS[i].name; }
+    if (q.head === r.head && q.eye === r.eye && q.body === r.body && q.tailTop === r.tailTop && q.tailBottom === r.tailBottom) return PRESETS[i].name; }
   var M = (typeof state !== "undefined" && state.mine) || [];
   for (var j = 0; j < M.length; j++){ var m = M[j].recipe;
     if (m.head === r.head && m.eye === r.eye && m.body === r.body && m.tailTop === r.tailTop && m.tailBottom === r.tailBottom && m.weight === r.weight) return M[j].name; }
@@ -1995,7 +2003,7 @@ function ls(key, val){
     localStorage.setItem("tfjc5." + key, JSON.stringify(val));
   } catch (e){ return null; }
 }
-function save(){ ls("recipe", state.recipe); cartLog(); ls("cart", state.cart); ls("orders", state.orders.slice(0, 40)); ls("mine", state.mine.slice(0, 60)); ls("entries", state.entries.slice(0, 60)); ls("contact", state.contact); if (typeof syncMine === "function") syncMine(); }
+function save(){ ls("recipe", state.recipe); cartLog(); ls("cart", state.cart); ls("orders", state.orders.slice(0, 40)); ls("mine", state.mine.slice(0, 60)); ls("entries", state.entries.slice(0, 60)); ls("contact", state.contact); if (state.form && state.form.state) ls("shipstate", state.form.state); if (typeof syncMine === "function") syncMine(); }
 /* add-to-cart log (Dec 16 2026): when jigs go into the cart, quietly tell the order sheet ('Cart Adds' tab). Never blocks or changes the shop. */
 var CLP = null, CLSID = null;
 function cartLog(){ try {
@@ -2056,7 +2064,7 @@ function renderStage(){
   var po = $("#stage-order"); if (po) po.innerHTML = orderPaneHTML();
   var ub = $("#undo-btn"); if (ub){ ub.disabled = !state.hist.length; ub.setAttribute("aria-label", state.hist.length ? "Undo last change" : "Nothing to undo"); }
   var rb = $("#redo-btn"); if (rb){ rb.disabled = !state.fut.length; rb.setAttribute("aria-label", state.fut.length ? "Redo the change you undid" : "Nothing to redo"); }
-  var pn = Math.max(totalJigs() + state.qty, 1); $("#stage-price").textContent = money(eachCents(pn)) + " each" + (pn >= SHOP.minOrder ? " · " + packFor(pn).pack : "");
+  var pn = Math.max(totalJigs() + state.qty, 1); $("#stage-price").textContent = money(eachCents(pn)) + " each";
   var mj = $("#minijig"); if (mj) mj.innerHTML = '<div class="mj-pic">' + jigIMG(state.recipe) + '</div><div class="mj-t">' + esc(t.title) + ' <span>&middot; ' + esc(t.size) + '</span></div>';
   miniJig();
 }
@@ -2113,7 +2121,7 @@ function packPrice(n){ var c = eachCents(n); return money(c) + " a jig · " + mo
 function packFor(n){ for (var i = 0; i < SHOP.priceTiers.length; i++){ if (n >= SHOP.priceTiers[i].min) return SHOP.priceTiers[i]; } return SHOP.priceTiers[SHOP.priceTiers.length - 1]; }
 function tierText(){
   var t = SHOP.priceTiers.slice().sort(function(a, b){ return a.min - b.min; });
-  return t.map(function(x, i){ var hi = t[i + 1] ? t[i + 1].min - 1 : null, lo = Math.max(x.min, SHOP.minOrder); return (x.pack ? x.pack + ": " : "") + (hi ? lo + " to " + hi + " jigs" : lo + " or more") + ", " + money(x.cents) + " each"; }).join(". ") + ". Free shipping on " + dollars(SHOP.freeShipCents) + " or more." + (clubPerk() ? " Club members: 10% off and free shipping on " + dollars(freeShipAt()) + " or more." : "");
+  return t.map(function(x, i){ var hi = t[i + 1] ? t[i + 1].min - 1 : null, lo = Math.max(x.min, SHOP.minOrder); return (hi ? lo + " to " + hi + " jigs" : lo + " or more") + ", " + money(x.cents) + " each"; }).join(". ") + ". Free shipping on " + dollars(SHOP.freeShipCents) + " or more." + (clubPerk() ? " Club members: 10% off and free shipping on " + dollars(freeShipAt()) + " or more." : "");
 }
 function cartHTML(){
   var tt = totals(state.cart);
@@ -2121,7 +2129,7 @@ function cartHTML(){
   var short = SHOP.minOrder - tt.n;
   return '<div class="blk card" id="blk-cart"><h2>Your order</h2><ul class="items">' + state.cart.map(function(it){
     var t = describe(it.recipe);
-    return '<li class="item"><div class="mini">' + jigIMG(it.recipe) + '</div><div><div class="item-t">' + esc(t.title) + '</div><div class="item-s">' + esc(t.size + ", " + t.hook) + '</div></div>' +
+    return '<li class="item"><div class="mini">' + jigIMG(it.recipe) + '</div><div><div class="item-t">' + esc(t.title) + '</div><div class="item-s plain">' + esc(plainLine(it.recipe)) + '</div><div class="item-s">' + esc(t.size + ", " + t.hook) + '</div></div>' +
       '<div class="item-c"><span class="stepper"><button type="button" data-act="cq:' + it.id + ':-1" aria-label="One fewer"' + (it.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output>' + it.qty + '</output><button type="button" data-act="cq:' + it.id + ':1" aria-label="One more">+</button></span>' +
       '<span class="amt">' + money(it.qty * tt.each) + '</span><button type="button" class="linkbtn" data-act="rm:' + it.id + '">Remove</button></div></li>';
   }).join("") + '</ul><dl class="totals"><dt>' + tt.n + ' jigs at ' + money(tt.each) + (tt.club ? ' (club price)' : '') + '</dt><dd>' + money(tt.sub) + '</dd><dt>Tracked shipping</dt><dd>' + shipText(tt) + '</dd><dt class="grand">Total</dt><dd class="grand">' + money(tt.total) + '</dd></dl>' +
@@ -2498,10 +2506,12 @@ function homeRecipeCard(ps, i){
   var sel = rsel(i), r = recipeWith(i), t = describe(r), cost = sel.q * eachCents(sel.q);
   return '<div class="rc2"><button type="button" class="pic" data-act="start:' + i + '" aria-label="Change the colors of ' + esc(ps.name) + '">' + jigIMG(r) + '</button>' +
     '<div class="nm"><a href="/jigs/' + ps.name.toLowerCase().replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + '/">' + esc(ps.name) + '</a></div>' +
+    '<p class="rplain">' + esc(plainLine(r)) + '</p>' +
     '<div class="rlab rfirst">Size <small>(ounces)</small></div><div class="rsize" role="group" aria-label="Size for ' + esc(ps.name) + '">' +
       CATALOG.weights.map(function(w){ return '<button type="button" data-act="rw:' + i + ':' + w.id + '" aria-pressed="' + (w.id === sel.w) + '">' + esc(w.id) + '</button>'; }).join("") + '</div>' +
     '<div class="rlab">How many? <small>(' + SHOP.minPerDesign + ' Minimum)</small></div><div class="rqty"><span class="stepper"><button type="button" data-act="rq:' + i + ':-1" aria-label="One fewer"' + (sel.q <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output aria-label="How many">' + sel.q + '</output><button type="button" data-act="rq:' + i + ':1" aria-label="One more">+</button></span></div>' +
     '<button type="button" class="bigbtn xl full" data-act="quick:' + i + '">Add ' + sel.q + ' to cart<span class="btn-price">' + money(cost) + '</span></button>' +
+    '<p class="rship">Plus ' + money(SHOP.shippingCents || 695) + ' shipping. Free at ' + dollars(SHOP.freeShipCents) + '.</p>' +
     '<button type="button" class="linkbtn big" data-act="start:' + i + '">Change the colors</button></div>';
 }
 /* Fry Shack home (Dec 11 2026, owner picked the "fish fry menu" look). Data comes from PRESETS, SHOP, CREW, FAQ. */
@@ -2519,6 +2529,9 @@ var FRYCOLORS = {  /* plain color words for the menu board (owner can edit) */
   "cotton-candy": "Blue head, purple body, pink tail.",
   "strawberry-shortcake": "Glow pink head, copper body, white and pink tail."
 };
+/* Dec 21 2026: plain color words beside our branded names (cart + jig cards) */
+function plainLine(r){ try { var p = parts(r), n = function(o){ return (o.plain || o.name || o.brand || "").toLowerCase().replace(/^fl\. |fluorescent /, ""); }, two = p.top.id !== p.bottom.id;
+  var x = n(p.head) + " head, " + n(p.body) + " body, " + (two ? n(p.top) + " and " + n(p.bottom) : n(p.bottom)) + " tail"; return x.charAt(0).toUpperCase() + x.slice(1) + "."; } catch (e){ return ""; } }
 function fryColors(ps){ var t = describe(ps.r).title; return t.slice(t.indexOf(": ") + 2) + "."; }   /* Billy Dec 11: our brand names, not plain colors */
 function renderHome(){
   var el = $("#view-home"), tiers = SHOP.priceTiers.slice().sort(function(a, b){ return a.min - b.min; });
@@ -2544,13 +2557,13 @@ function renderHome(){
     '<section class="menu" id="menu"><div class="wrap"><div class="kick">Today\'s menu</div><h2 class="h2">House jigs</h2>' +
       '<p class="lede">' + PRESETS.length + ' jigs we fish ourselves, named after the food we eat. Every one comes in any size.</p>' +
       '<div class="board folded"><div class="board-head"><h3>Jigs, by the piece</h3><small>' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + '</small></div>' +
-      '<div class="tierrow">' + tiers.map(function(t, k){ return '<a class="tier' + (k === tiers.length - 1 ? ' best' : '') + '" href="#box" data-boxsize="' + Math.max(t.min, SHOP.minOrder) + '"><span>' + rng(k) + '</span><b>' + money(t.cents) + '<small> a jig</small></b></a>'; }).join("") + '</div>' +
-      '<p class="tier-fine">The more you buy, the less each jig costs. Free shipping at ' + dollars(SHOP.freeShipCents) + ' or more.</p><div class="items">' +
+      '<div class="tierrow">' + tiers.map(function(t, k){ return '<div class="tier' + (k === tiers.length - 1 ? ' best' : '') + '"><span>' + rng(k) + '</span><b>' + money(t.cents) + '<small> a jig</small></b></div>'; }).join("") + '</div>' +
+      '<p class="tier-fine">The more you buy, the less each jig costs. Shipping is ' + money(SHOP.shippingCents) + ', free at ' + dollars(SHOP.freeShipCents) + ' or more.</p><div class="items">' +
       rankOrder().map(function(i, n){ var ps = PRESETS[i];
         var sl = fryslug(ps.name), ok = recipeOK(recipeWith(i));
         return '<a class="item' + (n >= 6 ? ' more' : '') + '" href="/jigs/' + sl + '/">' + jigIMG(ps.r) + '<div><div class="row"><h4>' + esc(ps.name) +
           (FAVS[sl] ? ' <span class="tag">' + FAVS[sl] + '</span>' : '') + (ok ? '' : ' <span class="tag">Sold out</span>') +
-          '</h4><span class="dots"></span><span class="price">' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + '</span></div><p>' + esc(fryColors(ps)) + '</p></div></a>';
+          '</h4><span class="dots"></span><span class="price">' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + '</span></div><p class="plain">' + esc(plainLine(ps.r)) + '</p><p>' + esc(fryColors(ps)) + '</p></div></a>';
       }).join("") +
       '</div>' + (PRESETS.length > 6 ? '<button type="button" class="board-more" onclick="var b=this.closest(\'.board\');b.classList.toggle(\'folded\');this.textContent=b.classList.contains(\'folded\')?\'See all ' + PRESETS.length + ' jigs\':\'Show fewer\';">See all ' + PRESETS.length + ' jigs</button>' : '') + '<div class="board-foot"><p>Mix and match. ' + (SHOP.minOrder > SHOP.minPerDesign ? 'Order at least ' + SHOP.minPerDesign + ' of one jig and ' + SHOP.minOrder + ' jigs total.' : 'Orders start at ' + SHOP.minPerDesign + ' jigs of a recipe.') + '</p><a class="btn lime" href="#recipes">Order up</a></div><p class="board-help">Not sure what to throw? <a href="/crappie/#colors">Tell us what it\'s like out there</a> and we\'ll pick one.</p></div>' +
     '</div></section>' +
@@ -2597,7 +2610,7 @@ function cartLines(){
   var tt = totals(state.cart);
   return state.cart.map(function(it){
     var t = describe(it.recipe), bad = !recipeOK(it.recipe);
-    return '<div class="cline"><div class="pic">' + jigIMG(it.recipe) + '</div><div><div class="t">' + esc(t.title) + '</div><div class="s">' + esc(t.size + ", " + t.hook + ". " + t.eye + ".") + '</div>' +
+    return '<div class="cline"><div class="pic">' + jigIMG(it.recipe) + '</div><div><div class="t">' + esc(t.title) + '</div><div class="s plain">' + esc(plainLine(it.recipe)) + '</div><div class="s">' + esc(t.size + ", " + t.hook + ". " + t.eye + ".") + '</div>' +
       (bad ? '<div class="s" style="color:#C4331E;font-weight:700">Sold out since you added it: remove it or change the recipe.</div>' : '') +
       '</div>' +
       '<div class="r"><span class="stepper"><button type="button" data-act="cq:' + it.id + ':-1" aria-label="One fewer"' + (it.qty <= SHOP.minPerDesign ? " disabled" : "") + '>&minus;</button><output>' + it.qty + '</output><button type="button" data-act="cq:' + it.id + ':1" aria-label="One more">+</button></span>' +
@@ -2606,8 +2619,8 @@ function cartLines(){
 }
 function tierNudge(n){
   var t = SHOP.priceTiers.slice().sort(function(a, b){ return a.min - b.min; }), cur = eachCents(n), next = t.filter(function(x){ return x.min > n; })[0];
-  if (n < SHOP.minOrder) return "Orders start at " + SHOP.minOrder + " jigs (a " + packFor(SHOP.minOrder).pack + " pack). Add " + (SHOP.minOrder - n) + " more to check out.";
-  return n + " jigs: that's a " + packFor(n).pack + " pack at " + money(cur) + " a jig." + (next ? " " + (next.min - n) + " more makes it a " + next.pack + " at " + money(next.cents) + " a jig." : " That's our best price.");
+  if (n < SHOP.minOrder) return "Orders start at " + SHOP.minOrder + " jigs. Add " + (SHOP.minOrder - n) + " more to check out.";
+  return n + " jigs at " + money(cur) + " a jig." + (next ? " Add " + (next.min - n) + " more and every jig drops to " + money(next.cents) + "." : " That's our best price.");
 }
 function renderCheckout(){
   var el = $("#view-checkout");
@@ -2617,8 +2630,8 @@ function renderCheckout(){
     return;
   }
   var gone = state.cart.filter(function(it){ return !recipeOK(it.recipe); }), q = state.quote, tt = totals(state.cart), fresh = q && q.state === state.form.state;
-  el.innerHTML = '<div class="cartw"><a class="back" href="#build">Keep building</a><h1>Your cart</h1><div class="cgrid">' +
-    '<section class="cbox" aria-label="Jigs in your order">' + cartLines() + '<p class="nudge">' + esc(tierNudge(tt.n)) + ' ' + esc(freeShipNudge(tt.sub)) + '</p></section>' +
+  el.innerHTML = '<div class="cartw"><h1>Your cart</h1><div class="cgrid">' +
+    '<section class="cbox" aria-label="Jigs in your order">' + cartLines() + '<p class="nudge">' + esc(tierNudge(tt.n)) + ' ' + esc(freeShipNudge(tt.sub)) + '</p><a class="bigbtn alt full keepshop" href="#recipes">Keep shopping</a></section>' +
     '<aside class="cbox csum"><h2>Summary</h2>' +
     (state.errors.length ? '<div class="errs" role="alert" id="errs" tabindex="-1"><b>Fix this to check out</b><ul>' + state.errors.map(function(e){ return '<li>' + esc(e) + '</li>'; }).join("") + '</ul></div>' : '') +
     '<form id="co-form" novalidate>' + field("state", "Ship-to state", { type: "select" }) +
@@ -2628,7 +2641,7 @@ function renderCheckout(){
     (fresh || !state.form.state ? '' : '<p class="hint">Getting your total&hellip;</p>') +
     (!state.form.state ? '<p class="hint" style="margin-top:0">*Pick your state to see tax and the final total.</p>' : '') +
     '<div class="paybtns"><button type="submit" class="primary"' + (state.busy || gone.length || tt.n < SHOP.minOrder ? " disabled" : "") + '>' + (state.busy ? "Opening secure checkout&hellip;" : "Pay with card, Apple Pay or Google Pay") + '</button></div>' +
-    '<p class="secure">Cash App Pay and Link are on the next page too. You enter your address and payment on Stripe\'s secure checkout; we never see your card number.</p>' +
+    '<p class="secure">Next page is Stripe\'s secure checkout for your street address and card (Cash App Pay and Link work too). We never see your card number.</p>' +
     '<p class="hint">Tied to order; usually ships in ' + esc(SHOP.shipPromise) + '. US only; no lead jigs to Maine, Massachusetts or New Hampshire. By ordering you agree to our <a href="#terms">terms</a> and <a href="#shipping">shipping &amp; returns</a>.</p>' +
     '<p class="hint">Lead warning: jig heads contain lead. Wash your hands after handling and keep away from children.</p></form></aside></div></div>';
 }
@@ -2982,7 +2995,7 @@ document.addEventListener("input", function(ev){ var t = ev.target;
   if (t && t.hasAttribute && t.hasAttribute("data-gw")){ state.gw[t.getAttribute("data-gw")] = t.type === "checkbox" ? t.checked : t.value; return; } if (t && t.hasAttribute && t.hasAttribute("data-f")) state.form[t.getAttribute("data-f")] = t.value; });
 document.addEventListener("change", function(ev){
   var t = ev.target;
-  if (t && t.id === "co-state"){ state.form.state = t.value; state.quote = null; state.errors = []; renderCheckout(); getQuote(); return; }
+  if (t && t.id === "co-state"){ state.form.state = t.value; ls("shipstate", t.value || null); state.quote = null; state.errors = []; renderCheckout(); getQuote(); return; }
   if (t && t.id === "gw-on"){ state.gwOn = t.checked; state.mineMsg = ""; refresh(null, t.checked ? (state.contact ? "#mine-name" : "#gw-name") : "#gw-on"); return; }
   if (t && t.id === "twotone"){
     remember(); state.twoTone = t.checked;
@@ -3245,6 +3258,7 @@ function start(data){
   if (Array.isArray(c)) state.cart = c.filter(function(i){ return i && i.recipe && i.qty > 0; });
   if (Array.isArray(o)) state.orders = o.filter(function(x){ return x && x.id && x.createdAt; });
   if (data && data.form) state.form = data.form;
+  if (!state.form.state){ var sst = ls("shipstate"); if (sst) state.form.state = sst; }   /* Dec 21 2026: remember the ship-to state */
   [].forEach.call(document.querySelectorAll("[data-brand-short]"), function(el){ el.textContent = SHOP.brandShort; });
   [].forEach.call(document.querySelectorAll("[data-brand-tail]"), function(el){ el.textContent = SHOP.brandTail; });
   var v = (location.hash || "").replace("#", "");
@@ -3252,6 +3266,12 @@ function start(data){
   var qs = {}; (location.search || "").replace(/^\?/, "").split("&").forEach(function(p){ var kv = p.split("="); if (kv[0]) qs[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || "").replace(/\+/g, " ")); });
   if (state.sharedJig && !qs.session && !qs.order && !qs.o && !qs.login) v = "build";
   var anchor = HOME_ANCHORS.indexOf(v) > -1 ? v : "";
+  if (qs.add){ var ai = -1; PRESETS.forEach(function(p, k){ if (fryslug(p.name) === qs.add) ai = k; });   /* Dec 21 2026: Add to cart from a jig page */
+    if (ai > -1){ var ar = Object.assign({}, PRESETS[ai].r), aw = String(qs.w || "").replace("-", "/"); if (CATALOG.weights.some(function(w){ return w.id === aw; })) ar.weight = aw;
+      var aq = Math.max(SHOP.minPerDesign, Math.min(144, parseInt(qs.q, 10) || SHOP.minPerDesign)), ax = state.cart.filter(function(c){ return sameRecipe(c.recipe, ar); })[0];
+      if (ax) ax.qty += aq; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: ar, qty: aq });
+      state.quote = null; save(); v = "checkout"; }
+    try { history.replaceState(null, "", location.pathname + "#checkout"); } catch (e){} }
   if (qs.session || qs.order === "done"){ state.paid = true; state.cart = []; save(); v = "status"; state.status = { fromPay: true };
     if (qs.session) lookupOrder({ session: qs.session }, true); }
   else if (qs.o && qs.k){ v = "status"; lookupOrder({ id: qs.o, k: qs.k }, false); }
