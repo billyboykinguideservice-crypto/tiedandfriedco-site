@@ -17,6 +17,7 @@ import { execSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
 import { handBuilt } from "./handbuilt.mjs";
 import { polish } from "./polish.mjs";
+import { crappieWords } from "./crappie-words.mjs";
 
 const ROOT = path.resolve(process.argv[2] || ".");
 const SITE = "https://tiedandfriedco.com";
@@ -1022,6 +1023,8 @@ function htmlFiles(dir, rel = ""){
 const lastmod = rel => { try { const d = execSync(`git -C "${ROOT}" log -1 --format=%cs -- "${rel}index.html"`, { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); return d || today; } catch (e){ return today; } };
 /* ---------- 5b. polish pass (Dec 15 2026): even headlines, clean link lists, simple rows on the hubs ---------- */
 for (const rel of htmlFiles(ROOT).filter(r => r.startsWith("crappie/"))){ const f = path.join(ROOT, rel, "index.html"); fs.writeFileSync(f, polish(fs.readFileSync(f, "utf8"))); }
+/* ---------- 5c. "crappie jigs", not just "jigs" (Billy, Dec 22 2026) ---------- */
+for (const rel of htmlFiles(ROOT)) if (rel){ const f = path.join(ROOT, rel, "index.html"), h0 = fs.readFileSync(f, "utf8"), h1 = crappieWords(h0, rel); if (h1 !== h0) fs.writeFileSync(f, h1); }
 const pages = htmlFiles(ROOT).filter(rel => !/<meta[^>]+name="robots"[^>]+noindex/i.test(fs.readFileSync(path.join(ROOT, rel, "index.html"), "utf8")));
 pages.sort((a, b) => a.length - b.length || a.localeCompare(b));
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
