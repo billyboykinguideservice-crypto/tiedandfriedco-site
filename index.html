@@ -1214,19 +1214,35 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
 @media (min-width:760px){.fry .mail .ml-row{flex-direction:row}.fry .mail input[type=email]{flex:1}}
 </style>
 <style id="club-home">
-.fry .jigclub{background:var(--lime);border-bottom:3px solid var(--ink);padding:44px 0}
-.fry .jigclub .wrap{display:grid;gap:24px;align-items:center}
-.fry .jigclub .pic{border:3px solid var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#D9DADB}
-.fry .jigclub .pic img,.fry .jigclub .pic svg{display:block;width:100%;height:auto}
-.fry .jigclub .kick{color:var(--ink)}
-.fry .jigclub p{font-size:20px;max-width:560px}
-.fry .jigclub .price{font:800 44px/1 "Bricolage Grotesque",sans-serif;margin:14px 0 10px}
-.fry .jigclub .price small{font:600 20px Barlow,sans-serif}
-.fry .jigclub .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.fry .jigclub .btn.dark{background:#1A1A1A;color:#fff}
-@media (max-width:759px){.fry .jigclub{padding:34px 0}.fry .jigclub .btn{width:100%}}
-@media (min-width:760px){.fry .jigclub .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px}
-.fry .duo.solo{grid-template-columns:1fr}.fry .duo.solo .card{flex-direction:row}.fry .duo.solo .card .pic{flex:0 0 45%;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--ink)}.fry .duo.solo .card .body{justify-content:center}.fry .duo.solo .card .btn{margin-top:8px}}
+/* Dec 22 2026: one look for every home section: heading, one line, then a white card with a black border */
+.fry>section:not(.hero),.fry .crew,.fry .mail,.fry .frv{padding:56px 0}
+.fry .h2,.fry .mail .h2,.fry .rev .h2{font-size:clamp(42px,6vw,62px);margin-bottom:14px}
+.fry .lede,.fry .mail p,.fry .rev p{font-size:19px;line-height:1.5;max-width:620px}
+.fry .board,.fry .hl-card,.fry .gd-grid,.fry .crew-grid,.fry .frv .rv-grid,.fry .mail form{margin-top:26px}
+.fry .board,.fry .hl-card,.fry .card{background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.fry .frv .rv{border-width:3px}
+.fry .ways{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}
+.fry .ways .card{display:grid;grid-template-columns:42% minmax(0,1fr)}
+.fry .ways .pic{aspect-ratio:auto;border-bottom:0;margin:14px 0 0 14px;border:3px solid var(--ink);border-radius:12px;align-self:start;background:#e9e4df}
+.fry .ways .pic img{display:block;width:100%;height:auto;aspect-ratio:723/405;object-fit:contain}
+.fry .ways .hd{padding:14px 14px 0;align-self:center}
+.fry .ways h3{font-size:24px;line-height:1.1}
+.fry .ways .price{font:700 18px/1.25 Barlow,sans-serif;margin-top:6px}
+.fry .ways .body{grid-column:1/-1;padding:12px 14px 16px;gap:14px}
+.fry .ways .btn{margin-top:auto;align-self:stretch}
+.fry .ways .gift{align-self:flex-start;margin-top:auto;font-weight:700;font-size:18px;color:var(--ink);text-underline-offset:4px;padding:4px 0}.fry .ways .gift+.btn{margin-top:0}
+.fry .hl-all{display:inline-flex;margin-top:24px;color:var(--ink);text-decoration:none;font-size:19px}
+.fry .gd-more{margin-top:24px}
+.fry .board-more{width:100%}
+.fry .rev{background:var(--cream);border:0}
+.fry .rev .wrap{padding-top:56px;padding-bottom:56px}
+.fry .crew .cw .role{padding:0;margin:2px 0 0}
+.fry .faq{max-width:none;margin:0}
+.fry .faq .faq-wrap{margin:0 auto;display:block;max-width:1200px}
+.fry .faq .faq-wrap>div{max-width:none}
+@media (max-width:759px){.fry .board-foot .btn,.fry .hl-all,.fry .gd-more,.fry .rev .btn,.fry .mail .btn{width:100%}}
+@media (min-width:900px){.fry .ways{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.fry .ways .card{display:flex}.fry .ways .pic{margin:0;border:0;border-bottom:3px solid var(--ink);border-radius:0;align-self:stretch}.fry .ways .hd{align-self:stretch;padding:20px 22px 0}.fry .ways h3{font-size:28px}.fry .ways .body{padding:10px 22px 22px}}
+@media (min-width:1000px){.fry>section:not(.hero),.fry .crew,.fry .mail,.fry .frv{padding:80px 0}}
 </style>
 </head>
 <body>
@@ -2604,19 +2620,22 @@ function renderHome(){
       '<div class="hpic"><img src="/img/home/hero-dennis.jpg" alt="Dennis holding a big crappie" width="1080" height="830" fetchpriority="high"></div>' +
       '<div class="wrap"><span class="ticket">Hand-tied by Dennis</span>' +
         '<h1>We tie \'em.<span>You fry \'em.</span></h1>' +
-        '<p>Crappie jigs tied by hand, one order at a time. Pick one of our jigs or build your own.</p>' +
+        '<p>Crappie jigs tied by hand, one order at a time. Pick one of ours, build your own, or get new ones every month.</p>' +
         '<div class="ctas"><a class="btn lime" href="#menu" data-fryjump="menu">See what\'s on the menu</a><a class="btn white" href="#build">Build your own</a></div>' +
       '</div></section>' +
     '<div class="check" aria-hidden="true"></div>' +
     '<div class="promise"><div class="wrap"><ul><li>Tied to order by Dennis</li><li>1/32, 1/16 or 1/8 oz</li><li>Free shipping over ' + dollars(SHOP.freeShipCents) + '</li><li>Ships in ' + esc(SHOP.shipPromise.replace("-", " to ")) + '</li></ul></div></div>' +
 
+    '<section id="ways"><div class="wrap"><h2 class="h2">Three ways to get your jigs</h2><div class="ways">' +
+      '<div class="card"><div class="pic">' + jigIMG(PRESETS[rankOrder()[0]].r) + '</div><div class="hd"><h3>Our jigs</h3><div class="price">' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + '</div></div>' +
+        '<div class="body"><p>' + PRESETS.length + ' jigs we fish ourselves, named after the food we eat.</p><a class="btn lime" href="#menu" data-fryjump="menu">See our jigs</a></div></div>' +
+      '<div class="card"><div class="pic">' + jigIMG(state.recipe) + '</div><div class="hd"><h3>Build your own</h3><div class="price">' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + '</div></div>' +
+        '<div class="body"><p>Got something in mind? Pick the head, eye, body and tail.</p><a class="btn lime" href="#build">Start building</a></div></div>' +
+      '<div class="card" id="club"><div class="pic">' + jigIMG(Object.assign({}, PRESETS[0].r, { head: "red", eye: "chartreuse", body: "copper", tailTop: "rusty-brown", tailBottom: "orange" })) + '</div><div class="hd"><h3>Recipe of the Month subscription</h3><div class="price">$24.99 a month, shipped</div></div>' +
+        '<div class="body"><p>Don\'t know what you want, or like something new? Every month you get 3 of a new jig and 3 of what Billy\'s catching \'em on.</p><a class="gift" href="/recipe-of-the-month/#gift">Give it as a gift</a><a class="btn lime" href="/recipe-of-the-month/">Subscribe</a></div></div>' +
+    '</div></div></section>' +
 
-    '<section class="jigclub" id="club"><div class="wrap"><div class="pic">' + jigIMG(Object.assign({}, PRESETS[0].r, { head: "red", eye: "chartreuse", body: "copper", tailTop: "rusty-brown", tailBottom: "orange" })) + '</div><div><h2 class="h2">Recipe of the Month subscription</h2>' +
-      '<div class="price">$24.99<small> a month, shipped</small></div>' +
-      '<p>6 crappie jigs at your door every month, tied by Dennis: 3 of the new jig and 3 of what Billy\'s catching \'em on. A crappie recipe comes with \'em. Cancel anytime.</p>' +
-      '<div class="ctas"><a class="btn dark" href="/recipe-of-the-month/">Subscribe</a><a class="btn white" href="/recipe-of-the-month/#gift">Give it as a gift</a></div></div></div></section>' +
-
-    '<section class="menu" id="menu"><div class="wrap"><div class="kick">Today\'s menu</div><h2 class="h2">House jigs</h2>' +
+    '<section class="menu" id="menu"><div class="wrap"><div class="kick">Today\'s menu</div><h2 class="h2">Our jigs</h2>' +
       '<p class="lede">' + PRESETS.length + ' jigs we fish ourselves, named after the food we eat. Every one comes in any size.</p>' +
       '<div class="board folded"><div class="board-head"><h3>Jigs, by the piece</h3><small>' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + '</small></div>' +
       '<div class="tierrow">' + tiers.map(function(t, k){ return '<div class="tier' + (k === tiers.length - 1 ? ' best' : '') + '"><span>' + rng(k) + '</span><b>' + money(t.cents) + '<small> a jig</small></b></div>'; }).join("") + '</div>' +
@@ -2634,7 +2653,7 @@ function renderHome(){
       '<p class="lede">Live lake level, wind and the week\'s weather for ' + (HL_COUNT || 53) + ' crappie lakes. We\'ll pick jigs for what it\'s doing.</p>' +
       '<div class="hl-card"><div class="hl-pick"><label for="hl-sel">Where are you fishing?</label><select id="hl-sel" aria-label="Pick your lake"><option>Loading lakes...</option></select><button type="button" class="hl-near" id="hl-near">Near me</button></div>' +
       '<div id="hl-out"><p class="hl-say">Checking the weather...</p></div></div>' +
-      '<a class="hl-all" href="/crappie/lake-levels/">See all the lakes</a></div></section>' +
+      '<a class="hl-all btn white" href="/crappie/lake-levels/">See all the lakes</a></div></section>' +
 
     mailHTML() +
 
@@ -2643,11 +2662,6 @@ function renderHome(){
       '<div class="gd-grid">' + homeGuide() + '</div>' +
       '<a class="btn white gd-more" href="/crappie/">See the whole guide</a></div></section>' +
 
-
-    '<section id="buildclub" style="padding-top:0"><div class="wrap"><div class="duo solo">' +
-      '<div class="card build"><div class="pic">' + jigIMG(state.recipe) + '</div><div class="body"><div class="kick">Off the menu</div><h3>Build your own</h3><p>Pick the head, eye, body and tail. Watch it come together, and Dennis ties it just like that.</p><a class="btn lime" href="#build">Start building</a></div></div>' +
-    '</div></div></section>' +
-
     '<section class="crew" id="crew"><div class="wrap"><div class="kick">Who\'s in the kitchen</div><h2 class="h2">Two fishing families</h2>' +
       '<p class="lede">Billy took Dennis and Betty out one spring day, and they both caught their biggest crappie ever. We\'ve fished together since.</p><div class="crew-grid">' +
       CREW.map(function(c){ return '<div class="cw"><img src="/' + esc(c.img) + '" alt="' + esc(c.name) + ' holding a crappie" width="720" height="900" loading="lazy"><div><h3>' + esc(c.name) + '</h3><div class="role">' + esc(c.role) + '</div><p>' + esc(c.text) + '</p></div></div>'; }).join("") +
@@ -2655,7 +2669,7 @@ function renderHome(){
 
 
     (REVIEWS.length ? fryReviews() : '') +
-    '<div class="rev"><div class="wrap" style="padding-top:48px;padding-bottom:48px"><div><h2>Fished our jigs?</h2><p>Tell folks how they did for you, good or bad. We post every real review.</p></div><a class="btn ink" href="' + REVIEW_URL + '" target="_blank" rel="noopener">Leave a review</a></div></div>' +
+    '<div class="rev"><div class="wrap"><div><h2 class="h2">Fished our jigs?</h2><p>Tell folks how they did for you, good or bad. We post every real review.</p></div><a class="btn ink" href="' + REVIEW_URL + '" target="_blank" rel="noopener">Leave a review</a></div></div>' +
 
     '<section class="faq" id="faq"><div class="wrap faq-wrap"><div><div class="kick">Questions</div><h2 class="h2">Good to know</h2><p class="lede">Anything else, email <a href="mailto:' + SHOP.contactEmail + '">' + SHOP.contactEmail + '</a>.</p></div><div>' +
       FAQ.map(function(q, k){ return '<details' + (k ? '' : ' open') + '><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; }).join("") +
