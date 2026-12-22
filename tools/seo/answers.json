@@ -1240,5 +1240,120 @@
   ],
   "jig": "Sweet Potato Pie",
   "jig_why": "Orange flake head, gold body and an orange and yellow tail. Orange and gold are the Rez's colors, and they shine in Mississippi's stained water."
+ },
+ {
+  "slug": "crappie-patterns-january",
+  "live": true,
+  "title": "January crappie patterns: where they are",
+  "q": "Where are crappie in January?",
+  "desc": "January crappie: the deepest 25% of the lake, 15 to 25 feet in the South, low in the water column. Fish slow, follow the shad, fish sunny afternoons.",
+  "short": "In January, crappie sit in the deepest 25% of the lake, about 15 to 25 feet in most Southern lakes, low in the water column. Fish slow, follow the shad, and fish the sunny afternoons.",
+  "date": "2026-12-22",
+  "sections": [
+   {
+    "h": "Where they are",
+    "p": [
+     "Go to the deepest holes in your lake. In shallow, muddy Southern lakes that's usually 15 to 25 feet. Look along river channel ledges, deep brush, standing timber, and deep docks near the channel.",
+     "They pile up hard this time of year. You'll know quick whether they're there or not. If not, keep moving."
+    ],
+    "links": [
+     [
+      "How deep to fish for crappie",
+      "/crappie/how-deep-to-fish-for-crappie/"
+     ]
+    ]
+   },
+   {
+    "h": "Where they sit in the water column",
+    "p": [
+     "Most days they're in the bottom third. That's where I'd start 90% of the time.",
+     "When it gets real cold, they bunch up tight and barely move. Some sit right on the bottom, and some suspend in open water. If the brush fish won't bite, check the suspended ones. Sometimes they will.",
+     "The exception is a warm night, or a warm foggy day after it warms up fast. Then they can come up to 2 or 8 feet. You never know."
+    ]
+   },
+   {
+    "h": "Follow the shad",
+    "p": [
+     "Shad are the main thing they're eating. Tight balls of shad mean you're in the spot. Shad spread out like fuzz on the screen usually means the fish aren't eating.",
+     "Fish the edge of the bait, and fish in it or under it. Not on top."
+    ]
+   },
+   {
+    "h": "What's working",
+    "list": [
+     "Vertical jigging or LiveScope: get the jig just above them and hold it still. Give them 15 to 30 seconds before you move it.",
+     "Long lining still works on mild days. Go slow and skip it right after a hard front.",
+     "Jigs: 1/32 to 1/16 oz. A hair jig breathes when you hold it still. Tip it with a minnow if they're picky.",
+     "Bank: spillways and tailraces, deep docks, and bridges near the channel."
+    ],
+    "links": [
+     [
+      "Vertical jigging for crappie",
+      "/crappie/vertical-jigging-crappie/"
+     ],
+     [
+      "Long line trolling",
+      "/crappie/long-line-trolling-for-crappie/"
+     ]
+    ]
+   },
+   {
+    "h": "Colors for January",
+    "list": [
+     "White and pearl lead in winter.",
+     "Sunny days: silver and shad colors, with a little flash.",
+     "Cloudy days: solid colors and no glitter."
+    ],
+    "links": [
+     [
+      "Best crappie jig colors",
+      "/crappie/best-crappie-jig-colors/"
+     ]
+    ]
+   },
+   {
+    "h": "Weather to watch",
+    "p": [
+     "Sunny, calm days are best, and late morning into the afternoon is usually the bite as the water warms up some.",
+     "After a hard cold front, go deeper and slower. If the main lake is blown out, run up a river or creek and get out of the wind."
+    ],
+    "links": [
+     [
+      "Crappie after a cold front",
+      "/crappie/crappie-after-a-cold-front/"
+     ],
+     [
+      "Lake levels and wind",
+      "/crappie/lake-levels/"
+     ]
+    ]
+   }
+  ],
+  "faq": [
+   [
+    "How deep are crappie in January?",
+    "Usually in the deepest 25% of the lake. That's 15 to 25 feet in most Southern lakes, in the bottom third of the water column."
+   ],
+   [
+    "What's the best bait for January crappie?",
+    "A small 1/32 to 1/16 oz jig held still, or a jig tipped with a minnow."
+   ],
+   [
+    "What time of day is best for crappie in January?",
+    "Late morning into the afternoon on sunny, calm days."
+   ],
+   [
+    "What color jig for winter crappie?",
+    "White and pearl. Shad colors with a little flash on sunny days, and solid colors on cloudy days."
+   ]
+  ],
+  "related": [
+   "winter-crappie",
+   "how-deep-to-fish-for-crappie",
+   "crappie-fishing-calendar",
+   "crappie-after-a-cold-front"
+  ],
+  "jig": "Buttermilk",
+  "jig_why": "Silver, white and a touch of chartreuse. Built for winter."
  }
 ]
