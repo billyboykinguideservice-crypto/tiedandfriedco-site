@@ -127,9 +127,9 @@ const brandLine = x => { const p = x.p, two = p.top && p.bottom && p.top.brand !
   return `${p.head.brand} head, ${p.body.brand} body, ${two ? p.top.brand + " over " + p.bottom.brand : p.bottom.brand} tail`; };
 
 /* ---------- 3. page shell: same brand look, tiny and fast (no app JS) ---------- */
-// header + footer: taken from the Recipe of the Month page (the static-page version of the site header), so every
+// header + footer: taken from the Jigs of the Month page (the static-page version of the site header), so every
 // static page matches it; falls back to a plain header if that page or its marker comment goes away.
-const ROTM = fs.existsSync(path.join(ROOT, "recipe-of-the-month/index.html")) ? fs.readFileSync(path.join(ROOT, "recipe-of-the-month/index.html"), "utf8") : "";
+const ROTM = fs.existsSync(path.join(ROOT, "jigs-of-the-month/index.html")) ? fs.readFileSync(path.join(ROOT, "jigs-of-the-month/index.html"), "utf8") : "";
 const rotmCSS = (ROTM.match(/<style[^>]*>([\s\S]*?)<\/style>/) || ["", ""])[1];
 const cut = rotmCSS.indexOf("/* site header + footer");
 const SITECSS = cut > -1 ? rotmCSS.slice(cut) : "";
@@ -139,7 +139,7 @@ let FOOTER = SITECSS ? unCurrent((ROTM.match(/<footer class="foot">[\s\S]*?<\/fo
 if (!HEADER || !FOOTER){
   const logo = (INDEX.match(/<a class="brand"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || "";
   const footNav = ((INDEX.match(/<nav class="fnav"[\s\S]*?<\/nav>/) || [""])[0]).replace(/href="#/g, 'href="/#');
-  HEADER = `<header class="top"><div class="top-in"><a class="brand" href="/" aria-label="tied &amp; fried co. home">${logo}</a><nav class="nav" aria-label="Main"><a href="/#build">Build your own</a><a href="/jigs/">Our jigs</a><a href="/#box">Build a jig box</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="/#checkout">Cart</a></nav></div></header>`;
+  HEADER = `<header class="top"><div class="top-in"><a class="brand" href="/" aria-label="tied &amp; fried co. home">${logo}</a><nav class="nav" aria-label="Main"><a href="/#build">Build your own</a><a href="/jigs/">Our crappie jigs</a><a href="/#box">Build a crappie jig box</a><a href="/jigs-of-the-month/">Jigs of the Month</a><a href="/#checkout">Cart</a></nav></div></header>`;
   FOOTER = `<footer class="foot"><div class="foot-in"><div><b>${esc(BRAND)}</b><br><small>Hand-tied crappie jigs</small></div>${footNav}</div></footer>`;
 }
 const beacon = (INDEX.match(/<!-- Cloudflare Web Analytics -->[\s\S]*?<\/script>/) || [""])[0];
@@ -300,9 +300,9 @@ q.addEventListener("input",up);f.addEventListener("submit",function(){q.value=Ma
 </div>
 <p class="small">Not sure which color? <a href="/crappie/#colors">Here's how we pick</a>.</p>
 ${(() => { const pg = [...CONDS, ...GUIDE, ...ANSWERS].filter(p => p.jig === x.name); return pg.length ? `<h2>Where ${esc(x.name)} shines</h2><ul class="shine">${pg.map(p => `<li><a href="/crappie/${p.slug}/">${esc(p.title)}</a></li>`).join("")}</ul><style>.shine{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}.shine a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)}</style>` : `<p class="small"><a href="/crappie/">Crappie fishing guide</a>: rigs, weather and what to throw.</p>`; })()}
-<h2>More of our jigs</h2>
+<h2>More of our crappie jigs</h2>
 <ul class="grid">${others.slice(0, 6).map(card).join("")}</ul>
-<p class="allr"><a class="link" href="/jigs/">See all ${recipes.length} of our jigs</a></p>
+<p class="allr"><a class="link" href="/jigs/">See all ${recipes.length} of our crappie jigs</a></p>
 <style>/* Dec 21 2026 shopper walk-through: buy right here, plain colors, shipping up front */
 .plainc{color:var(--quiet);font-size:17px;margin:0 0 12px}.shipadd{font-size:17px;font-weight:600;color:var(--quiet)}
 .jbuy{margin:6px 0 10px}.jsz{border:0;padding:0;margin:0 0 12px}.jsz legend{font-weight:800;font-size:18px;margin-bottom:6px}.jsz legend small{font-weight:600;color:var(--quiet);font-size:16px}
@@ -335,7 +335,7 @@ function SHOP_LINE(){ return `${S.minOrder > S.minPerDesign ? `Pick ${S.minPerDe
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Crappie jigs</nav>
 <h1>Our crappie jigs</h1>
 <p class="lead">Hand-tied hair jigs, named like Sunday supper. Every one comes in ${SIZES}. ${priceLine}.</p>
-<div class="btns"><a class="bigbtn" href="/#recipes">Order jigs</a><a class="link" href="/#build">Or build your own</a></div>
+<div class="btns"><a class="bigbtn" href="/#recipes">Order crappie jigs</a><a class="link" href="/#build">Or build your own</a></div>
 <ul class="grid">${recipes.map(card).join("")}</ul>
 <p class="small">Not sure which color? <a href="/crappie/#colors">Here's how we pick</a>.</p>
 ${faqHTML}`;
@@ -485,7 +485,7 @@ Dennis, a retired crappie fisherman from Eagle Lake, ties every jig by hand. Bil
 ## Shop
 - [All our crappie jigs](${SITE}/jigs/): every jig with colors, sizes and price
 - [Build your own jig](${SITE}/#build): pick head, eye, body and tail colors
-- [Recipe of the Month subscription](${SITE}/recipe-of-the-month/): our crappie jig subscription, 6 hand-tied jigs and a crappie recipe every month, $24.99 shipped, or prepaid as a gift
+- [Crappie Jigs of the Month subscription](${SITE}/jigs-of-the-month/): our crappie jig subscription, 6 hand-tied jigs and a crappie recipe every month, $24.99 shipped, or prepaid as a gift
 
 ## Help picking
 - [What color crappie jig should I throw?](${SITE}/crappie/#colors): pick by sky, water and weather
@@ -720,11 +720,11 @@ ${tool("#rigs", "How-to", "Rig guides", `${RIGS.length} ways to fish, step by st
 ${step(1, "lake", "Check your lake", "Is the water rising or falling, and what's the wind and weather doing?", `<a class="st-feat" href="/crappie/lake-levels/"><b>Lake levels and weather</b><span>Live level, wind map and the week ahead for ${NLAKES} lakes</span></a>` + list(S1))}
 ${step(2, "season", "Know the season and the water", "Time of year, water temperature and water color tell you where they'll be.", list(S2))}
 ${step(3, "rigs", "Pick your rig", "How to set up and fish each one, from a boat or the bank.", list(S3, [], 12))}
-${step(4, "jig", "Tie on the right jig", "Pick a color for today's conditions, then get the size and setup right.", picker + list(S4))}
+${step(4, "jig", "Tie on the right crappie jig", "Pick a color for today's conditions, then get the size and setup right.", picker + list(S4))}
 ${step(5, "cook", "Cook 'em", "The best part.", `<a class="st-feat" href="/crappie/how-to-cook-crappie/"><b>How to cook crappie</b><span>Our recipes, newest first</span></a>`)}
 ${MORE.length ? `<section class="st" id="more"><h2>More from the guide</h2>${list(MORE)}</section>` : ""}
 ${ARTS.length ? `<section class="st" id="articles"><p class="st-k">Articles</p><h2>Straight answers from a guide</h2><p>Billy answers the questions folks ask most.</p><ul class="ar-l">${ARTS.slice(0, 4).map(artCard).join("")}</ul>${ARTS.length > 4 ? `<details class="st-more"><summary>See all ${ARTS.length} articles</summary><ul class="ar-l">${ARTS.slice(4).map(artCard).join("")}</ul></details>` : ""}</section>` : ""}
-<div class="btns" style="margin-top:28px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/#build">Build your own</a></div>`;
+<div class="btns" style="margin-top:28px"><a class="bigbtn" href="/jigs/">Shop our crappie jigs</a><a class="link" href="/#build">Build your own</a></div>`;
   // hand-built look (Billy OK'd the hub only, Dec 12 2026): tools/seo/handbuilt.mjs
   write("crappie/index.html", handBuilt(shell({ url, title: `Crappie Fishing Guide and Jig Color Chart | ${BRAND}`,
     desc: "How to catch crappie from a boat or the bank, and what color jig to throw: spider rigging, slip corks, dock shooting, wind, pressure and water temperature.",
@@ -918,7 +918,7 @@ ${L.closed ? "" : bizHTML(L)}
 ${ASK("on " + esc(L.name))}
 <h2>Reading the conditions</h2><ul class="cd-more"><li><a href="/crappie/crappie-when-the-lake-is-rising/">Rising lake</a></li><li><a href="/crappie/crappie-when-the-lake-is-falling/">Falling lake</a></li><li><a href="/crappie/crappie-after-a-cold-front/">After a cold front</a></li><li><a href="/crappie/crappie-and-barometric-pressure/">Pressure</a></li><li><a href="/crappie/crappie-fishing-in-wind/">Wind</a></li><li><a href="/crappie/crappie-in-muddy-water/">Muddy water</a></li><li><a href="/crappie/crappie-water-temperature-guide/">Water temperature</a></li></ul>
 <h2>More lakes nearby</h2><ul class="cd-more">${others.map(x => `<li><a href="/crappie/lake-levels/${x.slug}/">${esc(nm(x))}</a></li>`).join("")}<li><a href="/crappie/lake-levels/">All lakes</a></li></ul>
-<div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our jigs</a><a class="link" href="/crappie/">Crappie fishing guide</a></div>
+<div class="btns" style="margin-top:22px"><a class="bigbtn" href="/jigs/">Shop our crappie jigs</a><a class="link" href="/crappie/">Crappie fishing guide</a></div>
 <script>window.LAKE=${js(pub(L))}</script><script src="/crappie/lake-levels/live.js?v=${V}" defer></script>`;
       write(`crappie/lake-levels/${L.slug}/index.html`, shell({ url, title: L.closed ? `${nm(L)}: Closed, Level and Weather | ${BRAND}` : `${nm(L)} Level, Wind and Weather | ${BRAND}`,
         desc: L.closed ? `${L.name} is closed to the public right now while the dam is repaired. Live lake level and weather near ${L.town}.` : `Live ${L.name} level, wind, barometric pressure and 3-day forecast near ${L.town}. Crappie fishing conditions in one spot.`,
@@ -932,7 +932,7 @@ ${ASK("on " + esc(L.name))}
 <h1>${esc(nm(L))} ${localParts(G)}</h1>
 <p class="lead">${(q => q.slice(0, -1).join(", ") + (q.length > 2 ? ", and " : q.length > 1 ? " and " : "") + q[q.length - 1])([G.rules && "The fishing rules", G.ramps && G.ramps.length && "where to launch", G.shops && G.shops.length && "where to get bait and gas"].filter(Boolean)).replace(/^w/, "W")} on ${esc(L.name)} near ${esc(L.town)}.</p>
 ${localHTML(L)}
-<div class="btns" style="margin-top:22px"><a class="bigbtn" href="/crappie/lake-levels/${L.slug}/">${esc(nm(L))} level, wind and weather</a><a class="link" href="/jigs/">Shop our jigs</a></div>
+<div class="btns" style="margin-top:22px"><a class="bigbtn" href="/crappie/lake-levels/${L.slug}/">${esc(nm(L))} level, wind and weather</a><a class="link" href="/jigs/">Shop our crappie jigs</a></div>
 <script>window.LAKE_LOCAL=${js(pub(L))}</script><script src="/crappie/lake-levels/live.js?v=${V}" defer></script>`;
         write(`crappie/lake-levels/${L.slug}/local/index.html`, shell({ url: lurl, title: `${nm(L)} ${localParts(G, true)} | ${BRAND}`,
           desc: `${L.name} boat ramps that work at today's lake level, bait shops and the marina, bank fishing spots and crappie limits near ${L.town}.`,
@@ -956,8 +956,8 @@ ${GROUPS.filter(([h, sts]) => LAKES.some(L => sts.includes(L.st))).map(([h, sts]
   }
 }
 
-/* ---------- 4h. how to cook crappie: our cooking recipes, Recipe of the Month first, then the archive (tools/seo/cook.json, Dec 15 2026)
-   Each row: title, when (e.g. "January 2027 Recipe of the Month", optional), desc, url. Newest first. */
+/* ---------- 4h. how to cook crappie: our cooking recipes, newest first, then the archive (tools/seo/cook.json, Dec 15 2026)
+   Each row: title, when (e.g. "January 2027 club recipe", optional), desc, url. Newest first. */
 {
   const COOK = fs.existsSync(path.join(ROOT, "tools/seo/cook.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/cook.json"), "utf8")) : [];
   if (COOK.length){
@@ -968,11 +968,11 @@ ${GROUPS.filter(([h, sts]) => LAKES.some(L => sts.includes(L.st))).map(([h, sts]
     const body = `<style>.ck{list-style:none;padding:0;margin:14px 0 24px;display:grid;gap:16px}.ck a{display:block;text-decoration:none;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px}.ck small{display:block;font:700 22px/1 var(--hand);color:var(--lake);margin-bottom:4px}.ck b{display:block;font:800 clamp(22px,4vw,28px)/1.1 var(--display)}.ck span{display:block;margin-top:6px;font-size:18px;color:var(--quiet)}</style>
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › How to cook crappie</nav>
 <h1>How to cook crappie</h1>
-<p class="lead">We tie 'em, you fry 'em. Here's how we cook ours. A new Recipe of the Month comes out every month, and every one gets saved right here.</p>
+<p class="lead">We tie 'em, you fry 'em. Here's how we cook ours. A new recipe comes out every month, and every one gets saved right here.</p>
 <ul class="ck">${COOK.map(r => `<li><a href="${r.url}">${r.when ? `<small>${esc(r.when)}</small>` : ""}<b>${esc(r.title)}</b><span>${esc(r.desc)}</span></a></li>`).join("")}</ul>
-<p class="small"><a href="/crappie/how-to-clean-crappie/">How to clean crappie</a> · <a href="/crappie/">Crappie fishing guide</a> · <a href="/jigs/">Our jigs</a></p>`;
+<p class="small"><a href="/crappie/how-to-clean-crappie/">How to clean crappie</a> · <a href="/crappie/">Crappie fishing guide</a> · <a href="/jigs/">Our crappie jigs</a></p>`;
     write("crappie/how-to-cook-crappie/index.html", shell({ url, title: `How to Cook Crappie: Our Recipes | ${BRAND}`,
-      desc: "How to cook crappie: our Recipe of the Month and every crappie recipe we've shared, from a simple hot sauce fry to crispy crappie etouffee.",
+      desc: "How to cook crappie: this month's recipe and every crappie recipe we've shared, from a simple hot sauce fry to crispy crappie etouffee.",
       image: `${SITE}/og.png`, ld, body, type: "website" }));
   }
 }
