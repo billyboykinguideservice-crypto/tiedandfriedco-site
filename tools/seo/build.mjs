@@ -485,7 +485,8 @@ Dennis, a retired crappie fisherman from Eagle Lake, ties every jig by hand. Bil
 ## Shop
 - [All our crappie jigs](${SITE}/jigs/): every jig with colors, sizes and price
 - [Build your own jig](${SITE}/#build): pick head, eye, body and tail colors
-- [Recipe of the Month club](${SITE}/recipe-of-the-month/): a new recipe every month
+- [Crappie jig subscription](${SITE}/crappie-jig-subscription/): 6 hand-tied crappie jigs and a recipe card every month, $24.99 shipped, or prepaid as a gift
+- [Recipe of the Month](${SITE}/recipe-of-the-month/): a new crappie recipe every month
 
 ## Help picking
 - [What color crappie jig should I throw?](${SITE}/crappie/#colors): pick by sky, water and weather
