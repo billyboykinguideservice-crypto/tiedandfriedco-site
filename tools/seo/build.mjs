@@ -139,7 +139,7 @@ let FOOTER = SITECSS ? unCurrent((ROTM.match(/<footer class="foot">[\s\S]*?<\/fo
 if (!HEADER || !FOOTER){
   const logo = (INDEX.match(/<a class="brand"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || "";
   const footNav = ((INDEX.match(/<nav class="fnav"[\s\S]*?<\/nav>/) || [""])[0]).replace(/href="#/g, 'href="/#');
-  HEADER = `<header class="top"><div class="top-in"><a class="brand" href="/" aria-label="tied &amp; fried co. home">${logo}</a><nav class="nav" aria-label="Main"><a href="/#build">Build your own</a><a href="/jigs/">Our crappie jigs</a><a href="/#box">Build a crappie jig box</a><a href="/jigs-of-the-month/">Jigs of the Month</a><a href="/#checkout">Cart</a></nav></div></header>`;
+  HEADER = `<header class="top"><div class="top-in"><a class="brand" href="/" aria-label="tied &amp; fried co. home">${logo}</a><nav class="nav" aria-label="Main"><a href="/#build">Build your own</a><a href="/jigs/">Our crappie jigs</a><a href="/#box">Build a crappie jig box</a><a href="/jigs-of-the-month/">Crappie Jigs of the Month club</a><a href="/#checkout">Cart</a></nav></div></header>`;
   FOOTER = `<footer class="foot"><div class="foot-in"><div><b>${esc(BRAND)}</b><br><small>Hand-tied crappie jigs</small></div>${footNav}</div></footer>`;
 }
 const beacon = (INDEX.match(/<!-- Cloudflare Web Analytics -->[\s\S]*?<\/script>/) || [""])[0];
@@ -485,7 +485,7 @@ Dennis, a retired crappie fisherman from Eagle Lake, ties every jig by hand. Bil
 ## Shop
 - [All our crappie jigs](${SITE}/jigs/): every jig with colors, sizes and price
 - [Build your own jig](${SITE}/#build): pick head, eye, body and tail colors
-- [Crappie Jigs of the Month subscription](${SITE}/jigs-of-the-month/): our crappie jig subscription, 6 hand-tied jigs and a crappie recipe every month, $24.99 shipped, or prepaid as a gift
+- [Crappie Jigs of the Month club, a jig subscription](${SITE}/jigs-of-the-month/): our crappie jig subscription, 6 hand-tied jigs and a crappie recipe every month, $24.99 shipped, or prepaid as a gift
 
 ## Help picking
 - [What color crappie jig should I throw?](${SITE}/crappie/#colors): pick by sky, water and weather
