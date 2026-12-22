@@ -193,7 +193,8 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
 
 /* Dec 12 2026: Bring home a mess in the top bar on computers (hidden first when space runs short) */
 @media (max-width:1140px){.tfq .tfq-x{display:none}}
-@media (max-width:1000px){.tfq .tfq-m{display:none}}
+@media (max-width:1000px){.tfq .tfq-m,.tfq .tfq-l[data-nav="build"]{display:none}}
+.top .brand .bt{white-space:nowrap}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tiedandfriedco.com/#org","name":"tied & fried co.","legalName":"Billy Boykin Guide Service, LLC","url":"https://tiedandfriedco.com/","logo":"https://tiedandfriedco.com/favicon.png","email":"hello@tiedandfriedco.com","address":{"@type":"PostalAddress","streetAddress":"164 Westline Dr","addressLocality":"Madison","addressRegion":"MS","postalCode":"39110","addressCountry":"US"},"sameAs":["https://www.facebook.com/profile.php?id=61597254127661","https://www.instagram.com/tiedandfriedco/","https://www.youtube.com/@tiedandfriedco","https://www.tiktok.com/@tiedandfriedco"]},{"@type":"WebPage","@id":"https://tiedandfriedco.com/crappie/lake-levels/okatibbee-lake/","name":"Okatibbee Lake level, wind and weather","url":"https://tiedandfriedco.com/crappie/lake-levels/okatibbee-lake/","about":{"@type":"LakeBodyOfWater","name":"Okatibbee Lake","geo":{"@type":"GeoCoordinates","latitude":32.47,"longitude":-88.8}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tiedandfriedco.com/"},{"@type":"ListItem","position":2,"name":"Crappie guide","item":"https://tiedandfriedco.com/crappie/"},{"@type":"ListItem","position":3,"name":"Lake levels","item":"https://tiedandfriedco.com/crappie/lake-levels/"},{"@type":"ListItem","position":4,"name":"Okatibbee Lake","item":"https://tiedandfriedco.com/crappie/lake-levels/okatibbee-lake/"}]}]}</script>
 <!-- Cloudflare Web Analytics --><script>(function(){try{if(localStorage.getItem('tf_me'))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "e43ca5ca48354ad9935adc6833a29f79"}');document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-BCD4XQ1W9X');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-BCD4XQ1W9X';document.head.appendChild(g)})();</script>
@@ -207,11 +208,10 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
       <nav class="tfm-panel" aria-label="Main">
         <div class="tfm-hd"><b>tied &amp; fried co.</b><button type="button" class="tfm-x" data-tfm-close aria-label="Close menu">&#x2715;</button></div>
         <p class="tfm-h">Shop jigs</p>
-        <a href="/crappie-jig-subscription/">Jig subscription <em>$24.99</em></a>
+        <a href="/recipe-of-the-month/">Recipe of the Month <em>Subscription</em></a>
         <a href="/#build" data-nav="build">Build your own</a>
         <a href="/#recipes" data-nav="recipes">Our jigs</a>
         <a href="/#box" data-nav="box">Build a jig box</a>
-        <a href="/recipe-of-the-month/">Recipe of the Month</a>
         <p class="tfm-h">Crappie fishing help</p>
         <a href="/crappie/">Crappie fishing guide</a>
         <a href="/crappie/lake-levels/">Lake levels &amp; weather <em>New</em></a>
@@ -277,7 +277,7 @@ window.addEventListener("hashchange",x)})();</script>
       <a class="tfq-l" href="/#build" data-nav="build">Build your own</a>
       <a class="tfq-l" href="/#recipes" data-nav="recipes">Our jigs</a>
       <a class="tfq-l tfq-m tfq-x" href="/#box" data-nav="box">Build a jig box</a>
-      <a class="tfq-l" href="/crappie-jig-subscription/">Jig subscription</a>
+      <a class="tfq-l" href="/recipe-of-the-month/">Recipe of the Month subscription</a>
       <a class="orderbtn" href="/#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a>
     </nav>
   </div>
@@ -403,7 +403,7 @@ window.addEventListener("hashchange",x)})();</script>
 </svg>
 <div><span class="bt">tied &amp; fried co.</span><small>A brand of Billy Boykin Guide Service, LLC · 164 Westline Dr, Madison, MS 39110 · &copy; 2026</small></div></div>
     <nav class="fnav" aria-label="Footer">
-      <a href="/#build">Build a jig</a><a href="/crappie-jig-subscription/">Crappie jig subscription</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="/jigs/">All our jigs</a><a href="/about/">About us</a><a href="/crappie/lake-levels/">Lake levels</a><a href="/#status">Check an order</a><a href="/#account">My account</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a><a href="https://www.instagram.com/tiedandfriedco/" rel="noopener" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597254127661" rel="noopener" target="_blank">Facebook</a><a href="https://www.tiktok.com/@tiedandfriedco" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@tiedandfriedco" rel="noopener" target="_blank">YouTube</a><a href="mailto:hello@tiedandfriedco.com">hello@tiedandfriedco.com</a>
+      <a href="/#build">Build a jig</a><a href="/recipe-of-the-month/">Recipe of the Month subscription</a><a href="/jigs/">All our jigs</a><a href="/about/">About us</a><a href="/crappie/lake-levels/">Lake levels</a><a href="/#status">Check an order</a><a href="/#account">My account</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a><a href="https://www.instagram.com/tiedandfriedco/" rel="noopener" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597254127661" rel="noopener" target="_blank">Facebook</a><a href="https://www.tiktok.com/@tiedandfriedco" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@tiedandfriedco" rel="noopener" target="_blank">YouTube</a><a href="mailto:hello@tiedandfriedco.com">hello@tiedandfriedco.com</a>
     </nav>
   </div>
 </footer>
