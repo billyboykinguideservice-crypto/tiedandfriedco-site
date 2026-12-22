@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if(/[?&]joined=/.test(location.search))location.replace("/crappie-jig-subscription/"+location.search+"#joined");</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crappie Étouffée Recipe + Jig of the Month Club | tied &amp; fried co.</title>
@@ -377,6 +378,29 @@ section#jig .box{margin-top:22px}
 @media(min-width:1000px){.fryjoin .wrap{grid-template-columns:1.1fr 1fr;align-items:center;gap:56px}.hero{padding:40px}}
 .ing input[type=checkbox]{width:26px;height:26px;flex:none}
 </style>
+<style id="club-first">
+.chero{display:grid;gap:26px;align-items:center;padding:26px 0 40px}
+.chero h1{font-size:clamp(42px,8vw,72px);line-height:1;letter-spacing:-.02em}
+.chero .price{font:800 48px/1 var(--display);margin:0 0 18px}.chero .price small{font:600 21px var(--body)}
+.chero .under{font-size:17px;color:var(--quiet);margin:16px 0 0}
+.stackpic{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.stackpic img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:16px;background:#fff}
+.stackpic .w{grid-column:1/-1;box-shadow:6px 6px 0 var(--ink)}
+.stackpic .c{aspect-ratio:723/405;object-fit:cover;object-position:top left}
+.giftband{background:#C4331E;color:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:48px 0;scroll-margin-top:0}
+.giftband .kick{color:#fff}.giftband p{font-size:20px;max-width:34em;margin:0 0 20px}
+.box .tile .pic.card img{object-fit:cover;object-position:top left}
+.pitchonly .wrap{grid-template-columns:1fr!important}
+.pitchonly .btns{margin-top:24px}
+@media(min-width:820px){.chero{grid-template-columns:1.05fr 1fr;gap:48px;padding:44px 0 56px}}
+@media(max-width:819px){.chero .btns .btn,.giftband .btn,.pitchonly .btn{width:100%}}
+.jigtop h1{font-size:clamp(38px,6.4vw,64px);line-height:1;letter-spacing:-.02em}
+.jigtop .box{margin-top:22px}
+.hero h2.big{color:#fff}
+@media(max-width:600px){.jigtop .box .tile{display:grid!important;grid-template-columns:44% minmax(0,1fr);grid-template-rows:auto 1fr;gap:0}.jigtop .box .tile .pic{grid-row:1/span 2;border-bottom:0;border-right:3px solid var(--ink);aspect-ratio:auto;height:100%;min-height:120px;padding:0}.jigtop .box .tile .pic.mini{padding:8px}.jigtop .box .tile .pic.mini svg{width:84px;height:84px}.jigtop .box .tile b{font-size:20px;padding:12px 12px 2px;align-self:end}.jigtop .box .tile p{font-size:17px;padding:0 12px 12px}}
+.box .tile a{color:inherit;font-weight:700}
+.hero .vidcap q{color:#fff}
+</style>
 </head>
 <body>
 <header class="top">
@@ -387,10 +411,11 @@ section#jig .box{margin-top:22px}
       <nav class="tfm-panel" aria-label="Main">
         <div class="tfm-hd"><b>tied &amp; fried co.</b><button type="button" class="tfm-x" data-tfm-close aria-label="Close menu">&#x2715;</button></div>
         <p class="tfm-h">Shop jigs</p>
+        <a href="/crappie-jig-subscription/">Jig subscription <em>$24.99</em></a>
         <a href="/#build" data-nav="build">Build your own</a>
         <a href="/#recipes" data-nav="recipes">Our jigs</a>
         <a href="/#box" data-nav="box">Build a jig box</a>
-        <a href="/recipe-of-the-month/" aria-current="page">Recipe of the Month <em>New</em></a>
+        <a href="/recipe-of-the-month/" aria-current="page">Recipe of the Month</a>
         <p class="tfm-h">Crappie fishing help</p>
         <a href="/crappie/">Crappie fishing guide</a>
         <a href="/crappie/lake-levels/">Lake levels &amp; weather <em>New</em></a>
@@ -455,32 +480,18 @@ window.addEventListener("hashchange",x)})();</script>
     <nav class="tfq" aria-label="Quick links">
       <a class="tfq-l" href="/#build" data-nav="build">Build your own</a>
       <a class="tfq-l" href="/#recipes" data-nav="recipes">Our jigs</a>
-      <a class="tfq-l tfq-m" href="/#box" data-nav="box">Build a jig box</a>
-      <a class="tfq-l tfq-x" href="/recipe-of-the-month/" aria-current="page">Recipe of the Month</a>
+      <a class="tfq-l tfq-m tfq-x" href="/#box" data-nav="box">Build a jig box</a>
+      <a class="tfq-l" href="/crappie-jig-subscription/">Jig subscription</a>
       <a class="orderbtn" href="/#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a>
     </nav>
   </div>
 </header>
 <main class="wrap">
- <div class="joined" id="joined" hidden tabindex="-1"><h2 id="jT">Thanks! Checking your signup&hellip;</h2><p id="jP">Hang on a second while we confirm it with the bank.</p></div>
- <div class="hero" id="top">
-  <div>
- <div class="vid"><video controls playsinline id="vid" preload="none" width="720" height="1280" poster="crappie-etouffee-poster.jpg" aria-label="Billy's video of crispy crappie étouffée"><source src="crappie-etouffee.mp4" type="video/mp4"></video><button type="button" class="vplay" id="vplay" hidden aria-label="Play Billy's video (57 seconds)"><span class="pb" aria-hidden="true"></span><span class="vt" aria-hidden="true">Video · 0:57</span></button></div>
-   <p class="vidcap"><q>That's the move. That's delicious.</q>Billy's video. 78,000 views on TikTok.</p>
-  </div>
-  <div>
-   <span class="chip">January's Recipe of the Month</span>
-   <h1>Crispy crappie étouffée</h1>
-   <p class="lede">Billy's favorite way to eat crappie. Crispy air-fried fillets on rice with crawfish étouffée over the top. The full recipe's free, down at the bottom.</p>
-   <ul class="facts"><li>Serves 4</li><li>40 minutes</li><li>Air fryer</li><li>Easy</li></ul>
-   <div class="btns"><a class="btn big" href="#join">Get the jigs, $24.99 a month</a></div>
-  </div>
- </div>
 
- <section id="jig">
-  <span class="kick">Recipe of the Month club</span>
-  <h2 class="big">The jigs to catch it, every month</h2>
-  <p class="lede">Each month Dennis ties a new jig to match the recipe. Club members are the only ones who get it.</p>
+ <section id="top" class="jigtop">
+  <span class="kick">In the January box</span>
+  <h1>6 jigs and a recipe, every month</h1>
+  <p class="lede">Dennis ties a new jig every month to go with the recipe. Join for $24.99 a month, shipped.</p>
   <div class="box">
    <div class="tile"><div class="pic"><img alt="Étouffée crappie jig" src="etouffee-jig-new.jpg" width="723" height="405" loading="lazy" decoding="async"></div><b>3 Recipe of the Month jigs</b><p>The month's new jig, made to go with the month's recipe. January: the Étouffée.</p></div>
    <div class="tile"><div class="pic"><img alt="Pickled Pigs' Feet crappie jig: hot pink head, white pearl body, pink tail" src="/img/jigs/pickled-pigs-feet.webp" width="720" height="403" loading="lazy" decoding="async"></div><b>3 Guide Pick jigs</b><p>The jig Billy's catching 'em on that month. January: Pickled Pigs' Feet.</p></div>
@@ -494,42 +505,26 @@ window.addEventListener("hashchange",x)})();</script>
   <span class="kick">Join the club</span>
   <h2 class="big">6 fresh jigs at your door every month.</h2>
   <div class="price">$24.99<small> a month, shipped</small></div>
-  <p class="sub">Cancel anytime. Makes a great gift too.</p>
+  <p class="sub">Our crappie jig subscription. Cancel anytime.</p>
   <ul class="ticks"><li>Save $6 a month over the store</li><li>10% off every jig you order</li><li>Free shipping at $50 (everybody else, $100)</li><li>Tied by Dennis, ships by the 7th</li></ul>
  </div>
- <div class="joincard">
-  <h3>Join, or give it as a gift</h3>
-  <div class="picker">
-   <div>
-    <div class="seg" role="group" aria-label="Who is it for">
-     <button type="button" id="forMe" aria-pressed="true">For me</button>
-     <button type="button" id="forGift" aria-pressed="false">It's a gift</button>
-    </div>
-    <div class="plans" id="plans" role="radiogroup" aria-label="Plan"></div>
-    <label class="f" for="size">Jig size</label>
-    <select id="size"><option value="1/32">1/32 oz</option><option value="1/16" selected>1/16 oz</option><option value="1/8">1/8 oz</option></select>
-    <label class="f" for="shipState" id="stateL">Ship to (state)</label>
-    <select id="shipState"><option value="">Pick a state</option></select>
-    <div id="giftBits" hidden>
-     <label class="f" for="from">Your name, for the gift card</label>
-     <input type="text" id="from" maxlength="60" autocomplete="name">
-     <label class="f" for="to">Who's it for?</label>
-     <input type="text" id="to" maxlength="60" placeholder="Their name">
-     <label class="f" for="gnote">Note on the gift card</label>
-     <textarea id="gnote" maxlength="300" placeholder="Merry Christmas. Go catch a mess."></textarea>
-    </div>
-   </div>
-   <div class="sum" aria-live="polite">
-    <h3 id="sTitle"></h3><ul id="sList"></ul>
-    <div class="tot" id="sTot"></div><p id="sSub" style="margin:4px 0 6px"></p><p class="tax" id="sTax"></p>
-    <button type="button" class="btn" id="go">Continue to checkout</button>
-    <div class="msg" id="msg" hidden></div>
-   </div>
-  </div>
- </div>
+ <div class="btns"><a class="btn big" href="/crappie-jig-subscription/#join">Join the club</a><a class="btn big ghost" href="/crappie-jig-subscription/#gift">Give it as a gift</a></div>
 </div></div>
 
 <main class="wrap">
+ <div class="hero" id="cook">
+  <div>
+ <div class="vid"><video controls playsinline id="vid" preload="none" width="720" height="1280" poster="crappie-etouffee-poster.jpg" aria-label="Billy's video of crispy crappie étouffée"><source src="crappie-etouffee.mp4" type="video/mp4"></video><button type="button" class="vplay" id="vplay" hidden aria-label="Play Billy's video (57 seconds)"><span class="pb" aria-hidden="true"></span><span class="vt" aria-hidden="true">Video · 0:57</span></button></div>
+   <p class="vidcap"><q>That's the move. That's delicious.</q>Billy's video. 78,000 views on TikTok.</p>
+  </div>
+  <div>
+   <span class="chip">January's Recipe of the Month</span>
+   <h2 class="big">Crispy crappie étouffée</h2>
+   <p class="lede">Billy's favorite way to eat crappie. Crispy air-fried fillets on rice with crawfish étouffée over the top. The full recipe's free, right below.</p>
+   <ul class="facts"><li>Serves 4</li><li>40 minutes</li><li>Air fryer</li><li>Easy</li></ul>
+   <div class="btns"><a class="btn big" href="#recipe">Get the free recipe</a></div>
+  </div>
+ </div>
  <section id="recipe">
   <span class="kick">The free recipe</span>
   <h2 class="big">Crispy crappie étouffée</h2>
@@ -548,20 +543,8 @@ window.addEventListener("hashchange",x)})();</script>
   </div>
  </section>
 
- <section class="clubqa">
-  <span class="kick">Good to know</span>
-  <h2 class="big">Club questions</h2>
-  <div class="qa">
-   <div><b>When am I charged?</b><p>The day you join, then the same day each month until you cancel. Your first box ships the first week of next month.</p></div>
-   <div><b>How do I cancel?</b><p>Reply to any club email and we'll stop it. No hassle.</p></div>
-   <div><b>How do gifts work?</b><p>Pay up front for 3, 6 or 12 months. Gifts don't renew.</p></div>
-   <div><b>Where do you ship?</b><p>Anywhere in the U.S. except Maine, Massachusetts and New Hampshire (lead laws). Mississippi adds 7% tax.</p></div>
-  </div>
-  <p><a class="btn big" href="#join">Join the club, $24.99</a></p>
-  <p class="fine">The monthly plan is $24.99 a month with shipping included. You're charged the day you join, then the same day each month until you cancel. Your first box ships the first week of next month. To change your size or cancel, just reply to any club email or write <a href="mailto:hello@tiedandfriedco.com">hello@tiedandfriedco.com</a>. Gifts are paid up front and don't renew: the gift card is emailed right after checkout, and the first box ships the first week of next month. Mississippi addresses add 7% sales tax. We can't ship lead jigs to Maine, Massachusetts or New Hampshire. Each month's jig is tied for club members only during its month.</p>
- </section>
 </main>
-<div class="stick" id="stick"><span>January's Étouffée jig · $24.99/mo shipped</span><a class="btn" href="#join">Get it</a></div>
+<div class="stick" id="stick"><span>6 jigs a month · $24.99 shipped</span><a class="btn" href="/crappie-jig-subscription/">Join</a></div>
 <footer class="foot">
   <div class="foot-in">
     <div class="fb"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="92 52 420 258" width="420" height="258"><g transform="translate(44.0 33) scale(1)">
@@ -607,7 +590,7 @@ window.addEventListener("hashchange",x)})();</script>
 </svg>
 <div><span class="bt">tied &amp; fried co.</span><small>A brand of Billy Boykin Guide Service, LLC · 164 Westline Dr, Madison, MS 39110 · &copy; 2026</small></div></div>
     <nav class="fnav" aria-label="Footer">
-      <a href="/#build">Build a jig</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="/jigs/">All our jigs</a><a href="/about/">About us</a><a href="/crappie/lake-levels/">Lake levels</a><a href="/#status">Check an order</a><a href="/#account">My account</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a><a href="https://www.instagram.com/tiedandfriedco/" rel="noopener" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597254127661" rel="noopener" target="_blank">Facebook</a><a href="https://www.tiktok.com/@tiedandfriedco" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@tiedandfriedco" rel="noopener" target="_blank">YouTube</a><a href="mailto:hello@tiedandfriedco.com">hello@tiedandfriedco.com</a>
+      <a href="/#build">Build a jig</a><a href="/crappie-jig-subscription/">Crappie jig subscription</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="/jigs/">All our jigs</a><a href="/about/">About us</a><a href="/crappie/lake-levels/">Lake levels</a><a href="/#status">Check an order</a><a href="/#account">My account</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a><a href="https://www.instagram.com/tiedandfriedco/" rel="noopener" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597254127661" rel="noopener" target="_blank">Facebook</a><a href="https://www.tiktok.com/@tiedandfriedco" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@tiedandfriedco" rel="noopener" target="_blank">YouTube</a><a href="mailto:hello@tiedandfriedco.com">hello@tiedandfriedco.com</a>
     </nav>
   </div>
 </footer>
@@ -622,59 +605,6 @@ window.addEventListener("hashchange",x)})();</script>
   var c = $("copied"), done = function(m){ c.textContent = m; c.hidden = false; };
   if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ done("Copied."); }, function(){ done("Couldn't copy here."); }); else done("Couldn't copy here.");
  });
- var STATES = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]], BLOCK = ["ME","MA","NH"], TAX = 0.07;
- $("shipState").insertAdjacentHTML("beforeend", STATES.map(function(s){ return '<option value="' + s[0] + '">' + s[1] + (BLOCK.indexOf(s[0]) > -1 ? " (can't ship lead jigs)" : "") + '</option>'; }).join(""));
- var PLANS = { me: [{ id: "m", name: "Monthly", sub: "Cancel anytime", price: 24.99, per: "a month, shipped" }],
-  gift: [{ id: "g1", name: "1 month", sub: "1 box", price: 24.99, per: "shipped" }, { id: "g3", name: "3 months", sub: "3 boxes", price: 72, per: "$24.00 a box" }, { id: "g6", name: "6 months", sub: "6 boxes", price: 139, per: "$23.17 a box" }, { id: "g12", name: "12 months", sub: "12 boxes, a whole year of recipes", price: 269, per: "$22.42 a box" }] };
- var mode = "me", pick = "m";
- var money = function(n){ return "$" + n.toFixed(2).replace(/\.00$/, ""); };
- var esc = function(s){ return String(s).replace(/[&<>"]/g, function(ch){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
- function msg(t, bad){ var m = $("msg"); m.textContent = t || ""; m.hidden = !t; m.className = "msg" + (bad ? " bad" : ""); }
- function render(){
-  $("forMe").setAttribute("aria-pressed", mode === "me"); $("forGift").setAttribute("aria-pressed", mode === "gift");
-  $("giftBits").hidden = mode !== "gift";
-  $("stateL").textContent = mode === "gift" ? "Their state (where the box ships)" : "Ship to (state)";
-  $("plans").innerHTML = PLANS[mode].map(function(p){ return '<label class="plan"><input type="radio" name="plan" value="' + p.id + '"' + (p.id === pick ? " checked" : "") + '><span><b>' + p.name + '</b>' + p.sub + '</span><span class="p">' + money(p.price) + '<small>' + p.per + '</small></span></label>'; }).join("");
-  var p = PLANS[mode].filter(function(x){ return x.id === pick; })[0], st = $("shipState").value;
-  $("sTitle").textContent = mode === "me" ? "Your club box" : "Your gift";
-  $("sList").innerHTML = ["3 Étouffée jigs (January's recipe)", "3 Pickled Pigs' Feet jigs (Billy's Guide Pick)", "Recipe card with Billy's video", $("size").value + " oz, gold hooks", "Club perks: 10% off the store, free shipping at $50"].map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("");
-  $("sTot").textContent = money(p.price);
-  $("sSub").textContent = mode === "me" ? "a month, shipping included" : p.sub + ", shipping included. Gift card emailed today.";
-  $("sTax").textContent = st === "MS" ? "Plus " + money(Math.round(p.price * TAX * 100) / 100) + " Mississippi sales tax" + (mode === "me" ? " a month." : ".") : "";
-  msg("");
- }
- $("forMe").addEventListener("click", function(){ mode = "me"; pick = "m"; render(); });
- $("forGift").addEventListener("click", function(){ mode = "gift"; pick = "g1"; render(); });
- $("plans").addEventListener("change", function(e){ pick = e.target.value; render(); });
- $("size").addEventListener("change", render);
- $("shipState").addEventListener("change", render);
- $("go").addEventListener("click", function(){
-  var st = $("shipState").value, b = $("go");
-  if (!st){ msg("Pick the state the box ships to.", true); $("shipState").focus(); return; }
-  if (BLOCK.indexOf(st) > -1){ msg("Sorry, we can't ship lead jigs to Maine, Massachusetts or New Hampshire.", true); return; }
-  var req = { action: "clubCheckout", plan: pick, size: $("size").value, shipState: st };
-  if (mode === "gift"){ req.giftFrom = $("from").value.trim(); req.giftTo = $("to").value.trim(); req.giftNote = $("gnote").value.trim();
-   if (!req.giftFrom || !req.giftTo){ msg("Add your name and theirs for the gift card.", true); return; } }
-  b.disabled = true; b.textContent = "Opening checkout…"; msg("");
-  fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(req) })
-   .then(function(r){ return r.json(); })
-   .then(function(r){ if (r && r.url){ location.href = r.url; return; } throw new Error((r && r.error) || "Checkout didn't open."); })
-   .catch(function(e){ b.disabled = false; b.textContent = "Continue to checkout"; msg((e && e.message ? e.message : "Something went wrong.") + " Try again, or email hello@tiedandfriedco.com.", true); });
- });
- render();
- var q = new URLSearchParams(location.search).get("joined");
- if (q){
-  var J = $("joined"); J.hidden = false; J.focus();
-  var tries = 0;
-  (function check(){
-   fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "clubStatus", id: q }) })
-    .then(function(r){ return r.json(); })
-    .then(function(r){
-     if (r && r.ok){ $("jT").textContent = "You're in" + (r.first ? ", " + r.first : "") + "!"; $("jP").textContent = (r.gift ? "The gift card is on its way to your email. " : "Check your email for the welcome note. ") + "The first box ships the first week of next month." + (r.memberId ? " Club number " + r.memberId + "." : ""); return; }
-     if (++tries < 6) setTimeout(check, 4000); else { $("jT").textContent = "Thanks! Your payment went through."; $("jP").textContent = "Your welcome email is on its way. Questions? Email hello@tiedandfriedco.com."; }
-    }).catch(function(){ if (++tries < 6) setTimeout(check, 4000); });
-  })();
- }
  if ("IntersectionObserver" in window){
   var st = $("stick"), join = $("join"), top = $("top"), topOut = false, joinIn = false;
   var upd = function(){ st.classList.toggle("show", topOut && !joinIn); };
