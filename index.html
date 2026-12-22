@@ -1221,16 +1221,9 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
 .fry .board,.fry .hl-card,.fry .gd-grid,.fry .crew-grid,.fry .frv .rv-grid,.fry .mail form{margin-top:26px}
 .fry .board,.fry .hl-card,.fry .card{background:#fff;box-shadow:6px 6px 0 var(--ink)}
 .fry .frv .rv{border-width:3px}
-.fry .ways{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}
-.fry .ways .card{display:grid;grid-template-columns:42% minmax(0,1fr)}
-.fry .ways .pic{aspect-ratio:auto;border-bottom:0;margin:14px 0 0 14px;border:3px solid var(--ink);border-radius:12px;align-self:start;background:#e9e4df}
-.fry .ways .pic img{display:block;width:100%;height:auto;aspect-ratio:723/405;object-fit:contain}
-.fry .ways .hd{padding:14px 14px 0;align-self:center}
-.fry .ways h3{font-size:24px;line-height:1.1}
-.fry .ways .price{font:700 18px/1.25 Barlow,sans-serif;margin-top:6px}
-.fry .ways .body{grid-column:1/-1;padding:12px 14px 16px;gap:14px}
-.fry .ways .btn{margin-top:auto;align-self:stretch}
-.fry .ways .gift{align-self:flex-start;margin-top:auto;font-weight:700;font-size:18px;color:var(--ink);text-underline-offset:4px;padding:4px 0}.fry .ways .gift+.btn{margin-top:0}
+.fry .hero .ctas .btn{padding:0 16px}
+.fry .hero .subline{margin-top:20px;font-size:18px;line-height:1.45;max-width:520px}
+.fry .hero .subline a{color:var(--lime);font-weight:700;text-underline-offset:4px;white-space:nowrap}
 .fry .hl-all{display:inline-flex;margin-top:24px;color:var(--ink);text-decoration:none;font-size:19px}
 .fry .gd-more{margin-top:24px}
 .fry .board-more{width:100%}
@@ -1241,7 +1234,7 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
 .fry .faq .faq-wrap{margin:0 auto;display:block;max-width:1200px}
 .fry .faq .faq-wrap>div{max-width:none}
 @media (max-width:759px){.fry .board-foot .btn,.fry .hl-all,.fry .gd-more,.fry .rev .btn,.fry .mail .btn{width:100%}}
-@media (min-width:900px){.fry .ways{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.fry .ways .card{display:flex}.fry .ways .pic{margin:0;border:0;border-bottom:3px solid var(--ink);border-radius:0;align-self:stretch}.fry .ways .hd{align-self:stretch;padding:20px 22px 0}.fry .ways h3{font-size:28px}.fry .ways .body{padding:10px 22px 22px}}
+@media (min-width:760px){.fry .hero .ctas .btn{padding:0 26px;white-space:nowrap;flex:0 0 auto}}
 @media (min-width:1000px){.fry>section:not(.hero),.fry .crew,.fry .mail,.fry .frv{padding:80px 0}}
 </style>
 </head>
@@ -2621,19 +2614,11 @@ function renderHome(){
       '<div class="wrap"><span class="ticket">Hand-tied by Dennis</span>' +
         '<h1>We tie \'em.<span>You fry \'em.</span></h1>' +
         '<p>Crappie jigs tied by hand, one order at a time. Pick one of ours, build your own, or get new ones every month.</p>' +
-        '<div class="ctas"><a class="btn lime" href="#menu" data-fryjump="menu">See what\'s on the menu</a><a class="btn white" href="#build">Build your own</a></div>' +
+        '<div class="ctas"><a class="btn lime" href="#menu" data-fryjump="menu">See what\'s on the menu</a><a class="btn white" href="#build">Build your own</a><a class="btn white" id="club" href="/recipe-of-the-month/">Recipe of the Month subscription</a></div>' +
+        '<p class="subline">Don\'t know what you want? Get 6 jigs a month for $24.99, shipped: 3 of a new one and 3 of what Billy\'s catching \'em on. <a href="/recipe-of-the-month/#gift">Give it as a gift</a></p>' +
       '</div></section>' +
     '<div class="check" aria-hidden="true"></div>' +
     '<div class="promise"><div class="wrap"><ul><li>Tied to order by Dennis</li><li>1/32, 1/16 or 1/8 oz</li><li>Free shipping over ' + dollars(SHOP.freeShipCents) + '</li><li>Ships in ' + esc(SHOP.shipPromise.replace("-", " to ")) + '</li></ul></div></div>' +
-
-    '<section id="ways"><div class="wrap"><h2 class="h2">Three ways to get your jigs</h2><div class="ways">' +
-      '<div class="card"><div class="pic">' + jigIMG(PRESETS[rankOrder()[0]].r) + '</div><div class="hd"><h3>Our jigs</h3><div class="price">' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + '</div></div>' +
-        '<div class="body"><p>' + PRESETS.length + ' jigs we fish ourselves, named after the food we eat.</p><a class="btn lime" href="#menu" data-fryjump="menu">See our jigs</a></div></div>' +
-      '<div class="card"><div class="pic">' + jigIMG(state.recipe) + '</div><div class="hd"><h3>Build your own</h3><div class="price">' + SHOP.minPerDesign + ' for ' + money(tiers[0].cents * SHOP.minPerDesign).replace(".00", "") + '</div></div>' +
-        '<div class="body"><p>Got something in mind? Pick the head, eye, body and tail.</p><a class="btn lime" href="#build">Start building</a></div></div>' +
-      '<div class="card" id="club"><div class="pic">' + jigIMG(Object.assign({}, PRESETS[0].r, { head: "red", eye: "chartreuse", body: "copper", tailTop: "rusty-brown", tailBottom: "orange" })) + '</div><div class="hd"><h3>Recipe of the Month subscription</h3><div class="price">$24.99 a month, shipped</div></div>' +
-        '<div class="body"><p>Don\'t know what you want, or like something new? Every month you get 3 of a new jig and 3 of what Billy\'s catching \'em on.</p><a class="gift" href="/recipe-of-the-month/#gift">Give it as a gift</a><a class="btn lime" href="/recipe-of-the-month/">Subscribe</a></div></div>' +
-    '</div></div></section>' +
 
     '<section class="menu" id="menu"><div class="wrap"><div class="kick">Today\'s menu</div><h2 class="h2">Our jigs</h2>' +
       '<p class="lede">' + PRESETS.length + ' jigs we fish ourselves, named after the food we eat. Every one comes in any size.</p>' +
