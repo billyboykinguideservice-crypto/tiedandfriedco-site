@@ -1212,10 +1212,25 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
 .fry .mail .btn[disabled]{opacity:.6;cursor:default}
 @media (min-width:760px){.fry .mail .ml-row{flex-direction:row}.fry .mail input[type=email]{flex:1}}
 </style>
+<style id="club-home">
+.fry .jigclub{background:var(--lime);border-bottom:3px solid var(--ink);padding:44px 0}
+.fry .jigclub .wrap{display:grid;gap:24px;align-items:center}
+.fry .jigclub .pic{border:3px solid var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:6px 6px 0 var(--ink);background:#D9DADB}
+.fry .jigclub .pic img,.fry .jigclub .pic svg{display:block;width:100%;height:auto}
+.fry .jigclub .kick{color:var(--ink)}
+.fry .jigclub p{font-size:20px;max-width:560px}
+.fry .jigclub .price{font:800 44px/1 "Bricolage Grotesque",sans-serif;margin:14px 0 10px}
+.fry .jigclub .price small{font:600 20px Barlow,sans-serif}
+.fry .jigclub .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.fry .jigclub .btn.dark{background:#1A1A1A;color:#fff}
+@media (max-width:759px){.fry .jigclub{padding:34px 0}.fry .jigclub .btn{width:100%}}
+@media (min-width:760px){.fry .jigclub .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px}
+.fry .duo.solo{grid-template-columns:1fr}.fry .duo.solo .card{flex-direction:row}.fry .duo.solo .card .pic{flex:0 0 45%;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--ink)}.fry .duo.solo .card .body{justify-content:center}.fry .duo.solo .card .btn{margin-top:8px}}
+</style>
 </head>
 <body>
-<div class="xmas" id="xmas">🎄 <b>Want it by Christmas?</b> Order by Tue, Dec 15. <a href="#box" data-boxsize="12">Fill a box</a></div>
-<script>if(Date.now()>Date.parse("2026-12-16T05:59:59Z")){var x=document.getElementById("xmas");if(x)x.remove();}</script>
+<div class="xmas" id="xmas" hidden>🎄 <b>Last-minute gift?</b> Give a jig subscription. We email the gift card today. <a href="/crappie-jig-subscription/#gift">Give the gift</a></div>
+<script>if(Date.now()<Date.parse("2026-12-26T06:00:00Z"))document.getElementById("xmas").hidden=false;</script>
 <header class="top">
   <div class="top-in">
     <details class="tfm" id="tfm">
@@ -1224,10 +1239,11 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
       <nav class="tfm-panel" aria-label="Main">
         <div class="tfm-hd"><b>tied &amp; fried co.</b><button type="button" class="tfm-x" data-tfm-close aria-label="Close menu">&#x2715;</button></div>
         <p class="tfm-h">Shop jigs</p>
+        <a href="/crappie-jig-subscription/">Jig subscription <em>$24.99</em></a>
         <a href="#build" data-nav="build">Build your own</a>
         <a href="#recipes" data-nav="recipes">Our jigs</a>
         <a href="#box" data-nav="box">Build a jig box</a>
-        <a href="/recipe-of-the-month/">Recipe of the Month <em>New</em></a>
+        <a href="/recipe-of-the-month/">Recipe of the Month</a>
         <p class="tfm-h">Crappie fishing help</p>
         <a href="/crappie/">Crappie fishing guide</a>
         <a href="/crappie/lake-levels/">Lake levels &amp; weather <em>New</em></a>
@@ -1292,8 +1308,8 @@ window.addEventListener("hashchange",x)})();</script>
     <nav class="tfq" aria-label="Quick links">
       <a class="tfq-l" href="#build" data-nav="build">Build your own</a>
       <a class="tfq-l" href="#recipes" data-nav="recipes">Our jigs</a>
-      <a class="tfq-l tfq-m" href="#box" data-nav="box">Build a jig box</a>
-      <a class="tfq-l tfq-x" href="/recipe-of-the-month/">Recipe of the Month</a>
+      <a class="tfq-l tfq-m tfq-x" href="#box" data-nav="box">Build a jig box</a>
+      <a class="tfq-l" href="/crappie-jig-subscription/">Jig subscription</a>
       <a class="orderbtn" href="#checkout" data-nav="checkout">Cart <b id="orderbtn-n">0</b></a>
     </nav>
   </div>
@@ -1379,7 +1395,7 @@ window.addEventListener("hashchange",x)})();</script>
 </svg>
 <div><span class="bt">tied &amp; fried co.</span><small>A brand of Billy Boykin Guide Service, LLC · 164 Westline Dr, Madison, MS 39110 · &copy; 2026</small></div></div>
     <nav class="fnav" aria-label="Footer">
-      <a href="#build">Build a jig</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="/jigs/">All our jigs</a><a href="/about/">About us</a><a href="/crappie/lake-levels/">Lake levels</a><a href="#status">Check an order</a><a href="#account">My account</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a><a href="https://www.instagram.com/tiedandfriedco/" rel="noopener" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597254127661" rel="noopener" target="_blank">Facebook</a><a href="https://www.tiktok.com/@tiedandfriedco" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@tiedandfriedco" rel="noopener" target="_blank">YouTube</a><a href="mailto:hello@tiedandfriedco.com">hello@tiedandfriedco.com</a>
+      <a href="#build">Build a jig</a><a href="/crappie-jig-subscription/">Crappie jig subscription</a><a href="/recipe-of-the-month/">Recipe of the Month</a><a href="/jigs/">All our jigs</a><a href="/about/">About us</a><a href="/crappie/lake-levels/">Lake levels</a><a href="#status">Check an order</a><a href="#account">My account</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a><a href="https://www.instagram.com/tiedandfriedco/" rel="noopener" target="_blank">Instagram</a><a href="https://www.facebook.com/profile.php?id=61597254127661" rel="noopener" target="_blank">Facebook</a><a href="https://www.tiktok.com/@tiedandfriedco" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/@tiedandfriedco" rel="noopener" target="_blank">YouTube</a><a href="mailto:hello@tiedandfriedco.com">hello@tiedandfriedco.com</a>
     </nav>
   </div>
 </footer>
@@ -2594,11 +2610,11 @@ function renderHome(){
     '<div class="check" aria-hidden="true"></div>' +
     '<div class="promise"><div class="wrap"><ul><li>Tied to order by Dennis</li><li>1/32, 1/16 or 1/8 oz</li><li>Free shipping over ' + dollars(SHOP.freeShipCents) + '</li><li>Ships in ' + esc(SHOP.shipPromise.replace("-", " to ")) + '</li></ul></div></div>' +
 
-    '<section class="hl" id="lakes"><div class="wrap"><div class="kick">Before you go</div><h2 class="h2">How\'s your lake?</h2>' +
-      '<p class="lede">Live lake level, wind and the week\'s weather for ' + (HL_COUNT || 53) + ' crappie lakes. We\'ll pick jigs for what it\'s doing.</p>' +
-      '<div class="hl-card"><div class="hl-pick"><label for="hl-sel">Where are you fishing?</label><select id="hl-sel" aria-label="Pick your lake"><option>Loading lakes...</option></select><button type="button" class="hl-near" id="hl-near">Near me</button></div>' +
-      '<div id="hl-out"><p class="hl-say">Checking the weather...</p></div></div>' +
-      '<a class="hl-all" href="/crappie/lake-levels/">See all the lakes</a></div></section>' +
+
+    '<section class="jigclub" id="club"><div class="wrap"><div class="pic">' + jigIMG(Object.assign({}, PRESETS[0].r, { head: "red", eye: "chartreuse", body: "copper", tailTop: "rusty-brown", tailBottom: "orange" })) + '</div><div><div class="kick">Recipe of the Month club</div><h2 class="h2">Get jigs every month</h2>' +
+      '<div class="price">$24.99<small> a month, shipped</small></div>' +
+      '<p>Our crappie jig subscription. Dennis ties you 6 jigs a month: 3 of the new jig and 3 of what Billy\'s catching \'em on. A crappie recipe comes with it. Cancel anytime.</p>' +
+      '<div class="ctas"><a class="btn dark" href="/crappie-jig-subscription/">Join the club</a><a class="btn white" href="/crappie-jig-subscription/#gift">Give it as a gift</a></div></div></div></section>' +
 
     '<section class="menu" id="menu"><div class="wrap"><div class="kick">Today\'s menu</div><h2 class="h2">House jigs</h2>' +
       '<p class="lede">' + PRESETS.length + ' jigs we fish ourselves, named after the food we eat. Every one comes in any size.</p>' +
@@ -2614,6 +2630,12 @@ function renderHome(){
       '</div>' + (PRESETS.length > 6 ? '<button type="button" class="board-more" onclick="var b=this.closest(\'.board\');b.classList.toggle(\'folded\');this.textContent=b.classList.contains(\'folded\')?\'See all ' + PRESETS.length + ' jigs\':\'Show fewer\';">See all ' + PRESETS.length + ' jigs</button>' : '') + '<div class="board-foot"><p>Mix and match. ' + (SHOP.minOrder > SHOP.minPerDesign ? 'Order at least ' + SHOP.minPerDesign + ' of one jig and ' + SHOP.minOrder + ' jigs total.' : 'Orders start at ' + SHOP.minPerDesign + ' jigs of a recipe.') + '</p><a class="btn lime" href="#recipes">Order up</a></div><p class="board-help">Not sure what to throw? <a href="/crappie/#colors">Tell us what it\'s like out there</a> and we\'ll pick one.</p></div>' +
     '</div></section>' +
 
+    '<section class="hl" id="lakes"><div class="wrap"><div class="kick">Before you go</div><h2 class="h2">How\'s your lake?</h2>' +
+      '<p class="lede">Live lake level, wind and the week\'s weather for ' + (HL_COUNT || 53) + ' crappie lakes. We\'ll pick jigs for what it\'s doing.</p>' +
+      '<div class="hl-card"><div class="hl-pick"><label for="hl-sel">Where are you fishing?</label><select id="hl-sel" aria-label="Pick your lake"><option>Loading lakes...</option></select><button type="button" class="hl-near" id="hl-near">Near me</button></div>' +
+      '<div id="hl-out"><p class="hl-say">Checking the weather...</p></div></div>' +
+      '<a class="hl-all" href="/crappie/lake-levels/">See all the lakes</a></div></section>' +
+
     mailHTML() +
 
     '<section id="guide"><div class="wrap"><div class="kick">Free crappie guide</div><h2 class="h2">Catch more crappie</h2>' +
@@ -2622,9 +2644,8 @@ function renderHome(){
       '<a class="btn white gd-more" href="/crappie/">See the whole guide</a></div></section>' +
 
 
-    '<section id="buildclub" style="padding-top:0"><div class="wrap"><div class="duo">' +
+    '<section id="buildclub" style="padding-top:0"><div class="wrap"><div class="duo solo">' +
       '<div class="card build"><div class="pic">' + jigIMG(state.recipe) + '</div><div class="body"><div class="kick">Off the menu</div><h3>Build your own</h3><p>Pick the head, eye, body and tail. Watch it come together, and Dennis ties it just like that.</p><a class="btn lime" href="#build">Start building</a></div></div>' +
-      '<div class="card club" id="club"><div class="pic">' + jigIMG(Object.assign({}, PRESETS[0].r, { head: "red", eye: "chartreuse", body: "copper", tailTop: "rusty-brown", tailBottom: "orange" })) + '</div><div class="body"><div class="kick">Recipe of the Month club</div><h3>A new jig every month</h3><div class="price">$24.99<small> a month, shipped</small></div><p>6 jigs and a recipe card every month: 3 of the new jig, 3 of whatever Billy\'s catching \'em on. January is crispy crappie étouffée.</p><a class="btn lime" href="/recipe-of-the-month/">Join the club</a></div></div>' +
     '</div></div></section>' +
 
     '<section class="crew" id="crew"><div class="wrap"><div class="kick">Who\'s in the kitchen</div><h2 class="h2">Two fishing families</h2>' +
