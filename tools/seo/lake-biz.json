@@ -199,6 +199,15 @@
 "what": "Marina store with boat fuel, pontoon rentals and supplies.",
 "w": "https://www.mainharborstore.com/"
 }
+],
+"guide": [
+{
+"n": "601 Crappie Guide Service",
+"t": "Vicksburg",
+"p": "(601) 519-1744",
+"what": "Hunter Collins runs guided crappie trips on Ross Barnett and Eagle Lake. Call or text to book.",
+"fb": "https://www.facebook.com/61574751725351"
+}
 ]
 },
 "lake-washington-mississippi": {
@@ -361,6 +370,15 @@
 "pid": "ChIJGz-5eJ4kKYYRHhuL_hUdvmI",
 "what": "Gas, bait and breakfast on Hwy 465. Ethanol-free gas.",
 "e0": 1
+}
+],
+"guide": [
+{
+"n": "601 Crappie Guide Service",
+"t": "Vicksburg",
+"p": "(601) 519-1744",
+"what": "Hunter Collins runs guided crappie trips on Eagle Lake and Ross Barnett. Call or text to book.",
+"fb": "https://www.facebook.com/61574751725351"
 }
 ]
 },
