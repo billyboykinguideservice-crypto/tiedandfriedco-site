@@ -166,7 +166,7 @@ dl.spec{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;paddin
 const CSS_ALL = SITECSS ? CSS.split("\n").filter(l => !/^\.(top|brand|nav|foot)\b|^\.foot\{|^\.top\{/.test(l)).join("\n") + "\n" + SITECSS : CSS;
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Caveat:wght@700&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">';
 const ADDR = { "@type": "PostalAddress", streetAddress: "164 Westline Dr", addressLocality: "Madison", addressRegion: "MS", postalCode: "39110", addressCountry: "US" };
-const ORG = { "@type": "Organization", "@id": SITE + "/#org", name: BRAND, legalName: "Billy Boykin Guide Service, LLC", url: SITE + "/", logo: SITE + "/favicon.png", email: S.contactEmail, address: ADDR, sameAs: SOCIAL };
+const ORG = { "@type": "Organization", "@id": SITE + "/#org", name: BRAND, legalName: "Billy Boykin Guide Service, LLC", url: SITE + "/", logo: SITE + "/favicon.png", email: S.contactEmail, telephone: "+1-601-228-5447", address: ADDR, sameAs: SOCIAL };
 // Dec 19 2026: Billy is the named author on guide, tip and answer pages (E-E-A-T for Google and AI answers)
 const BILLY = { "@type": "Person", "@id": SITE + "/#billy", name: "Billy Boykin", jobTitle: "Crappie fishing guide", url: SITE + "/about/",
   address: { "@type": "PostalAddress", addressLocality: "Vicksburg", addressRegion: "MS", addressCountry: "US" }, worksFor: { "@id": SITE + "/#org" },
@@ -504,6 +504,7 @@ ${recipes.map(x => `- [${x.name}](${SITE}/jigs/${x.slug}/): ${hd(x.w.head)} head
 
 ## Contact
 - Email: ${S.contactEmail}
+- Phone: (601) 228-5447 (228-JIGS)
 `);
 }
 
@@ -990,21 +991,22 @@ ${GROUPS.filter(([h, sts]) => LAKES.some(L => sts.includes(L.st))).map(([h, sts]
     const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › ${esc(p.title)}</nav>
 <h1>${esc(p.title)}</h1>
 ${p.body.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join("\n")}
-<p class="small" style="margin-top:28px">Last updated December 2026. Questions: <a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a> · <a href="/contact/">Contact us</a></p>`;
+<p class="small" style="margin-top:28px">Last updated December 2026. Questions: <a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a> · <a href="tel:+16012285447">(601) 228-JIGS</a> · <a href="/contact/">Contact us</a></p>`;
     write(`${sl}/index.html`, shell({ url, title: `${p.title} | ${BRAND}`, desc, image: `${SITE}/og.png`, ld: [ORG, { "@type": "WebPage", "@id": url, name: p.title, url }, crumbsLD([["Home", SITE + "/"], [p.title, url]])], body }));
   }
   const url = `${SITE}/contact/`;
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Contact</nav>
 <h1>Contact us</h1>
-<p class="lead">Questions about an order, a color or a custom jig? Email us and a real person writes back.</p>
+<p class="lead">Questions about an order, a color or a custom jig? Call or email. A real person gets back to you.</p>
 <dl class="spec" style="max-width:560px">
+<dt>Phone</dt><dd><a href="tel:+16012285447">(601) 228-JIGS</a> (601-228-5447)</dd>
 <dt>Email</dt><dd><a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a></dd>
 <dt>Mail</dt><dd>tied &amp; fried co.<br>164 Westline Dr<br>Madison, MS 39110</dd>
 <dt>Business</dt><dd>Billy Boykin Guide Service, LLC, a Mississippi company</dd>
 </dl>
 <h2>Already ordered?</h2><p><a href="/#status">Check your order</a> with the email you ordered with. Every order gets a tracking number by email when it ships.</p>
 <h2>Store policies</h2><ul class="cd-more" style="display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none"><li><a href="/shipping-returns/">Shipping and returns</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms of sale</a></li><li><a href="/about/">About us</a></li></ul>`;
-  write("contact/index.html", shell({ url, title: `Contact Us | ${BRAND}`, desc: "Email tied & fried co. about an order, a color or a custom crappie jig. Mailing address in Madison, Mississippi.", image: `${SITE}/og.png`,
+  write("contact/index.html", shell({ url, title: `Contact Us | ${BRAND}`, desc: "Call or email tied & fried co. about an order, a color or a custom crappie jig. Mailing address in Madison, Mississippi.", image: `${SITE}/og.png`,
     ld: [ORG, { "@type": "ContactPage", "@id": url, name: "Contact tied & fried co.", url, about: { "@id": SITE + "/#org" } }, crumbsLD([["Home", SITE + "/"], ["Contact", url]])], body }));
 }
 
