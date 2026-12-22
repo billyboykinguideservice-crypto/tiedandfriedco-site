@@ -562,7 +562,7 @@ function week(L, T0, NOW, TODAY, hr, ob, lv, sh, gw){
     // rain
     var wet = [TODAY, TODAY + 1, TODAY + 2, TODAY + 3].filter(function(i){ return ST[i].pop >= 60; });
     if (wet.length) out.push(["Rain on the way", "Good chance of rain " + wet.map(dayName).join(" and ") + ". Watch for muddy water where creeks dump in.", "/crappie/crappie-in-muddy-water/", "Crappie in muddy water"]);
-    out.push(["Not sure what color to throw?", "Tell us the water and the sky and we'll point you to a jig.", "/crappie-jig-colors/", "Use our color picker"]);
+    out.push(["Not sure what color to throw?", "Tell us the water and the sky and we'll point you to a crappie jig.", "/crappie-jig-colors/", "Use our color picker"]);
     $("#lk-why").innerHTML = '<ul class="lk7-why">' + out.map(function(x){ return "<li><b>" + esc(x[0]) + "</b>" + esc(x[1]) + (x[2] ? ' <a href="' + x[2] + '">' + esc(x[3]) + "</a>" : "") + "</li>"; }).join("") + "</ul>";
   }
 
