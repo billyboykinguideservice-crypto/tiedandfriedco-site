@@ -1196,6 +1196,22 @@ html.tfm-lock,html.tfm-lock body{overflow:hidden}
 .rship{color:#55534D;font-size:16px;margin:6px 0 0;text-align:center}
 .keepshop{display:flex;align-items:center;justify-content:center;text-align:center;margin-top:14px;min-height:52px;padding:0 16px}
 </style>
+<style id="email-signup">
+.fry .mail{background:var(--lime);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:52px 0}
+.fry .mail .h2{font-size:clamp(38px,8vw,60px)}
+.fry .mail p{font-size:20px;max-width:560px}
+.fry .mail form{margin-top:22px;max-width:640px}
+.fry .mail label{display:block;font-weight:700;font-size:18px;margin-bottom:8px}
+.fry .mail .ml-row{display:flex;flex-direction:column;gap:14px}
+.fry .mail input[type=email]{width:100%;min-height:58px;padding:0 18px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:500 20px/1.2 Barlow,sans-serif}
+.fry .mail input[type=email]:focus-visible{outline:4px solid var(--lake);outline-offset:2px}
+.fry .mail .ml-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fry .mail .ml-fine{font-size:17px;margin-top:14px}
+.fry .mail .ml-err{font-size:18px;font-weight:700;margin-top:12px}
+.fry .mail .ml-err:empty{display:none}
+.fry .mail .btn[disabled]{opacity:.6;cursor:default}
+@media (min-width:760px){.fry .mail .ml-row{flex-direction:row}.fry .mail input[type=email]{flex:1}}
+</style>
 </head>
 <body>
 <div class="xmas" id="xmas">🎄 <b>Want it by Christmas?</b> Order by Tue, Dec 15. <a href="#box" data-boxsize="12">Fill a box</a></div>
@@ -2392,9 +2408,10 @@ var POLICY = {
     ["Who we are", "tied & fried co. is a trade name of Billy Boykin Guide Service, LLC, a Mississippi company. This policy covers tiedandfriedco.com."],
     ["What we collect", "When you order, we collect your name, email, phone number and shipping address, plus the recipes and quantities you order. If you enter a giveaway, we collect your first name, email and the recipe you entered."],
     ["Accounts", "Accounts are optional. If you sign in, we keep your email, the name you give us, your saved recipes and whether you want offers by email. Sign-in works by a one-time link we email you; there's no password. You can delete your account any time from the account page; that removes your saved recipes and profile, while order records stay on file as tax law requires."],
+    ["Weekly email", "If you sign up for our weekly email, we keep your email address and when you signed up. We only use it to send you that email. Every one has a link to quit."],
     ["Payments", "Card, Apple Pay and Google Pay payments are handled by Stripe, and PayPal and Venmo payments by PayPal. We never see or store your card or bank numbers."],
     ["How we use it", "We use your information to make and ship your order, send order and tracking emails, answer your questions, and keep the records the law requires. We don't sell or rent your information, and we don't send marketing email unless you ask for it."],
-    ["Who we share it with", "Only the services that help us fill your order: Stripe or PayPal (payment), Shippo and USPS (shipping labels and tracking), Google (our order records and email), and the person who ties your jigs (your first name, recipe and ship-by date)."],
+    ["Who we share it with", "Only the services that help us fill your order: Stripe or PayPal (payment), Shippo and USPS (shipping labels and tracking), Google (our order records and email), Resend (sending our emails), and the person who ties your jigs (your first name, recipe and ship-by date)."],
     ["On this device", "The jig builder saves your current recipe, order and saved recipes in your browser so they're there when you come back. Clear your browser's site data to remove them. We don't use advertising trackers."],
     ["Your choices", "Email us to see, correct or delete the information we hold about you. We keep order records as long as tax law requires."],
     ["Changes", "If we change this policy, we'll update the date at the bottom of this page."]
@@ -2410,6 +2427,34 @@ var POLICY = {
     ["Contact", "Questions about anything here: email hello@tiedandfriedco.com."]
   ]}
 };
+/* Weekly email signup (Dec 2026). Backend action emailSignup saves to the sheet's "Email List" tab and sends a hello. */
+var mailState = { val: "", err: "", busy: false, done: !!ls("mailin") };
+function mailInner(){
+  if (mailState.done) return '<h2 class="h2">You\'re in. Thanks, y\'all.</h2><p>Look for our email on Thursdays, starting in January.</p>';
+  return '<h2 class="h2">What would we throw this week?</h2>' +
+    '<p>One short email every Thursday. One color, one jig, and why. It\'s free.</p>' +
+    '<form id="ml-form" novalidate><label for="ml-em">Your email</label><div class="ml-row">' +
+    '<input id="ml-em" type="email" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="ml-err" value="' + esc(mailState.val) + '">' +
+    '<button type="submit" class="btn ink"' + (mailState.busy ? ' disabled' : '') + '>' + (mailState.busy ? 'Hang on...' : 'Count me in') + '</button></div>' +
+    '<div class="ml-hp" aria-hidden="true"><label for="ml-co">Leave this blank</label><input id="ml-co" type="text" tabindex="-1" autocomplete="off"></div>' +
+    '<p class="ml-err" id="ml-err" role="alert">' + esc(mailState.err) + '</p>' +
+    '<p class="ml-fine">Quit any time. <a href="/privacy/">Privacy</a></p></form>';
+}
+function mailHTML(){ return '<section class="mail" id="mail"><div class="wrap" id="ml-box">' + mailInner() + '</div></section>'; }
+function mailDraw(){ var b = $("#ml-box"); if (b) b.innerHTML = mailInner(); }
+document.addEventListener("submit", function(e){
+  if (!e.target || e.target.id !== "ml-form") return;
+  e.preventDefault(); if (mailState.busy) return;
+  var em = $("#ml-em").value.trim(), hp = $("#ml-co").value;
+  mailState.val = em;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ mailState.err = "That email doesn't look right. Check it and try again."; mailDraw(); $("#ml-em").focus(); return; }
+  mailState.err = ""; mailState.busy = true; mailDraw();
+  var fail = function(msg){ mailState.busy = false; mailState.err = msg; mailDraw(); };
+  api({ action: "emailSignup", email: em, company: hp, from: "home page" }).then(function(r){
+    if (!r || !r.ok) return fail((r && r.error) || "That didn't go through. Try again.");
+    mailState.busy = false; mailState.done = true; ls("mailin", 1); mailDraw(); say("You're in. Look for our email on Thursdays, starting in January.");
+  }).catch(function(){ fail("That didn't go through. Try again."); });
+});
 function renderPolicy(v){
   var p = POLICY[v];
   $("#view-" + v).innerHTML = '<div class="narrow policy"><a class="back" href="#build">Back to the jig bench</a><h1>' + esc(p.title) + '</h1>' +
@@ -2568,6 +2613,8 @@ function renderHome(){
       }).join("") +
       '</div>' + (PRESETS.length > 6 ? '<button type="button" class="board-more" onclick="var b=this.closest(\'.board\');b.classList.toggle(\'folded\');this.textContent=b.classList.contains(\'folded\')?\'See all ' + PRESETS.length + ' jigs\':\'Show fewer\';">See all ' + PRESETS.length + ' jigs</button>' : '') + '<div class="board-foot"><p>Mix and match. ' + (SHOP.minOrder > SHOP.minPerDesign ? 'Order at least ' + SHOP.minPerDesign + ' of one jig and ' + SHOP.minOrder + ' jigs total.' : 'Orders start at ' + SHOP.minPerDesign + ' jigs of a recipe.') + '</p><a class="btn lime" href="#recipes">Order up</a></div><p class="board-help">Not sure what to throw? <a href="/crappie/#colors">Tell us what it\'s like out there</a> and we\'ll pick one.</p></div>' +
     '</div></section>' +
+
+    mailHTML() +
 
     '<section id="guide"><div class="wrap"><div class="kick">Free crappie guide</div><h2 class="h2">Catch more crappie</h2>' +
       '<p class="lede">What a guide would tell you, plain and simple. Where they are this time of year, what to throw, and how to rig it.</p>' +
