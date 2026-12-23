@@ -370,7 +370,7 @@ section#jig .box{margin-top:22px}
 .joincard .sum{margin-top:18px;box-shadow:4px 4px 0 #B6E51E}
 .joincard .btn{width:100%}
 .joincard select,.joincard input,.joincard textarea{min-height:56px;font-size:18px;border:3px solid var(--ink);border-radius:12px}
-.joincard label.f{font-size:18px;font-weight:700}.peek{margin:0 0 16px}.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pk img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:12px}.peek p{font-size:16px;margin:8px 0 0}.peek blockquote{margin:8px 0 0;padding-left:12px;border-left:4px solid var(--chart);font-size:17px;line-height:1.35;font-weight:600}.peek cite{font-style:normal;font-weight:500;font-size:16px;white-space:nowrap}.sum .need{font-size:18px;margin:0 0 12px}.joincard .hint{font-size:16px;margin:6px 0 0}
+.joincard label.f{font-size:18px;font-weight:700}.peek{margin:0 0 16px}.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pk img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:12px}.peek p{font-size:16px;margin:8px 0 0}.peek blockquote{margin:8px 0 0;padding-left:12px;border-left:4px solid var(--chart);font-size:17px;line-height:1.35;font-weight:600}.peek cite{font-style:normal;font-weight:500;font-size:16px;white-space:nowrap}.sum .need{font-size:18px;margin:0 0 12px}.stepq{font-size:20px;font-weight:700;margin:0 0 10px}.chg{background:none;border:0;padding:10px 0;min-height:44px;font:600 17px var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}#plans{scroll-margin-top:16px}.joincard .hint{font-size:16px;margin:6px 0 0}
 #recipe .recipe{margin-top:18px}
 .qa{display:grid;gap:14px;margin:22px 0 26px}
 .qa div{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px 18px}.qa b{display:block;font:800 21px var(--display);margin-bottom:4px}.qa p{font-size:18px;color:var(--quiet);margin:0}
@@ -517,10 +517,10 @@ window.addEventListener("hashchange",x)})();</script>
  </div>
 <script>if(Date.now()<Date.parse("2026-12-26T06:00:00Z")){document.getElementById("gH").textContent="Last-minute Christmas gift?";document.getElementById("gP").textContent="We email the gift card to you right after checkout, with their name and your note. Print it, put it in a card, and you're done. Their first box ships the first week of January.";}</script>
  <div class="joincard">
-  <h3>Join, or give it as a gift</h3>
+  <h3 id="cardH">Join, or give it as a gift</h3>
   <div class="peek">
    <div class="pk"><img src="/recipe-of-the-month/etouffee-jig-new.jpg" alt="Étouffée crappie jig, brown and orange tail" width="723" height="405" decoding="async"><img src="/img/jigs/pickled-pigs-feet.webp" alt="Pickled Pigs' Feet crappie jig, hot pink" width="720" height="403" decoding="async"></div>
-   <p>3 of each in January's box, plus a recipe card.</p>
+   <p id="peekP">3 of each in January's box, plus a recipe card.</p>
    <blockquote>"Great all around great jigs great customer service." <cite>Hunter C., on Facebook</cite></blockquote>
   </div>
   <div class="picker">
@@ -529,7 +529,10 @@ window.addEventListener("hashchange",x)})();</script>
      <button type="button" id="forMe" aria-pressed="true">For me</button>
      <button type="button" id="forGift" aria-pressed="false">It's a gift</button>
     </div>
+    <p class="stepq" id="stepQ" hidden>How long should it last? Tap one.</p>
     <div class="plans" id="plans" role="radiogroup" aria-label="Plan"></div>
+    <button type="button" class="chg" id="chg" hidden>Change length</button>
+    <div id="rest">
     <div id="giftBits" hidden>
      <label class="f" for="to">Who's it for?</label>
      <input type="text" id="to" maxlength="60" placeholder="Their name" autocomplete="off">
@@ -544,8 +547,9 @@ window.addEventListener("hashchange",x)})();</script>
     <p class="hint" id="sizeHint" hidden>Not sure? Leave it on 1/16 oz. It's a good size about anywhere.</p>
     <label class="f" for="shipState" id="stateL">Ship to (state)</label>
     <select id="shipState"><option value="">Pick a state</option></select>
+    </div>
    </div>
-   <div class="sum" aria-live="polite">
+   <div class="sum" id="sum" aria-live="polite">
     <h3 id="sTitle"></h3><ul id="sList"></ul>
     <div class="tot" id="sTot"></div><p id="sSub" style="margin:4px 0 6px"></p><p class="tax" id="sTax"></p>
     <p class="need" id="sNeed" hidden>You'll need their mailing address at checkout.</p>
@@ -670,15 +674,20 @@ window.addEventListener("hashchange",x)})();</script>
  $("shipState").insertAdjacentHTML("beforeend", STATES.map(function(s){ return '<option value="' + s[0] + '">' + s[1] + (BLOCK.indexOf(s[0]) > -1 ? " (can't ship lead jigs)" : "") + '</option>'; }).join(""));
  var PLANS = { me: [{ id: "m", name: "Monthly", sub: "Cancel anytime", price: 24.99, per: "a month, shipped" }],
   gift: [{ id: "g1", name: "1 month", sub: "1 box", price: 24.99, per: "shipped" }, { id: "g3", name: "3 months", sub: "3 boxes", price: 72, per: "$24.00 a box" }, { id: "g6", name: "6 months", sub: "6 boxes", price: 139, per: "$23.17 a box" }, { id: "g12", name: "12 months", sub: "12 boxes", price: 269, per: "$22.42 a box" }] };
- var mode = "me", pick = "m";
+ var mode = "me", pick = "m", picked = false;   // gifts: the rest of the form opens once a length is tapped
+ var track = function(n, v){ try { if (window.gtag) gtag("event", n, { plan: v }); } catch (e) {} };
  var money = function(n){ return "$" + n.toFixed(2).replace(/\.00$/, ""); };
  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(ch){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]; }); };
  function msg(t, bad){ var m = $("msg"); m.textContent = t || ""; m.hidden = !t; m.className = "msg" + (bad ? " bad" : ""); }
  function render(){
   $("forMe").setAttribute("aria-pressed", mode === "me"); $("forGift").setAttribute("aria-pressed", mode === "gift");
+  var gift = mode === "gift", first = gift && !picked;
+  $("cardH").textContent = gift ? "Give it as a gift" : "Join, or give it as a gift";
+  $("peekP").textContent = gift ? "They get 6 hand-tied crappie jigs, 3 of each, and a recipe card. First box ships the first week of January." : "3 of each in January's box, plus a recipe card.";
+  $("sum").hidden = $("rest").hidden = first; $("stepQ").hidden = !first; $("chg").hidden = !gift || first;
   $("giftBits").hidden = $("sizeHint").hidden = $("sNeed").hidden = mode !== "gift";
   $("stateL").textContent = mode === "gift" ? "Their state (where the box ships)" : "Ship to (state)";
-  $("plans").innerHTML = PLANS[mode].map(function(p){ return '<label class="plan"><input type="radio" name="plan" value="' + p.id + '"' + (p.id === pick ? " checked" : "") + '><span><b>' + p.name + '</b>' + p.sub + '</span><span class="p">' + money(p.price) + '<small>' + p.per + '</small></span></label>'; }).join("");
+  $("plans").innerHTML = PLANS[mode].filter(function(p){ return !gift || first || p.id === pick; }).map(function(p){ return '<label class="plan"><input type="radio" name="plan" value="' + p.id + '"' + (p.id === pick && !first ? " checked" : "") + '><span><b>' + p.name + '</b>' + p.sub + '</span><span class="p">' + money(p.price) + '<small>' + p.per + '</small></span></label>'; }).join("");
   var p = PLANS[mode].filter(function(x){ return x.id === pick; })[0], st = $("shipState").value;
   $("sTitle").textContent = mode === "me" ? "Your club box" : "Your gift";
   $("sList").innerHTML = ["3 Étouffée crappie jigs (January's recipe)", "3 Pickled Pigs' Feet crappie jigs (Billy's Guide Pick)", "Recipe card with Billy's video", $("size").value + " oz, gold hooks", mode === "me" ? "Club perks: 10% off the store, free shipping at $50" : ""].filter(Boolean).map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("");
@@ -688,8 +697,10 @@ window.addEventListener("hashchange",x)})();</script>
   msg("");
  }
  $("forMe").addEventListener("click", function(){ mode = "me"; pick = "m"; render(); });
- $("forGift").addEventListener("click", function(){ mode = "gift"; pick = "g1"; render(); });
- $("plans").addEventListener("change", function(e){ pick = e.target.value; render(); });
+ $("forGift").addEventListener("click", function(){ if (mode !== "gift"){ mode = "gift"; pick = "g1"; picked = false; } render(); });
+ $("plans").addEventListener("change", function(e){ var opened = mode === "gift" && !picked; pick = e.target.value; if (mode === "gift") picked = true; render();
+  if (opened){ track("gift_length_picked", pick); var c = $("plans").querySelector("input"); c.focus({ preventScroll: true }); $("plans").scrollIntoView({ block: "start" }); } });
+ $("chg").addEventListener("click", function(){ picked = false; render(); $("plans").querySelector("input").focus({ preventScroll: true }); $("plans").scrollIntoView({ block: "center" }); });
  $("size").addEventListener("change", render);
  $("shipState").addEventListener("change", render);
  $("go").addEventListener("click", function(){
@@ -699,6 +710,7 @@ window.addEventListener("hashchange",x)})();</script>
   var req = { action: "clubCheckout", plan: pick, size: $("size").value, shipState: st };
   if (mode === "gift"){ req.giftFrom = $("from").value.trim(); req.giftTo = $("to").value.trim(); req.giftNote = $("gnote").value.trim();
    if (!req.giftFrom || !req.giftTo){ msg("Add your name and theirs for the gift card.", true); $(req.giftTo ? "from" : "to").focus(); return; } }
+  if (mode === "gift") track("gift_checkout_tap", pick);
   b.disabled = true; b.textContent = "Opening checkout…"; msg("");
   fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(req) })
    .then(function(r){ return r.json(); })
@@ -706,7 +718,7 @@ window.addEventListener("hashchange",x)})();</script>
    .catch(function(e){ b.disabled = false; b.textContent = "Continue to checkout"; msg((e && e.message ? e.message : "Something went wrong.") + " Try again, or email hello@tiedandfriedco.com.", true); });
  });
  // links ending in #gift open the form on the gift side
- function giftHash(){ if (location.hash !== "#gift") return; mode = "gift"; if (pick === "m") pick = "g1"; render(); document.querySelector(".joincard").scrollIntoView(); }
+ function giftHash(){ if (location.hash !== "#gift") return; if (mode !== "gift"){ mode = "gift"; picked = false; } if (pick === "m") pick = "g1"; render(); document.querySelector(".joincard").scrollIntoView(); }
  window.addEventListener("hashchange", giftHash);
  [].forEach.call(document.querySelectorAll('a[href="#gift"]'), function(a){ a.addEventListener("click", function(e){ e.preventDefault(); history.replaceState(null, "", "#gift"); giftHash(); }); });
  render(); giftHash(); window.addEventListener("load", giftHash);
