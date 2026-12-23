@@ -207,6 +207,20 @@
 "p": "(601) 519-1744",
 "what": "Hunter Collins runs guided crappie trips on Ross Barnett and Eagle Lake. Call or text to book.",
 "fb": "https://www.facebook.com/61574751725351"
+},
+{
+"n": "John's Crappie Guides",
+"t": "Ross Barnett",
+"p": "(662) 820-6367",
+"what": "John Lee runs guided crappie trips on Ross Barnett, Eagle Lake and Lake Washington. Call or message to book.",
+"fb": "https://www.facebook.com/john.s.crappie.guides/"
+},
+{
+"n": "Brad Chappell Guide Service",
+"t": "Ross Barnett",
+"p": "(601) 317-6681",
+"what": "Brad Chappell runs guided crappie trips on Ross Barnett, Eagle Lake and Lake Washington. Call or text to book.",
+"fb": "https://www.facebook.com/BradChappellGuideService/"
 }
 ]
 },
@@ -220,6 +234,22 @@
 "pid": "ChIJ324NpCX9K4YRA1909eT1Zec",
 "what": "Bait, gas, food and fishing gear right on the lake in Chatham.",
 "w": "https://royscabins.net/"
+}
+],
+"guide": [
+{
+"n": "John's Crappie Guides",
+"t": "Lake Washington",
+"p": "(662) 820-6367",
+"what": "John Lee runs guided crappie trips on Lake Washington, Eagle Lake and Ross Barnett. Call or message to book.",
+"fb": "https://www.facebook.com/john.s.crappie.guides/"
+},
+{
+"n": "Brad Chappell Guide Service",
+"t": "Lake Washington",
+"p": "(601) 317-6681",
+"what": "Brad Chappell runs guided crappie trips on Lake Washington, Eagle Lake and Ross Barnett. Call or text to book.",
+"fb": "https://www.facebook.com/BradChappellGuideService/"
 }
 ]
 },
@@ -379,6 +409,27 @@
 "p": "(601) 519-1744",
 "what": "Hunter Collins runs guided crappie trips on Eagle Lake and Ross Barnett. Call or text to book.",
 "fb": "https://www.facebook.com/61574751725351"
+},
+{
+"n": "Torch Tindle Fishing",
+"t": "Eagle Lake",
+"p": "(662) 515-0175",
+"what": "Torch Tindle guides crappie trips on Eagle Lake. Specializes in long line trolling and crankbaits. Call or text to book.",
+"fb": "https://www.facebook.com/torch.tindle.fishing/"
+},
+{
+"n": "John's Crappie Guides",
+"t": "Eagle Lake",
+"p": "(662) 820-6367",
+"what": "John Lee runs guided crappie trips on Eagle Lake, Ross Barnett and Lake Washington. Call or message to book.",
+"fb": "https://www.facebook.com/john.s.crappie.guides/"
+},
+{
+"n": "Brad Chappell Guide Service",
+"t": "Eagle Lake",
+"p": "(601) 317-6681",
+"what": "Brad Chappell runs guided crappie trips on Eagle Lake, Ross Barnett and Lake Washington. Call or text to book.",
+"fb": "https://www.facebook.com/BradChappellGuideService/"
 }
 ]
 },
