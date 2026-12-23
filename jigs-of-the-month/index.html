@@ -370,7 +370,7 @@ section#jig .box{margin-top:22px}
 .joincard .sum{margin-top:18px;box-shadow:4px 4px 0 #B6E51E}
 .joincard .btn{width:100%}
 .joincard select,.joincard input,.joincard textarea{min-height:56px;font-size:18px;border:3px solid var(--ink);border-radius:12px}
-.joincard label.f{font-size:18px;font-weight:700}.joincard .hint{font-size:16px;margin:6px 0 0}
+.joincard label.f{font-size:18px;font-weight:700}.peek{margin:0 0 16px}.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pk img{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:12px}.peek p{font-size:16px;margin:8px 0 0}.peek blockquote{margin:8px 0 0;padding-left:12px;border-left:4px solid var(--chart);font-size:17px;line-height:1.35;font-weight:600}.peek cite{font-style:normal;font-weight:500;font-size:16px;white-space:nowrap}.sum .need{font-size:18px;margin:0 0 12px}.joincard .hint{font-size:16px;margin:6px 0 0}
 #recipe .recipe{margin-top:18px}
 .qa{display:grid;gap:14px;margin:22px 0 26px}
 .qa div{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px 18px}.qa b{display:block;font:800 21px var(--display);margin-bottom:4px}.qa p{font-size:18px;color:var(--quiet);margin:0}
@@ -518,6 +518,11 @@ window.addEventListener("hashchange",x)})();</script>
 <script>if(Date.now()<Date.parse("2026-12-26T06:00:00Z")){document.getElementById("gH").textContent="Last-minute Christmas gift?";document.getElementById("gP").textContent="We email the gift card to you right after checkout, with their name and your note. Print it, put it in a card, and you're done. Their first box ships the first week of January.";}</script>
  <div class="joincard">
   <h3>Join, or give it as a gift</h3>
+  <div class="peek">
+   <div class="pk"><img src="/recipe-of-the-month/etouffee-jig-new.jpg" alt="Étouffée crappie jig, brown and orange tail" width="723" height="405" decoding="async"><img src="/img/jigs/pickled-pigs-feet.webp" alt="Pickled Pigs' Feet crappie jig, hot pink" width="720" height="403" decoding="async"></div>
+   <p>3 of each in January's box, plus a recipe card.</p>
+   <blockquote>"Great all around great jigs great customer service." <cite>Hunter C., on Facebook</cite></blockquote>
+  </div>
   <div class="picker">
    <div>
     <div class="seg" role="group" aria-label="Who is it for">
@@ -543,6 +548,7 @@ window.addEventListener("hashchange",x)})();</script>
    <div class="sum" aria-live="polite">
     <h3 id="sTitle"></h3><ul id="sList"></ul>
     <div class="tot" id="sTot"></div><p id="sSub" style="margin:4px 0 6px"></p><p class="tax" id="sTax"></p>
+    <p class="need" id="sNeed" hidden>You'll need their mailing address at checkout.</p>
     <button type="button" class="btn" id="go">Continue to checkout</button>
     <div class="msg" id="msg" hidden></div>
    </div>
@@ -670,7 +676,7 @@ window.addEventListener("hashchange",x)})();</script>
  function msg(t, bad){ var m = $("msg"); m.textContent = t || ""; m.hidden = !t; m.className = "msg" + (bad ? " bad" : ""); }
  function render(){
   $("forMe").setAttribute("aria-pressed", mode === "me"); $("forGift").setAttribute("aria-pressed", mode === "gift");
-  $("giftBits").hidden = $("sizeHint").hidden = mode !== "gift";
+  $("giftBits").hidden = $("sizeHint").hidden = $("sNeed").hidden = mode !== "gift";
   $("stateL").textContent = mode === "gift" ? "Their state (where the box ships)" : "Ship to (state)";
   $("plans").innerHTML = PLANS[mode].map(function(p){ return '<label class="plan"><input type="radio" name="plan" value="' + p.id + '"' + (p.id === pick ? " checked" : "") + '><span><b>' + p.name + '</b>' + p.sub + '</span><span class="p">' + money(p.price) + '<small>' + p.per + '</small></span></label>'; }).join("");
   var p = PLANS[mode].filter(function(x){ return x.id === pick; })[0], st = $("shipState").value;
