@@ -505,7 +505,7 @@ ${recipes.map(x => `- [${x.name}](${SITE}/jigs/${x.slug}/): ${hd(x.w.head)} head
 
 ## Contact
 - Email: ${S.contactEmail}
-- Phone: (601) 228-5447 (228-JIGS)
+- Phone: (601) 228-5447 (228-JIGS), call or text
 `);
 }
 
@@ -998,16 +998,16 @@ ${p.body.map(([h, t]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>`).join("\n")}
   const url = `${SITE}/contact/`;
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Contact</nav>
 <h1>Contact us</h1>
-<p class="lead">Questions about an order, a color or a custom jig? Call or email. A real person gets back to you.</p>
+<p class="lead">Questions about an order, a color or a custom jig? Call, text or email. A real person gets back to you.</p>
 <dl class="spec" style="max-width:560px">
-<dt>Phone</dt><dd><a href="tel:+16012285447">(601) 228-JIGS</a> (601-228-5447)</dd>
+<dt>Phone</dt><dd><a href="tel:+16012285447">(601) 228-JIGS</a> (601-228-5447), call or text</dd>
 <dt>Email</dt><dd><a href="mailto:${esc(S.contactEmail)}">${esc(S.contactEmail)}</a></dd>
 <dt>Mail</dt><dd>tied &amp; fried co.<br>164 Westline Dr<br>Madison, MS 39110</dd>
 <dt>Business</dt><dd>Billy Boykin Guide Service, LLC, a Mississippi company</dd>
 </dl>
 <h2>Already ordered?</h2><p><a href="/#status">Check your order</a> with the email you ordered with. Every order gets a tracking number by email when it ships.</p>
 <h2>Store policies</h2><ul class="cd-more" style="display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none"><li><a href="/shipping-returns/">Shipping and returns</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms of sale</a></li><li><a href="/about/">About us</a></li></ul>`;
-  write("contact/index.html", shell({ url, title: `Contact Us | ${BRAND}`, desc: "Call or email tied & fried co. about an order, a color or a custom crappie jig. Mailing address in Madison, Mississippi.", image: `${SITE}/og.png`,
+  write("contact/index.html", shell({ url, title: `Contact Us | ${BRAND}`, desc: "Call, text or email tied & fried co. about an order, a color or a custom crappie jig. Mailing address in Madison, Mississippi.", image: `${SITE}/og.png`,
     ld: [ORG, { "@type": "ContactPage", "@id": url, name: "Contact tied & fried co.", url, about: { "@id": SITE + "/#org" } }, crumbsLD([["Home", SITE + "/"], ["Contact", url]])], body }));
 }
 
