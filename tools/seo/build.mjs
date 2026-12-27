@@ -619,14 +619,20 @@ ${(() => { const days = CONDS.filter(c => (c.rigs || []).includes(g.slug) || (c.
      Each row: slug, live, title, q, desc, short, date, sections [{h, steps [..] (numbered, shown first), video {file, poster, cap, name, duration} (files in tools/seo/media, copied to /crappie/img/), p [..], list [..], links [[text, href]]}], faq [[q,a]], related [slugs], jig, jig_why */
   const A_CSS = `<style>.by{font-size:16px;color:var(--quiet);margin:0 0 16px}.by b{color:var(--ink)}
 .qa-short{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px;margin:8px 0 18px}.qa-short p{margin:0;font-size:19px}.qa-short .cd-k{margin-bottom:4px}
-.qa p{font-size:18px}</style>`;
+.qa p{font-size:18px}.gg{display:flex;flex-wrap:wrap;gap:16px;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:16px 18px;margin:22px 0}.gg p{font-size:18px;margin:0 0 6px}.gg img{border-radius:12px;object-fit:cover}.gg .cd-more{margin:10px 0 0}</style>`;
+  /* guest guides (Billy Dec 22 2026): a row with "by" is credited to that guide from tools/seo/guest-guides.json {name, service, byline, bio, photo, links [[text, url]]} */
+  const GUESTS = fs.existsSync(path.join(ROOT, "tools/seo/guest-guides.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "tools/seo/guest-guides.json"), "utf8")) : {};
+  const guestOf = a => { if (!a.by) return null; if (!GUESTS[a.by]) throw new Error("guest-guides.json: no guide named " + a.by); return GUESTS[a.by]; };
+  const guestLD = (id, w) => ({ "@type": "Person", "@id": `${SITE}/#guide-${id}`, name: w.name, jobTitle: "Crappie fishing guide", worksFor: { "@type": "Organization", name: w.service }, sameAs: w.links.map(x => x[1]) });
+  const guestBox = w => `<div class="gg">${w.photo ? `<img src="${esc(w.photo)}" width="120" height="120" loading="lazy" alt="${esc(w.name)}">` : ""}<div><p class="cd-k">Meet the guide</p><p class="cd-n">${esc(w.name)}</p><p><b>${esc(w.service)}</b></p><p>${esc(w.bio)}</p><ul class="cd-more">${w.links.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></div></div>`;
   for (const a of ANSWERS){
+    const guest = guestOf(a);
     const j = byName[a.jig]; if (!j) throw new Error("answers.json: no recipe named " + a.jig);
     const url = `${SITE}/crappie/${a.slug}/`;
     const faqs = [[a.q, a.short], ...(a.faq || [])];
-    const ld = [ORG, BILLY,
+    const ld = [ORG, guest ? guestLD(a.by, guest) : BILLY,
       { "@type": "Article", "@id": url + "#article", headline: a.title, description: a.desc, datePublished: a.date, dateModified: a.dateModified || a.date,
-        author: { "@id": SITE + "/#billy" }, publisher: { "@id": SITE + "/#org" }, mainEntityOfPage: url, image: `${SITE}/img/jigs/${j.slug}-share.jpg` },
+        author: { "@id": guest ? `${SITE}/#guide-${a.by}` : SITE + "/#billy" }, publisher: { "@id": SITE + "/#org" }, mainEntityOfPage: url, image: `${SITE}/img/jigs/${j.slug}-share.jpg` },
       { "@type": "FAQPage", "@id": url + "#faq", mainEntity: faqs.map(([q, x]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: x } })) },
       crumbsLD([["Home", SITE + "/"], ["Crappie guide", SITE + "/crappie/"], [a.title, url]])];
     for (const x of a.sections) if (x.video){ for (const f of [x.video.file, x.video.poster]) write("crappie/img/" + f, fs.readFileSync(path.join(ROOT, "tools/seo/media", f)));
@@ -636,10 +642,11 @@ ${(() => { const days = CONDS.filter(c => (c.rigs || []).includes(g.slug) || (c.
     const body = `${G_CSS}${A_CSS}<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/crappie/">Crappie guide</a> › ${esc(a.title)}</nav>
 <article class="qa">
 <h1>${esc(a.title)}</h1>
-<p class="by">${esc(a.byline || "Answered by")} <b>Billy Boykin</b>, crappie guide in Vicksburg, Mississippi · ${d}</p>
+<p class="by">${esc(a.byline || "Answered by")} ${guest ? `<b>${esc(guest.name)}</b>, ${esc(guest.byline)}` : "<b>Billy Boykin</b>, crappie guide in Vicksburg, Mississippi"} · ${d}</p>
 <div class="qa-short"><p class="cd-k">Short answer</p><p>${esc(a.short)}</p></div>
 ${a.sections.map(x => `<h2 id="${slug(x.h)}">${esc(x.h)}</h2>${x.steps && x.steps.length ? `<ol class="cd-steps">${x.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}${x.video ? `<figure class="cd-fig"><video src="/crappie/img/${x.video.file}" poster="/crappie/img/${x.video.poster}" width="720" height="900" controls muted loop playsinline preload="none" style="display:block;width:100%;max-width:480px;height:auto;border:2px solid var(--ink);border-radius:14px;background:#000"></video><figcaption class="small">${esc(x.video.cap)}</figcaption></figure>` : ""}${(x.p || []).map(t => `<p>${esc(t)}</p>`).join("")}${x.list && x.list.length ? `<ul class="cd-steps">${x.list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${x.links && x.links.length ? `<ul class="cd-more">${x.links.map(([t, u]) => `<li><a href="${u}">${esc(t)}</a></li>`).join("")}</ul>` : ""}`).join("\n")}
 </article>
+${guest ? guestBox(guest) : ""}
 <div class="cd-throw"><a href="/jigs/${j.slug}/"><img src="/img/jigs/${j.slug}.webp" width="${j.iw}" height="${j.ih}" loading="lazy" alt="${esc(j.name)} crappie jig: ${esc(j.w.head)} head, ${esc(j.w.tailShort)} tail"></a>
 <div><p class="cd-k">Tie this on</p><p class="cd-n">${esc(j.name)}</p><p>${esc(a.jig_why || "")}</p><p class="small">${esc(plainLine(j))}. Tied by hand in ${SIZES}.</p>
 <div class="btns"><a class="bigbtn" href="/jigs/${j.slug}/">Get ${esc(j.name)}</a></div></div></div>
@@ -706,7 +713,7 @@ ${rel.length ? `<h2>Read next</h2><ul class="cd-more">${rel.map(r => `<li><a hre
   // articles: Billy's answers, newest first, beginners on top
   const ARTS = [...ANSWERS].sort((x, y) => (x.slug === "how-to-catch-crappie-for-beginners" ? -1 : y.slug === "how-to-catch-crappie-for-beginners" ? 1 : String(y.date).localeCompare(String(x.date))));
   const artCard = a => { const j = byName[a.jig]; const d = new Date(a.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-    return `<li><a href="/crappie/${a.slug}/">${j ? `<img src="/img/jigs/${j.slug}-square.jpg" width="96" height="96" loading="lazy" alt="">` : "<span></span>"}<div><b>${esc(a.title)}</b><p>${esc(a.desc)}</p><small>Billy Boykin · ${d}</small></div></a></li>`; };
+    return `<li><a href="/crappie/${a.slug}/">${j ? `<img src="/img/jigs/${j.slug}-square.jpg" width="96" height="96" loading="lazy" alt="">` : "<span></span>"}<div><b>${esc(a.title)}</b><p>${esc(a.desc)}</p><small>${esc((guestOf(a) || { name: "Billy Boykin" }).name)} · ${d}</small></div></a></li>`; };
   const picker = COLOR.html.replace(/^([\s\S]*?)<section class="hub-w cg-sec" id="colors"><div class="chap"><b>\d+<\/b><h2>([^<]*)<\/h2><\/div>/, '$1<div class="cg-sec" id="colors"><h3 class="st-h3">$2</h3>').replace(/<\/section>\s*$/, "</div>");
   const step = (n, id, h, p, inner) => `<section class="st" id="${id}"><p class="st-k">Step ${n}</p><h2>${h}</h2><p>${p}</p>${inner}</section>`;
   const tool = (href, tg, t, d) => `<li><a href="${href}"><span class="tg">${tg}</span><b>${t}</b><span>${d}</span></a></li>`;
