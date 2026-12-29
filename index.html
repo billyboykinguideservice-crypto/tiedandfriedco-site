@@ -838,7 +838,7 @@ main.wrap{min-height:100vh}  /* SEO (Dec 10 2026): footer stays below the fold w
 /* Christmas cutoff banner, Dec 11 2026 (hides itself after Tue Dec 15 11:59 pm CT) */
 .xmas{background:#C4331E;color:#FCFBF8;text-align:center;padding:12px 16px;font-size:19px;line-height:1.35;font-weight:600}.xmas b{font-weight:800}.xmas a{color:#FCFBF8;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin-left:6px;white-space:nowrap}@media(max-width:600px){.xmas{font-size:18px;padding:10px 12px}}
 </style>
-<!-- Cloudflare Web Analytics --><script>(function(){try{if(localStorage.getItem('tf_me'))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "e43ca5ca48354ad9935adc6833a29f79"}');document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-BCD4XQ1W9X');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-BCD4XQ1W9X';document.head.appendChild(g)})();</script>
+<!-- Cloudflare Web Analytics --><script>(function(){try{if(localStorage.getItem('tf_me')||navigator.webdriver)return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "e43ca5ca48354ad9935adc6833a29f79"}');document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-BCD4XQ1W9X',/stripe\.com/.test(document.referrer)?{ignore_referrer:'true'}:{});var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-BCD4XQ1W9X';document.head.appendChild(g);var t=document.createElement('script');t.async=true;t.src='/track.js';document.head.appendChild(t)})();</script>
 <style id="audit-fixes">
 /* menu board on phones (Billy Dec 11, option B): two jigs across, name + price under, colors on the jig page */
 @media(max-width:600px){body .fry .items{grid-template-columns:1fr 1fr;column-gap:14px}body .fry .item{grid-template-columns:1fr;gap:8px;align-content:start;border-bottom:2px dashed #CFC8B8!important}body .fry .item img{width:100%;height:auto;aspect-ratio:723/405}body .fry .item .row{flex-direction:column;align-items:flex-start;gap:2px}body .fry .item .dots{display:none}body .fry .item h4{font-size:20px}body .fry .item p:not(.plain){display:none}body .fry .item p.plain{font-size:16px;line-height:1.35;margin-top:4px}}
@@ -2049,12 +2049,26 @@ function ls(key, val){
 function save(){ ls("recipe", state.recipe); cartLog(); ls("cart", state.cart); ls("orders", state.orders.slice(0, 40)); ls("mine", state.mine.slice(0, 60)); ls("entries", state.entries.slice(0, 60)); ls("contact", state.contact); if (state.form && state.form.state) ls("shipstate", state.form.state); if (typeof syncMine === "function") syncMine(); }
 /* add-to-cart log (Dec 16 2026): when jigs go into the cart, quietly tell the order sheet ('Cart Adds' tab). Never blocks or changes the shop. */
 var CLP = null, CLSID = null;
+/* visitor tracking (Dec 29 2026): shop steps go to Google Analytics. Our own phones (/me/) and robots have no gtag, so this does nothing there. */
+function tk(n, p){ try { if (window.gtag) gtag("event", n, p || {}); } catch (e){} }
+function tkName(r){ for (var i = 0; i < PRESETS.length; i++){ var q = PRESETS[i].r; if (q.head === r.head && q.eye === r.eye && q.body === r.body && q.tailTop === r.tailTop && q.tailBottom === r.tailBottom) return PRESETS[i].name; } return "Custom jig"; }
+function tkItems(cart){ var each = totals(cart).each / 100; return cart.slice(0, 20).map(function(it){ var n = tkName(it.recipe); return { item_id: fryslug(n), item_name: n, item_variant: it.recipe.weight || "", price: each, quantity: it.qty }; }); }
+function tkCart(extra){ var t = totals(state.cart); return Object.assign({ currency: "USD", value: t.sub / 100, items: tkItems(state.cart) }, extra || {}); }
+var TKFROM = "", TKLAST = "";
+function tkDiff(now, was, rec){ if (state.paid) return; var add = [], rm = [];
+  Object.keys(now).forEach(function(k){ var d = now[k] - (was[k] || 0); if (d > 0) add.push({ recipe: rec[k], qty: d }); });
+  Object.keys(was).forEach(function(k){ var d = was[k] - (now[k] || 0); if (d > 0) try { rm.push({ recipe: JSON.parse(k), qty: d }); } catch (e){} });
+  var each = totals(state.cart).each / 100, sum = function(l){ return Math.round(l.reduce(function(n, x){ return n + x.qty; }, 0) * each * 100) / 100; };
+  if (add.length) tk("add_to_cart", { currency: "USD", value: sum(add), content_id: TKFROM || state.view, items: tkItems(add) });
+  if (rm.length) tk("remove_from_cart", { currency: "USD", value: sum(rm), items: tkItems(rm) });
+  TKFROM = ""; }
 function cartLog(){ try {
   var now = {}, rec = {};
   state.cart.forEach(function(it){ var k = JSON.stringify(it.recipe); now[k] = (now[k] || 0) + it.qty; rec[k] = it.recipe; });
   if (CLP === null){ CLP = {}; (ls("cart") || []).forEach(function(it){ var k = JSON.stringify(it.recipe); CLP[k] = (CLP[k] || 0) + it.qty; }); }
   var items = [];
   Object.keys(now).forEach(function(k){ var d = now[k] - (CLP[k] || 0); if (d > 0){ var r = rec[k], nm = recipeName(r); if (!nm){ try { nm = "Custom: " + describe(r).title; } catch (e){ nm = "Custom"; } } items.push({ name: nm + (r.weight ? " (" + r.weight + ")" : ""), qty: d }); } });
+  try { tkDiff(now, CLP, rec); } catch (e){}
   CLP = now;
   if (!items.length) return;
   if (!CLSID){ try { CLSID = sessionStorage.getItem("tf_sid"); if (!CLSID){ CLSID = Math.random().toString(36).slice(2, 8); sessionStorage.setItem("tf_sid", CLSID); } } catch (e){ CLSID = "?"; } }
@@ -2411,13 +2425,14 @@ function tieSheet(o){
 }
 function placeOrder(){
   state.errors = validate();
-  if (state.errors.length){ renderCheckout(); var eb = $("#errs"); if (eb) eb.focus(); return; }
+  if (state.errors.length){ tk("checkout_error", { content_id: state.errors[0].slice(0, 90) }); renderCheckout(); var eb = $("#errs"); if (eb) eb.focus(); return; }
+  try { tk("begin_checkout", tkCart()); } catch (e){}
   state.busy = true; renderCheckout();
   api({ action: "createStripeSession", cart: apiCart(true), session: acct.session || undefined }).then(function(res){
-    if (res && res.url){ ls("pending", { at: Date.now(), id: res.id }); location.href = res.url; return; }
-    state.busy = false; state.errors = [(res && res.error) || "Checkout didn't open. Please try again."]; renderCheckout();
+    if (res && res.url){ var tkp = null; try { tkp = tkCart(); } catch (e){} ls("pending", { at: Date.now(), id: res.id, tk: tkp }); tk("card_page_opened", { value: tkp ? tkp.value : 0, currency: "USD" }); location.href = res.url; return; }
+    state.busy = false; state.errors = [(res && res.error) || "Checkout didn't open. Please try again."]; tk("checkout_error", { content_id: state.errors[0].slice(0, 90) }); renderCheckout();
     if (res && /available|left for/.test(res.error || "")) loadStock();
-  }).catch(function(){ state.busy = false; state.errors = ["We couldn't reach checkout. Check your connection and try again."]; renderCheckout(); });
+  }).catch(function(){ tk("checkout_error", { content_id: "could not reach checkout" }); state.busy = false; state.errors = ["We couldn't reach checkout. Check your connection and try again."]; renderCheckout(); });
 }
 
 /* ============================ policy pages (v4 draft, Dec 4 2026: owner to review before launch) ============================ */
@@ -2439,6 +2454,7 @@ var POLICY = {
     ["How we use it", "We use your information to make and ship your order, send order and tracking emails, answer your questions, and keep the records the law requires. We don't sell or rent your information, and we don't send marketing email unless you ask for it."],
     ["Who we share it with", "Only the services that help us fill your order: Stripe or PayPal (payment), Shippo and USPS (shipping labels and tracking), Google (our order records and email), Resend (sending our emails), and the person who ties your crappie jigs (your first name, recipe and ship-by date)."],
     ["On this device", "The crappie jig builder saves your current recipe, order and saved recipes in your browser so they're there when you come back. Clear your browser's site data to remove them. We don't use advertising trackers."],
+    ["How the site gets used", "We use Google Analytics and Cloudflare to see how folks use the site: pages viewed, buttons tapped, what goes in the cart, and the town a visit comes from. Google Analytics uses cookies to do that. We never send it your name, email or address."],
     ["Your choices", "Email us to see, correct or delete the information we hold about you. We keep order records as long as tax law requires."],
     ["Changes", "If we change this policy, we'll update the date at the bottom of this page."]
   ]},
@@ -2478,7 +2494,7 @@ document.addEventListener("submit", function(e){
   var fail = function(msg){ mailState.busy = false; mailState.err = msg; mailDraw(); };
   api({ action: "emailSignup", email: em, company: hp, from: "home page" }).then(function(r){
     if (!r || !r.ok) return fail((r && r.error) || "That didn't go through. Try again.");
-    mailState.busy = false; mailState.done = true; ls("mailin", 1); mailDraw(); say("You're in. Look for our email on Thursdays, starting in January.");
+    tk("generate_lead", { content_id: "home page" }); mailState.busy = false; mailState.done = true; ls("mailin", 1); mailDraw(); say("You're in. Look for our email on Thursdays, starting in January.");
   }).catch(function(){ fail("That didn't go through. Try again."); });
 });
 function renderPolicy(v){
@@ -2921,6 +2937,7 @@ function setView(v, fromHash){
   if (v === "checkout") renderCheckout();
   if (v === "shipping" || v === "privacy" || v === "terms") renderPolicy(v);
   if (v === "checkout") getQuote();
+  if (TKLAST !== v){ TKLAST = v; tk("shop_view", { content_id: v }); if (v === "checkout" && state.cart.length && !state.paid) try { tk("view_cart", tkCart()); } catch (e){} }
   updateCount(); window.scrollTo(0, 0); miniJig(); jigURLSync();
 }
 function refresh(changed, focusSel){
@@ -3339,8 +3356,10 @@ function start(data){
     if (ai > -1){ var ar = Object.assign({}, PRESETS[ai].r), aw = String(qs.w || "").replace("-", "/"); if (CATALOG.weights.some(function(w){ return w.id === aw; })) ar.weight = aw;
       var aq = Math.max(SHOP.minPerDesign, Math.min(144, parseInt(qs.q, 10) || SHOP.minPerDesign)), ax = state.cart.filter(function(c){ return sameRecipe(c.recipe, ar); })[0];
       if (ax) ax.qty += aq; else state.cart.push({ id: "c" + Date.now().toString(36), recipe: ar, qty: aq });
-      state.quote = null; save(); v = "checkout"; }
+      TKFROM = "jig page"; state.quote = null; save(); v = "checkout"; }
     try { history.replaceState(null, "", location.pathname + "#checkout"); } catch (e){} }
+  if (qs.session || qs.order === "done") try { var tkpd = ls("pending");   /* tracking: one paid order, once */
+    if (tkpd && tkpd.tk && Date.now() - tkpd.at < 864e5){ tk("purchase", Object.assign({ transaction_id: "w" + tkpd.at }, tkpd.tk)); ls("pending", { at: tkpd.at, id: tkpd.id }); } } catch (e){}
   if (qs.session || qs.order === "done"){ state.paid = true; state.cart = []; save(); v = "status"; state.status = { fromPay: true };
     if (qs.session) lookupOrder({ session: qs.session }, true); }
   else if (qs.o && qs.k){ v = "status"; lookupOrder({ id: qs.o, k: qs.k }, false); }
